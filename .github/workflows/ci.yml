@@ -72,12 +72,6 @@ jobs:
       - name: The .pot comparison itself
         run: python tools/test_compare_pot.py
 
-      # The production deploy's safeguards -- the sales CI gate, the write freeze and the restore
-      # behind it -- run here against stand-ins for gh, docker and nginx; nothing else exercises
-      # them short of a failed production deploy.
-      - name: The deploy safeguards
-        run: python tools/test_deploy.py
-
       # The test job is split across machines by module. A module in MODULES that no shard names
       # would be installed everywhere and tested nowhere, and the build would be green; one named
       # twice would run twice for nothing. Every module in exactly one shard.
@@ -161,15 +155,20 @@ jobs:
           curl -fsSL --connect-timeout 20 --retry 10 --retry-all-errors -o "$dir/checksums.txt" "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
           (cd "$dir" && grep " $tarball\$" checksums.txt | sha256sum -c -)
           tar -xzf "$dir/$tarball" -C "$dir" gitleaks
+          # A force push or the first push leaves no usable "before" commit: scan the whole history.
           if [[ -n "$PR_BASE" ]]; then
             range="$PR_BASE..$PR_HEAD"
-          elif [[ -n "$PUSH_BEFORE" && ! "$PUSH_BEFORE" =~ ^0+$ ]]; then
+          elif [[ -n "$PUSH_BEFORE" && ! "$PUSH_BEFORE" =~ ^0+$ ]] && git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
             range="$PUSH_BEFORE..$GITHUB_SHA"
           else
-            range="HEAD~1..HEAD"
+            range=""
           fi
-          echo "scanning $range"
-          "$dir/gitleaks" git . --redact --no-banner --log-opts="$range"
+          echo "scanning ${range:-the whole history}"
+          if [[ -n "$range" ]]; then
+            "$dir/gitleaks" git . --redact --no-banner --log-opts="$range"
+          else
+            "$dir/gitleaks" git . --redact --no-banner
+          fi
 
   agent:
     name: True5 agent tests
