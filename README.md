@@ -19,6 +19,10 @@ office, built on Odoo 19 Community. It runs in production for 200+ employees.
 | Payslip: each line opens the records it came from | Attendance overview for the whole chain |
 | ![Morning brief](docs/screenshots/brief.webp) | ![My tasks](docs/screenshots/tasks.webp) |
 | The General Manager's morning brief | My tasks: every approval waiting on me |
+| ![Profit and margin](docs/screenshots/sales-profit.webp) | ![Reorder](docs/screenshots/sales-reorder.webp) |
+| Smart Sales: profit and margin by branch | Smart Sales: what runs out next, by branch |
+| ![Stock](docs/screenshots/sales-stock.webp) | ![Hours](docs/screenshots/sales-hours.webp) |
+| Smart Sales: stock at cost in every branch | Smart Sales: the rush hour by hour |
 
 ---
 
