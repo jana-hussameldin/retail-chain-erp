@@ -1,0 +1,45 @@
+// One person's month over the month map (month_person.js).
+.o_rc_month_person {
+    // The text's own colour, thinned: $text-muted stays dark on the dark palette.
+    --rc-quiet: color-mix(in srgb, #{$o-main-text-color} 68%, transparent);
+    h3 { font-size: 1.2rem; font-weight: 700; margin: 0; }
+    h4 { font-size: .95rem; font-weight: 700; margin: 1rem 0 .3rem; }
+    p { margin-bottom: .4rem; }
+
+    .o_rc_mp_who { color: var(--rc-quiet); span + span::before { content: "·"; margin-inline: .4rem; } }
+    .o_rc_mp_bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .o_rc_mp_empty { padding: 2rem; text-align: center; color: var(--rc-quiet); }
+
+    .o_rc_mp_day_head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-bottom: .6rem; }
+    .o_rc_mp_state { padding: .1rem .6rem; border-radius: 6px; font-weight: 700; font-size: .85rem; color: #fff; }
+    .o_rc_mp_cost b { color: var(--rc-bad); }
+    .o_rc_mp_summary { font-size: 1.05rem; font-weight: 600; }
+    .o_rc_mp_hr { padding: .5rem .75rem; border-radius: 8px; background-color: $o-gray-100; font-weight: 600; }
+
+    .o_rc_mp_facts, .o_rc_mp_totals {
+        display: grid; gap: .5rem 1.25rem; margin: .75rem 0 1rem;
+        dt { font-weight: 500; font-size: .82rem; color: var(--rc-quiet); }
+        dd { margin: 0; font-weight: 700; }
+    }
+    .o_rc_mp_facts { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+    .o_rc_mp_totals { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); dd { font-size: 1.15rem; } }
+    .o_rc_mp_v_danger { color: var(--rc-bad); }
+    .o_rc_mp_v_warning { color: var(--rc-warn); }
+
+    .o_rc_mp_table {
+        width: 100%; min-width: 40rem;  // a phone scrolls it sideways
+        th, td { padding: .45rem .5rem; text-align: start; vertical-align: top; border-bottom: 1px solid $border-color; }
+        thead th { font-size: .82rem; color: var(--rc-quiet); }
+        td:first-child { white-space: nowrap; }
+        tbody tr { cursor: pointer; &:hover { background-color: $o-gray-100; } }
+    }
+    .o_rc_mp_open { border: 0; padding: 0; background: none; font-weight: 600; color: $o-main-text-color; }
+    .o_rc_mp_dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; margin-inline-end: .3rem; }
+
+    .o_rc_mp_present, .o_rc_mp_motammem { background-color: var(--rc-ok-fill); }
+    .o_rc_mp_late { background-color: var(--rc-warn-fill); }
+    .o_rc_mp_absent { background-color: var(--rc-bad-fill); }
+    .o_rc_mp_leave { background-color: var(--rc-info-fill); }
+    .o_rc_mp_review { background-color: var(--rc-manual-fill); }
+    .o_rc_mp_rest, .o_rc_mp_none { background-color: $secondary; }
+}

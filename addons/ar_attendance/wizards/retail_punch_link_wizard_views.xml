@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_punch_link_wizard_form" model="ir.ui.view">
+        <field name="name">retail.punch.link.wizard.form</field>
+        <field name="model">retail.punch.link.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Link Number to Employee">
+                <div class="mb-3">
+                    Number <field name="device_user_id" readonly="1" class="oe_inline fw-bold"/>
+                    on <field name="device_id" readonly="1" class="oe_inline"/> ·
+                    <field name="punch_count" readonly="1" class="oe_inline fw-bold"/> punches waiting
+                </div>
+                <div class="mb-2" invisible="not suggested_employee_ids">
+                    <b>Probably:</b>
+                    <field name="suggested_employee_ids" invisible="1"/>
+                    <field name="suggestion_pick" widget="radio" nolabel="1"
+                           options="{'no_open': True}"/>
+                </div>
+                <group>
+                    <field name="employee_id"
+                           options="{'no_create': True, 'no_open': True}"
+                           placeholder="Search by name, staff number or badge"/>
+                    <field name="punch_ids" invisible="1"/>
+                    <field name="department_id" invisible="1"/>
+                </group>
+                <div class="alert alert-info mb-0" role="status" invisible="not fingerprint_note">
+                    <i class="fa fa-hand-pointer-o me-1" aria-hidden="true"/>
+                    <field name="fingerprint_note" readonly="1" nolabel="1" class="oe_inline fw-bold"/>
+                </div>
+                <footer>
+                    <button name="action_link" type="object" string="Link Number"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_punch_link_wizard" model="ir.actions.act_window">
+        <field name="name">Link Number to Employee</field>
+        <field name="res_model">retail.punch.link.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_retail_attendance_punch"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+</odoo>

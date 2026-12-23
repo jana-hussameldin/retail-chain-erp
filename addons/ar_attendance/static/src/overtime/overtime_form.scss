@@ -1,0 +1,160 @@
+// The overtime screen: cards, then the record as four figure cards, a line on where it stands and a
+// line on why. The figure cards are the status tiles' look (ar_theme quick_list.scss, o_rc_tile):
+// an icon in a soft square, the label, the figure. $primary is the navbar's and the buttons'
+// colour, so the hours read as the screen's own; green, blue, amber and red are what a figure means
+// (ar_hr rc_ui.scss).
+$rc-ot-soft: rgba($primary, .12);
+
+.o_rc_ot_tile_icon {
+    flex: none; width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 1.1rem;
+}
+
+// ------------------------------------------------------------------ the record
+.o_rc_ot_form {
+    .o_rc_ot_hero {
+        padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid $border-color;
+        .o_rc_ot_hero_name {
+            font-size: 1.6rem; font-weight: 700;
+            img { width: 52px; height: 52px; border-radius: 14px; }
+        }
+    }
+    .o_rc_ot_chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+    .o_rc_ot_chip {
+        display: inline-flex; align-items: center; gap: .3rem; padding: 2px 10px; width: auto;
+        border-radius: 999px; font-size: .8rem; font-weight: 600;
+        background: $gray-200; color: $gray-700;
+        .o_field_widget { width: auto; }
+        &.o_rc_ot_chip_rest { background: $rc-ot-soft; color: var(--rc-plum-ink); }
+        &.o_rc_ot_chip_held { background: var(--rc-warn-soft); color: var(--rc-warn); }
+    }
+    .o_rc_ot_tiles {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem;
+        margin-bottom: 1rem;
+    }
+    .o_rc_ot_tile {
+        display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem;
+        border: 1px solid $border-color; border-radius: 14px; background: $o-view-background-color;
+        .o_rc_ot_label { color: $text-muted; font-size: .8rem; }
+        .o_rc_ot_sub, .o_rc_ot_sub span { display: block; color: $text-muted; font-size: .75rem; }
+        > div > .o_field_widget:not(.o_rc_ot_sub), > div > .o_field_widget:not(.o_rc_ot_sub) span {
+            display: block; font-size: 1.4rem; font-weight: 700; line-height: 1.3;
+            font-variant-numeric: tabular-nums;
+        }
+        .o_rc_ot_sub .o_field_widget, .o_rc_ot_sub span { display: inline; font-size: .75rem; font-weight: 400; }
+    }
+    .o_rc_ot_tile_in .o_rc_ot_tile_icon { background: var(--rc-info-soft); color: var(--rc-info); }
+    .o_rc_ot_tile_hours {
+        border-color: $primary; box-shadow: 0 0 0 3px $rc-ot-soft;
+        .o_rc_ot_tile_icon { background: $primary; color: #fff; }
+        > div > .o_field_widget:not(.o_rc_ot_sub), > div > .o_field_widget:not(.o_rc_ot_sub) span { color: var(--rc-plum-ink); font-size: 1.6rem; }
+    }
+    .o_rc_ot_tile_value {
+        border-color: var(--rc-ok-fill); box-shadow: 0 0 0 3px var(--rc-ok-soft);
+        .o_rc_ot_tile_icon { background: var(--rc-ok-fill); color: #fff; }
+        > div > .o_field_widget:not(.o_rc_ot_sub), > div > .o_field_widget:not(.o_rc_ot_sub) span { color: var(--rc-ok); font-size: 1.6rem; }
+    }
+    .o_rc_ot_line {
+        display: flex; align-items: center; gap: .6rem; padding: .7rem 1rem; margin-bottom: 1rem;
+        border-radius: 12px;
+        .o_field_widget { width: auto; }
+        &.o_rc_ot_line_info { background: var(--rc-info-soft); color: var(--rc-info); }
+        &.o_rc_ot_line_held { background: var(--rc-warn-soft); color: var(--rc-warn); }
+        &.o_rc_ot_line_refused { background: var(--rc-bad-soft); color: var(--rc-bad); }
+    }
+    .o_rc_ot_why {
+        display: flex; align-items: flex-start; gap: .75rem; padding: .75rem 1rem;
+        border-radius: 14px; background: $rc-ot-soft;
+        .o_rc_ot_tile_icon { width: 36px; height: 36px; background: $o-view-background-color; color: var(--rc-plum-ink); }
+        .o_rc_ot_label { font-weight: 700; color: var(--rc-plum-ink); font-size: .8rem; }
+        .o_field_text, .o_field_text span, .o_field_text div {
+            width: 100%; white-space: pre-line; line-height: 1.8;
+        }
+    }
+}
+
+// ------------------------------------------------------------------ the cards
+.o_rc_ot_kanban {
+    .o_kanban_record { border: 0; background: transparent; padding: 0; }
+    .o_rc_ot_card {
+        --rc-ot-edge: #{$primary};
+        display: flex; flex-direction: column; gap: .6rem; width: 100%; padding: .85rem 1rem;
+        border: 1px solid $border-color; border-inline-start: 4px solid var(--rc-ot-edge);
+        border-radius: 14px; background: $o-view-background-color;
+        &.o_rc_ot_draft { --rc-ot-edge: var(--rc-manual-fill); }
+        &.o_rc_ot_proposed { --rc-ot-edge: var(--rc-info-fill); }
+        &.o_rc_ot_approved { --rc-ot-edge: var(--rc-ok-fill); }
+        &.o_rc_ot_refused { --rc-ot-edge: var(--rc-bad-fill); }
+        &.o_rc_ot_held, &.o_rc_ot_compensated { --rc-ot-edge: var(--rc-warn-fill); }
+    }
+    .o_rc_ot_card_head { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+    .o_rc_ot_avatar { flex: none; img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; } }
+    .o_rc_ot_card_who {
+        display: flex; flex-direction: column; min-width: 0; line-height: 1.35;
+        .o_rc_ot_sub, .o_rc_ot_sub span { color: $text-muted; font-size: .78rem; }
+        .o_field_widget { display: inline; }
+    }
+    .o_rc_ot_card_figures {
+        display: flex; justify-content: space-between; align-items: flex-end; gap: .5rem;
+        padding: .5rem .75rem; border-radius: 10px; background: $gray-100;
+        .o_rc_ot_label { color: $text-muted; font-size: .75rem; }
+        .o_rc_ot_hours, .o_rc_ot_hours span {
+            font-size: 1.4rem; font-weight: 700; color: var(--rc-plum-ink); font-variant-numeric: tabular-nums;
+        }
+    }
+    .o_rc_ot_card_value {
+        text-align: end;
+        .o_field_widget, .o_field_widget span { font-size: 1.05rem; font-weight: 700; color: var(--rc-ok); }
+    }
+    .o_rc_ot_card_foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .o_rc_ot_badges { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .o_rc_ot_badge {
+        font-size: .75rem; font-weight: 700; padding: 1px 9px; border-radius: 999px;
+        &.o_rc_ot_badge_draft { background: var(--rc-manual-soft); color: var(--rc-manual); }
+        &.o_rc_ot_badge_proposed { background: var(--rc-info-soft); color: var(--rc-info); }
+        &.o_rc_ot_badge_approved { background: var(--rc-ok-soft); color: var(--rc-ok); }
+        &.o_rc_ot_badge_refused { background: var(--rc-bad-soft); color: var(--rc-bad); }
+        &.o_rc_ot_badge_held, &.o_rc_ot_badge_rest { background: var(--rc-warn-soft); color: var(--rc-warn); }
+    }
+    .o_rc_ot_actions { display: flex; gap: .3rem; }
+    .o_rc_ot_act {
+        width: 30px; height: 30px; padding: 0; display: grid; place-items: center;
+        border: 1px solid $border-color; border-radius: 8px; color: $text-muted; background: transparent;
+        &.o_rc_ot_act_yes { background: var(--rc-ok-fill); border-color: var(--rc-ok-fill); color: #fff; }
+        &.o_rc_ot_act_no { color: var(--rc-bad); }
+    }
+}
+
+// ------------------------------------------------------------------ the week Saturday to Friday
+// under the reason, the overtime's own day marked in the screen's colour.
+.o_rc_ot_week {
+    border: 1px solid $border-color; border-radius: 14px; padding: .9rem 1rem; margin-top: 1rem;
+    .o_rc_ot_week_head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
+    .o_rc_ot_week_title { font-weight: 700; font-size: 1rem; i { color: var(--rc-plum-ink); } }
+    .o_rc_ot_week_pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .o_rc_ot_pill { border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 600; }
+    .o_rc_ot_pill_ok { background: var(--rc-ok-soft); color: var(--rc-ok); }
+    .o_rc_ot_pill_info { background: $rc-ot-soft; color: var(--rc-plum-ink); }
+    .o_rc_ot_pill_gray { background: $gray-200; color: $gray-700; }
+    .o_rc_ot_week_table {
+        width: 100%; margin-top: .6rem; border-collapse: collapse;
+        th { font-size: .75rem; color: $text-muted; font-weight: 600; padding: .4rem .6rem; border-bottom: 1px solid $border-color; white-space: nowrap; }
+        td { padding: .5rem .6rem; border-bottom: 1px solid $gray-200; white-space: nowrap; }
+        tfoot td { font-weight: 700; border-bottom: none; }
+    }
+    .o_rc_ot_week_num { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .o_rc_ot_week_this td { background: $rc-ot-soft; }
+    .o_rc_ot_week_this td:first-child { box-shadow: inset -4px 0 0 $primary; }
+    .o_rc_ot_week_muted td { color: $text-muted; }
+    .o_rc_ot_week_scans { padding: 0; font-size: .8rem; }
+    .o_rc_ot_tag {
+        display: inline-block; margin-inline-end: .3rem; padding: 1px 8px; border-radius: 999px;
+        font-size: .75rem; font-weight: 600;
+    }
+    .o_rc_ot_tag_this { background: $primary; color: #fff; }
+    .o_rc_ot_tag_ok { background: var(--rc-ok-soft); color: var(--rc-ok); }
+    .o_rc_ot_tag_warn { background: var(--rc-warn-soft); color: var(--rc-warn); }
+    .o_rc_ot_tag_bad { background: var(--rc-bad-soft); color: var(--rc-bad); }
+    .o_rc_ot_tag_hand { background: var(--rc-manual-soft); color: var(--rc-manual); }
+    .o_rc_ot_tag_muted { background: $gray-200; color: $gray-700; }
+}

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- HR chooses, per job, who holds the second interview. -->
+    <record id="hr_job_form_interview_level" model="ir.ui.view">
+        <field name="name">hr.job.form.interview.level</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_job_survey"/>
+        <field name="arch" type="xml">
+            <group name="hiring_process" position="inside">
+                <field name="retail_interview_level" groups="hr_recruitment.group_hr_recruitment_user"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="hr_applicant_view_form_interviews" model="ir.ui.view">
+        <field name="name">hr.applicant.form.interviews</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="retail_approval_state" invisible="1"/>
+                <button name="action_retail_pass_hr_dialog" type="object" string="Passed the HR interview"
+                        class="btn-primary" groups="hr_recruitment.group_hr_recruitment_user"
+                        invisible="retail_interview_stage != 'hr' or not active or retail_approval_state == 'waiting'"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Interviews" name="retail_interviews">
+                    <group>
+                        <group>
+                            <field name="retail_interview_stage" widget="badge"
+                                   decoration-info="retail_interview_stage == 'decider'"
+                                   decoration-success="retail_interview_stage == 'accepted'"
+                                   decoration-danger="retail_interview_stage == 'rejected'"/>
+                            <field name="retail_hr_interview_by" invisible="not retail_hr_interview_by"/>
+                            <field name="retail_hr_interview_on" invisible="not retail_hr_interview_on"/>
+                        </group>
+                    </group>
+                    <separator string="HR interview"/>
+                    <field name="retail_approval_state" invisible="1"/>
+                    <!-- HR approves the application first; approving books the next free slot, HR
+                         may choose another, and WhatsApp opens on the applicant's number with the
+                         message ready (models/retail_interview_approval.py). -->
+                    <div class="alert alert-warning" role="status" groups="hr_recruitment.group_hr_recruitment_user"
+                         invisible="retail_approval_state != 'waiting' or not active">
+                        This application is waiting for HR approval. Press Approve for the interview: the first free slot of the job's interview hours is booked by itself.
+                    </div>
+                    <div class="row g-3 mb-3 o_rc_interview" groups="hr_recruitment.group_hr_recruitment_user"
+                         invisible="retail_approval_state == 'waiting'">
+                        <div class="col-lg-6">
+                            <div class="o_rc_iv_card h-100">
+                                <h5 class="o_rc_iv_card_title"><i class="fa fa-calendar" aria-hidden="true"/> Interview date</h5>
+                                <field name="retail_interview_slots" widget="rc_interview_slots" nolabel="1"/>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="o_rc_iv_card h-100">
+                                <h5 class="o_rc_iv_card_title"><i class="fa fa-whatsapp o_rc_wa_icon" aria-hidden="true"/> The message that will be sent</h5>
+                                <div class="o_rc_wa_phone" invisible="not retail_invitation">
+                                    <div class="o_rc_wa_to">
+                                        <span class="o_rc_wa_avatar"><i class="fa fa-whatsapp" aria-hidden="true"/></span>
+                                        <field name="retail_invitation_to" nolabel="1"/>
+                                    </div>
+                                    <div class="o_rc_wa_bubble">
+                                        <field name="retail_invitation" nolabel="1"/>
+                                    </div>
+                                </div>
+                                <div class="text-muted" invisible="retail_invitation">
+                                    The message is written once the interview has a date.
+                                </div>
+                                <div class="d-flex flex-wrap gap-2 mt-3" invisible="not retail_invitation">
+                                    <button name="action_retail_send_invitation" type="object"
+                                            string="Send on WhatsApp" class="btn-success o_rc_wa_btn" icon="fa-whatsapp"/>
+                                    <field name="retail_invitation" widget="CopyClipboardButton"
+                                           string="Copy the message" options="{'btn_class': 'secondary'}"/>
+                                </div>
+                                <div class="text-muted small mt-2" invisible="not retail_invitation">
+                                    WhatsApp opens on their number with the message ready, and you press send. The date also shows to them on the Follow your application page.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- The date by hand: a job with no interview hours, or none free. A date set
+                         here approves the application too. -->
+                    <div class="d-flex align-items-center gap-2 mb-3" groups="hr_recruitment.group_hr_recruitment_user">
+                        <label for="retail_interview_at" string="Set the date by hand" class="text-muted mb-0"/>
+                        <field name="retail_interview_at" class="oe_inline"
+                               readonly="retail_interview_stage != 'hr'"/>
+                    </div>
+                    <group invisible="not retail_interview_approved_by">
+                        <group>
+                            <field name="retail_interview_approved_by"/>
+                            <field name="retail_interview_approved_on"/>
+                        </group>
+                    </group>
+                    <field name="retail_hr_interview_notes" nolabel="1"
+                           readonly="retail_interview_stage != 'hr'"
+                           placeholder="How the interview went: the person who decides reads this."/>
+                    <separator string="Second interview" invisible="not retail_decision_ids"/>
+                    <field name="retail_decision_ids" nolabel="1" readonly="1"
+                           invisible="not retail_decision_ids">
+                        <list>
+                            <field name="level"/>
+                            <field name="decider_id"/>
+                            <field name="department_id" optional="show"/>
+                            <field name="state" widget="badge" decoration-info="state == 'waiting'"
+                                   decoration-success="state == 'accepted'" decoration-danger="state == 'rejected'"/>
+                            <field name="note"/>
+                            <field name="decided_on"/>
+                        </list>
+                    </field>
+                    <div class="alert alert-info" role="status" invisible="retail_interview_stage != 'hr'">
+                        Every applicant is interviewed by HR first. Press Passed the HR interview
+                        and write how it went: the applicant goes to another HR officer or
+                        the general manager, as the job says. To turn the
+                        applicant down, use Refuse.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- What the person who decides opens: the candidate, HR's interview, two buttons. -->
+    <record id="view_applicant_decision_list" model="ir.ui.view">
+        <field name="name">retail.applicant.decision.list</field>
+        <field name="model">retail.applicant.decision</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-info="state == 'waiting'"
+                  decoration-muted="state != 'waiting'">
+                <field name="candidate_name"/>
+                <field name="job_name"/>
+                <field name="department_id" optional="show"/>
+                <field name="decider_id" optional="show"/>
+                <field name="create_date" string="Sent on"/>
+                <field name="state" widget="badge" decoration-info="state == 'waiting'"
+                       decoration-success="state == 'accepted'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_applicant_decision_form" model="ir.ui.view">
+        <field name="name">retail.applicant.decision.form</field>
+        <field name="model">retail.applicant.decision</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_accept" type="object" string="Accept" class="btn-primary"
+                            invisible="state != 'waiting'"/>
+                    <button name="action_reject" type="object" string="Reject" class="btn-secondary"
+                            invisible="state != 'waiting'"
+                            confirm="Reject this applicant? The reason you wrote goes to HR."/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="photo" widget="image" class="oe_avatar" invisible="not photo"/>
+                    <div class="oe_title">
+                        <h1><field name="candidate_name"/></h1>
+                        <h3><field name="job_name"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="candidate_phone" widget="phone"/>
+                            <field name="age" invisible="not age"/>
+                            <field name="qualification"/>
+                            <field name="school_university"/>
+                            <field name="graduation_year"/>
+                            <field name="available_from"/>
+                        </group>
+                        <group>
+                            <field name="department_id" invisible="not department_id"
+                                   options="{'no_open': True}"/>
+                            <field name="decider_id" options="{'no_open': True}"/>
+                            <field name="hr_interview_by"/>
+                            <field name="decided_by" invisible="not decided_by" options="{'no_open': True}"/>
+                            <field name="decided_on" invisible="not decided_on"/>
+                        </group>
+                    </group>
+                    <separator string="HR interview"/>
+                    <field name="hr_interview_notes" nolabel="1"/>
+                    <separator string="Previous work" invisible="not experience"/>
+                    <field name="experience" nolabel="1" invisible="not experience"/>
+                    <separator string="Branch evaluation" invisible="not branch_evaluation"/>
+                    <field name="branch_evaluation" nolabel="1" invisible="not branch_evaluation"/>
+                    <!-- The branch's trial, scored here: one step instead of an evaluation and
+                         then a decision. -->
+                    <field name="evaluation_id" invisible="1"/>
+                    <field name="trial_show_period" invisible="1"/>
+                    <field name="trial_show_attendance" invisible="1"/>
+                    <div invisible="not evaluation_id">
+                        <separator string="The trial in the branch"/>
+                        <group invisible="not trial_show_period">
+                            <group>
+                                <field name="trial_date_start" readonly="state != 'waiting'"/>
+                                <field name="trial_date_end" readonly="state != 'waiting'"/>
+                            </group>
+                        </group>
+                        <field name="trial_attendance_ids" nolabel="1" invisible="not trial_show_attendance"
+                               readonly="state != 'waiting'">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="day"/>
+                                <field name="date"/>
+                                <field name="check_in" widget="float_time"/>
+                                <field name="check_out" widget="float_time"/>
+                            </list>
+                        </field>
+                        <field name="evaluation_line_ids" nolabel="1" readonly="state != 'waiting'">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="name" readonly="1"/>
+                                <field name="score" widget="radio" options="{'horizontal': true}"/>
+                            </list>
+                        </field>
+                        <div class="text-end fw-bold mb-3">
+                            Total: <field name="trial_total_score" class="d-inline"/>
+                        </div>
+                    </div>
+                    <separator string="Your notes"/>
+                    <field name="note" nolabel="1" readonly="state != 'waiting'"
+                           placeholder="The practical test, the interview. Needed to reject: HR reads it."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_applicant_decision_search" model="ir.ui.view">
+        <field name="name">retail.applicant.decision.search</field>
+        <field name="model">retail.applicant.decision</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="candidate_name"/>
+                <field name="job_name"/>
+                <field name="department_id"/>
+                <filter name="waiting" string="Waiting for the decision" domain="[('state', '=', 'waiting')]"/>
+                <filter name="mine" string="Mine" domain="[('decider_id', '=', uid)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_applicant_decision" model="ir.actions.act_window">
+        <field name="name">Second Interviews</field>
+        <field name="res_model">retail.applicant.decision</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_applicant_decision_search"/>
+        <field name="context">{'search_default_waiting': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No applicant waiting for you</p>
+            <p>An applicant HR has interviewed and passed comes here, to the person who decides the job.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_applicant_decision" name="Second Interviews"
+              parent="ar_hr.menu_hr_hiring" action="action_applicant_decision"
+              groups="hr_recruitment.group_hr_recruitment_user,ar_hr.group_operations_manager,ar_hr.group_ceo"
+              sequence="71"/>
+
+    <!-- Every job gets its level from its name, only where none is set (HR's choice stays). -->
+    <function model="hr.job" name="_retail_seed_interview_levels"/>
+    <!-- The five stages, renamed in place while they carry Odoo's names (models/retail_applicant_stages.py). -->
+    <function model="hr.recruitment.stage" name="_retail_shape_stages"/>
+    <record id="view_retail_hr_interview_pass_form" model="ir.ui.view">
+        <field name="name">retail.hr.interview.pass.form</field>
+        <field name="model">retail.hr.interview.pass</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="applicant_id" invisible="1"/>
+                <p class="text-muted">The applicant goes to the person who decides the job, who reads this first.</p>
+                <field name="notes" nolabel="1" placeholder="How the interview went: appearance, experience, how they spoke, anything to watch for..."/>
+                <footer>
+                    <button name="action_pass" type="object" string="Pass on" class="btn-primary" icon="fa-check"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

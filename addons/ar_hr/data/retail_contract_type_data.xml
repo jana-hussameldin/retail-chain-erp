@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Retail Chain's contract types: a new employee starts on a probation contract for three
+        months (work regulation, clause 9) and moves to an annual contract automatically once
+        they pass it; part-time is kept; seasonal, training and open-ended are the other
+        contracts Labour Law 14/2025 recognises that a hypermarket signs. Odoo's own stock types
+        are archived by the function below so the picker offers only these. noupdate so HR can
+        rename one without an upgrade putting it back; a record missing from an older database
+        is still created by the upgrade. -->
+    <data noupdate="1">
+        <record id="contract_type_probation" model="hr.contract.type">
+            <field name="name">Probation</field>
+            <field name="code">GH_PROBATION</field>
+            <field name="sequence">0</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="contract_type_annual" model="hr.contract.type">
+            <field name="name">Annual</field>
+            <field name="code">GH_ANNUAL</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="contract_type_part_time" model="hr.contract.type">
+            <field name="name">Part-Time</field>
+            <field name="code">GH_PART_TIME</field>
+            <field name="sequence">2</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="contract_type_seasonal" model="hr.contract.type">
+            <field name="name">Seasonal / Temporary</field>
+            <field name="code">GH_SEASONAL</field>
+            <field name="sequence">3</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="contract_type_training" model="hr.contract.type">
+            <field name="name">Training</field>
+            <field name="code">GH_TRAINING</field>
+            <field name="sequence">4</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+        <record id="contract_type_open_ended" model="hr.contract.type">
+            <field name="name">Open-Ended</field>
+            <field name="code">GH_OPEN_ENDED</field>
+            <field name="sequence">5</field>
+            <field name="country_id" ref="base.eg"/>
+        </record>
+    </data>
+
+    <function model="hr.contract.type" name="_retail_hide_stock_contract_types"/>
+    <function model="hr.contract.type" name="_retail_companies_in_egypt"/>
+
+    <record id="ir_cron_retail_probation_to_annual" model="ir.cron">
+        <field name="name">Work regulation: a probation contract becomes annual after 3 months</field>
+        <field name="model_id" ref="hr.model_hr_version"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_retail_end_probation()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

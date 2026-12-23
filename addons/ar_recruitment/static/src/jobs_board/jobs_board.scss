@@ -1,0 +1,162 @@
+// The Job Positions screen: the figures with an icon and a colour each, and a card that shows where
+// a job's applicants stand without opening it.
+.o_retail_jobs_figures {
+    .o_retail_jobs_figure {
+        flex: 1 1 12rem;
+        max-width: 18rem;
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.9rem 1rem;
+        border: 1px solid $border-color;
+        border-radius: 14px;
+        background-color: $o-view-background-color;
+        transition: transform .15s ease, box-shadow .15s ease;
+        &:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(74, 44, 111, .12); }
+    }
+    .o_retail_jobs_figure_icon {
+        flex: 0 0 auto;
+        width: 46px; height: 46px; border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.25rem;
+        color: var(--rc-tone); background-color: var(--rc-tint);
+    }
+    .o_retail_jobs_figure_value { font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+    .o_retail_jobs_figure_label { color: $text-muted; font-size: 0.9rem; }
+    .rc-tone-purple { --rc-tone: var(--rc-plum-ink); --rc-tint: color-mix(in srgb, var(--rc-plum) 12%, transparent); }
+    .rc-tone-blue { --rc-tone: var(--rc-info-fill); --rc-tint: var(--rc-info-soft); }
+    .rc-tone-orange { --rc-tone: var(--rc-warn-fill); --rc-tint: var(--rc-warn-soft); }
+    .rc-tone-green { --rc-tone: var(--rc-ok-fill); --rc-tint: var(--rc-ok-soft); }
+}
+
+.o_retail_jobs_tabs .btn {
+    border-radius: 22px;
+    padding: 0.35rem 1rem;
+    font-weight: 700;
+    border: 1px solid $border-color;
+    background-color: $o-view-background-color;
+    &.active { background-color: $o-brand-primary; border-color: $o-brand-primary; color: #fff; }
+    .o_retail_jobs_tab_count {
+        margin-inline-start: 4px; padding: 0 7px; border-radius: 10px; font-size: .8rem;
+        background-color: rgba(108, 117, 125, .15);
+    }
+    &.active .o_retail_jobs_tab_count { background-color: rgba(255, 255, 255, .25); }
+}
+
+.o_retail_jobs_main > .o_kanban_renderer { flex-grow: 1; }
+
+.o_retail_jobs_board {
+    &.o_kanban_ungrouped { --KanbanRecord-width: 340px; --KanbanRecord-margin-h: 8px; --KanbanRecord-margin-v: 16px; }
+    .o_kanban_record {
+        border: 1px solid $border-color;
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform .15s ease, box-shadow .15s ease;
+        &:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(74, 44, 111, .13); }
+    }
+    .rc-job-card {
+        min-height: 7.5rem;
+        padding: 1rem 1.1rem 0.8rem;
+        border-top: 4px solid var(--rc-bar, #{$border-color});
+        &.rc-job-hiring { --rc-bar: var(--rc-plum); }
+        &.rc-job-published { --rc-bar: var(--rc-info-fill); }
+        &.rc-job-closed { --rc-bar: #adb5bd; }
+    }
+    .rc-job-state {
+        flex: 0 0 auto;
+        font-size: .75rem; font-weight: 700;
+        padding: 3px 10px; border-radius: 20px;
+        color: $text-muted; background-color: rgba(108, 117, 125, .12);
+        &::before { content: "●"; margin-inline-end: 4px; }
+        &.rc-job-state-live { color: var(--rc-ok); background-color: var(--rc-ok-soft); }
+        &.rc-job-state-waiting { color: var(--rc-warn); background-color: var(--rc-warn-soft); }
+    }
+    .rc-job-funnel {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+        margin-top: 0.75rem;
+        > div {
+            display: flex; flex-direction: column; align-items: center;
+            padding: 8px 2px; border-radius: 12px;
+            background-color: rgba(108, 117, 125, .08);
+            color: $text-muted;
+            > b { font-size: 1.35rem; font-weight: 800; line-height: 1.3; }
+            > span { font-size: .75rem; white-space: nowrap; }
+            &.rc-on { background-color: color-mix(in srgb, var(--rc-plum) 11%, transparent); color: $body-color; }
+        }
+    }
+    .rc-job-progress {
+        display: flex; align-items: center; gap: 8px; margin-top: 0.6rem;
+        .o_field_widget { display: inline; }
+    }
+    .rc-job-bar {
+        flex: 1 1 auto; height: 7px; border-radius: 7px; overflow: hidden;
+        background-color: rgba(108, 117, 125, .15);
+        > i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, color-mix(in srgb, var(--rc-plum) 70%, #fff), var(--rc-plum)); }
+    }
+    .rc-job-foot {
+        margin-top: 0.7rem; padding-top: 0.6rem;
+        border-top: 1px dashed $border-color;
+        min-height: 2.2rem;
+    }
+    .rc-job-faces {
+        display: flex; align-items: center;
+        .rc-face {
+            width: 30px; height: 30px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: .8rem; font-weight: 800; color: #fff;
+            border: 2px solid $o-view-background-color;
+            margin-inline-start: -8px;
+            &:first-child { margin-inline-start: 0; }
+        }
+        .rc-face-0 { background-color: var(--rc-tone-0); }
+        .rc-face-1 { background-color: var(--rc-tone-1); }
+        .rc-face-2 { background-color: var(--rc-tone-2); }
+        .rc-face-3 { background-color: var(--rc-tone-3); }
+        .rc-face-more { background-color: #8e8e93; font-size: .75rem; }
+    }
+    .rc-job-foot { flex-wrap: nowrap; }
+    .rc-job-waiting {
+        align-self: flex-start; margin-top: .6rem;
+        font-size: .78rem; font-weight: 700;
+        padding: 3px 10px; border-radius: 20px;
+        color: var(--rc-warn); background-color: var(--rc-warn-soft);
+        .o_field_widget { display: inline; }
+    }
+}
+
+.o_retail_jobs_figures .rc-tone-red { --rc-tone: var(--rc-bad-fill); --rc-tint: var(--rc-bad-soft); }
+
+.o_rc_site_open {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--rc-plum-ink); border: 1px solid color-mix(in srgb, var(--rc-plum) 35%, transparent);
+    transition: transform .2s ease, background-color .2s ease;
+    &:hover { background-color: color-mix(in srgb, var(--rc-plum) 8%, transparent); transform: rotate(-12deg) scale(1.06); }
+}
+
+// The publish window (models/retail_job_publish.py): the job as the website shows it.
+.o_rc_publish_preview {
+    border: 1px solid $border-color; border-radius: 16px; overflow: hidden;
+    .o_rc_publish_head {
+        padding: 1.2rem 1.4rem; color: #fff;
+        background: linear-gradient(135deg, #5C8A2E, #7CB342);
+        h2 { color: #fff; font-weight: 800; margin: .3rem 0; }
+        .o_field_widget { color: inherit; }
+    }
+    .o_rc_publish_kicker { font-size: .8rem; opacity: .9; font-weight: 700; }
+    .o_rc_publish_meta { display: flex; flex-wrap: wrap; gap: 1rem; opacity: .95;
+        .o_field_widget { display: inline; } }
+    .o_rc_publish_body {
+        padding: 1.2rem 1.4rem; max-height: 55vh; overflow: auto;
+        h4 { color: #5C8A2E; font-weight: 800; margin-top: 1rem; }
+    }
+    .o_rc_publish_why { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed $border-color; }
+}
+
+// The system's one look (ar_hr's rc_ui): same radius, shadow and Kufi figures as every screen.
+.o_retail_jobs_figures .o_retail_jobs_figure {
+    border-radius: var(--rc-radius); box-shadow: var(--rc-shadow);
+    &:hover { box-shadow: var(--rc-shadow-hover); }
+}
+.o_retail_jobs_figures .o_retail_jobs_figure_value { font-family: var(--rc-kufi); font-weight: 700; }
+.o_retail_jobs_tabs .btn.active { background-color: var(--rc-plum); border-color: var(--rc-plum); }

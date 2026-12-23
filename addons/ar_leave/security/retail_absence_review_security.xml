@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- HR sees and decides every absence.
+         Rewritten on every upgrade, like every other boundary in this project. -->
+    <data noupdate="0">
+        <!-- The errand approvers read the absences classified as errands, and only those: the
+             approval is theirs, the rest of the absence work is HR's. -->
+        <record id="absence_review_rule_errand_approvers" model="ir.rule">
+            <field name="name">Absence reviews: errands, for their approvers</field>
+            <field name="model_id" ref="model_retail_absence_review"/>
+            <field name="groups" eval="[(6, 0, [ref('ar_hr.group_ceo'), ref('ar_hr.group_operations_manager')])]"/>
+            <field name="domain_force">[('classification', '=', 'mission')]</field>
+        </record>
+        <record id="absence_review_rule_hr_all" model="ir.rule">
+            <field name="name">Absence reviews: HR sees all</field>
+            <field name="model_id" ref="model_retail_absence_review"/>
+            <field name="groups" eval="[(4, ref('hr.group_hr_user')), (4, ref('ar_hr.group_executive_viewer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+        <record id="absence_streak_rule_hr_all" model="ir.rule">
+            <field name="name">Consecutive absences: HR sees all</field>
+            <field name="model_id" ref="model_retail_absence_streak"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>

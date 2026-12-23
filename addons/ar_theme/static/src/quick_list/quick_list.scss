@@ -1,0 +1,350 @@
+// The quick bar above a list and the monthly board's heading: big, plain buttons for people who
+// have never used a system, sized for a finger on a phone.
+
+.o_rc_quickbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid $border-color;
+    background: $o-view-background-color;
+}
+
+.o_rc_quickbar_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+}
+
+.o_rc_seg,
+.o_rc_pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    button {
+        min-height: 40px;
+        padding: 6px 16px;
+        border: 1px solid $border-color;
+        border-radius: 999px;
+        background: transparent;
+        color: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+
+        &:hover {
+            border-color: $primary;
+        }
+
+        &.active {
+            background: $primary;
+            border-color: $primary;
+            color: color-contrast($primary);
+        }
+
+        i {
+            margin-inline-end: 4px;
+        }
+    }
+}
+
+.o_rc_tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba($primary, 0.08);
+
+    button {
+        min-height: 40px;
+        padding: 6px 20px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: inherit;
+        font-weight: 700;
+        cursor: pointer;
+
+        &.active {
+            background: $o-view-background-color;
+            color: var(--rc-plum-ink);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+        }
+    }
+}
+
+.o_rc_period {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+.o_rc_scope {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.o_rc_scope_chip {
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: rgba($primary, 0.1);
+    font-size: 0.9rem;
+}
+
+.o_rc_summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 10px 12px;
+    border: 1px solid $border-color;
+    border-radius: 12px;
+}
+
+.o_rc_summary_name {
+    font-weight: 700;
+    font-size: 1.05rem;
+
+    i {
+        margin-inline-end: 6px;
+        opacity: 0.7;
+    }
+}
+
+.o_rc_summary_items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.o_rc_summary_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 92px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: rgba($primary, 0.06);
+
+    .o_rc_summary_value {
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .o_rc_summary_label {
+        font-size: 0.8rem;
+        opacity: 0.75;
+    }
+
+    &.o_rc_tone_danger .o_rc_summary_value {
+        color: $danger;
+    }
+    &.o_rc_tone_warning .o_rc_summary_value {
+        color: $warning;
+    }
+    &.o_rc_tone_success .o_rc_summary_value {
+        color: $success;
+    }
+}
+
+// ------------------------------------------------------------------ the monthly board
+
+.o_rc_board .o_rc_board_head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    h1 {
+        margin: 4px 0;
+        font-weight: 800;
+    }
+}
+
+.o_rc_board .o_rc_board_badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: rgba($primary, 0.12);
+    color: var(--rc-plum-ink);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.o_rc_board .o_rc_board_scope {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.o_rc_board .o_rc_board_nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .btn {
+        min-height: 40px;
+        font-weight: 600;
+    }
+}
+
+.o_rc_seg button.o_rc_step {
+    padding: 6px 12px;
+}
+
+@media (max-width: 767.98px) {
+    .o_rc_quickbar {
+        padding: 10px;
+    }
+    .o_rc_seg button,
+    .o_rc_pills button {
+        flex: 1 1 auto;
+        min-height: 44px;
+    }
+    // The arrows keep their size: stretched like the month buttons they read as two more months.
+    .o_rc_seg button.o_rc_step {
+        flex: 0 0 auto;
+    }
+    .o_rc_board .o_rc_board_nav {
+        width: 100%;
+
+        .btn {
+            flex: 1 1 0;
+        }
+    }
+}
+
+// What waits: a strip that is there only when something is, and a count on its button.
+.o_rc_notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 16px 0;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: var(--rc-warn-soft);
+    border: 1px solid var(--rc-warn-soft);
+    color: var(--rc-warn);
+    .btn-link { margin-inline-start: auto; font-weight: 700; padding: 0; }
+}
+.o_rc_badge {
+    display: inline-block;
+    min-width: 20px;
+    margin-inline-start: 6px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--rc-bad-fill);
+    color: #fff;
+    font-size: 0.8em;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+// The status filters as figure cards: the count before it is pressed, the colour of what it means
+// (the system palette, ar_hr/static/src/ui/rc_ui.scss).
+.o_rc_tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+}
+
+.o_rc_tile {
+    --rc-tile: var(--rc-plum, #{$primary});
+    --rc-tile-soft: color-mix(in srgb, var(--rc-plum) 12%, transparent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid $border-color;
+    border-radius: 14px;
+    background: $o-view-background-color;
+    color: $o-main-text-color;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease;
+
+    &:hover { border-color: var(--rc-tile); }
+    &.active {
+        border-color: var(--rc-tile);
+        box-shadow: 0 0 0 3px var(--rc-tile-soft);
+    }
+
+    &.o_rc_tile_ok { --rc-tile: var(--rc-ok); --rc-tile-soft: var(--rc-ok-soft); }
+    &.o_rc_tile_warn { --rc-tile: var(--rc-warn); --rc-tile-soft: var(--rc-warn-soft); }
+    &.o_rc_tile_bad { --rc-tile: var(--rc-bad); --rc-tile-soft: var(--rc-bad-soft); }
+    &.o_rc_tile_info { --rc-tile: var(--rc-info); --rc-tile-soft: var(--rc-info-soft); }
+    &.o_rc_tile_manual { --rc-tile: var(--rc-manual); --rc-tile-soft: var(--rc-manual-soft); }
+    &.o_rc_tile_all { --rc-tile: #{$text-muted}; --rc-tile-soft: rgba(108, 117, 125, 0.12); }
+}
+
+.o_rc_tile_icon {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--rc-tile-soft);
+    color: var(--rc-tile);
+    font-size: 1rem;
+}
+
+.o_rc_tile_text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    min-width: 0;
+
+    small { color: $text-muted; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    b { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; color: $o-main-text-color; }
+}
+
+// Two cards a row on a phone: one a row pushed the list itself below the screen.
+@media (max-width: 575.98px) {
+    .o_rc_tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .o_rc_tile_text small { white-space: normal; }
+}
+
+// Beside a search panel Odoo lays the content out in one row -- the panel, then everything before
+// the list, then the list -- and the bar became a narrow column between the two. The bar goes back
+// on top of the list, the panel keeps the whole height beside both. A grid, so Odoo's own pieces
+// keep their classes and the list keeps its own scrolling; the panel open or folded alike. Phones
+// keep Odoo's stacking.
+@include media-breakpoint-up(md) {
+    .o_content.o_component_with_search_panel:has(> .o_rc_quickbar, > .o_rc_notice) {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr);
+
+        > .o_search_panel,
+        > .o_search_panel_sidebar {
+            grid-column: 1;
+            grid-row: 1 / -1;
+        }
+        > .o_rc_notice {
+            grid-column: 2;
+            grid-row: 1;
+        }
+        > .o_rc_quickbar {
+            grid-column: 2;
+            grid-row: 2;
+        }
+        > .o_renderer,
+        > .o_renderer_with_searchpanel {
+            grid-column: 2;
+            grid-row: 3;
+            min-height: 0;
+        }
+    }
+}

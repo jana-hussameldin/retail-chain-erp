@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Hourly: an outage is found within an hour of passing the threshold, and a run that finds
+         nothing costs one indexed search. -->
+    <data noupdate="1">
+        <record id="ir_cron_report_silent_terminals" model="ir.cron">
+            <field name="name">Retail Chain: Report Terminals That Stopped Delivering</field>
+            <field name="model_id" ref="model_retail_biometric_device"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_report_silent_terminals()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="active" eval="True"/>
+        </record>
+        <!-- Hourly too: a terminal left on summer time is found within the hour of its first
+             scans. -->
+        <record id="ir_cron_check_terminal_clocks" model="ir.cron">
+            <field name="name">Retail Chain: Check Terminal Clocks</field>
+            <field name="model_id" ref="model_retail_biometric_device"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_clocks()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="active" eval="True"/>
+        </record>
+        <!-- Every ten minutes: a terminal cut off in working hours is told within the half hour
+             of it, and again when it is back. -->
+        <record id="ir_cron_report_terminal_health" model="ir.cron">
+            <field name="name">Retail Chain: Report Terminals Cut Off</field>
+            <field name="model_id" ref="model_retail_biometric_device"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_report_terminal_health()</field>
+            <field name="interval_number">10</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,28 @@
+// The punch screen: who and when on top, three cards, and the day's scans beside them.
+.o_rc_punch_hero {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid $border-color;
+    h2 { margin: 0; font-weight: 700; color: $o-main-text-color; }
+}
+.o_rc_punch_when {
+    display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2;
+    b, b span { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; color: $o-main-text-color; }
+    small, small span { color: $text-muted; }
+}
+.o_rc_punch_cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin-bottom: .75rem;
+}
+.o_rc_punch_card {
+    display: flex; flex-direction: column; gap: .25rem; padding: .75rem 1rem;
+    border: 1px solid $border-color; border-radius: 12px; background-color: $o-view-background-color;
+    > small { color: $text-muted; }
+}
+.o_rc_punch_why {
+    display: flex; gap: .5rem; align-items: flex-start; padding: .75rem 1rem; border-radius: 12px;
+    color: var(--rc-warn); background-color: var(--rc-warn-soft);
+    .o_field_widget { white-space: pre-line; }
+}
+.o_rc_punch_day {
+    padding: .75rem 1rem; border: 1px solid $border-color; border-radius: 12px;
+    > b { display: block; margin-bottom: .5rem; }
+}

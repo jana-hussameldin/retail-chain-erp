@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_theme.MonthCard">
+        <div class="o_rc_monthrow">
+            <div class="o_rc_monthcard" role="group">
+                <button type="button" class="o_rc_mc_step" title="الشهر السابق"
+                        aria-label="الشهر السابق" t-on-click="() => props.onStep(-1)">
+                    <i class="fa fa-chevron-left" aria-hidden="true"/>
+                </button>
+                <div class="o_rc_mc_mid">
+                    <span class="o_rc_mc_icon"><i class="fa fa-calendar" aria-hidden="true"/></span>
+                    <span class="o_rc_mc_text">
+                        <b t-esc="props.name"/>
+                        <small t-if="props.period"><t t-if="!props.custom">الشهر المالي · </t><t t-esc="props.period"/></small>
+                    </span>
+                    <span t-if="props.current" class="o_rc_mc_now">الشهر الحالي</span>
+                </div>
+                <button type="button" class="o_rc_mc_step" title="الشهر التالي"
+                        aria-label="الشهر التالي" t-on-click="() => props.onStep(1)">
+                    <i class="fa fa-chevron-right" aria-hidden="true"/>
+                </button>
+            </div>
+            <button type="button" class="btn btn-link o_rc_mc_link" t-if="props.onCurrent and !props.current"
+                    t-on-click="() => props.onCurrent()">
+                <i class="fa fa-calendar-check-o" aria-hidden="true"/> الشهر الحالي
+            </button>
+            <button type="button" t-if="props.onCustom" t-att-class="{'btn btn-link o_rc_mc_link': true, 'active': props.custom or state.open}"
+                    t-on-click="() => this.toggleCustom()">
+                <i class="fa fa-calendar-o" aria-hidden="true"/> فترة مخصصة
+            </button>
+            <button type="button" t-if="props.onAll" t-att-class="{'btn btn-link o_rc_mc_link': true, 'active': props.allActive}"
+                    t-on-click="() => props.onAll()">
+                <i class="fa fa-list" aria-hidden="true"/> كل الشهور
+            </button>
+            <div class="o_rc_mc_custom" t-if="state.open">
+                <label>من <input type="date" class="o_input" t-model="state.from"/></label>
+                <span class="o_rc_mc_arrow">←</span>
+                <label>لـ <input type="date" class="o_input" t-model="state.to"/></label>
+                <button type="button" class="btn btn-primary" t-att-disabled="!canApply"
+                        t-on-click="() => this.applyCustom()">عرض</button>
+                <button type="button" class="btn btn-light" t-on-click="() => this.toggleCustom()">إلغاء</button>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,498 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read only: the jobs check the code out and upload their logs, and nothing here writes to the
+# repository, so the token every job carries -- on a self-hosted runner too -- cannot either.
+permissions:
+  contents: read
+
+# By branch, not by ref: every PR from the same working branch has a ref of its own, so the runs of
+# PRs already merged stayed queued ahead of the new one on the single self-hosted runner -- ten of
+# them, hours of waiting. A push to main still groups on refs/heads/main.
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+env:
+  ODOO_BRANCH: "19.0"
+  OCA_PAYROLL_BRANCH: "19.0"
+  # The commit the server mounts (deploy/docker-compose.yml), the same in both places.
+  OCA_WEB_COMMIT: "67f675f05737dbba60329b1b82e0d4851f199cf8"
+  MODULES: "ar_hr,ar_attendance,ar_payroll,ar_travel,ar_expense_approval,ar_branch_management,ar_leave,retail_dashboard,retail_attendance_analytics,ar_theme,ar_recruitment,retail_insights,retail_reports,retail_guide,retail_smart_sales,retail_activity,ar_view_only"
+
+  # Every entry is a folder that CONTAINS modules, never a module itself. oca_payroll is the clone
+  # of OCA/payroll and the module sits at oca_payroll/payroll, so naming the inner directory hides
+  # it: Odoo finds 669 modules instead of 670, payroll is not among them, and installing ar_payroll
+  # fails on a dependency that is sitting right there. The order is load-bearing, and it is why this
+  # is one variable rather than a string repeated per step. Odoo names a module by matching a file's
+  # path against these entries IN ORDER and taking the next segment, so addons has to come before
+  # any parent of it -- otherwise every string in Python code is attributed to a module that does
+  # not exist and disappears from the .pot without a warning. The export step below is only
+  # meaningful if it uses the same path the install used; two copies of it would drift.
+  ADDONS_PATH: "custom_addons/addons,oca_payroll,oca_web,odoo/addons"
+
+jobs:
+  checks:
+    name: Static checks
+    # Pinned: ubuntu-latest moves to Ubuntu 26 from 19 October 2026, and the system packages the
+    # suite installs were only ever proven on 24.04. Where both jobs run comes from the repository
+    # variable CI_RUNS_ON when it is set: a JSON label list such as ["self-hosted","linux"] for a
+    # self-hosted runner, which costs no GitHub minutes . Unset, it is this Ubuntu 24.04 as before,
+    # so switching back is deleting the variable, not a commit.
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-24.04"') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install polib
+
+      # These catch the traps that give no error at the time: a double hyphen in an XML
+      # comment, _sql_constraints (ignored in Odoo 19), a view domain calling a method
+      # py.js does not have, a .pot that lost every runtime message. Seconds to run, and
+      # they fail the build before anything slower starts.
+      - name: Trap checks
+        run: python tools/checks.py
+
+      # And prove the checks still catch what they are for. A check that cannot fail
+      # reports a clean run forever.
+      - name: The checks themselves
+        run: python tools/test_checks.py
+
+      # The .pot gate in the test job below cannot run here -- it needs a database with the
+      # modules installed -- but its verdict can be proved without one.
+      - name: The .pot comparison itself
+        run: python tools/test_compare_pot.py
+
+      # The production deploy's safeguards -- the sales CI gate, the write freeze and the restore
+      # behind it -- run here against stand-ins for gh, docker and nginx; nothing else exercises
+      # them short of a failed production deploy.
+      - name: The deploy safeguards
+        run: python tools/test_deploy.py
+
+      # The test job is split across machines by module. A module in MODULES that no shard names
+      # would be installed everywhere and tested nowhere, and the build would be green; one named
+      # twice would run twice for nothing. Every module in exactly one shard.
+      - name: Every module is tested by exactly one shard
+        run: |
+          pip install pyyaml
+          python - <<'CHECK'
+          import collections, yaml
+          ci = yaml.safe_load(open('.github/workflows/ci.yml', encoding='utf-8'))
+          modules = ci['env']['MODULES'].split(',')
+          shards = ci['jobs']['tests']['strategy']['matrix']['include']
+          named = collections.Counter(m for s in shards for m in s['tests'].split(','))
+          missing = [m for m in modules if not named[m]]
+          twice = [m for m, n in named.items() if n > 1]
+          unknown = [m for m in named if m not in modules]
+          for label, found in (('in no shard', missing), ('in two shards', twice),
+                               ('not in MODULES', unknown)):
+              if found:
+                  print('::error::%s: %s' % (label, ', '.join(found)))
+          if missing or twice or unknown:
+              raise SystemExit(1)
+          print('%d modules over %d shards' % (len(modules), len(shards)))
+          CHECK
+
+  # The True5 agent is not an Odoo module, so the suite above never runs its tests: the digests, a
+  # day replaced and rolled back, the deletion brake, on a real PostgreSQL as on the branch server.
+  # Seconds to run, beside the checks.
+  security:
+    name: Security scan
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-24.04"') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # gitleaks reads the commits this run brings, so it needs the history they sit on.
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Pinned, so a new release of a scanner never fails a build on its own. setuptools below 80
+      # because this Semgrep still imports pkg_resources. In a venv of this job's own: on a
+      # self-hosted runner setup-python's Python is shared between jobs, and the packages other
+      # jobs left in it broke Semgrep's import of pkg_resources.
+      - name: Install the scanners
+        run: |
+          python -m venv "$RUNNER_TEMP/scanners"
+          "$RUNNER_TEMP/scanners/bin/pip" install semgrep==1.103.0 pip-audit==2.7.3 "setuptools<80"
+          echo "$RUNNER_TEMP/scanners/bin" >> "$GITHUB_PATH"
+
+      # Injection, unsafe calls and secrets in the code, the whole tree on every run: what is
+      # there now was reviewed, and each line still flagged on purpose carries a nosemgrep note
+      # saying why it is safe. The Django rules are left out: this is Odoo, and they read Odoo's
+      # record writes as a Django request being written to.
+      - name: Semgrep
+        run: >-
+          semgrep scan --metrics=off --error
+          --config p/python --config p/secrets
+          --exclude-rule python.django.security.injection.request-data-write.request-data-write
+          addons agents deploy tools
+
+      # The libraries the agents install on the branch and office machines, against the
+      # published vulnerability databases.
+      - name: pip-audit
+        run: pip-audit -r agents/attendance_agent/requirements.txt -r agents/pos_sync_agent/requirements.txt -r agents/market_agent/requirements.txt --progress-spinner off
+
+      # A key, token or password in the commits this run brings. Only those commits: the history
+      # before this job was scanned once by hand. The binary is pinned and checked against the
+      # release's own checksums before it runs.
+      - name: gitleaks
+        env:
+          GITLEAKS_VERSION: "8.21.2"
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          dir=$(mktemp -d)
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL --connect-timeout 20 --retry 10 --retry-all-errors -o "$dir/$tarball" "$base/$tarball"
+          curl -fsSL --connect-timeout 20 --retry 10 --retry-all-errors -o "$dir/checksums.txt" "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          (cd "$dir" && grep " $tarball\$" checksums.txt | sha256sum -c -)
+          tar -xzf "$dir/$tarball" -C "$dir" gitleaks
+          if [[ -n "$PR_BASE" ]]; then
+            range="$PR_BASE..$PR_HEAD"
+          elif [[ -n "$PUSH_BEFORE" && ! "$PUSH_BEFORE" =~ ^0+$ ]]; then
+            range="$PUSH_BEFORE..$GITHUB_SHA"
+          else
+            range="HEAD~1..HEAD"
+          fi
+          echo "scanning $range"
+          "$dir/gitleaks" git . --redact --no-banner --log-opts="$range"
+
+  agent:
+    name: True5 agent tests
+    runs-on: ${{ fromJSON(vars.CI_RUNS_ON || '"ubuntu-24.04"') }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        # Any free port, as for the test suite: another job may hold 5432 on the same machine.
+        ports: ["5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # pg8000 alone, at requirements.txt's bound: pyodbc is only imported to open True5, which
+      # the tests never do, and building it would need the ODBC headers.
+      - name: Python dependencies
+        run: pip install "pg8000>=1.31"
+
+      # The fingerprint agent on the branch PCs: its retries, the search for a terminal the router
+      # moved, the loop and its watchdog, the signed self-update, the launcher that takes a bad
+      # update back, and that the release the server hands out is this agent.py, signed. Nothing
+      # here needs a terminal: the ZK library is replaced in the tests.
+      - name: Attendance agent tests
+        working-directory: agents/attendance_agent
+        run: |
+          pip install -r requirements.txt
+          python -m unittest -v test_agent
+
+      # TRUE5_TEST_DSN set makes a database out of reach a failure: unset, the tests that need
+      # one are skipped, and a build that tested nothing would be green.
+      - name: Agent tests
+        working-directory: agents/pos_sync_agent
+        env:
+          TRUE5_TEST_DSN: "host=localhost port=${{ job.services.postgres.ports['5432'] }} dbname=postgres user=odoo password=odoo"
+        run: python -m unittest -v test_agent
+
+      # The competitor-price collector writes the same database, through the True5 agent's sink.py;
+      # openpyxl for the sheets staff save as XLSX, and Scrapling's parser (not its browser) for the
+      # sites read by CSS selectors (sites/css.py) -- the browser itself is replaced in the tests.
+      - name: Market agent tests
+        working-directory: agents/market_agent
+        env:
+          MARKET_TEST_DSN: "host=localhost port=${{ job.services.postgres.ports['5432'] }} dbname=postgres user=odoo password=odoo"
+        run: |
+          pip install "openpyxl>=3.1" "scrapling==0.5"
+          python -m unittest -v test_market
+
+  # Split across machines by module. Each shard installs every module, since they depend on one
+  # another and a module tested without the others installed is not the system that ships, and runs
+  # the tests of its own share. deploy.sh reads the CI workflow's run as a whole, so a failed shard
+  # still stops a deploy. Six shards, one per runner on the owner's laptop. Every shard pays about
+  # three minutes of setup and four of installing before its first test, so a shard is only worth it
+  # with a runner free to take it. Not on a push to main: the pull request ran these suites, and
+  # main is then tested in full by the staging release on a copy of production's data, which a
+  # production release requires (apply_release.sh). Running them a third time only held the runners
+  # from the next PR.
+  tests:
+    name: Odoo test suite (${{ matrix.shard }})
+    if: github.event_name != 'push'
+    # Pinned: ubuntu-latest moves to Ubuntu 26 from 19 October 2026, and the system packages the
+    # suite installs were only ever proven on 24.04.
+    # The suites can be sent elsewhere by CI_TESTS_RUNS_ON, e.g. ["self-hosted","laptop"]; the
+    # light jobs above still take any runner of CI_RUNS_ON.
+    runs-on: ${{ fromJSON(vars.CI_TESTS_RUNS_ON || vars.CI_RUNS_ON || '"ubuntu-24.04"') }}
+    needs: checks
+    strategy:
+      # Every shard reports: one failure must not hide another behind a cancelled job.
+      fail-fast: false
+      matrix:
+        include:
+          - shard: attendance
+            tests: "ar_attendance"
+            # Once is enough: every shard installs every module, so any of them can export.
+            pot: true
+          - shard: payroll
+            tests: "ar_payroll"
+          - shard: people
+            tests: "ar_hr,ar_leave,ar_theme,ar_view_only"
+          - shard: recruitment
+            tests: "ar_recruitment,ar_expense_approval,ar_travel,ar_branch_management"
+          - shard: reports
+            tests: "retail_reports,retail_dashboard,retail_insights,retail_activity"
+          - shard: sales
+            tests: "retail_smart_sales,retail_attendance_analytics,retail_guide"
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        # Any free port of the machine, not 5432 itself: two runners on one machine run two jobs
+        # at once, each with a database of its own, and the second could not take 5432 too.
+        ports: ["5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: custom_addons
+
+      # A self-hosted runner keeps its workspace between jobs: the previous shard's Odoo clone makes
+      # the next `git clone` fail, and its odoo.log could let "Confirm the suite actually ran" read
+      # another shard's result line. Every job starts from nothing, as on GitHub's own machines.
+      - name: Clean what an earlier job left
+        run: rm -rf odoo oca_payroll oca_web odoo.log
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: System packages
+        run: |
+          # build-essential: psycopg2 and python-ldap compile against these headers. GitHub's image
+          # ships a compiler; the self-hosted runner (CI_RUNS_ON) starts from a bare Ubuntu and does not.
+          packages="build-essential libldap2-dev libsasl2-dev libxml2-dev libxslt1-dev libssl-dev
+                    libjpeg-dev zlib1g-dev libpq-dev"
+          # The self-hosted runner keeps them from one job to the next: up to forty seconds of
+          # apt-get update for nothing.
+          if dpkg -s $packages >/dev/null 2>&1; then
+            echo "System packages already installed"
+          else
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends $packages
+          fi
+
+      # Shallow clones: the history is not needed, and Odoo's is very large. Deleted first, because
+      # the workspace is not always empty. actions/checkout cleans the path it checks out --
+      # custom_addons -- and nothing else, so on a self-hosted runner the odoo and oca_payroll of
+      # the previous job are still sitting there and `git clone` dies with "destination path already
+      # exists" (exit 128). That is how two of four shards failed in 41 seconds while a third ran
+      # green on the same machine. A clone is a fresh copy of a branch either way, so there is
+      # nothing here worth keeping between jobs. On the self-hosted runner a copy of the branch is
+      # kept outside the workspace and only brought up to date, which takes seconds where a fresh
+      # clone of Odoo took over a minute in every shard. The job still gets its own copy of it: two
+      # runners on one machine must not test each other's checkout. flock, because both may update
+      # the kept copy at once. Tried again, because the laptop's line drops new connections to
+      # GitHub for hours at a time: one refused fetch used to throw the kept copy away and fail the
+      # shard.
+      - name: Odoo ${{ env.ODOO_BRANCH }}
+        run: |
+          again() { for n in 1 2 3 4 5 6; do "$@" && return; sleep 5; done; return 1; }
+          rm -rf odoo
+          if [ "$RUNNER_ENVIRONMENT" != "self-hosted" ]; then
+            git clone --depth 1 --branch "$ODOO_BRANCH" https://github.com/odoo/odoo.git odoo
+            exit 0
+          fi
+          kept="$HOME/.cache/retail-ci/odoo-$ODOO_BRANCH"
+          mkdir -p "$(dirname "$kept")"
+          (
+            flock 9
+            if [ -d "$kept/.git" ] && again timeout 120 git -C "$kept" fetch -q --depth 1 origin "$ODOO_BRANCH"; then
+              git -C "$kept" reset -q --hard FETCH_HEAD
+            else
+              rm -rf "$kept"
+              again git clone --depth 1 --branch "$ODOO_BRANCH" https://github.com/odoo/odoo.git "$kept"
+            fi
+            cp -a "$kept" odoo
+          ) 9>"$kept.lock"
+          git -C odoo log -1 --format="Odoo at %h, %cd"
+
+      - name: OCA payroll
+        run: |
+          again() { for n in 1 2 3 4 5 6; do "$@" && return; sleep 5; done; return 1; }
+          rm -rf oca_payroll
+          again timeout 60 git clone --depth 1 --branch "$OCA_PAYROLL_BRANCH" https://github.com/OCA/payroll.git oca_payroll
+
+      # web_responsive alone out of OCA/web: the full-screen apps grid ar_theme depends on. A pinned
+      # commit never changes, so it is downloaded once and kept outside the workspace.
+      - name: OCA web_responsive
+        run: |
+          kept="$HOME/.cache/retail-ci/oca-web-$OCA_WEB_COMMIT"
+          mkdir -p "$(dirname "$kept")"
+          (
+            flock 9
+            if [ ! -d "$kept" ]; then
+              fresh=$(mktemp -d "$kept.XXXXXX")
+              curl -fsSL --retry 5 --retry-all-errors -o "$fresh.tar.gz" \
+                "https://codeload.github.com/OCA/web/tar.gz/$OCA_WEB_COMMIT"
+              tar -xzf "$fresh.tar.gz" -C "$fresh" --strip-components=1 "web-$OCA_WEB_COMMIT/web_responsive"
+              rm "$fresh.tar.gz"
+              mv "$fresh" "$kept"
+            fi
+            rm -rf oca_web
+            cp -a "$kept" oca_web
+          ) 9>"$kept.lock"
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('odoo/requirements.txt') }}
+
+      - name: Python dependencies
+        run: |
+         python -m pip install --upgrade pip wheel
+         pip install -r odoo/requirements.txt
+         pip install polib
+         # retail_smart_sales reads competitor price lists from PDF (models/core/price_file.py).
+         pip install "pdfminer.six>=20251230"
+         # Odoo's browser tests need it and requirements.txt does not list it; without it they
+         # are skipped rather than failed, and a page that never renders passes the build.
+         pip install websocket-client
+
+      # Without Chrome, Odoo skips every browser test with "Chrome executable not found" and the
+      # build stays green. That is how a broken Zaki bubble on the HR board reached staging: the
+      # self-hosted runners had no Chrome and the sales shard alone skipped about fifty tests for
+      # days. Same names, same order as odoo/tests/common.py looks them up.
+      - name: Chrome for the browser tests
+        run: |
+          for bin in google-chrome chromium chromium-browser google-chrome-stable; do
+            if path=$(command -v "$bin"); then
+              "$path" --version
+              exit 0
+            fi
+          done
+          echo "::error::No Chrome on this runner - Odoo would skip every browser test. Install google-chrome-stable."
+          exit 1
+
+      # Everything a job opens or writes outside its workspace is its own. The database port is the
+      # one Docker gave this job's service, Odoo listens on a port nobody holds, and the filestore
+      # -- under ~/.local/share by default, shared by every job of that user -- moves into this
+      # job's temporary folder.
+      - name: This job's ports and folders
+        env:
+          DB_PORT: ${{ job.services.postgres.ports['5432'] }}
+        run: |
+          odoo_port=$(python -c "import socket; s = socket.socket(); s.bind(('127.0.0.1', 0)); print(s.getsockname()[1])")
+          {
+            echo "DB_PORT=$DB_PORT"
+            echo "ODOO_PORT=$odoo_port"
+            echo "ODOO_DATA=$RUNNER_TEMP/odoo-data"
+          } >> "$GITHUB_ENV"
+
+      # Fresh install, which is a different path from upgrading an existing database and the one
+      # nobody exercises by hand. No --load-language here. Installing ar_001 database-wide switches
+      # the admin to Arabic and 32 tests that read English messages fail. Tests that need Arabic
+      # activate it themselves.
+      - name: Install modules and run tests
+        env:
+          SHARD_TESTS: ${{ matrix.tests }}
+        run: |
+          set -o pipefail
+          python odoo/odoo-bin \
+            --addons-path="$ADDONS_PATH" \
+            --db_host=localhost --db_port="$DB_PORT" --db_user=odoo --db_password=odoo \
+            --data-dir="$ODOO_DATA" -d ci_test --without-demo=all \
+            -i "$MODULES" \
+            --test-enable --test-tags "$(echo "$SHARD_TESTS" | sed 's/[^,]*/\/&/g')" \
+            --http-port="$ODOO_PORT" --stop-after-init --log-level=info 2>&1 | tee odoo.log
+
+      # An interrupted run prints no result line at all, and grepping it for failures then
+      # comes back clean because nothing ran. Assert the line exists and says zero.
+      # Anchored, or "10 failed, 0 error(s)" would read as "0 failed"; and at least one test,
+      # because Odoo prints the line (as a warning) when none ran at all.
+      - name: Confirm the suite actually ran
+        run: |
+          line=$(grep -oE "(^|[^0-9])0 failed, 0 error\(s\) of [1-9][0-9]* tests" odoo.log || true)
+          if [ -z "$line" ]; then
+            echo "::error::No clean result line found - the suite did not finish."
+            grep -E "FAIL:|ERROR:|tests\.result" odoo.log | tail -30 || true
+            exit 1
+          fi
+          echo "$line"
+          # A skipped browser test is not a passed one, whatever the result line says.
+          if grep -q "Chrome executable not found" odoo.log; then
+            echo "::error::Browser tests were skipped: Odoo could not start Chrome."
+            exit 1
+          fi
+
+      # A .pot that has fallen behind the code is invisible until somebody compares by hand. Odoo
+      # merges a .po against the .pot and DROPS any msgid the .pot does not carry, silently -- so a
+      # missing entry is not an untranslated string, it is a translation thrown away. ar_hr.pot sat
+      # 18 terms short after one commit changed code without re-exporting, and nothing in the build
+      # said so. Exported from the database the tests just built, with the same addons_path, and
+      # compared against what this commit carries.
+      - name: The .pot files still match the code
+        if: ${{ matrix.pot }}
+        run: |
+          set -o pipefail
+
+          # i18n export reads its settings from a config file only -- it accepts -c and -d and
+          # passes nothing else through -- so the addons path and the credentials go in here.
+          cat > "$RUNNER_TEMP/export.conf" <<CONF
+          [options]
+          addons_path = $ADDONS_PATH
+          data_dir = $ODOO_DATA
+          db_host = localhost
+          db_port = $DB_PORT
+          db_user = odoo
+          db_password = odoo
+          CONF
+
+          mkdir -p "$RUNNER_TEMP/pot"
+          for module in $(echo "$MODULES" | tr ',' ' '); do
+            if [ ! -f "custom_addons/addons/$module/i18n/$module.pot" ]; then
+              echo "::notice::$module ships no .pot file, nothing to compare"
+              continue
+            fi
+            python odoo/odoo-bin i18n export -c "$RUNNER_TEMP/export.conf" -d ci_test \
+              -l pot -o "$RUNNER_TEMP/pot/$module.pot" -- "$module"
+          done
+
+          python custom_addons/tools/compare_pot.py "$RUNNER_TEMP/pot" custom_addons/addons
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: odoo-log-${{ matrix.shard }}
+          path: odoo.log
+          retention-days: 7

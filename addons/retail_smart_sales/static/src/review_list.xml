@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- The review lists' chips over the rows (review_list.js). -->
+    <t t-name="retail_smart_sales.ReviewList" t-inherit="web.ListView" t-inherit-mode="primary">
+        <xpath expr="//t[@t-component='props.Renderer']" position="before">
+            <div t-if="chips.cards.length" class="o_gss_review_cards">
+                <div t-foreach="chips.cards" t-as="card" t-key="card_index" class="o_gss_review_kpi"
+                     t-att-class="card.tone ? 'o_gss_tone_' + card.tone : ''">
+                    <span t-esc="card.label"/>
+                    <b t-esc="card.value.toLocaleString()"/>
+                    <small t-esc="card.sub"/>
+                </div>
+            </div>
+            <!-- An item of ours looked up against every competitor. -->
+            <div t-if="looksUp" class="o_gss_lookup">
+                <div class="o_gss_lookup_bar">
+                    <i class="fa fa-search o_gss_lookup_icon"/>
+                    <input type="search" class="o_input" placeholder="Look up one of our items by name or barcode"
+                           t-att-value="lookup.term" t-on-input="(ev) => this.onLookup(ev.target.value)"/>
+                    <i t-if="lookup.busy" class="fa fa-spinner fa-spin"/>
+                    <button t-if="lookup.term" type="button" class="btn btn-link" t-on-click="() => this.clearLookup()"><i class="fa fa-times"/></button>
+                </div>
+                <p t-if="lookup.items and !lookup.items.length" class="o_gss_lookup_empty">None of our items has that name or barcode.</p>
+                <div t-foreach="lookup.items or []" t-as="item" t-key="item.item_id + '-' + item.unit_id" class="o_gss_lookup_item">
+                    <div class="o_gss_lookup_ours">
+                        <div>
+                            <small>Our item · <t t-esc="item.dept"/><t t-if="item.code"> · <bdi t-esc="item.code"/></t> · <t t-esc="item.unit"/></small>
+                            <b t-esc="item.name"/>
+                        </div>
+                        <span class="o_gss_lookup_price" t-esc="item.price.toFixed(2)"/>
+                    </div>
+                    <div class="o_gss_lookup_rivals">
+                        <div t-foreach="item.rivals" t-as="rival" t-key="rival.competitor" class="o_gss_lookup_rival"
+                             t-att-class="'o_gss_rival_' + rival.state">
+                            <small><t t-esc="rival.name"/><t t-if="rival.area"> · <t t-esc="rival.area"/></t></small>
+                            <t t-if="rival.state === 'none'">
+                                <b class="text-muted">No close product of theirs yet</b>
+                            </t>
+                            <t t-else="">
+                                <b t-esc="rival.their_name"/>
+                                <div class="o_gss_lookup_line">
+                                    <span>Their price</span>
+                                    <span class="o_gss_lookup_their" t-att-class="{ o_gss_cheaper: rival.price &lt; item.price }" t-esc="rival.price.toFixed(2)"/>
+                                </div>
+                                <div t-if="rival.score" class="o_gss_lookup_line">
+                                    <span>Words in common</span>
+                                    <span class="o_gss_lookup_score" t-esc="Math.round(rival.score * 100) + '%'"/>
+                                </div>
+                                <div class="o_gss_lookup_actions">
+                                    <t t-if="rival.state === 'linked'">
+                                        <span class="o_gss_linked"><i class="fa fa-check"/> <t t-if="rival.how === 'barcode'">Linked by barcode</t><t t-else="">Linked</t></span>
+                                        <button t-if="rival.how !== 'barcode' and rival.link_id" type="button" class="o_ar_changes btn btn-link btn-sm"
+                                                t-on-click="() => this.decide(item, rival, false)">Unlink</button>
+                                    </t>
+                                    <t t-else="">
+                                        <button type="button" class="o_ar_changes btn btn-primary btn-sm" t-on-click="() => this.decide(item, rival, true)">Link</button>
+                                        <button type="button" class="o_ar_changes btn btn-secondary btn-sm" t-on-click="() => this.decide(item, rival, false)">Not it</button>
+                                    </t>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="o_gss_review_chips">
+                <button t-foreach="chipList" t-as="chip" t-key="chip.state or 'all'" type="button" class="o_gss_review_chip"
+                        t-att-class="{ o_gss_on: isChipOn(chip) }" t-on-click="() => this.onChip(chip)">
+                    <t t-esc="chip.label"/><b t-esc="chip.count"/>
+                </button>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Today's device activity, on the employee board.
+
+         It answers a question the existing presence circle cannot: attendance records are only
+         written when a shift closes, so somebody who scanned in this morning and has not left yet
+         has no record and reads as absent. Correct for payroll, useless for a supervisor.
+
+         Everything here comes from the raw punch table. It touches hr.attendance nowhere, and the
+         wording says so plainly, because an indicator that looks official is one somebody will
+         eventually use to dock pay. -->
+
+    <record id="view_employee_kanban_punch_activity" model="ir.ui.view">
+        <field name="name">hr.employee.kanban.punch.activity</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+        <field name="arch" type="xml">
+            <xpath expr="//main" position="inside">
+                <field name="punch_activity_today" invisible="1"/>
+                <field name="punch_count_today" invisible="1"/>
+                <field name="punch_late_minutes_today" invisible="1"/>
+                <field name="retail_permission_left_minutes" invisible="1"/>
+                <!-- Centred under the tick, above the month; it sat in the card's corner over
+                     the photo. Senior management reads it too, as they already read every
+                     branch's attendance. -->
+                <div class="mt-1 o_retail_punch_activity"
+                     groups="hr.group_hr_user,ar_hr.group_team_leader,ar_hr.group_ceo,ar_hr.group_executive_viewer"
+                     title="Live device activity, not the official attendance status. Taken from the raw terminal punches before pairing; do not use it for pay or absence decisions.">
+                    <span t-if="record.punch_late_minutes_today.raw_value"
+                          class="badge rounded-pill text-bg-warning">
+                        <i class="fa fa-hand-pointer-o me-1" role="img"/>
+                        <field name="punch_activity_label"/>
+                    </span>
+                    <span t-elif="record.punch_activity_today.raw_value == 'in'"
+                          class="badge rounded-pill text-bg-success">
+                        <i class="fa fa-hand-pointer-o me-1" role="img"/>
+                        <field name="punch_activity_label"/>
+                    </span>
+                    <span t-elif="record.punch_activity_today.raw_value == 'seen'"
+                          class="badge rounded-pill text-bg-secondary">
+                        <i class="fa fa-hand-pointer-o me-1" role="img"/>
+                        <field name="punch_activity_label"/>
+                    </span>
+                    <span t-else="" class="badge rounded-pill text-bg-light text-muted">
+                        <i class="fa fa-hand-pointer-o me-1" role="img"/>
+                        <field name="punch_activity_label"/>
+                    </span>
+                    <small class="text-muted ms-1">Today's activity</small>
+                </div>
+                <!-- The month in three figures: absences, lateness and the permission balance
+                     left, for the financial month running now. -->
+                <div class="o_rc_people_month"
+                     groups="hr.group_hr_user,ar_hr.group_team_leader,ar_hr.group_ceo,ar_hr.group_executive_viewer">
+                    <div><b><field name="retail_month_absent_days"/></b><span>Absent</span></div>
+                    <div><b><field name="retail_month_late_minutes"/></b><span>Minutes late</span></div>
+                    <div title="Minutes left before the end of the shift, or short of the full day when no shift was set, for the financial month running now. Deducted by the minute, apart from lateness.">
+                        <b><field name="retail_month_motammem_minutes"/></b><span>Time not worked</span></div>
+                    <div title="What is left of the monthly permission balance (240 minutes unless the branch is set differently), for the financial month running now.">
+                        <b><field name="retail_permission_left_minutes"/></b><span>Permission left</span></div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The same on the employee form, next to nothing that could be mistaken for payroll. -->
+    <record id="view_employee_form_punch_activity" model="ir.ui.view">
+        <field name="name">hr.employee.form.punch.activity</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_enrolments" type="object"
+                        class="oe_stat_button" icon="fa-id-card"
+                        groups="hr.group_hr_user"
+                        help="Which number this employee is enrolled under on each terminal. This pairing, not the badge ID, is what a punch is matched on.">
+                    <div class="o_stat_info">
+                        <field name="enrolment_count" class="o_stat_value"/>
+                        <span class="o_stat_text">Terminals</span>
+                    </div>
+                </button>
+                <button name="action_view_punches_today" type="object"
+                        class="oe_stat_button" icon="fa-hand-pointer-o"
+                        groups="hr.group_hr_user"
+                        help="Raw terminal punches recorded today. Live device activity, not the official attendance status.">
+                    <div class="o_stat_info">
+                        <field name="punch_count_today" class="o_stat_value"/>
+                        <span class="o_stat_text">Punches Today</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Filters, so a supervisor can ask "who has not shown up yet" without reading every card. -->
+    <record id="view_employee_filter_punch_activity" model="ir.ui.view">
+        <field name="name">hr.employee.search.punch.activity</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='group_manager']" position="before">
+                <separator/>
+                <filter name="punched_today" string="Punched today (device)"
+                        domain="[('punch_activity_today', 'in', ('seen', 'in'))]"/>
+                <filter name="no_punch_today" string="No device punch today"
+                        domain="[('punch_activity_today', '=', 'none')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The terminal codes, next to the Badge ID on the employee form.
+
+         Placed there on purpose: barcode is the field people reach for when they want to know
+         "what number is this person on the machine", and it is the wrong one. It is unique across
+         the whole database, while every terminal numbers its own staff from 1, so it cannot answer
+         the question for more than one site. Putting the real answer beside it is how that stops
+         being a trap. -->
+    <record id="view_employee_form_device_label" model="ir.ui.view">
+        <field name="name">hr.employee.form.device.label</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='barcode']" position="after">
+                <field name="device_label" readonly="1"
+                       groups="hr.group_hr_user,ar_hr.group_team_leader"
+                       help="What the terminals call this employee. One code per terminal they are enrolled on, each with its branch. Read only: it is derived from the enrolments, not typed."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- One page that answers the three questions asked about a person at once: which number the
+         terminals know them by, which shift they are expected on today, and whether anything has
+         been read from their finger since midnight.
+
+         The enrolments are EDITABLE here, and that is the point of the page. The pairing
+         (terminal, number) -> employee is what a punch is matched on, and until now it could only
+         be created from a separate menu, so an employee added this morning stayed invisible to the
+         attendance until somebody remembered a screen they had no reason to know about.
+
+         It is a list and not a single "device code" field on purpose, and the reason is the one
+         written at the top of retail_employee_device_label.py: every terminal numbers its own
+         staff from 1, so a number means nothing without the terminal beside it, and a transferred
+         employee genuinely holds a different number at each branch they are enrolled on. One field
+         would have to pick one of them and be wrong about the rest. -->
+    <record id="view_employee_form_attendance_page" model="ir.ui.view">
+        <field name="name">hr.employee.form.attendance.page</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <!-- Asked when the employee is set up, under the department. -->
+            <xpath expr="//div[@id='o_work_information']//field[@name='department_id']" position="after">
+                <field name="retail_fingerprint_mode" widget="radio"
+                       groups="hr.group_hr_user"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="retail_attendance" string="Fingerprint and Shift"
+                      groups="hr.group_hr_user,ar_hr.group_team_leader,ar_hr.group_ceo,ar_hr.group_executive_viewer">
+                    <group>
+                        <group string="Today">
+                            <field name="shift_today_label" readonly="1"/>
+                            <!-- Change 2: set once by HR; empty is the branch's. -->
+                            <field name="retail_allowed_shift_type_ids" widget="many2many_tags"
+                                   groups="hr.group_hr_user"/>
+                            <field name="punch_activity_label" readonly="1"/>
+                            <field name="punch_count_today" readonly="1"/>
+                        </group>
+                        <group string="Terminal Codes">
+                            <field name="device_label" readonly="1"/>
+                        </group>
+                    </group>
+                    <!-- Every day of the year as the roster gave it. -->
+                    <button name="action_retail_shift_history" type="object" icon="fa-calendar"
+                            string="Shifts over the year" class="btn-secondary mb-3"/>
+                    <group string="Permission Balance">
+                        <group>
+                            <field name="retail_permission_used_minutes" readonly="1"
+                                   widget="integer"/>
+                            <field name="retail_late_balance_left" readonly="1"/>
+                            <field name="retail_requested_balance_left" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="retail_permission_balance_minutes" readonly="1"/>
+                            <field name="retail_permission_renews_on" readonly="1"/>
+                        </group>
+                    </group>
+                    <separator string="Enrolments on the terminals"/>
+                    <p class="text-muted">The terminal and the number together identify the person: the same number belongs to a different employee at every branch. Somebody who covers another branch has a second (or third) fingerprint on that branch's terminal.</p>
+                    <field name="enrolment_ids" nolabel="1"
+                           groups="hr.group_hr_user"
+                           context="{'default_employee_id': id}">
+                        <list editable="bottom" default_order="fingerprint_order">
+                            <field name="fingerprint_order" column_invisible="1"/>
+                            <field name="fingerprint_label"/>
+                            <field name="department_id" readonly="1"/>
+                            <field name="device_id"/>
+                            <field name="device_user_id"/>
+                            <field name="device_label" readonly="1"/>
+                            <field name="last_punch_at" readonly="1"/>
+                            <field name="note" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

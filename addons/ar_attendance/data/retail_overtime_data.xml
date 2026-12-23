@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The overtime classifications, as data. HR gave two: nine paid hours a day for most
+        people, eight for accountants. A third class with different hours is a new row here and
+        nothing else — no Python, no deploy. noupdate="1" for the same reason the shift types
+        carry it: once these exist they are HR's records, and an upgrade must not rewrite a
+        figure somebody adjusted from the interface. NOTE ON THE ACCOUNTANTS ROW. It ships with
+        no job positions attached, and that is not an oversight. As of no employee in this
+        database has a job position set at all and the only hr.job on file is a placeholder, so
+        there is nothing truthful to point at. Until HR creates the real positions, every
+        employee resolves to the default class and is paid on nine hours. Attaching the
+        accountants row to a guessed job position would look configured and be wrong, which is
+        worse than being visibly empty. -->
+    <data noupdate="1">
+
+        <record id="overtime_class_default" model="retail.overtime.class">
+            <field name="name">Standard (9 hours)</field>
+            <field name="code">STANDARD</field>
+            <field name="sequence">10</field>
+            <field name="base_shift_hours">9.0</field>
+            <field name="is_default" eval="True"/>
+            <field name="note">Everybody whose job position is not listed on another class. Their
+                hourly rate is the basic salary divided by the days per month and then by nine.</field>
+        </record>
+
+        <record id="overtime_class_accountants" model="retail.overtime.class">
+            <field name="name">Accountants (8 hours)</field>
+            <field name="code">ACCOUNTANT</field>
+            <field name="sequence">20</field>
+            <field name="base_shift_hours">8.0</field>
+            <field name="is_default" eval="False"/>
+            <field name="note">Accountants are paid on eight hours a day rather than nine, so their
+                hourly rate is higher for the same salary. Attach the accounting job positions to
+                this record once HR has created them -- until then this class matches nobody and
+                accountants are paid at the standard rate.</field>
+        </record>
+
+    </data>
+
+    <!--
+        Overtime entitlement on the policies that already exist.
+
+        Outside noupdate, as a function, following the pattern the branch seeding already uses: a
+        record inside noupdate is written once and never revisited, so a database installed before
+        these fields existed would never receive them. The function only ever fills in a policy
+        that is still carrying the Python default, so an entitlement HR has since changed by hand
+        survives every upgrade.
+    -->
+    <function model="retail.branch.policy" name="_seed_overtime_defaults"/>
+</odoo>

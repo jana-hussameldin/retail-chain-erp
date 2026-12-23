@@ -1,0 +1,71 @@
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Editors / IDEs
+.vscode/
+.idea/
+
+# Odoo local config (real DB credentials, filestore paths, addons_path) — never commit
+*.conf
+# ...but the nginx vhost carries no secrets, and is the one config worth tracking
+!deploy/nginx/*.conf
+# ...and the fail2ban filter: a pattern, no secret
+!deploy/fail2ban/filter.d/*.conf
+# ...and the local dev config holds local-only credentials. It is committed so a new
+# checkout runs without anyone having to reconstruct it.
+!local/odoo.conf
+
+# Real environment values for the deploy stack (database password)
+deploy/.env
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Generated knowledge graph (graph.json + graph.html are ~1MB of derived data)
+graphify-out/
+
+# Local development copy of production: the dump, the filestore archive, the
+# restored filestore and session data. This is real payroll and national ID data
+# and must never leave the machine. The scripts in local/ are tracked; the data
+# they pull is not.
+local/db/
+local/data_dir/
+local/*.log
+
+# Attendance agent: real branch config, watermarks, spooled batches and logs
+attendance_agent/config.ini
+attendance_agent/state/
+attendance_agent/spool/
+attendance_agent/logs/
+
+# The agent lock, held open while a run is in progress
+attendance_agent/agent.lock
+
+# True5 sales agent: the machine's own config (database password) and its logs
+pos_sync_agent/config.ini
+pos_sync_agent/logs/
+pos_sync_agent/agent.lock
+pos_sync_agent/watch_state.json
+
+# Market-price agent: the machine's own config (database password), its logs and the staff sheets
+market_agent/config.ini
+market_agent/logs/
+market_agent/agent.lock
+market_agent/inbox/
+
+# Personal data (national IDs, phones, wages) never enters the repository (review 2026-10-12).
+# A loader reads its rows from a file kept beside it on the machine that runs it.
+deploy/data/**/roster.json
+deploy/data/**/private/
+
+scorecard.png

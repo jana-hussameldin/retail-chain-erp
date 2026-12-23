@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The two brands the company makes today. Seeded once: after that the list is the owner's
+         to change from Settings, and an upgrade must not undo it. noupdate keeps a brand the
+         owner edited as he left it; forcecreate="0" keeps one he deleted deleted, where an
+         upgrade would otherwise create it again (the module is installed, never upgraded, the
+         first time, so the seed still lands). -->
+    <data noupdate="1">
+        <record id="brand_reva" model="retail.sales.brand" forcecreate="0">
+            <field name="name">Reva</field>
+            <field name="keywords">ريفا,ريفا</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="brand_kheir_el_reef" model="retail.sales.brand" forcecreate="0">
+            <field name="name">Kheir El Reef</field>
+            <field name="keywords">خير الريف</field>
+            <field name="sequence">20</field>
+        </record>
+    </data>
+</odoo>

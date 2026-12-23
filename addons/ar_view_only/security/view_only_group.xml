@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_view_only" model="res.groups">
+        <field name="name">View Only (every app)</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Sees every app and every record, and cannot create, change, delete or export anything.</field>
+    </record>
+</odoo>

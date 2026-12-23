@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Nobody edits or deletes an adjustment (the access rights give no write and no unlink):
+         a mistake is put right by another one, so the list explains every balance. -->
+    <record id="view_leave_adjustment_list" model="ir.ui.view">
+        <field name="name">retail.leave.adjustment.list</field>
+        <field name="model">retail.leave.adjustment</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="days &lt; 0">
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="balance_type"/>
+                <field name="period" optional="hide"/>
+                <field name="balance_before"/>
+                <field name="days"/>
+                <field name="balance_after"/>
+                <field name="reason"/>
+                <field name="create_uid" string="Entered by" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_leave_adjustment_form" model="ir.ui.view">
+        <field name="name">retail.leave.adjustment.form</field>
+        <field name="model">retail.leave.adjustment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="alert alert-info" role="status" invisible="id">
+                        Type the balance as it should be on the date -- the opening balance from
+                        the paper file, say -- or the days to add or remove. Once saved it is not
+                        edited: a mistake is put right with another adjustment.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="id"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="balance_type" widget="radio" readonly="id"/>
+                            <field name="date" readonly="id"/>
+                        </group>
+                        <group invisible="id">
+                            <field name="current_balance" class="fw-bold"/>
+                            <field name="method" widget="radio"/>
+                            <field name="target" invisible="method != 'set'"/>
+                            <field name="days" invisible="method != 'add'"/>
+                        </group>
+                        <group invisible="not id">
+                            <field name="period"/>
+                            <field name="balance_before"/>
+                            <field name="days"/>
+                            <field name="balance_after" class="fw-bold"/>
+                            <field name="create_uid" string="Entered by"/>
+                            <field name="create_date" string="Entered on"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason" readonly="id"
+                               placeholder="Opening balance from the paper file, a decision, a correction..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_leave_adjustment_search" model="ir.ui.view">
+        <field name="name">retail.leave.adjustment.search</field>
+        <field name="model">retail.leave.adjustment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="reason"/>
+                <filter name="annual" string="Annual leave" domain="[('balance_type', '=', 'annual')]"/>
+                <filter name="holiday" string="Official holidays" domain="[('balance_type', '=', 'holiday')]"/>
+                <separator/>
+                <filter name="added" string="Days added" domain="[('days', '&gt;', 0)]"/>
+                <filter name="removed" string="Days removed" domain="[('days', '&lt;', 0)]"/>
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_type" string="Balance" context="{'group_by': 'balance_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_leave_adjustment" model="ir.actions.act_window">
+        <field name="name">Leave Balance Adjustments</field>
+        <field name="res_model">retail.leave.adjustment</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Enter an opening balance or a correction</p>
+            <p>Balances are worked out by the system. When one has to differ -- the days a person
+               had left on paper before the system, a decision -- HR enters it here, with the
+               reason. To enter the whole chain's opening balances at once, use Import records
+               from the list's menu: one line per person with the employee, the balance, the date
+               and the new balance.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_leave_adjustment" name="Balance Adjustments"
+              parent="hr_holidays.menu_hr_holidays_root"
+              action="action_leave_adjustment" groups="hr.group_hr_user" sequence="5"/>
+
+    <record id="view_employee_form_retail_leave_adjustment" model="ir.ui.view">
+        <field name="name">hr.employee.form.retail.leave.adjustment</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="ar_leave.view_employee_form_retail_holiday_balance"/>
+        <field name="arch" type="xml">
+            <field name="retail_annual_carried" position="after">
+                <field name="retail_annual_adjusted"/>
+            </field>
+            <field name="retail_holiday_earned" position="after">
+                <field name="retail_holiday_adjusted"/>
+            </field>
+            <xpath expr="//page[@name='retail_annual_leave']/group" position="before">
+                <div class="d-flex gap-2 mb-2" groups="hr.group_hr_user">
+                    <button name="action_retail_adjust_leave_balance" type="object"
+                            class="btn-secondary" icon="fa-pencil" string="Adjust a balance"/>
+                    <button name="action_retail_leave_adjustments" type="object"
+                            class="btn-link" icon="fa-history"
+                            invisible="not retail_leave_adjustment_count">
+                        <field name="retail_leave_adjustment_count" class="me-1"/>
+                        <span>adjustment(s)</span>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tasks one person gives another. -->
+    <record id="view_retail_assigned_task_list" model="ir.ui.view">
+        <field name="name">retail.assigned.task.list</field>
+        <field name="model">retail.assigned.task</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state != 'open'">
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="assigned_by_id" widget="many2one_avatar_user"/>
+                <field name="date_deadline" decoration-danger="state == 'open' and date_deadline and date_deadline &lt; current_date"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'"
+                       decoration-success="state == 'done'"/>
+                <button name="action_done" type="object" string="Done" icon="fa-check"
+                        invisible="state != 'open'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_retail_assigned_task_form" model="ir.ui.view">
+        <field name="name">retail.assigned.task.form</field>
+        <field name="model">retail.assigned.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" type="object" string="Mark Done"
+                            class="btn-primary" invisible="state != 'open' or not id"/>
+                    <button name="action_cancel" type="object" string="Cancel Task"
+                            invisible="state != 'open' or not id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="What needs doing"
+                                   readonly="state != 'open'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"
+                                   readonly="state != 'open'" options="{'no_create': True}"/>
+                            <field name="date_deadline" readonly="state != 'open'"/>
+                        </group>
+                        <group>
+                            <field name="assigned_by_id" widget="many2one_avatar_user"/>
+                            <field name="done_on" invisible="state != 'done'"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Details" readonly="state != 'open'"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retail_assigned_task_search" model="ir.ui.view">
+        <field name="name">retail.assigned.task.search</field>
+        <field name="model">retail.assigned.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <filter name="mine" string="Given to me" domain="[('user_id', '=', uid)]"/>
+                <filter name="by_me" string="Given by me" domain="[('assigned_by_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_retail_assigned_task" model="ir.actions.act_window">
+        <field name="name">Tasks</field>
+        <field name="res_model">retail.assigned.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_retail_assigned_task_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No open task</p>
+            <p>Give somebody a task: what, who and by when. It reaches them in their chat and
+               stays on their list until they mark it done.</p>
+        </field>
+    </record>
+
+    <!-- Folded into the "My Tasks" app (approved merge 3): two apps called Tasks side by side.
+         retail_dashboard opens this action from there; the app of its own is archived, the
+         xmlid kept. -->
+    <menuitem id="menu_retail_assigned_task"
+              name="Tasks"
+              web_icon="ar_hr,static/description/tasks_icon.png"
+              action="action_retail_assigned_task"
+              groups="ar_hr.group_chat"
+              active="0"
+              sequence="3"/>
+</odoo>

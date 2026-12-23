@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        hr_recruitment ships its own group hierarchy (Interviewer / Officer / Manager), entirely
+        separate from ours. Nothing implies one from the other, so an HR Manager — who already
+        reads and writes every employee record — could not see a single job position or applicant
+        until now: menu_hr_recruitment_root itself is gated on hr_recruitment's own groups, and
+        holding every Retail Chain role gave no way in. This is why the owner could not find the
+        app: whichever login they use day to day, it held none of hr_recruitment's groups either,
+        so the icon never appeared on their home screen at all.
+
+        implied_ids ADDS to the group's existing list rather than replacing it (eval="[(4, ...)]"),
+        the same reasoning the operations-manager group fold uses elsewhere in this project: a
+        group whose whole membership was silently overwritten on an unrelated module's install is
+        a harder bug to find than one line added here.
+
+        HR Manager gets full recruitment administration (matches "Everything in HR" in
+        retail.role.assign.wizard's own description). HR Officer gets the working level: open
+        and progress applicants, not touch the hiring stages or interview forms configuration.
+    -->
+    <data noupdate="1">
+        <record id="hr.group_hr_manager" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('hr_recruitment.group_hr_recruitment_manager'))]"/>
+        </record>
+        <record id="hr.group_hr_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user'))]"/>
+        </record>
+    </data>
+
+    <!-- The operations manager works the applications too. Deliberately OUTSIDE the noupdate
+         block above: this xmlid belongs to ar_hr and already exists on every installed
+         database, and a record for an existing id inside noupdate is skipped on -u without a
+         word, and the grant would reach a fresh install only. The officer level, not the
+         manager one: he opens and moves applicants, and does not reconfigure the hiring stages
+         or the interview forms. -->
+    <record id="ar_hr.group_operations_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user'))]"/>
+    </record>
+
+    <!-- The backfill above the records: implied_ids only cascades onto a user the moment
+         their own group_ids is next written to, so every HR account that existed before this
+         module reaches nobody without it. See res_groups.py. -->
+    <function model="res.groups" name="_retail_backfill_recruitment_access"/>
+    <!-- The General Manager, senior management and the operations manager read every
+         application and job. Without a rule of their own, hr_recruitment's interviewer rule
+         narrows a holder to the applicants he is interviewing, which is none of them, so the
+         app opens on an empty list and the dashboard counts zero, neither of which says why. -->
+    <record id="rule_applicant_senior_readers" model="ir.rule">
+        <field name="name">Applicants: management reads all</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ar_hr.group_ceo')),
+                                    (4, ref('ar_hr.group_executive_viewer')),
+                                    (4, ref('ar_hr.group_operations_manager'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_job_senior_readers" model="ir.rule">
+        <field name="name">Jobs: management reads all</field>
+        <field name="model_id" ref="hr.model_hr_job"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ar_hr.group_ceo')),
+                                    (4, ref('ar_hr.group_executive_viewer')),
+                                    (4, ref('ar_hr.group_operations_manager'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

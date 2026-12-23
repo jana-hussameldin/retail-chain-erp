@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- «حضور يدوي لموظف جديد»: the «New» on the attendance days, for an employee hired in the
+         last three days only, recorded at once. -->
+    <record id="view_new_hire_attendance_form" model="ir.ui.view">
+        <field name="name">retail.new.hire.attendance.form</field>
+        <field name="model">retail.new.hire.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Attendance by hand for a new employee">
+                <group>
+                    <field name="employee_id" options="{'no_create': True, 'no_open': True}"
+                           placeholder="Hired in the last 3 days"/>
+                    <field name="hire_date" invisible="not employee_id"/>
+                    <field name="check_in"/>
+                    <field name="check_out"/>
+                    <field name="in_training"/>
+                    <field name="reason"/>
+                </group>
+                <div class="alert alert-info mb-0" role="status">
+                    <p class="mb-1">Only employees hired in the last 3 days are offered, by the hire date on their file. Anybody else's day comes from the terminals.</p>
+                    <p class="mb-0">It is recorded as attendance entered by hand, under your name and this reason, and the day reads «By hand · training». Not before the hire date, not in the future, not in a closed month, and not over attendance already recorded.</p>
+                </div>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_new_hire_attendance" model="ir.actions.act_window">
+        <field name="name">Attendance by hand for a new employee</field>
+        <field name="res_model">retail.new.hire.attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_user')])]"/>
+    </record>
+
+</odoo>

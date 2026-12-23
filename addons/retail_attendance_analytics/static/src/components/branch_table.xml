@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_attendance_analytics.BranchTable">
+        <section class="ga_panel">
+            <header class="ga_panel_head">
+                <div>
+                    <h3 class="ga_panel_title" t-esc="props.block.title"/>
+                    <span class="ga_panel_subtitle" t-esc="props.block.subtitle"/>
+                </div>
+                <button type="button" class="o_ar_changes btn btn-sm btn-secondary ga_export" t-on-click="() => this.exportCsv()">
+                    <i class="fa fa-download me-1"/>
+                    <span>Export CSV</span>
+                </button>
+            </header>
+            <div class="ga_table_wrap">
+                <table class="ga_table">
+                    <thead>
+                        <tr>
+                            <th class="ga_table_name">Branch</th>
+                            <th t-foreach="props.block.columns" t-as="column" t-key="column.key" t-esc="column.label"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="props.block.rows" t-as="row" t-key="row_index">
+                            <th class="ga_table_name" t-esc="row.name"/>
+                            <td t-foreach="props.block.columns" t-as="column" t-key="column.key"
+                                t-att-class="{ ga_cell_link: row.cells[column.key].value, ga_cell_zero: !row.cells[column.key].value, ga_cell_peak: isPeak(row, column) }"
+                                t-on-click="() => this.open(row.cells[column.key], column, row.name)"
+                                t-esc="format(row.cells[column.key], column)"/>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th class="ga_table_name" t-esc="totalLabel"/>
+                            <td t-foreach="props.block.columns" t-as="column" t-key="column.key"
+                                t-att-class="{ ga_cell_link: props.block.totals[column.key].value }"
+                                t-on-click="() => this.open(props.block.totals[column.key], column, totalLabel)"
+                                t-esc="format(props.block.totals[column.key], column)"/>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </t>
+
+</templates>

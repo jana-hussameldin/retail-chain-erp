@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- One salary structure for the whole company: models/hr_version.py fills struct_id in on
+         create, and both places it can otherwise be edited from — the contract template and
+         hr's own Payroll tab on the employee form — are locked to read-only here so nobody is
+         offered a choice that does not exist. Our own "Payroll Setup" tab
+         (hr_version_views.xml) never showed the field at all and needs no change. -->
+    <record id="hr_contract_view_form_structure_locked" model="ir.ui.view">
+        <field name="name">hr.version.view.form.retail.structure.locked</field>
+        <field name="model">hr.version</field>
+        <field name="inherit_id" ref="payroll.hr_contract_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='struct_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_form_structure_locked" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.retail.structure.locked</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="payroll.hr_employee_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='struct_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

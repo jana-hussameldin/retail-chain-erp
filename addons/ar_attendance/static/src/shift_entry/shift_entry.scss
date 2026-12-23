@@ -1,0 +1,195 @@
+// Enter a branch's week (shift_entry.js): the question, the draft or the approval, what needs a
+// look, then one line a person -- the week's shift and the day off -- with the days that differ
+// folded inside it, and the week against the last one folded at the end. No red here: the system's
+// plum for what to press and what is chosen, a light amber for what still needs something, a light
+// green for more than last week. One colour a meaning, the shifts themselves in words.
+.o_rc_se {
+    background-color: $o-webclient-background-color;
+    .o_rc_se_inner { padding: 1.25rem 1.5rem 0; max-width: 76rem; margin: 0 auto; }
+    .o_rc_se_head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .8rem;
+        padding: 14px 18px; background-color: $o-view-background-color; border: 1px solid $border-color;
+        border-radius: var(--rc-radius-lg); box-shadow: var(--rc-shadow);
+        .btn { border-radius: 10px; font-weight: 700; }
+    }
+    .o_rc_se_title { font-family: var(--rc-kufi); font-weight: 700; font-size: 1.7rem; margin: 0; color: $o-main-text-color; }
+    .o_rc_se_select { width: auto; min-width: 12rem; border-radius: 10px; font-weight: 700; }
+    .o_rc_se_field {
+        display: flex; align-items: center; gap: .4rem; font-weight: 700; color: $text-muted;
+        .form-select, .form-control { width: auto; min-width: 9rem; }
+    }
+    .o_rc_se_banner { margin-bottom: .8rem; padding: .55rem .9rem; border-radius: 12px; font-weight: 700; }
+    .o_rc_se_warn { color: var(--rc-warn); background-color: var(--rc-warn-soft); }
+    .o_rc_se_ok { color: var(--rc-ok); background-color: var(--rc-ok-soft); }
+    .o_rc_se_repeats { display: flex; align-items: center; gap: .5rem; }
+
+    // The question a week nobody entered opens on.
+    .o_rc_se_ask {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: .8rem;
+        padding: 1rem 1.2rem; border-radius: var(--rc-radius-lg); border: 2px solid rgba($o-brand-primary, .35);
+        background-color: $o-view-background-color; box-shadow: var(--rc-shadow);
+    }
+    .o_rc_se_ask_text {
+        flex: 1 1 22rem; display: flex; flex-direction: column; gap: .25rem;
+        > b { font-size: 1.25rem; }
+    }
+    .o_rc_se_check { display: flex; align-items: center; gap: .45rem; margin: 0; font-weight: 700; color: var(--rc-plum-ink); cursor: pointer; }
+    .o_rc_se_ask_text .o_rc_se_check { margin-top: .3rem; }
+    .o_rc_se_big {
+        border-radius: 14px; padding: .8rem 1.2rem; font-weight: 800; font-size: 1.05rem; text-align: start;
+        small { display: block; font-weight: 500; font-size: .8rem; opacity: .9; margin-top: .15rem; }
+    }
+    .o_rc_se_yes { border: 0; background-color: $o-brand-primary; color: #fff; }
+    .o_rc_se_no { border: 2px solid $border-color; background-color: $o-view-background-color; color: var(--rc-plum-ink); }
+
+    // Where the week stands.
+    .o_rc_se_draft, .o_rc_se_stamp {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .8rem;
+        padding: .55rem .9rem; border-radius: 12px; font-weight: 600;
+    }
+    .o_rc_se_draft { border: 1px dashed rgba($o-brand-primary, .45); }
+    .o_rc_se_stamp { background-color: var(--rc-ok-soft); color: var(--rc-ok); }
+    .o_rc_se_state { padding: .1rem .7rem; border-radius: 20px; font-weight: 800; font-size: .82rem; }
+    .o_rc_se_state_draft { background-color: rgba($o-brand-primary, .14); color: var(--rc-plum-ink); }
+    .o_rc_se_state_ok { background-color: var(--rc-ok-fill); color: #fff; }
+
+    // What needs a look: one line, the cases under it when opened.
+    .o_rc_se_look_bar {
+        margin-bottom: .8rem; border-radius: 12px; border: 1px solid $border-color;
+        background-color: $o-view-background-color;
+    }
+    .o_rc_se_look_toggle {
+        display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 44px; padding: .4rem .9rem;
+        border: 0; background: transparent; text-align: start; color: var(--rc-ok);
+        b { flex: 1 1 auto; }
+        &.o_rc_se_look_open { color: var(--rc-warn); }
+    }
+    .o_rc_se_cases { display: flex; flex-direction: column; gap: .4rem; padding: 0 .9rem .8rem; }
+    .o_rc_se_case {
+        display: flex; align-items: center; gap: .7rem; padding: .5rem .8rem; border-radius: 10px;
+        background-color: $o-gray-100;
+        > .fa { color: $text-muted; }
+        .btn { border-radius: 10px; font-weight: 700; flex: 0 0 auto; }
+        &.o_rc_se_case_done { padding: .3rem .8rem; color: $text-muted; background: transparent; }
+    }
+    .o_rc_se_done_cases { summary { cursor: pointer; color: $text-muted; font-weight: 700; padding: .2rem 0; } }
+
+    // The search and the one filter.
+    .o_rc_se_bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: .6rem; }
+    .o_rc_se_search { flex: 0 1 20rem; width: auto; border-radius: 10px; min-height: 44px; }
+    .o_rc_se_focus { font-weight: 700; color: var(--rc-plum-ink); }
+
+    // One line a person.
+    .o_rc_se_list { display: flex; flex-direction: column; gap: .5rem; transition: opacity .2s ease; }
+    .o_rc_se_loading { opacity: .5; }
+    .o_rc_se_row {
+        padding: .7rem 1rem; border-radius: 14px; border: 1px solid $border-color;
+        background-color: $o-view-background-color;
+        &.o_rc_se_row_missing { border-color: var(--rc-warn-soft); box-shadow: inset 4px 0 0 var(--rc-warn-soft); }
+        &.o_rc_se_locked { opacity: .8; }
+    }
+    .o_rc_se_row_main { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem .8rem; }
+    .o_rc_se_who {
+        flex: 1 1 7rem; min-width: 0; align-self: center;
+        b, small { display: block; }
+        b { font-size: 1rem; }
+    }
+    .o_rc_se_last { color: var(--rc-plum-ink); font-weight: 600; }
+    .o_rc_se_lbl { display: flex; flex-direction: column; gap: .2rem; margin: 0; font-size: .78rem; font-weight: 600; color: $text-muted; }
+    .o_rc_se_shift { min-width: 10rem; min-height: 44px; border-radius: 10px; font-weight: 600; }
+    .o_rc_se_second { min-width: 8.5rem; min-height: 44px; border-radius: 10px; }
+    .o_rc_se_day_second { min-height: 34px !important; font-size: .78rem; color: $text-muted; }
+    // Other shifts a day: chips, each with its own ×.
+    .o_rc_se_others { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .5rem; font-size: .85rem; }
+    .o_rc_se_chip {
+        display: inline-flex; align-items: center; gap: .25rem; padding: .15rem .3rem .15rem .6rem;
+        border-radius: 20px; background-color: rgba($o-brand-primary, .1); color: var(--rc-plum-ink); font-weight: 600;
+        &.o_rc_se_chip_sm { font-size: .75rem; align-self: flex-start; }
+    }
+    .o_rc_se_chip_x {
+        display: grid; place-items: center; min-width: 24px; min-height: 24px; border: 0; border-radius: 50%;
+        background: transparent; color: inherit; font-size: 1rem; line-height: 1;
+        &:hover { background-color: rgba($o-brand-primary, .18); }
+    }
+    .o_rc_se_rest { display: flex; gap: 3px; }
+    .o_rc_se_rest_day {
+        min-width: 2.9rem; min-height: 44px; padding: 0 .25rem; border-radius: 9px; font-size: .8rem; font-weight: 600;
+        border: 1px solid $border-color; background-color: $o-view-background-color; color: $o-main-text-color;
+        &.o_rc_se_rest_on { border-color: $o-brand-primary; background-color: $o-brand-primary; color: #fff; }
+        &:disabled { opacity: .45; }
+    }
+    .o_rc_se_row_tools { display: flex; align-items: center; .btn { min-height: 44px; font-weight: 700; padding-inline: .4rem; white-space: nowrap; } }
+    .o_rc_se_hist { color: $text-muted; }
+    // A shift taken off by its own ×, and the whole week by «Cancel the shift».
+    .o_rc_se_with_x { display: flex; align-items: center; gap: .35rem; }
+    .o_rc_se_x {
+        display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0;
+        border: 1.5px solid var(--rc-bad); border-radius: 50%; background: transparent;
+        color: var(--rc-bad); font-size: 1.15rem; font-weight: 700; line-height: 1;
+        &:hover, &:focus-visible { background-color: var(--rc-bad-soft); }
+        &.o_rc_se_x_sm { width: 30px; height: 30px; font-size: 1rem; align-self: flex-start; }
+    }
+    .o_rc_se_row_tools .o_rc_se_clear {
+        border: 1.5px solid var(--rc-bad); border-radius: 9px; color: var(--rc-bad); padding-inline: .7rem;
+        &:hover, &:focus-visible { background-color: var(--rc-bad-soft); }
+    }
+    .o_rc_se_note { margin-top: .4rem; font-size: .85rem; color: $text-muted; }
+    .o_rc_se_note_missing { color: var(--rc-warn); font-weight: 700; }
+    .o_rc_se_days {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem;
+        margin-top: .7rem; padding-top: .7rem; border-top: 1px solid $border-color;
+    }
+    .o_rc_se_day {
+        display: flex; flex-direction: column; gap: .2rem; margin: 0; font-size: .8rem; font-weight: 600;
+        small { color: $text-muted; font-weight: 500; }
+        .form-select { min-height: 40px; border-radius: 8px; }
+        &.o_rc_se_day_other .form-select { border-color: $o-brand-primary; background-color: rgba($o-brand-primary, .06); }
+    }
+    .o_rc_se_away { color: var(--rc-warn) !important; }
+    .o_rc_se_none { padding: 1.5rem; text-align: center; }
+    .o_rc_se_empty_branch { padding: 3rem; text-align: center; color: $text-muted; }
+
+    // The week against the last one, folded.
+    .o_rc_se_compare {
+        margin-top: .9rem; padding: .6rem 1rem; border-radius: var(--rc-radius-lg); border: 1px solid $border-color;
+        background-color: $o-view-background-color;
+        > summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+    }
+    .o_rc_se_compare_body { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: .6rem; }
+    .o_rc_se_coverage { flex: 1.3 1 30rem; min-width: 0; }
+    .o_rc_se_cov {
+        width: 100%; margin-top: .5rem; border-collapse: separate; border-spacing: 4px; font-size: .88rem;
+        th { color: $text-muted; font-weight: 600; text-align: center; &:first-child { text-align: start; } }
+    }
+    .o_rc_se_cell {
+        text-align: center; border-radius: 9px; padding: .3rem .15rem; background-color: $o-gray-100;
+        b { display: block; font-size: 1.05rem; } small { display: block; font-size: .75rem; font-weight: 700; color: $text-muted; }
+    }
+    .o_rc_se_cell_down { background-color: var(--rc-warn-soft); small { color: var(--rc-warn); } }
+    .o_rc_se_cell_away { background-color: rgba($o-warning, .08); small { color: var(--rc-warn); } }
+    .o_rc_se_cell_up { background-color: var(--rc-ok-soft); small { color: var(--rc-ok); } }
+    .o_rc_se_diff {
+        flex: 1 1 20rem; min-width: 0; font-size: .88rem;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem; align-content: start;
+    }
+    .o_rc_se_diff_group { padding: .5rem .7rem; border-radius: 12px; border: 1px solid $border-color; line-height: 1.7; }
+    .o_rc_se_diff_head { display: flex; justify-content: space-between; font-weight: 800; }
+    .o_rc_se_plus { color: var(--rc-ok); }
+    .o_rc_se_minus { color: var(--rc-warn); }
+
+    .o_rc_se_savebar {
+        position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem;
+        margin-top: .8rem; padding: .7rem 1rem; border-radius: var(--rc-radius-lg) var(--rc-radius-lg) 0 0;
+        border: 1px solid $border-color; background-color: $o-view-background-color; box-shadow: var(--rc-shadow);
+        .btn { border-radius: 10px; font-weight: 700; min-height: 44px; padding: 0 1.4rem; }
+    }
+    .o_rc_se_waiting { font-weight: 700; color: var(--rc-ok); &.o_rc_se_waiting_on { color: var(--rc-warn); } }
+}
+@media (max-width: 767.98px) {
+    .o_rc_se .o_rc_se_inner { padding: .75rem .75rem 0; }
+    .o_rc_se .o_rc_se_case { flex-wrap: wrap; }
+    .o_rc_se .o_rc_se_big { flex: 1 1 100%; }
+    .o_rc_se .o_rc_se_shift, .o_rc_se .o_rc_se_second { min-width: 0; width: 100%; }
+    .o_rc_se .o_rc_se_lbl { flex: 1 1 100%; }
+    .o_rc_se .o_rc_se_rest_day { min-width: 0; flex: 1 1 0; font-size: .72rem; }
+}

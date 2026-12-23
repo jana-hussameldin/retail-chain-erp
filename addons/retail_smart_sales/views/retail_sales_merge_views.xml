@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Items True5 holds twice under one name: counted as one in Smart Sales and its reports
+         once approved here, never in True5. -->
+    <record id="view_retail_sales_merge_list" model="ir.ui.view">
+        <field name="name">retail.sales.merge.list</field>
+        <field name="model">retail.sales.merge</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-muted="not still_found" class="o_gss_zaki_screen" js_class="gss_review_list">
+                <header>
+                    <button name="action_refresh_merges" type="object" string="Refresh from the latest backup" class="btn-primary"
+                            display="always"/>
+                    <button name="action_approve" type="object" string="Merge"/>
+                    <button name="action_reject" type="object" string="Reject"/>
+                </header>
+                <field name="name"/>
+                <field name="dept"/>
+                <field name="codes"/>
+                <field name="main_code"/>
+                <field name="sales" sum="Total"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                <field name="still_found" column_invisible="True"/>
+                <field name="decided_by" optional="hide"/>
+                <field name="decided_on" optional="hide"/>
+                <button name="action_approve" type="object" string="Merge" class="btn-sm o_gss_btn_ok"
+                        invisible="state == 'approved'"/>
+                <button name="action_reject" type="object" string="Reject" class="btn-sm o_gss_btn_no"
+                        invisible="state == 'rejected'"/>
+                <button name="action_reset" type="object" string="Back to waiting" class="btn-sm"
+                        invisible="state == 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_merge_form" model="ir.ui.view">
+        <field name="name">retail.sales.merge.form</field>
+        <field name="model">retail.sales.merge</field>
+        <field name="arch" type="xml">
+            <form create="false" class="o_gss_zaki_screen">
+                <header>
+                    <button name="action_approve" type="object" string="Merge" class="btn-primary"
+                            invisible="state == 'approved'"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state == 'rejected'"/>
+                    <button name="action_reset" type="object" string="Back to waiting" invisible="state == 'pending'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h2><field name="name"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="dept"/>
+                            <field name="sales"/>
+                        </group>
+                        <group>
+                            <field name="decided_by"/>
+                            <field name="decided_on"/>
+                        </group>
+                    </group>
+                    <p class="o_gss_zaki_note">
+                        Approve when these are one product True5 holds twice: Smart Sales and its reports then
+                        count them as one, under the item that sold most. Nothing changes in True5.
+                    </p>
+                    <field name="member_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="item_id"/>
+                            <field name="sales" sum="Total"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_merge_search" model="ir.ui.view">
+        <field name="name">retail.sales.merge.search</field>
+        <field name="model">retail.sales.merge</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="dept"/>
+                <field name="member_ids" string="Item or code" filter_domain="['|', ('member_ids.name', 'ilike', self), ('member_ids.code', 'ilike', self)]"/>
+                <filter name="pending" string="Waiting" domain="[('state', '=', 'pending')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="gone" string="No longer found" domain="[('still_found', '=', False)]"/>
+                <group>
+                    <filter name="group_dept" string="Department" context="{'group_by': 'dept'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_retail_sales_merge" model="ir.actions.act_window">
+        <field name="name">Items of One Name</field>
+        <field name="res_model">retail.sales.merge</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_retail_sales_merge_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No item held twice</p>
+            <p>Items True5 holds twice under one name and pack size are listed here; once
+               merged they count as one everywhere.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_smart_sales_merges" name="Items of One Name" parent="menu_smart_sales_root"
+              action="action_retail_sales_merge" sequence="87" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+
+</odoo>

@@ -1,0 +1,89 @@
+// "Enter a Week" in the system's own look: cards on Odoo's surface, the plum for what is chosen, a
+// day off in the "decided by hand" tint. Tokens from ar_hr's rc_ui.scss.
+.o_rc_roster_week {
+    .o_rc_rw_head {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+    .o_rc_rw_card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 12px 14px;
+        border: 1px solid $border-color;
+        border-radius: var(--rc-radius, 16px);
+        background: $o-view-background-color;
+        box-shadow: var(--rc-shadow);
+        > label { margin: 0; font-size: .82rem; color: $text-muted; font-weight: 600; }
+    }
+    .o_rc_rw_locked { margin-bottom: 12px; border-color: var(--rc-warn-fill); background: var(--rc-warn-soft); }
+    .o_rc_rw_chip {
+        align-self: flex-start;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--rc-plum) 10%, transparent);
+        color: var(--rc-plum-ink, #{$primary});
+        font-size: .8rem;
+        white-space: nowrap;
+    }
+    .o_rc_rw_all {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        border-radius: var(--rc-radius, 16px);
+        background: color-mix(in srgb, var(--rc-plum) 7%, transparent);
+        > i { color: var(--rc-plum-ink, #{$primary}); }
+        > label { margin: 0; font-weight: 600; white-space: nowrap; }
+        > .o_field_widget { flex: 1 1 auto; max-width: 360px; }
+    }
+    .o_rc_rw_days {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .o_rc_rw_day {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+        border: 1px solid $border-color;
+        border-top: 3px solid var(--rc-plum, #{$primary});
+        border-radius: 14px;
+        background: $o-view-background-color;
+        transition: background-color .15s ease, border-color .15s ease;
+        .o_field_widget { width: 100%; }
+        // A day off: the card goes quiet, in the tint of a decision made by hand.
+        &:has(.o_rc_rw_rest input:checked) {
+            border-top-color: var(--rc-manual-fill);
+            background: var(--rc-manual-soft);
+            .o_rc_rw_dayname { color: var(--rc-manual); }
+        }
+    }
+    .o_rc_rw_dayname { font-weight: 700; font-size: 1rem; }
+    .o_rc_rw_rest {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: .8rem;
+        color: $text-muted;
+        .o_field_widget { width: auto; }
+    }
+    .o_rc_rw_hint {
+        margin: 8px 0 12px;
+        font-size: .8rem;
+        color: $text-muted;
+        &::before { content: "\f05a"; font-family: FontAwesome; margin-inline-end: 6px; }
+    }
+    .o_notebook .o_field_many2many_tags .badge {
+        border-radius: 999px;
+        padding: 4px 10px;
+    }
+    @include media-breakpoint-down(lg) {
+        .o_rc_rw_head { grid-template-columns: 1fr; }
+        .o_rc_rw_days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+}

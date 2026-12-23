@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_salary_charge_list" model="ir.ui.view">
+        <field name="name">retail.salary.charge.list</field>
+        <field name="model">retail.salary.charge</field>
+        <field name="arch" type="xml">
+            <list js_class="retail_quick_list"
+                  decoration-success="state in ('posted', 'approved')"
+                  decoration-warning="state == 'to_approve'"
+                  decoration-danger="state == 'refused'"
+                  decoration-muted="state == 'draft'">
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="employee_departure_date" optional="show"
+                       invisible="not employee_departure_date" decoration-danger="1"/>
+                <field name="department_id" optional="show"/>
+                <field name="charge_type"/>
+                <field name="reason_type"/>
+                <field name="amount" sum="Total"/>
+                <field name="penalty_days" optional="show" invisible="not penalty_days"
+                       groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo"/>
+                <field name="residual" optional="show" sum="Outstanding"/>
+                <field name="above_cap" optional="show" groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo"/>
+                <field name="reason" optional="hide"/>
+                <field name="recorded_by" optional="show"/>
+                <field name="state"/>
+                <field name="currency_id" column_invisible="1"/>
+                <!-- Each signature on the row itself, with the form's own conditions: a day of
+                     twenty charges from the branches was four clicks each, for HR, the
+                     operations manager and the General Manager alike. -->
+                <field name="approved_hr_by" column_invisible="1"/>
+                <field name="approved_gm_by" column_invisible="1"/>
+                <field name="gm_required" column_invisible="1"/>
+                <field name="approved_operations_by" column_invisible="1"/>
+                <field name="operations_required" column_invisible="1"/>
+                <button name="action_approve_hr" type="object" string="Approve (HR)"
+                        icon="fa-check" groups="hr.group_hr_user"
+                        invisible="state != 'to_approve' or approved_hr_by"/>
+                <button name="action_approve_gm" type="object" string="Approve (General Manager)"
+                        icon="fa-check" groups="ar_hr.group_ceo"
+                        invisible="state != 'to_approve' or approved_gm_by or not gm_required"/>
+                <button name="action_approve_operations" type="object"
+                        string="Approve (Operations Manager)" icon="fa-check"
+                        groups="ar_hr.group_operations_manager"
+                        invisible="state != 'to_approve' or approved_operations_by or not operations_required"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_salary_charge_form" model="ir.ui.view">
+        <field name="name">retail.salary.charge.form</field>
+        <field name="model">retail.salary.charge</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="btn-primary" invisible="state != 'draft'"
+                            groups="ar_payroll.group_branch_accountant,hr.group_hr_user"/>
+                    <button name="action_approve_hr" type="object" string="Approve (HR)"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="state != 'to_approve' or approved_hr_by"/>
+                    <button name="action_approve_gm" type="object" string="Approve (General Manager)"
+                            class="btn-primary" groups="ar_hr.group_ceo"
+                            invisible="state != 'to_approve' or approved_gm_by or not gm_required"/>
+                    <button name="action_approve_operations" type="object"
+                            string="Approve (Operations Manager)"
+                            class="btn-primary" groups="ar_hr.group_operations_manager"
+                            invisible="state != 'to_approve' or approved_operations_by or not operations_required"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            class="btn-secondary"
+                            groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_operations_manager"
+                            invisible="not retail_may_refuse"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            class="btn-secondary"
+                            groups="ar_payroll.group_branch_accountant,hr.group_hr_user,ar_hr.group_ceo"
+                            invisible="state in ('draft', 'posted')"/>
+                    <button name="action_retail_whatsapp_notice" type="object"
+                            string="Tell them on WhatsApp" icon="fa-whatsapp"
+                            groups="hr.group_hr_user"
+                            invisible="charge_type != 'deduction' or state not in ('to_approve', 'approved')"/>
+                    <field name="retail_may_refuse" invisible="1"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,to_approve,approved,posted"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="In a payslip" bg_color="text-bg-success"
+                            invisible="state != 'posted'"/>
+                    <div class="oe_title">
+                        <label for="employee_id" string="Employee Name"/>
+                        <h1><field name="employee_id" readonly="state != 'draft'"
+                                   placeholder="Employee Name"
+                                   options="{'no_create': True}"
+                                   context="{'active_test': False}"/></h1>
+                        <div class="text-danger" invisible="not employee_departure_date">
+                            Left on <field name="employee_departure_date" class="d-inline"/>:
+                            taken off their final settlement.
+                        </div>
+                    </div>
+                    <group>
+                        <group string="What">
+                            <field name="charge_type" widget="radio"
+                                   readonly="state != 'draft'"/>
+                            <field name="reason_type" readonly="state != 'draft'"/>
+                            <!-- A penalty the General Manager decided in days, and what it
+                                 comes to beside it. Days and the sum give the daily wage, so
+                                 both are for the pay's readers only. -->
+                            <label for="penalty_days"
+                                   groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo"
+                                   invisible="charge_type != 'deduction' or reason_type != 'penalty'"/>
+                            <div class="o_row"
+                                 groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo"
+                                 invisible="charge_type != 'deduction' or reason_type != 'penalty'">
+                                <field name="penalty_days" readonly="state != 'draft'"
+                                       class="oe_inline"/>
+                                <field name="penalty_days_summary" class="text-muted"
+                                       invisible="not penalty_days"/>
+                            </div>
+                            <field name="amount_from_days" invisible="1"/>
+                            <field name="amount" readonly="state != 'draft' or amount_from_days"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="shortage_reported_on"
+                                   invisible="reason_type != 'cashier_shortage'"
+                                   readonly="state == 'posted'"/>
+                            <field name="uniform_ground"
+                                   invisible="reason_type != 'uniform'"
+                                   required="reason_type == 'uniform'"
+                                   readonly="state == 'posted'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Advance" invisible="charge_type != 'advance'">
+                            <field name="cap_amount"/>
+                            <field name="above_cap" groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo"/>
+                            <field name="installment_count" readonly="state not in ('draft',)"/>
+                            <field name="first_deduction_date" readonly="state not in ('draft',)"/>
+                            <field name="installment_amount"/>
+                            <field name="amount_repaid"/>
+                            <field name="residual"/>
+                            <field name="is_settled"/>
+                        </group>
+                    </group>
+
+                    <group string="Discipline"
+                           invisible="charge_type != 'deduction' or reason_type != 'penalty'">
+                        <field name="disciplinary_room_left"/>
+                        <field name="disciplinary_above_cap"/>
+                        <field name="investigation_required" invisible="1"/>
+                    </group>
+
+                    <div class="alert alert-warning" role="alert"
+                         groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo"
+                         invisible="not installment_above_legal_share">
+                        <b>One instalment takes more than 10% of the basic wage.</b> Labour Law
+                        14/2025, Article 113, limits repaying a loan from the employer to 10% of
+                        the wage a month. Spread it over more instalments.
+                    </div>
+
+                    <div class="alert alert-warning" role="alert" invisible="not above_cap"
+                         groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo">
+                        <b>This advance is above the cap.</b> It is more than 20% of the basic
+                        wage, which is allowed — but only with two approvals: HR and the
+                        General Manager. Confirming it sends it for approval rather than putting
+                        it straight into effect.
+                    </div>
+
+                    <div class="alert alert-danger" role="alert"
+                         groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo"
+                         invisible="not disciplinary_above_cap">
+                        <b>Over the legal cap.</b> Labour Law 14/2025 caps a disciplinary
+                        deduction at five days' wage a month, and this entry alone would take
+                        this employee past it. Lower the amount to fit inside the room left, or
+                        record the rest once next month opens — confirming it as it stands is
+                        refused.
+                    </div>
+
+                    <div class="alert alert-warning" role="alert" invisible="not policy_note">
+                        <field name="policy_note" nolabel="1"/>
+                    </div>
+
+                    <div class="alert alert-warning" role="alert" invisible="not approval_blocked">
+                        <field name="approval_blocked" invisible="1"/>
+                        <field name="approval_blocked_reason" nolabel="1"/>
+                    </div>
+
+                    <div class="alert alert-info" role="alert"
+                         invisible="reason_type != 'cashier_shortage'">
+                        A till shortage is charged to the cashier who was responsible. The roster
+                        records who worked which <b>shift</b>, not who stood at which till, so the
+                        responsible employee is chosen here by hand — from the cashier's own
+                        report, exactly as it was done on paper.
+                    </div>
+
+                    <group string="Why">
+                        <field name="reason" nolabel="1" readonly="state == 'posted'"
+                               placeholder="What happened, in the words the employee would be told."/>
+                    </group>
+
+                    <group string="Written Investigation"
+                           invisible="charge_type != 'deduction' or reason_type != 'penalty'">
+                        <field name="investigation_note" nolabel="1"
+                               readonly="state == 'posted'"
+                               placeholder="Required above one day's wage: what was investigated and found, in the words the employee was told."/>
+                    </group>
+
+                    <notebook>
+                        <page string="Trail" name="trail">
+                            <group>
+                                <group string="Recorded">
+                                    <field name="recorded_by"/>
+                                    <field name="recorded_on"/>
+                                    <field name="payslip_id"/>
+                                </group>
+                                <group string="Approvals" invisible="state == 'draft'">
+                                    <field name="approved_hr_by"/>
+                                    <field name="approved_hr_on"/>
+                                    <field name="approved_gm_by" invisible="not approved_gm_by"/>
+                                    <field name="approved_gm_on" invisible="not approved_gm_by"/>
+                                    <field name="approved_operations_by" invisible="not approved_operations_by"/>
+                                    <field name="approved_operations_on" invisible="not approved_operations_by"/>
+                                    <field name="approved_finance_by" invisible="not approved_finance_by"/>
+                                    <field name="approved_finance_on" invisible="not approved_finance_by"/>
+                                </group>
+                            </group>
+                            <group string="Reason for refusal"
+                                   invisible="state not in ('to_approve', 'approved', 'refused')">
+                                <field name="refusal_reason" nolabel="1"
+                                       readonly="state == 'refused'"
+                                       placeholder="Required before a charge can be refused."/>
+                            </group>
+                        </page>
+                        <page string="Repayments" name="repayments"
+                              groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"
+                              invisible="charge_type != 'advance'">
+                            <field name="repayment_ids" readonly="1">
+                                <list create="false" delete="false">
+                                    <field name="date"/>
+                                    <field name="payslip_id"/>
+                                    <field name="amount" sum="Repaid"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_salary_charge_search" model="ir.ui.view">
+        <field name="name">retail.salary.charge.search</field>
+        <field name="model">retail.salary.charge</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id" string="Department"/>
+                <field name="reason"/>
+                <filter name="deductions" string="Deductions"
+                        domain="[('charge_type','=','deduction')]"/>
+                <filter name="advances" string="Advances"
+                        domain="[('charge_type','=','advance')]"/>
+                <separator/>
+                <filter name="outstanding" string="Advances still owed"
+                        domain="[('charge_type','=','advance'),('is_settled','=',False),('state','not in',('refused',))]"/>
+                <separator/>
+                <filter name="left" string="Left the Company"
+                        domain="[('employee_id.departure_date', '!=', False)]"/>
+                <separator/>
+                <filter name="to_approve" string="Awaiting approval"
+                        domain="[('state','=','to_approve')]"/>
+                <filter name="above_cap" string="Above the cap"
+                        groups="hr.group_hr_user,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo"
+                        domain="[('above_cap','=',True)]"/>
+                <separator/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_department" string="Branch"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="by_type" string="Type" context="{'group_by': 'charge_type'}"/>
+                    <filter name="by_reason" string="Reason" context="{'group_by': 'reason_type'}"/>
+                    <filter name="by_month" string="Month" context="{'group_by': 'date:month'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+                <!-- The branches always beside the list. -->
+                <searchpanel>
+                    <field name="department_id" string="Branches" icon="fa-building" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_salary_charge" model="ir.actions.act_window">
+        <field name="name">Deductions and Advances</field>
+        <field name="res_model">retail.salary.charge</field>
+        <!-- One list, "Awaiting approval" a button on it: it was a menu of its own beside this
+             one, the same records with one filter fixed. -->
+        <field name="context">{'search_default_this_month': 1, 'retail_quick_months': 1,
+                               'retail_quick_filters': ['to_approve', 'outstanding']}</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_salary_charge_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing recorded yet</p>
+            <p>The branch accountant records the branch's deductions and advances here and submits them; HR approves
+               them. An advance above 20% of the basic wage also needs the General Manager.</p>
+        </field>
+    </record>
+
+    <record id="action_salary_charge_to_approve" model="ir.actions.act_window">
+        <field name="name">Awaiting Approval</field>
+        <field name="res_model">retail.salary.charge</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_salary_charge_search"/>
+        <field name="domain">[('state', '=', 'to_approve')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing waiting on you</p>
+            <p>Everything a branch accountant submits waits here for HR. An advance above 20% of the basic
+               wage also needs the General Manager.</p>
+            <p><a class="o_rc_nocontent_link" href="/odoo/action-ar_payroll.action_salary_charge">See everything recorded</a></p>
+        </field>
+    </record>
+
+    <!-- No root menu of our own. OCA's payroll module already owns an application called
+         "Payroll" / "الأجور", and shipping a second one meant TWO apps with the same name in the
+         drawer, one of them untranslated. Our screens hang inside theirs instead, so the user
+         sees a single Payroll application containing everything.
+
+         The opposite call to the one made for attendance, and for the same reason: there, Odoo's
+         Attendances app means the kiosk and ours means the terminals, so two apps say something
+         true. Here both would mean payroll. -->
+    <!-- Finance and the operations manager reached their entries only through "Awaiting
+         Approval", folded into this list as a filter. -->
+    <menuitem id="menu_salary_charge" name="Deductions and Advances"
+              parent="menu_deductions_root" action="action_salary_charge"
+              groups="ar_payroll.group_branch_accountant,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,ar_hr.group_operations_manager"
+              sequence="30"/>
+
+    <menuitem id="menu_salary_charge_monthly" name="Monthly Report"
+              parent="menu_deductions_root" action="action_salary_charge_monthly"
+              groups="ar_payroll.group_branch_accountant,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer"
+              sequence="50"/>
+
+    <!-- A filter on "Deductions and Advances" (owner). The action stays: My Tasks opens it. -->
+    <menuitem id="menu_salary_charge_to_approve" name="Awaiting Approval"
+              parent="menu_deductions_root" action="action_salary_charge_to_approve"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo"
+              active="0"
+              sequence="40"/>
+
+    <!-- Moved here from the attendance app at the owner's request: closing a month is a
+         payroll act — it is the point payroll can rely on the figures — and the menu belongs
+         where that decision is made, not where the figures are produced. The model and its
+         data stay in ar_attendance untouched; only where HR reaches it moves. -->
+    <!-- Archived (owner, after the review): the close went back to the attendance app, next to
+         the queues it waits on (ar_attendance.menu_attendance_month_close). -->
+    <menuitem id="menu_payroll_month_close" name="Monthly Close"
+              parent="payroll.payroll_menu_root" action="ar_attendance.action_attendance_month_close"
+              groups="hr.group_hr_manager,hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"
+              active="0"
+              sequence="40"/>
+
+</odoo>

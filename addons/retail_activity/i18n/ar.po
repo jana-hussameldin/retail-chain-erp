@@ -1,0 +1,275 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* retail_activity
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-03 12:00+0000\n"
+"PO-Revision-Date: 2026-11-03 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+
+#. module: retail_activity
+#: model:ir.ui.menu,name:retail_activity.menu_activity_root
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_pivot
+msgid "Usage"
+msgstr "متابعة الاستخدام"
+
+#. module: retail_activity
+#: model:ir.ui.menu,name:retail_activity.menu_activity_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: retail_activity
+#: model:ir.actions.client,name:retail_activity.action_activity_dashboard
+msgid "Usage overview"
+msgstr "متابعة استخدام النظام"
+
+#. module: retail_activity
+#: model:ir.actions.act_window,name:retail_activity.action_activity_session
+#: model:ir.ui.menu,name:retail_activity.menu_activity_sessions
+msgid "Sessions"
+msgstr "الجلسات"
+
+#. module: retail_activity
+#: model:ir.actions.act_window,name:retail_activity.action_activity_event
+#: model:ir.ui.menu,name:retail_activity.menu_activity_events
+msgid "Activity log"
+msgstr "سجل النشاط"
+
+#. module: retail_activity
+#: model:res.groups,name:retail_activity.group_activity_owner
+msgid "Activity Watcher (owner)"
+msgstr "متابعة الاستخدام (المالك)"
+
+#. module: retail_activity
+#: model:res.groups.privilege,name:retail_activity.res_groups_privilege_activity
+msgid "Retail Chain Activity"
+msgstr "متابعة الاستخدام"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__branch_id
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__duration_hours
+msgid "Duration (h)"
+msgstr "المدة"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__is_live
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_search
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_session__state__live
+msgid "Online now"
+msgstr "متصل الآن"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__event_count
+msgid "Screens / actions"
+msgstr "الإجراءات"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__change_count
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_list
+msgid "Changes"
+msgstr "التعديلات"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__date_start
+msgid "Date Start"
+msgstr "دخل"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__last_seen
+msgid "Last Seen"
+msgstr "آخر ظهور"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__device
+msgid "Device"
+msgstr "الجهاز"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__kind
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_event_search
+msgid "Kind"
+msgstr "النوع"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__res_count
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_event_list
+msgid "Records"
+msgstr "السجلات"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__model_id
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_event_list
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_event_search
+msgid "Screen"
+msgstr "الشاشة"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__model_label
+msgid "Screen label"
+msgstr "اسم الشاشة"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__user_id
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__user_id
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_search
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_event_search
+msgid "User"
+msgstr "المستخدم"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__summary
+msgid "Summary"
+msgstr "التفاصيل"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__session_id
+msgid "Session"
+msgstr "الجلسة"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__employee_id
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__date_end
+msgid "Date End"
+msgstr "خرج"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_event_list
+msgid "When"
+msgstr "الوقت"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_search
+msgid "Today"
+msgstr "اليوم"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_event_search
+msgid "Changes only"
+msgstr "تعديلات فقط"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_event__kind__login
+msgid "Logged in"
+msgstr "دخل النظام"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_event__kind__create
+msgid "Created"
+msgstr "أضاف"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_event__kind__write
+msgid "Edited"
+msgstr "عدّل"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_event__kind__unlink
+msgid "Deleted"
+msgstr "حذف"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_list
+msgid "Signed in"
+msgstr "دخل"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_list
+msgid "Last seen"
+msgstr "آخر ظهور"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_list
+msgid "Duration"
+msgstr "المدة"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_session__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_session__state__done
+msgid "Ended"
+msgstr "انتهت"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_session_search
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_event_search
+msgid "Sign-ins"
+msgstr "تسجيلات الدخول"
+
+#. module: retail_activity
+#: model_terms:ir.ui.view,arch_db:retail_activity.view_activity_event_search
+msgid "Deletions"
+msgstr "الحذف"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_event__kind__logout
+msgid "Logged out"
+msgstr "خرج من النظام"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_event__kind__open
+msgid "Opened a screen"
+msgstr "فتح شاشة"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_event__kind__view
+msgid "Viewed"
+msgstr "فتح سجل"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_event__kind__action
+msgid "Pressed"
+msgstr "ضغط زرًا"
+
+#. module: retail_activity
+#: model:ir.model.fields.selection,name:retail_activity.selection__retail_activity_event__kind__upload
+msgid "Uploaded"
+msgstr "رفع ملف"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__res_name
+msgid "Record"
+msgstr "السجل"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__res_id
+msgid "Record id"
+msgstr "رقم السجل"
+
+#. module: retail_activity
+#: model:ir.model.fields,field_description:retail_activity.field_retail_activity_event__detail
+msgid "Detail"
+msgstr "التفاصيل"

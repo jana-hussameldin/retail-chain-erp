@@ -1,0 +1,143 @@
+// The tables' look, read by every page and drill (tables.js, tables.xml): the review lists' quiet
+// card. Loaded after smart_sales.scss, so it takes the pages' tokens.
+.gss {
+    .gss_table {
+        th { position: sticky; top: 0; z-index: 1; }
+        td { border-bottom-color: mix($o-gray-200, $gss-main, 94%); }
+        // The row's name reads first: the item, the branch, the cashier.
+        td:first-child { font-weight: 600; color: var(--gss-ink); }
+        tr.gss_click:hover td { background: var(--gss-soft); }
+
+        // A tone is a bar at the row's edge, not a tint across it: the figures stay readable.
+        tr.gss_good td, tr.gss_bad td, tr.gss_warn td { background: none; }
+        tr.gss_good td:first-child, tr.gss_bad td:first-child, tr.gss_warn td:first-child { border-inline-start: 0; }
+        tr.gss_good td:first-child { box-shadow: inset 4px 0 0 var(--gss-good); }
+        tr.gss_bad td:first-child { box-shadow: inset 4px 0 0 var(--gss-bad); }
+        tr.gss_warn td:first-child { box-shadow: inset 4px 0 0 var(--gss-warn); }
+        tr.gss_click.gss_good:hover td, tr.gss_click.gss_bad:hover td, tr.gss_click.gss_warn:hover td { background: var(--gss-soft); }
+
+        // The total: Cairo, the brand's plum, on the soft band.
+        tr.gss_total td { font-family: var(--gss-font); color: var(--gss-brand); }
+
+        // A change is a pill; the cell around it stays a plain cell.
+        td.gss_delta, td.gss_signed_money, td.gss_signed_amount {
+            display: table-cell; background: none; padding: 8px 10px; border-radius: 0; margin: 0; font-size: inherit;
+        }
+        .gss_pill { display: inline-block; direction: ltr; unicode-bidi: isolate; border-radius: 20px; padding: 1px 9px;
+                    font-size: .81rem; font-weight: 700; background: var(--gss-soft); }
+        td.gss_up .gss_pill { background: rgba(31, 122, 85, .12); color: var(--gss-good); }
+        td.gss_down .gss_pill { background: rgba(179, 64, 47, .1); color: var(--gss-bad); }
+
+        // A cell and its header carry their column's kind as a class (gss_delta, gss_badge), the same
+        // class as the pill inside: the cell itself stays a plain cell, the pill alone is drawn.
+        th.gss_delta, th.gss_signed_money, th.gss_signed_amount, th.gss_badge, td.gss_badge {
+            display: table-cell; background: var(--gss-soft); border-radius: 0; margin: 0; font-size: .84rem;
+            color: var(--gss-muted); padding: 8px 10px;
+        }
+        td.gss_badge { background: none; font-size: inherit; color: inherit; }
+        span.gss_badge { display: inline-block; border-radius: 20px; padding: 2px 10px; background: var(--gss-tint); color: var(--gss-brand); }
+        .gss_code { font-family: $o-font-family-monospace; }
+    }
+
+    // A figure's share of its column's largest: a thin bar under it, as in the drill, not a band behind it.
+    .gss_table td[style*="--gss-fill"] {
+        background-size: 100% 4px; background-position: bottom 4px center; background-repeat: no-repeat;
+        background-image: linear-gradient(to left, var(--gss-main) 0, mix($gss-main, #fff, 60%) var(--gss-fill), transparent var(--gss-fill));
+    }
+
+    // The chips of a table's tones, over it: the count beside each, the tone's colour on the chosen one.
+    .gss_tone_chips { margin-bottom: 10px; flex-wrap: wrap; }
+    .gss_chip_count { font-family: var(--gss-font); margin-inline-start: 6px; }
+    .gss_chip.gss_on.gss_chip_bad { background: var(--rc-bad-fill); border-color: var(--rc-bad-fill); }
+    .gss_chip.gss_on.gss_chip_warn { background: var(--rc-warn-fill); border-color: var(--rc-warn-fill); }
+    .gss_chip.gss_on.gss_chip_good { background: var(--rc-ok-fill); border-color: var(--rc-ok-fill); }
+    @media print { .gss_tone_chips { display: none; } }
+}
+
+// The review lists and forms (review_list.js): the cards and chips over the rows, a pack as a small
+// chip, approve and reject inside the row, and the price file dropped in its dialog.
+.o_gss_zaki_screen {
+    .o_gss_review_cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 16px 12px; }
+    .o_gss_review_kpi {
+        display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: var(--gss-panel);
+        border: 1px solid var(--gss-line); border-radius: 16px; box-shadow: var(--gss-shadow);
+        span { color: var(--gss-muted); font-size: .84rem; font-weight: 600; }
+        b { font-family: var(--gss-font); font-size: 1.5rem; color: var(--gss-ink); }
+        small { color: var(--gss-muted); }
+        &.o_gss_tone_main { border-top: 4px solid var(--gss-main); }
+        &.o_gss_tone_good { border-top: 4px solid var(--gss-good); }
+        &.o_gss_tone_warn { border-top: 4px solid var(--gss-warn); }
+    }
+    .o_gss_review_chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 16px 12px; }
+    .o_gss_review_chip {
+        border: 1px solid var(--gss-line); background: var(--gss-panel); color: var(--gss-ink); border-radius: 20px;
+        padding: 5px 14px; font-size: .9rem;
+        b { font-family: var(--gss-font); margin-inline-start: 6px; }
+        &:hover { border-color: var(--gss-main); }
+        &.o_gss_on { background: var(--gss-main); border-color: var(--gss-main); color: #fff; }
+    }
+    .o_gss_pack {
+        display: inline-flex; align-items: center; gap: 4px; margin-inline-end: 4px; padding: 1px 7px; white-space: nowrap;
+        background: var(--gss-soft); border: 1px solid var(--gss-line); border-radius: 6px; font-size: .8rem;
+        b { color: var(--gss-brand); }
+        code { color: var(--gss-muted); background: none; padding: 0; }
+    }
+    .o_data_row .btn-sm { border-radius: 6px; padding: 2px 10px; border: 1px solid var(--gss-line); background: var(--gss-panel); }
+    .o_data_row .o_gss_btn_ok { color: var(--gss-good); border-color: rgba(31, 122, 85, .4); }
+    .o_data_row .o_gss_btn_no { color: var(--gss-bad); border-color: rgba(179, 64, 47, .35); }
+    .o_gss_add_item { display: flex; gap: 8px; align-items: center; margin-top: 10px; max-width: 560px; }
+}
+.o_gss_import {
+    .o_gss_drop {
+        display: flex; align-items: center; gap: 14px; padding: 14px; margin-bottom: 12px;
+        border: 2px dashed color-mix(in srgb, var(--rc-plum) 45%, transparent); border-radius: 14px; background: var(--gss-soft);
+    }
+}
+
+// A family opened: what it is and its four cards over the items, then each item's price today, a
+// piece's price in it, how that compares with the piece and its share of the sales.
+.o_gss_zaki_screen {
+    .o_gss_family_summary { display: block; width: 100%; }
+    .o_gss_family_chips, .o_gss_family_cards { margin-inline: 0; }
+    .o_gss_family_chips .o_gss_review_chip { background: var(--gss-soft); color: var(--gss-brand); }
+    .o_gss_family_items {
+        .o_gss_branch_price { display: block; font-size: .75rem; color: var(--gss-warn); }
+        .o_gss_vs { display: inline-block; border-radius: 20px; padding: 1px 9px; font-size: .8rem; font-weight: 700;
+                    background: var(--gss-soft); color: var(--gss-muted); white-space: nowrap; }
+        .o_gss_vs_cheap { background: rgba(31, 122, 85, .12); color: var(--gss-good); }
+        .o_gss_vs_dear { background: rgba(179, 64, 47, .1); color: var(--gss-bad); }
+        .o_gss_share { display: inline-block; width: 70px; height: 7px; border-radius: 4px; background: var(--gss-soft);
+                       overflow: hidden; vertical-align: middle; margin-inline-end: 6px;
+                       i { display: block; height: 100%; background: var(--gss-main); } }
+    }
+}
+
+// An item of ours looked up against every competitor: on the links list and on the competitor page.
+.o_gss_lookup { margin: 0 16px 14px; display: flex; flex-direction: column; gap: 12px; }
+.o_gss_lookup_bar { position: relative; display: flex; align-items: center; gap: 8px;
+    input { flex: 1; height: 44px; border-radius: 12px; padding-inline-start: 40px; font-size: 1rem;
+            border: 1px solid var(--gss-line); background: var(--gss-panel); }
+    .o_gss_lookup_icon { position: absolute; inset-inline-start: 14px; color: var(--gss-brand); }
+}
+.o_gss_lookup_empty { color: var(--gss-muted); margin: 0; }
+.o_gss_lookup_item { display: flex; flex-direction: column; gap: 10px; }
+.o_gss_lookup_ours { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px;
+    border-radius: 16px; color: #fff; background: linear-gradient(135deg, var(--gss-deep), var(--gss-main));
+    small { display: block; color: rgba(255, 255, 255, .78); }
+    b { font-size: 1.1rem; }
+}
+.o_gss_lookup_price { font-family: var(--gss-font); font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.o_gss_lookup_rivals { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.o_gss_lookup_rival { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--gss-panel);
+    border: 1px solid var(--gss-line); border-radius: 16px; box-shadow: var(--gss-shadow);
+    > small { color: var(--gss-muted); }
+    &.o_gss_rival_linked { border-top: 4px solid var(--gss-good); }
+    &.o_gss_rival_pending, &.o_gss_rival_candidate { border-top: 4px solid var(--gss-warn); }
+}
+.o_gss_lookup_line { display: flex; justify-content: space-between; font-size: .88rem; color: var(--gss-muted); }
+.o_gss_lookup_their { font-weight: 700; color: var(--gss-ink); font-variant-numeric: tabular-nums;
+                      &.o_gss_cheaper { color: var(--gss-bad); } }
+.o_gss_lookup_score { font-weight: 700; color: var(--gss-warn); }
+.o_gss_lookup_actions { display: flex; align-items: center; gap: 8px; margin-top: 4px; padding-top: 8px;
+                        border-top: 1px dashed var(--gss-line); }
+.o_gss_linked { color: var(--gss-good); font-weight: 700; font-size: .88rem; }

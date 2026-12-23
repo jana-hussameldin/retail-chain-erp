@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Violations and deductions, an app of their own. The branch accountant records them,
+         and nothing else of payroll is theirs: kept under Payroll, they were shown the payroll
+         app to reach two screens of it. The root carries no group, so the app shows for
+         whoever can open one of its screens. -->
+    <menuitem id="menu_deductions_root" name="Violations and Deductions" sequence="46"
+              web_icon="ar_payroll,static/description/deductions_icon.png"/>
+</odoo>

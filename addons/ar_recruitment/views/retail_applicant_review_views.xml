@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The applications waiting on HR, as My Tasks opens them: the status cards on top like
+         every other screen of the system, and one line per candidate with what HR decides on.
+         Odoo's own applicant list it replaced was «شكلها مش قوي». -->
+    <record id="view_applicant_review_list" model="ir.ui.view">
+        <field name="name">hr.applicant.review.list</field>
+        <field name="model">hr.applicant</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <list js_class="retail_quick_list" create="false"
+                  decoration-success="retail_review_queue == 'passed'">
+                <field name="partner_name" string="Candidate"/>
+                <field name="partner_phone" widget="phone" optional="show"/>
+                <field name="job_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="create_date" string="Applied on" widget="date"/>
+                <field name="stage_id" widget="badge"/>
+                <field name="retail_review_queue" widget="badge"
+                       decoration-info="retail_review_queue == 'new'"
+                       decoration-success="retail_review_queue == 'passed'"/>
+                <field name="priority" widget="priority" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_applicant_review_search" model="ir.ui.view">
+        <field name="name">hr.applicant.review.search</field>
+        <field name="model">hr.applicant</field>
+        <field name="mode">primary</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_name" string="Candidate"/>
+                <field name="partner_phone"/>
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <filter name="queue_new" string="New applications"
+                        domain="[('retail_review_queue', '=', 'new')]"/>
+                <filter name="queue_passed" string="Passed the trial"
+                        domain="[('retail_review_queue', '=', 'passed')]"/>
+                <group>
+                    <filter name="by_job" string="Job Position" context="{'group_by': 'job_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_applicant_review" model="ir.actions.act_window">
+        <field name="name">Applications to review</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_applicant_review_list"/>
+        <field name="search_view_id" ref="view_applicant_review_search"/>
+        <field name="domain">[('retail_review_queue', 'in', ['new', 'passed'])]</field>
+        <field name="context">{'retail_quick_filters': ['queue_new', 'queue_passed'],
+                               'retail_quick_tones': {'queue_new': ['fa-file-text-o', 'info'],
+                                                          'queue_passed': ['fa-user-plus', 'ok']}}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No application waiting</p>
+            <p>New applications and the candidates who passed a branch's trial wait here for HR.</p>
+        </field>
+    </record>
+
+</odoo>

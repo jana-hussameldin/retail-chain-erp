@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The fifth role of the security matrix, HR Manager, is Odoo's own hr.group_hr_manager:
+         full access to every employee, personal and financial alike. Adding a Retail Chain group
+         that merely implied it would be an empty layer, so it is reused as-is. -->
+
+    <record id="res_groups_privilege_supervision" model="res.groups.privilege">
+        <field name="name">Retail Chain Supervision</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+    <!-- A privilege is drawn as ONE SELECT in the user form, so every group sharing it is
+         mutually exclusive on that screen: saving keeps the selected one and drops the rest,
+         with no warning. That is right for a ladder and wrong for anything else, which is why
+         each independent role below carries a privilege of its own. -->
+    <record id="group_team_leader" model="res.groups">
+        <field name="name">Team Leader</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_supervision"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Sees the basic data of the employees who report to them directly. No salary.</field>
+    </record>
+
+    <!-- Chat: Discuss is open to the owner, the CCO, the GM, the operations manager and HR,
+         and to nobody else. Who may start a chat with whom is decided in
+         res.users._retail_chat_allowed_users. Every HR officer holds it through HR's own
+         group. -->
+    <record id="group_chat" model="res.groups">
+        <field name="name">Chat</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Opens Discuss and may start conversations.</field>
+    </record>
+
+    <!-- HR deals with every branch, so it is in the chat. Existing HR accounts get it from
+         res.users._retail_open_chat_to_hr: an implied group reaches a member only when their
+         own groups are next written. -->
+    <record id="hr.group_hr_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_chat'))]"/>
+    </record>
+
+    <!-- The Operations Manager (مدير التشغيل). One role, one group, and it lives here rather
+         than in the module that happened to need it first.
+
+         It was two groups, one in each module that needed it: the final word on overtime in
+         ar_attendance, and the approval of a journey between branches in ar_travel. The same
+         human does both, so appointing them meant remembering to tick two boxes in two modules —
+         and forgetting the second one does not fail loudly. The request simply waits, and the
+         person it waits on sees no button and no reason.
+
+         It could not be fixed by making one module use the other's group: a travel claim has
+         nothing to do with punches, and pointing ar_travel at ar_attendance would have made a
+         module depend on an unrelated one for a role. Both already depend on ar_hr, which is
+         where the other org roles live, so the role comes here and both modules reference it.
+
+         Migration: ar_attendance and ar_travel each carry a pre-migration that moves whoever held
+         the old group into this one before the old group is removed. -->
+    <!-- Its own privilege, and the classification is unchanged: same category as the ladder, so
+         it still sits under Supervision on the settings screen. The same human is routinely the
+         operations manager AND a branch accountant AND the device administrator (this project
+         records one person holding seven roles) and none of those implies another, so sharing a
+         privilege with them meant appointing one and deleting the others. -->
+    <record id="res_groups_privilege_operations" model="res.groups.privilege">
+        <field name="name">Operations</field>
+        <field name="sequence">31</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+    <record id="group_operations_manager" model="res.groups">
+        <field name="name">Operations Manager</field>
+        <field name="privilege_id" ref="res_groups_privilege_operations"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Decides overtime and approves travel between branches. Grants no
+            access to salaries or to employee records beyond what the user already holds.</field>
+    </record>
+
+    <!-- Finance Manager and CEO are orthogonal to the supervision ladder: someone can hold either
+         alongside a supervision role, so they are standalone rather than part of that privilege. -->
+    <record id="group_finance_manager" model="res.groups">
+        <field name="name">Finance Manager</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Financial employee data only, for every employee.</field>
+    </record>
+
+    <!-- Senior management who follow the market and decide nothing in the system. They read
+         every detail the General Manager reads, wages and national IDs included, and hold none
+         of his approvals: every read grant of ar_hr.group_ceo is mirrored for this group, read
+         only, and no button is. -->
+    <record id="group_executive_viewer" model="res.groups">
+        <field name="name">Senior Management Viewer</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Reads every detail the General Manager reads, payroll included. Approves nothing and has no tasks.</field>
+    </record>
+
+    <record id="group_ceo" model="res.groups">
+        <field name="name">CEO</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Reads everything for the dashboard and approves reports. Deliberately not
+            implying hr.group_hr_manager, which would silently grant edit rights on all HR data.</field>
+    </record>
+
+    <!-- The five HR officers hold identical rights, export included: one of them had it by
+         hand and the others did not. Given through the role so nobody is left out again. -->
+    <record id="hr.group_hr_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('base.group_allow_export'))]"/>
+    </record>
+
+</odoo>

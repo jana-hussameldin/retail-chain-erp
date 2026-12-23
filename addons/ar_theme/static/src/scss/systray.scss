@@ -1,0 +1,34 @@
+// The top bar's icons as one set: every icon the same size, colour and tap area, the person's picture a
+// circle. Odoo's mail icons are `fa-lg` and ours were not, so the bar read as big and small icons side
+// by side. The counters are Odoo's own, untouched: a red pill of our own read as an alarm on every
+// page.
+
+.o_main_navbar .o_menu_systray {
+    align-items: center;
+
+    :is(.o_rc_search_button, .o-mail-DiscussSystray-class > .dropdown-toggle,
+        .dropdown-toggle:has(> .fa-clock-o), .o_retail_guide, .o_color_scheme_switch) {
+        position: relative;
+        display: grid !important;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        padding: 0 !important;
+        background: transparent !important;
+    }
+
+    :is(.fa-search, .fa-comments, .fa-clock-o, .fa-moon-o, .fa-sun-o) {
+        width: auto;
+        font-size: 18px;
+        line-height: 1;
+        vertical-align: 0;
+        color: #fff;
+    }
+
+}
+
+.o_main_navbar .o_user_menu img.o_avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50% !important;
+}

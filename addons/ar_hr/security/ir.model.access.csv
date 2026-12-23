@@ -1,0 +1,55 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_retail_grade_hr_user,retail.grade HR user,model_retail_grade,hr.group_hr_user,1,0,0,0
+access_retail_grade_hr_manager,retail.grade HR manager,model_retail_grade,hr.group_hr_manager,1,1,1,1
+access_retail_grade_team_leader,retail.grade team leader,model_retail_grade,group_team_leader,1,0,0,0
+access_retail_grade_finance_manager,retail.grade finance manager,model_retail_grade,group_finance_manager,1,0,0,0
+access_retail_grade_ceo,retail.grade CEO,model_retail_grade,group_ceo,1,0,0,0
+access_retail_grade_executive_viewer,retail.grade senior management viewer,model_retail_grade,group_executive_viewer,1,0,0,0
+access_retail_foreign_document_hr_user,retail.foreign.document HR user,model_retail_foreign_document,hr.group_hr_user,1,1,1,0
+access_retail_foreign_document_hr_manager,retail.foreign.document HR manager,model_retail_foreign_document,hr.group_hr_manager,1,1,1,1
+access_retail_foreign_document_ceo,retail.foreign.document CEO,model_retail_foreign_document,group_ceo,1,0,0,0
+access_retail_foreign_document_executive_viewer,retail.foreign.document senior management viewer,model_retail_foreign_document,group_executive_viewer,1,0,0,0
+access_hr_employee_team_leader,hr.employee team leader,hr.model_hr_employee,group_team_leader,1,0,0,0
+access_hr_employee_finance_manager,hr.employee finance manager,hr.model_hr_employee,group_finance_manager,1,0,0,0
+access_hr_employee_ceo,hr.employee CEO,hr.model_hr_employee,group_ceo,1,0,0,0
+access_hr_employee_operations_manager,hr.employee operations manager,hr.model_hr_employee,group_operations_manager,1,0,0,0
+access_hr_version_team_leader,hr.version team leader,hr.model_hr_version,group_team_leader,1,0,0,0
+access_hr_version_finance_manager,hr.version finance manager,hr.model_hr_version,group_finance_manager,1,0,0,0
+access_hr_version_ceo,hr.version CEO,hr.model_hr_version,group_ceo,1,0,0,0
+access_hr_employee_executive_viewer,hr.employee senior management viewer,hr.model_hr_employee,group_executive_viewer,1,0,0,0
+access_hr_version_executive_viewer,hr.version senior management viewer,hr.model_hr_version,group_executive_viewer,1,0,0,0
+access_role_assign_wizard,role assignment wizard,model_retail_role_assign_wizard,base.group_system,1,1,1,1
+access_resignation_hr_user,resignation HR officer,model_retail_resignation,hr.group_hr_user,1,1,1,0
+access_resignation_hr_manager,resignation HR manager,model_retail_resignation,hr.group_hr_manager,1,1,1,1
+access_resignation_custody_hr_user,resignation custody HR officer,model_retail_resignation_custody,hr.group_hr_user,1,1,1,1
+access_resignation_ceo,resignation general manager,model_retail_resignation,group_ceo,1,0,0,0
+access_resignation_executive_viewer,resignation senior management viewer,model_retail_resignation,group_executive_viewer,1,0,0,0
+access_resignation_custody_ceo,resignation custody general manager,model_retail_resignation_custody,group_ceo,1,0,0,0
+access_resignation_custody_executive_viewer,resignation custody senior management viewer,model_retail_resignation_custody,group_executive_viewer,1,0,0,0
+access_retail_departure_hr_user,retail.departure HR officer,model_retail_departure,hr.group_hr_user,1,1,1,1
+access_retail_departure_line_hr_user,retail.departure.line HR officer,model_retail_departure_line,hr.group_hr_user,1,1,1,1
+access_retail_login_attempt_system,retail.login.attempt administrator,model_retail_login_attempt,base.group_system,1,0,0,0
+access_assigned_task_user,assigned task,model_retail_assigned_task,base.group_user,1,1,0,0
+access_assigned_task_ceo,assigned task general manager,model_retail_assigned_task,ar_hr.group_ceo,1,1,1,0
+access_assigned_task_executive_viewer,assigned task senior management,model_retail_assigned_task,ar_hr.group_executive_viewer,1,1,1,0
+access_assigned_task_operations,assigned task operations manager,model_retail_assigned_task,ar_hr.group_operations_manager,1,1,1,0
+access_assigned_task_hr,assigned task HR officer,model_retail_assigned_task,hr.group_hr_user,1,1,1,0
+access_gm_refuse_wizard_ceo,general manager refusal,model_retail_gm_refuse_wizard,group_ceo,1,1,1,0
+access_gm_refuse_wizard_operations,operations manager refusal,model_retail_gm_refuse_wizard,group_operations_manager,1,1,1,0
+access_gm_refuse_wizard_hr,HR officer refusal,model_retail_gm_refuse_wizard,hr.group_hr_user,1,1,1,0
+access_hr_departure_reason_executive_viewer,hr.departure.reason senior management viewer,hr.model_hr_departure_reason,group_executive_viewer,1,0,0,0
+access_hr_departure_reason_ceo,hr.departure.reason general manager,hr.model_hr_departure_reason,group_ceo,1,0,0,0
+access_employee_transfer_hr_user,branch transfer HR,model_retail_employee_transfer,hr.group_hr_user,1,0,0,0
+access_employee_transfer_wizard_hr_user,branch transfer dialog HR,model_retail_employee_transfer_wizard,hr.group_hr_user,1,1,1,0
+access_hr_version_operations_manager,hr.version operations manager,hr.model_hr_version,group_operations_manager,1,0,0,0
+access_hr_departure_reason_operations_manager,hr.departure.reason operations manager,hr.model_hr_departure_reason,group_operations_manager,1,0,0,0
+access_resignation_operations_manager,resignation operations manager,model_retail_resignation,group_operations_manager,1,0,0,0
+access_resignation_custody_operations_manager,resignation custody operations manager,model_retail_resignation_custody,group_operations_manager,1,0,0,0
+access_employee_transfer_ceo,branch transfer general manager,model_retail_employee_transfer,group_ceo,1,0,0,0
+access_employee_transfer_executive_viewer,branch transfer senior management viewer,model_retail_employee_transfer,group_executive_viewer,1,0,0,0
+access_employee_transfer_operations_manager,branch transfer operations manager,model_retail_employee_transfer,group_operations_manager,1,0,0,0
+access_employee_return_hr_user,employee return HR officer,model_retail_employee_return,hr.group_hr_user,1,1,1,1
+access_employee_return_hr_manager,employee return HR manager,model_retail_employee_return,hr.group_hr_manager,1,1,1,1
+access_employee_return_ceo,employee return general manager,model_retail_employee_return,group_ceo,1,0,0,0
+access_leaving_date_correct_hr_user,correct leaving date HR officer,model_retail_leaving_date_correct,hr.group_hr_user,1,1,1,0
+access_return_to_work_hr_user,return to work HR officer,model_retail_return_to_work,hr.group_hr_user,1,1,1,0

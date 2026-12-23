@@ -1,0 +1,136 @@
+// The usage screens are built on the main board's own classes (rc_dash, rc_topbar, rc_hero,
+// rc_kpi, rc_panel -- retail_dashboard dashboard.scss), which bring its surfaces, type and
+// colours, light and dark. What follows is only what the board has no part for: the people rows,
+// the timeline and the accounts table, drawn with the board's own variables.
+.o_rc_activity {
+    // The page itself scrolls, as the board does; .o_action would otherwise squeeze its children.
+    > .rc_main > * { flex-shrink: 0; }
+
+    .o_rc_act_empty { padding: 16px; text-align: center; }
+
+    @keyframes o_rc_act_pulse { 50% { opacity: .35; } }
+    @media (prefers-reduced-motion: no-preference) {
+        .o_rc_act_pulse { animation: o_rc_act_pulse 1.8s ease-in-out infinite; }
+    }
+
+    .o_rc_act_panels {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 0 14px;
+    }
+
+    // ---------------------------------------------------------------- people
+    .av {
+        width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center;
+        font-family: var(--rc-kufi); font-size: 13px;
+        background: var(--rc-brand-soft); color: var(--rc-brand);
+        box-shadow: 0 0 0 2px var(--rc-panel), 0 0 0 4px var(--rc-line);
+        &.online, &.recent { box-shadow: 0 0 0 2px var(--rc-panel), 0 0 0 4px var(--rc-good); }
+        &.active { box-shadow: 0 0 0 2px var(--rc-panel), 0 0 0 4px var(--rc-brand); }
+        &.rare, &.fading { box-shadow: 0 0 0 2px var(--rc-panel), 0 0 0 4px var(--rc-warn); }
+        &.never, &.absent { box-shadow: 0 0 0 2px var(--rc-panel), 0 0 0 4px var(--rc-bad); }
+    }
+    .o_rc_act_row {
+        display: flex; align-items: center; gap: 12px; padding: 10px 6px; border-radius: 10px;
+        border-bottom: 1px solid var(--rc-line);
+        &:last-child { border-bottom: 0; }
+        &:hover { background: var(--rc-brand-soft); }
+        .who { flex: 1; min-width: 0; }
+        .nm { font-weight: 600; }
+    }
+    .o_rc_act_pill {
+        display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 11px;
+        background: rgba(127, 127, 127, .1); color: var(--rc-muted); white-space: nowrap;
+        &.online, &.recent { background: var(--rc-good-soft); color: var(--rc-good); }
+        &.active { background: var(--rc-brand-soft); color: var(--rc-brand); }
+        &.rare, &.fading { background: var(--rc-warn-soft); color: var(--rc-warn); }
+        &.never, &.absent { background: var(--rc-bad-soft); color: var(--rc-bad); }
+    }
+
+    // ---------------------------------------------------------------- who did what
+    .o_rc_act_feed {
+        list-style: none; margin: 0; padding: 0; position: relative;
+        &::before { content: ""; position: absolute; inset-block: 16px; inset-inline-start: 15px;
+                    width: 2px; background: var(--rc-line); }
+        li { display: flex; align-items: center; gap: 12px; padding: 7px 0; position: relative; }
+        .ic {
+            width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center;
+            background: rgba(127, 127, 127, .12); color: var(--rc-muted); font-size: 13px;
+            box-shadow: 0 0 0 4px var(--rc-panel);
+        }
+        .write .ic { background: var(--rc-brand-soft); color: var(--rc-brand); }
+        .create .ic { background: var(--rc-good-soft); color: var(--rc-good); }
+        .unlink .ic { background: var(--rc-bad-soft); color: var(--rc-bad); }
+        .action .ic { background: var(--rc-good-soft); color: var(--rc-good); }
+        .upload .ic { background: var(--rc-warn-soft); color: var(--rc-warn); }
+        .who { flex: 1; min-width: 0; }
+        .nm { font-weight: 600; }
+        .unlink .act { color: var(--rc-bad); }
+        .tm { color: var(--rc-muted); font-size: 12px; direction: ltr; font-variant-numeric: tabular-nums; }
+    }
+
+    // ---------------------------------------------------------------- the accounts screen
+    .o_rc_act_count {
+        font-family: var(--rc-kufi); font-size: 12px; border-radius: 999px; padding: 0 7px;
+        margin-inline-start: 4px; background: rgba(127, 127, 127, .14);
+    }
+    .rc_seg_on .o_rc_act_count { background: rgba(255, 255, 255, .22); }
+    .o_rc_act_searchbox {
+        display: flex; align-items: center; gap: 8px; min-width: 240px;
+        background: var(--rc-panel); border: 1px solid var(--rc-line); border-radius: 12px; padding: 6px 12px;
+        .fa { color: var(--rc-muted); }
+        input { border: 0; outline: 0; background: transparent; color: var(--rc-ink); width: 100%; font: inherit; }
+        &:focus-within { border-color: var(--rc-brand); }
+    }
+    .o_rc_act_table_panel { padding: 0; overflow: hidden; }
+    .o_rc_act_table {
+        overflow-x: auto;
+        .tr {
+            display: grid; align-items: center; gap: 14px;
+            grid-template-columns: minmax(220px, 2fr) 110px 110px minmax(180px, 1.4fr) minmax(150px, 1fr) 70px 70px minmax(140px, 1fr);
+            min-width: 1080px; padding: 11px 16px; border-bottom: 1px solid var(--rc-line);
+        }
+        .tr:last-child { border-bottom: 0; }
+        .tr.rc_clickable:hover { background: var(--rc-brand-soft); }
+        .th { background: rgba(127, 127, 127, .06); color: var(--rc-muted); font-size: 12px; font-weight: 600;
+              position: sticky; top: 0; z-index: 1; }
+        .n { text-align: center; font-variant-numeric: tabular-nums; }
+        .acc { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .who { display: flex; flex-direction: column; min-width: 0; }
+        .nm { font-weight: 600; }
+        .where, .last { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .seen { display: flex; flex-direction: column; small { font-size: 11.5px; } .never { color: var(--rc-bad); } }
+        .days { display: flex; align-items: center; flex-wrap: wrap; gap: 3px;
+            i { width: 10px; height: 10px; border-radius: 3px; background: var(--rc-line); }
+            i.on { background: var(--rc-good); }
+            small { margin-inline-start: 6px; font-size: 11.5px; } }
+    }
+
+    // ---------------------------------------------------------------- one account
+    .o_rc_act_block { display: block; }
+    .o_rc_act_small_strong { font-size: 17px !important; }
+    .rc_hero_fig .o_rc_act_pill { margin-bottom: 2px; }
+    .o_rc_act_did {
+        padding: 10px 0; border-bottom: 1px solid var(--rc-line);
+        &:last-child { border-bottom: 0; }
+        .top { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px;
+            .nm { font-weight: 600; } b { margin-inline-start: auto; font-family: var(--rc-kufi); font-size: 16px; } }
+        .bar { height: 6px; border-radius: 999px; background: var(--rc-line); overflow: hidden;
+            i { display: block; height: 100%; border-radius: 999px; background: var(--rc-brand); } }
+        .kinds { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 12px;
+            .create { color: var(--rc-good); } .write { color: var(--rc-brand); } .unlink { color: var(--rc-bad); }
+            .action { color: var(--rc-good); } .upload, .view { color: var(--rc-muted); } }
+    }
+    .o_rc_act_session {
+        display: grid; grid-template-columns: minmax(0, 1fr) 80px 80px auto; gap: 10px; align-items: center;
+        padding: 9px 0; border-bottom: 1px solid var(--rc-line);
+        &:last-child { border-bottom: 0; }
+        .when { display: flex; flex-direction: column; small { font-size: 11.5px; } }
+        .n { text-align: center; font-variant-numeric: tabular-nums; }
+    }
+    .o_rc_act_day + .o_rc_act_day { margin-top: 10px; }
+    .o_rc_act_day_title {
+        font-weight: 700; font-size: 13px; color: var(--rc-muted);
+        padding: 6px 0; margin-bottom: 4px; border-bottom: 1px dashed var(--rc-line);
+    }
+    .o_rc_act_feed li.rc_clickable { border-radius: 10px; &:hover { background: var(--rc-brand-soft); } }
+    .o_rc_act_table .did { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

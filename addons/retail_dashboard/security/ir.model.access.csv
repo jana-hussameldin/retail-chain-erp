@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_retail_dashboard_user,retail.dashboard.user,model_retail_dashboard,base.group_user,1,0,0,0
+access_retail_alert_log_system,retail.alert.log,model_retail_alert_log,base.group_system,1,1,1,1
+access_retail_roster_notice_hr,retail.roster.notice.hr,model_retail_roster_notice,hr.group_hr_user,1,0,0,0
+access_retail_roster_notice_ceo,retail.roster.notice.ceo,model_retail_roster_notice,ar_hr.group_ceo,1,0,0,0
+access_retail_roster_notice_executive_viewer,retail.roster.notice.executive.viewer,model_retail_roster_notice,ar_hr.group_executive_viewer,1,0,0,0
+access_retail_roster_notice_operations,retail.roster.notice.operations,model_retail_roster_notice,ar_hr.group_operations_manager,1,0,0,0
+access_retail_reminder_state_system,retail.reminder.state,model_retail_reminder_state,base.group_system,1,1,1,1

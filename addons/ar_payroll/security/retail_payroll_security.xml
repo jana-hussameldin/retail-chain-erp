@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The branch accountant: the only role that records a deduction or an advance.
+
+         Confirmed with the user, and the separation is the point. A branch manager who decides a
+         penalty tells the accountant, and the accountant enters it. One person deciding and recording their own
+         decision leaves nothing for anybody to check against, which is the same reasoning the
+         travel module uses for its requester/approver split. -->
+    <!-- Its own privilege rather than ar_hr's supervision one, which is drawn as a single
+         select: a branch accountant who is also a team leader lost one of the two the first time
+         anybody opened that user in Settings. Same category, so it reads in the same place. -->
+    <record id="res_groups_privilege_branch_accounting" model="res.groups.privilege">
+        <field name="name">Branch Accounting</field>
+        <field name="sequence">32</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+    <record id="group_branch_accountant" model="res.groups">
+        <field name="name">Branch Accountant</field>
+        <field name="privilege_id" ref="res_groups_privilege_branch_accounting"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Records deductions and advances against employees of their own
+            branch. Grants no access to salaries or to anybody else's branch.</field>
+    </record>
+
+    <data noupdate="0">
+        <!-- Rewritten on every upgrade on purpose: a boundary that only reaches freshly installed
+             databases is not a boundary. -->
+
+        <!-- The accountant's own branch and everything under it. `in` against a precomputed list,
+             never `child_of` on a bare id: child_of with a zero id RAISES, and with an empty list
+             is not a guaranteed non-match. An unlinked user gets an empty list, which matches
+             nothing, definitively. -->
+        <record id="charge_rule_accountant" model="ir.rule">
+            <field name="name">Salary charges: the accountant's own branch</field>
+            <field name="model_id" ref="model_retail_salary_charge"/>
+            <field name="groups" eval="[(4, ref('group_branch_accountant'))]"/>
+            <!-- Not a penalty in days of pay: its amount over its days is the daily wage. -->
+            <field name="domain_force">[('department_id', 'in', user.employee_id.retail_charge_scope_ids.ids), ('wage_derived', '=', False)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- An employee sees what was charged against them. Somebody whose pay is reduced is
+             entitled to see the entry and its reason. -->
+        <record id="charge_rule_own" model="ir.rule">
+            <field name="name">Salary charges: an employee sees their own</field>
+            <field name="model_id" ref="model_retail_salary_charge"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- HR officers and the approvers see everything: an approver who can only see part of
+             the queue cannot be the approver. -->
+        <record id="charge_rule_approvers_all" model="ir.rule">
+            <field name="name">Salary charges: HR and the approvers see all</field>
+            <field name="model_id" ref="model_retail_salary_charge"/>
+            <field name="groups" eval="[(4, ref('hr.group_hr_user')), (4, ref('hr.group_hr_manager')), (4, ref('ar_hr.group_finance_manager')), (4, ref('ar_hr.group_ceo')), (4, ref('ar_hr.group_executive_viewer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- The operations manager signs a branch employee's penalty of more than a day's pay,
+             and sees exactly those: his queue, and nothing else of anybody's deductions or
+             advances. Write for the refusal reason only; the state and the signatures move
+             through the buttons. -->
+        <record id="charge_rule_operations_manager" model="ir.rule">
+            <field name="name">Salary charges: the operations manager's penalties to sign</field>
+            <field name="model_id" ref="model_retail_salary_charge"/>
+            <field name="groups" eval="[(4, ref('ar_hr.group_operations_manager'))]"/>
+            <field name="domain_force">[('operations_required', '=', True)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- The Finance Manager IS the expense approver, wired here rather than in either of the
+             two modules it joins.
+
+             Not in the expense module, because that one must not know ar_hr exists: its
+             independence is what stops payroll reaching back through it. Not in ar_hr,
+             because that module has no idea the expense module is installed. This module depends
+             on both, so it is the only place the sentence can be written at all.
+
+             What it grants is entry, not editing: the read-only ACLs above let the same person
+             open the payroll detail behind a request. Approving spending and changing a payslip
+             are different acts, and only the first one belongs to this role. -->
+        <record id="ar_hr.group_finance_manager" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('ar_expense_approval.group_expense_approver'))]"/>
+        </record>
+
+        <!-- And the General Manager gives the second signature on the same requests: every
+             expense needs the accounts manager and the General Manager. -->
+        <record id="ar_hr.group_ceo" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('ar_expense_approval.group_expense_approver_gm'))]"/>
+        </record>
+
+        <!-- THE HR MANAGER DOES NOT IMPLY OCA'S PAYROLL MANAGER It did, for one day, to reach
+             the payroll menus. OCA has payroll_manager imply payroll_user and payroll_user
+             imply hr.group_hr_manager, so the two made a loop: a user given only OCA's
+             "Payroll: Officer" was an HR Manager, and through that a Payroll Manager, able to
+             rewrite the salary rules every payslip runs. Every HR officer runs payroll through
+             group_payroll_officer below, which needs neither. (3, ...) and not just the line
+             removed: an implication written once stays on an installed database until it is
+             taken off. -->
+        <record id="hr.group_hr_manager" model="res.groups">
+            <field name="implied_ids" eval="[(3, ref('payroll.group_payroll_manager'))]"/>
+        </record>
+
+        <!-- AND EVERY HR OFFICER RUNS PAYROLL There is no HR Manager on this system:
+             hr.group_hr_manager holds only `admin`, so the grant above reached the owner and
+             nobody else, and the monthly run was a screen only he could open. The owner's
+             answer to "who actually runs payroll" was: every HR officer. NOT done by giving
+             them payroll.group_payroll_user, which would have been the short way. That group
+             implies hr.group_hr_manager, so it would have handed every officer the right to
+             unlink employees and edit grades as a side effect of reaching a menu. Its record
+             rule is also wrong for the job: it narrows payslips to the user's own and their
+             subordinates', while a payroll officer processes all 136. So the rights are
+             written out here instead, for exactly the models running a month needs and nothing
+             else. The one thing this DOES carry is wage visibility, because payroll cannot be
+             run without it, and that is the owner's decision above, taken explicitly rather
+             than inherited by accident. -->
+        <!-- Its OWN privilege, not the branch-accounting one. A privilege renders as a single
+             select, so two groups sharing one where neither implies the other means assigning
+             either silently drops the other. That is the incident this repo already paid for
+             with the branch accountant and the team leader, and test_role_privileges looks for
+             it everywhere now. A branch accountant who also runs payroll must be able to hold
+             both. -->
+        <record id="res_groups_privilege_payroll_running" model="res.groups.privilege">
+            <field name="name">Payroll</field>
+            <field name="sequence">34</field>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+        </record>
+
+        <record id="group_payroll_officer" model="res.groups">
+            <field name="name">Payroll Officer</field>
+            <field name="privilege_id" ref="res_groups_privilege_payroll_running"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Runs the monthly payroll: generates a branch's payslips,
+                confirms them, and reads the payroll reports. Sees wages, which the job
+                requires. Does not configure salary rules and does not delete a payslip.</field>
+        </record>
+
+        <record id="hr.group_hr_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('ar_payroll.group_payroll_officer'))]"/>
+        </record>
+
+        <!-- A leaver's settlement carries their last pay, leave cash, advance and gratuity. HR,
+             the HR manager, the General Manager and Finance read it through their access rows,
+             and these two rules keep it that way if a branch role is ever given an access row
+             of its own. A group rule binds only the groups named on it, so a rule for the
+             readers alone would leave anybody else unrestricted; the second rule gives every
+             internal user nothing, and rules of different groups add up, so the readers keep
+             everything. -->
+        <record id="rule_final_settlement_readers" model="ir.rule">
+            <field name="name">End-of-service settlements: HR, the General Manager and Finance</field>
+            <field name="model_id" ref="model_retail_final_settlement"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'), ref('hr.group_hr_manager'), ref('ar_hr.group_ceo'), ref('ar_hr.group_executive_viewer'), ref('ar_hr.group_finance_manager')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+        <record id="rule_final_settlement_nobody_else" model="ir.rule">
+            <field name="name">End-of-service settlements: nobody else</field>
+            <field name="model_id" ref="model_retail_final_settlement"/>
+            <field name="groups" eval="[(6, 0, [ref('base.group_user')])]"/>
+            <field name="domain_force">[(0, '=', 1)]</field>
+        </record>
+
+        <!-- OCA's own officer rule narrows payslips to the user's own and their subordinates'.
+             Somebody running the month needs all of them. Group rules OR together, so this
+             widens for this group without touching OCA's. -->
+        <!-- OCA gates its payslip menu to its own payroll_user, which our officer deliberately is
+             not (see above): without this the officer reached the run but not the payslips.
+             The batches menu ships with no groups at all, so adding any group to it narrows it to
+             exactly those: the officer is listed here too, or HR loses the batches it runs. -->
+        <record id="payroll.hr_payslip_run_menu" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('ar_payroll.group_payroll_officer')),
+                                           (4, ref('ar_hr.group_ceo')),
+                                           (4, ref('ar_hr.group_executive_viewer'))]"/>
+        </record>
+        <record id="payroll.hr_payslip_menu" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('ar_payroll.group_payroll_officer')),
+                                           (4, ref('ar_hr.group_ceo')),
+                                           (4, ref('ar_hr.group_executive_viewer'))]"/>
+        </record>
+
+        <record id="rule_payslip_payroll_officer" model="ir.rule">
+            <field name="name">Payroll Officer: every payslip</field>
+            <field name="model_id" ref="payroll.model_hr_payslip"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('ar_payroll.group_payroll_officer'))]"/>
+        </record>
+
+        <!-- An advance's instalments are rows of their own, and the advance's rules do not reach
+             them: with only its read access the branch accountant read every instalment repaid
+             in every branch. Same branch as the advances it may see; the readers keep all of
+             them, because group rules add up and a reader who is also an accountant would
+             otherwise be narrowed to one branch. -->
+        <record id="repayment_rule_accountant" model="ir.rule">
+            <field name="name">Advance instalments: the accountant's own branch</field>
+            <field name="model_id" ref="model_retail_advance_repayment"/>
+            <field name="groups" eval="[(4, ref('group_branch_accountant'))]"/>
+            <field name="domain_force">[('employee_id.department_id', 'in', user.employee_id.retail_charge_scope_ids.ids)]</field>
+        </record>
+        <record id="repayment_rule_readers_all" model="ir.rule">
+            <field name="name">Advance instalments: payroll, HR, Finance and the General Manager see all</field>
+            <field name="model_id" ref="model_retail_advance_repayment"/>
+            <field name="groups" eval="[(4, ref('ar_payroll.group_payroll_officer')), (4, ref('payroll.group_payroll_user')), (4, ref('payroll.group_payroll_manager')), (4, ref('hr.group_hr_user')), (4, ref('hr.group_hr_manager')), (4, ref('ar_hr.group_finance_manager')), (4, ref('ar_hr.group_ceo')), (4, ref('ar_hr.group_executive_viewer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+
+</odoo>

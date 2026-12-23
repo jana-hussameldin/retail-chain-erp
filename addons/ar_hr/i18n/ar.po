@@ -1,0 +1,4099 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ar_hr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06 19:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid " until %(day)s"
+msgstr " حتى %(day)s"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "%(by)s gave you a task: %(name)s"
+msgstr "%(by)s أعطاك مهمة: %(name)s"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_departure.py:0
+msgid "%(count)s people archived, each with their reason."
+msgstr "تمت أرشفة %(count)s موظف، كلٌّ بسببه."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_department.py:0
+msgid ""
+"%(department)s has no branch number, so no employee code can be built for "
+"it. Set one on the branch first."
+msgstr ""
+"قسم %(department)s ليس له رقم فرع، فلا يمكن بناء رقم وظيفي منه. حدد الرقم "
+"على الفرع أولًا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid "%(employee)s already has a transfer on %(date)s."
+msgstr "%(employee)s لديه نقل بالفعل يوم %(date)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid ""
+"%(employee)s already has attendance and other records in %(branch)s. Use "
+"\"Transfer to Another Branch\" on their form: a transfer keeps the past in "
+"the branch it happened in. If the branch was simply entered wrong, choose "
+"\"Correction\" there instead."
+msgstr ""
+"%(employee)s له حضور وسجلات أخرى في %(branch)s. استخدم «نقل لفرع آخر» من "
+"ملفه: النقل يبقي ما مضى في الفرع الذي حدث فيه. وإن كان الفرع مسجلًا خطأً، "
+"اختر «تصحيح» من الشاشة نفسها."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid ""
+"%(employee)s has moved to %(department)s, so this branch has no manager now."
+" Set its manager on this form."
+msgstr ""
+"%(employee)s نُقل إلى %(department)s، فأصبح هذا الفرع بلا مدير الآن. حدد "
+"مديره من هذا النموذج."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "%(employee)s has no card number"
+msgstr "%(employee)s بدون رقم بطاقة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "%(employee)s has no phone number"
+msgstr "%(employee)s بلا رقم هاتف"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid "%(employee)s is already in %(branch)s."
+msgstr "%(employee)s موجود بالفعل في %(branch)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid ""
+"%(employee)s is now the manager of this branch, in place of %(holder)s."
+msgstr "%(employee)s أصبح مدير هذا الفرع بدلًا من %(holder)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid ""
+"%(employee)s was hired on %(hired)s and the hiring documents were due by "
+"%(due)s."
+msgstr ""
+"تم تعيين %(employee)s في %(hired)s وكان موعد تسليم مسوغات التعيين %(due)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid ""
+"%(employee)s's contract ends on %(end)s. Renew it -- a new end date on the "
+"contract -- or record the departure."
+msgstr ""
+"عقد %(employee)s ينتهي يوم %(end)s. جدّدوه (تاريخ نهاية جديد على العقد) أو "
+"سجّلوا خروجه."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "%(employee)s's hiring documents are overdue."
+msgstr "مسوغات تعيين %(employee)s متأخرة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "%(employee)s's three-month probation ends on %(end)s."
+msgstr "تنتهي فترة اختبار %(employee)s (3 شهور) في %(end)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "%(employee)s's three-month probation ends within a week."
+msgstr "تنتهي فترة اختبار %(employee)s (3 شهور) خلال أسبوع."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid ""
+"%(employee)s, a branch manager, was brought back from the archive. "
+"%(holder)s still manages this branch, so the seat was left with them; change"
+" the branch's manager if %(employee)s is to take it."
+msgstr ""
+"%(employee)s، مدير فرع، أُعيد من الأرشيف. %(holder)s ما زال يتولى هذا الفرع،"
+" فبقي المنصب معه؛ غيّر مدير الفرع إذا كان %(employee)s هو من سيتولاه."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/login_security.py:0
+msgid "%(failed)s wrong passwords, %(locked)s refused while locked."
+msgstr "%(failed)s كلمة مرور خاطئة، و%(locked)s رُفضت والحساب مقفول."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_gm_approval.py:0
+msgid ""
+"%(fields)s change only through the approval buttons, never by editing the "
+"record."
+msgstr "%(fields)s تتغير من أزرار الموافقة فقط، لا بتعديل السجل مباشرة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_guarded_state.py:0
+msgid ""
+"%(fields)s on %(model)s change only through the record's own buttons, never "
+"by editing it directly."
+msgstr ""
+"%(fields)s في %(model)s لا تتغير إلا من أزرار السجل نفسه، وليس بتعديله "
+"مباشرة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "%(name)s already has a return request waiting. Decide that one first."
+msgstr "لدى %(name)s طلب عودة معلّق بالفعل. أنهِ هذا الطلب أولًا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid ""
+"%(name)s has a return request waiting, made on the leaving date as it is. "
+"Refuse or finish it first."
+msgstr ""
+"لدى %(name)s طلب عودة معلّق، مُقدَّم على تاريخ الترك الحالي. ارفضه أو أنهِه "
+"أولًا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_departure.py:0
+msgid ""
+"%(name)s has no reason for leaving. Use Departures (or the archive button, "
+"which asks for one) so every departure says why."
+msgstr ""
+"%(name)s ليس له سبب مغادرة. استخدم شاشة «المغادرة» (أو زر الأرشفة الذي يطلب "
+"السبب) حتى يكون لكل مغادرة سبب."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "%(name)s is already back."
+msgstr "%(name)s عاد بالفعل."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "%(name)s is back at work from %(day)s, approved by %(who)s."
+msgstr "%(name)s عاد إلى العمل من %(day)s، بموافقة %(who)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "%(name)s is still working here: only somebody who left comes back."
+msgstr "%(name)s ما زال يعمل هنا: طلب العودة يكون فقط لمن ترك العمل."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "%(name)s left the company: how and when they left stays as recorded."
+msgstr "%(name)s ترك العمل: سبب الترك وتاريخه يبقيان كما سُجّلا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_gm_refusal.py:0
+msgid "%(name)s refused %(what)s."
+msgstr "رفض %(name)s %(what)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+msgid "%(who)s already holds that role."
+msgstr "%(who)s يشغل هذا الدور بالفعل."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+msgid "%(who)s appointed as %(role)s by %(by)s."
+msgstr "%(who)s عُيّن في دور %(role)s بواسطة %(by)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_gm_approval.py:0
+msgid "%(who)s asks for your approval: %(what)s"
+msgstr "%(who)s يطلب موافقتك على: %(what)s"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+msgid "%(who)s does not hold that role."
+msgstr "%(who)s ليس في هذا الدور."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_departure.py:0
+msgid "%(who)s recorded %(count)s departure(s): %(names)s"
+msgstr "%(who)s سجّل خروج %(count)s موظف: %(names)s"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+msgid "%(who)s removed from %(role)s by %(by)s."
+msgstr "%(who)s أُزيل من دور %(role)s بواسطة %(by)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_people_card.py:0
+msgid "%s months with us"
+msgstr "معنا منذ %s شهور"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_people_card.py:0
+msgid "%s years with us"
+msgstr "معنا منذ %s سنين"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+msgid "(module not installed here)"
+msgstr "(الموديول غير مثبَّت هنا)"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+msgid "*** NOBODY APPOINTED ***"
+msgstr "*** لا أحد معيّن ***"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.retail_report_letterhead
+msgid "- <span>Confidential: for internal use.</span>"
+msgstr "- <span>سري: للاستخدام الداخلي.</span>"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_grade__evaluation_type__points_100
+msgid "100 Points"
+msgstr "100 نقطة"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.retail_report_letterhead
+msgid "<span>Page</span> <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr "<span>صفحة</span> <span class=\"page\"/> / <span class=\"topage\"/>"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.retail_report_letterhead
+msgid "<span>Printed</span>"
+msgstr "<span>تاريخ الطباعة</span>"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_better_offer
+msgid "A better offer"
+msgstr "عرض أفضل"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_departure.py:0
+msgid "A departure is recorded by HR."
+msgstr "تسجيل المغادرة من صلاحية الموارد البشرية."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation_custody__name
+msgid "A document, a key, a device, a uniform, a till float..."
+msgstr "مستند، مفتاح، جهاز، ملابس العمل، عهدة خزينة..."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_department.py:0
+msgid "A file number must be digits. %(value)r is not."
+msgstr "رقم الملف يجب أن يكون أرقامًا. %(value)r ليس كذلك."
+
+#. module: ar_hr
+#: model:ir.model.constraint,message:ar_hr.constraint_retail_grade_name_uniq
+msgid "A grade with this name already exists."
+msgstr "توجد درجة وظيفية بنفس الاسم بالفعل."
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "A name, a staff number or a screen"
+msgstr "اسم، رقم موظف، أو شاشة"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_gm_refuse_wizard_form
+msgid "A note for whoever sent it (optional)"
+msgstr "ملحوظة لمن أرسله (اختيارية)"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_resignation
+msgid ""
+"A resignation an employee hands in is recorded here with its date; the last\n"
+"               day and the settlement follow from it."
+msgstr ""
+"الاستقالة التي يقدمها الموظف تُسجَّل هنا بتاريخها، ومنها يُحدَّد آخر يوم "
+"والتصفية."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "A resignation is accepted and cleared by HR."
+msgstr "قبول الاستقالة وإخلاء الطرف من صلاحية الموارد البشرية."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_role_assign_wizard_form
+msgid ""
+"A role is held by a <b>Retail login</b>, not by an employee record. If the\n"
+"                       person has no login yet, create the user first."
+msgstr ""
+"الدور يرتبط بـ<b>حساب دخول على Retail</b>، لا بسجل موظف. إذا لم يكن "
+"للشخص حساب بعد، أنشئ المستخدم أولًا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "A submitted resignation stays with the person who gave it."
+msgstr "الاستقالة المقدَّمة تبقى باسم من قدّمها."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "A task is closed or cancelled with its own buttons."
+msgstr "المهمة تُقفل أو تُلغى بأزرار المهمة نفسها."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer_wizard__kind
+msgid ""
+"A transfer keeps everything before its day in the old branch. Covering "
+"leaves the employee in their branch. A correction moves the whole history, "
+"because it was never right."
+msgstr ""
+"النقل يبقي كل ما قبل يومه في الفرع القديم. التغطية تبقي الموظف في فرعه. "
+"والتصحيح ينقل التاريخ كله، لأنه لم يكن صحيحًا قط."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__kind
+msgid ""
+"A transfer moves the employee from its day on. Covering leaves them in their"
+" own branch and only records where they worked."
+msgstr "النقل ينقل الموظف من يومه. التغطية تبقيه في فرعه وتسجّل فقط أين عمل."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Accept"
+msgstr "قبول"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_resignation__state__accepted
+msgid "Accepted"
+msgstr "مقبولة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__accepted_by
+msgid "Accepted By"
+msgstr "قبلها"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__user_id
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_search
+msgid "Account"
+msgstr "الحساب"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/login_security.py:0
+msgid "Account tried: %(login)s (%(count)s)"
+msgstr "حساب جُرّب: %(login)s (%(count)s مرة)"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__action
+msgid "Action"
+msgstr "الإجراء"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_needaction
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_needaction
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_needaction
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب إجراء"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__active
+#: model:ir.model.fields,field_description:ar_hr.field_hr_contract_type__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_exception_decoration
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_state
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_type_icon
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.retail_grade_action
+msgid "Add a grade"
+msgstr "أضف درجة وظيفية"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_departure.py:0
+msgid "Add the people who left."
+msgstr "أضف من غادروا."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__remote_addr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee_public__address_id
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_search
+msgid "Address"
+msgstr "العنوان (IP)"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__overview
+msgid "All roles"
+msgstr "كل الأدوار"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid ""
+"An employee cannot be created by typing a name here -- the branch has to be "
+"known first, or the employee code cannot be assigned correctly. Open the "
+"full New Employee form instead."
+msgstr ""
+"لا يُنشأ الموظف بمجرد كتابة اسمه هنا -- يجب تحديد الفرع أولًا، وإلا لن "
+"يُحدَّد الكود الوظيفي صحيحًا. افتح نموذج \"موظف جديد\" الكامل بدلًا من ذلك."
+
+#. module: ar_hr
+#: model:hr.contract.type,name:ar_hr.contract_type_annual
+msgid "Annual"
+msgstr "سنوي"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__applied
+msgid "Applied"
+msgstr "نُفّذ"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_role_assign_wizard_form
+msgid "Apply"
+msgstr "تنفيذ"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_role_assign_wizard
+msgid "Appoint Somebody to a Role"
+msgstr "تعيين شخص في دور"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_role_assign_wizard_form
+msgid "Appoint somebody"
+msgstr "عيّن شخصًا"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_role_assign_wizard__action__add
+msgid "Appoint to this role"
+msgstr "تعيين في هذا الدور"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+msgid ""
+"Appointing somebody to a role changes what they can see and approve, so it "
+"is limited to an administrator."
+msgstr ""
+"تعيين شخص في دور يغيّر ما يستطيع رؤيته واعتماده، لذا هو مقصور على مدير "
+"النظام."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_grade__evaluation_type
+msgid "Appraisal model that applies to employees holding this grade."
+msgstr "نموذج التقييم المطبَّق على الموظفين في هذه الدرجة."
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_return__state__approved
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_final_settlement__gm_state__approved
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_gm_approval_mixin__gm_state__approved
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_leave_carryover__gm_state__approved
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_settlement_undo__gm_state__approved
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_staffing_request__gm_state__approved
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_violation__gm_state__approved
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_wage_change__gm_state__approved
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_approval_mixin__gm_approver
+msgid "Approved by"
+msgstr "يوافق عليه"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_return__state__hr_approved
+msgid "Approved by HR"
+msgstr "وافقت عليه الموارد البشرية"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_approval_mixin__gm_note
+msgid "Approver's note"
+msgstr "ملحوظة صاحب الموافقة"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_grade__active
+msgid "Archive a grade instead of deleting it once employees hold it."
+msgstr "أرشف الدرجة بدلاً من حذفها بمجرد أن يشغلها موظفون."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.retail_grade_view_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_assigned_task
+msgid "Assigned Task"
+msgstr "مهمة مكلَّف بها"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Assigned automatically on save"
+msgstr "يُولَّد تلقائيًا عند الحفظ"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__assigned_by_id
+msgid "Assigned by"
+msgstr "من"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__grade_id
+#: model:ir.model.fields,help:ar_hr.field_hr_version__grade_id
+msgid ""
+"Assigned manually by HR. Independent from the job position: two employees "
+"doing the same job may hold different grades."
+msgstr ""
+"تحددها الموارد البشرية يدويًا. مستقلة تمامًا عن المسمى الوظيفي: قد يشغل "
+"موظفان نفس الوظيفة بدرجتين مختلفتين."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__user_id
+msgid "Assigned to"
+msgstr "إلى"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_attachment_count
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_attachment_count
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_attachment_count
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.retail_grade_view_form
+msgid "Awaiting details from HR"
+msgstr "في انتظار التفاصيل من الموارد البشرية"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "Bachelor's Degree"
+msgstr "بكالوريوس"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_gm_refuse_wizard_form
+msgid "Back"
+msgstr "رجوع"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__return_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__return_date
+msgid "Back on"
+msgstr "تاريخ العودة"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_base
+msgid "Base"
+msgstr "أساسي"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid ""
+"Before %(day)s their attendance stays in %(old)s; from %(day)s it is in "
+"%(new)s."
+msgstr "قبل %(day)s يبقى حضوره في %(old)s، ومن %(day)s يصبح في %(new)s."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__branch_id
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_list_former
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_search_former
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_department__branch_address
+msgid "Branch Address"
+msgstr "عنوان الفرع"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_department_form_retail
+msgid "Branch Details"
+msgstr "بيانات الفرع"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_department__branch_code
+msgid "Branch Label"
+msgstr "تسمية الفرع"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_department__branch_number
+msgid "Branch Number"
+msgstr "رقم الفرع"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_department__branch_phone_1
+msgid "Branch Phone 1"
+msgstr "هاتف الفرع 1"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_department__branch_phone_2
+msgid "Branch Phone 2"
+msgstr "هاتف الفرع 2"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_employee_transfer
+msgid "Branch Transfer"
+msgstr "نقل بين الفروع"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_employee_transfer
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_transfer_ids
+#: model:ir.ui.menu,name:ar_hr.menu_employee_transfer
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail_transfers
+msgid "Branch Transfers"
+msgstr "النقل بين الفروع"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_department__work_location_id
+msgid "Branch Work Location"
+msgstr "مكان عمل الفرع"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid ""
+"Branch corrected from %(old)s to %(new)s by %(who)s, history included: "
+"%(reason)s"
+msgstr "%(who)s صحّح الفرع من %(old)s إلى %(new)s بالتاريخ كله: %(reason)s"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_wizard_form
+msgid "Branch entered wrong? Correct it"
+msgstr "هل سُجّل الفرع خطأً؟ صحّحه"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__site_ids
+msgid "Branches"
+msgstr "الفروع"
+
+#. module: ar_hr
+#: model:res.groups,name:ar_hr.group_ceo
+msgid "CEO"
+msgstr "المدير العام"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_wizard_form
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_departure_form
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_leaving_date_correct_form
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_return_to_work_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_assigned_task_form
+msgid "Cancel Task"
+msgstr "إلغاء المهمة"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_assigned_task__state__cancelled
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_chat.py:0
+msgid ""
+"Channels are opened by the management. Start a chat or a group with the "
+"people you need instead."
+msgstr ""
+"القنوات تفتحها الإدارة. ابدأ محادثة أو مجموعة مع الأشخاص الذين تحتاجهم بدلًا"
+" من ذلك."
+
+#. module: ar_hr
+#: model:res.groups,name:ar_hr.group_chat
+msgid "Chat"
+msgstr "المحادثات"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_departure.py:0
+msgid "Choose why each person left: %(names)s"
+msgstr "اختر سبب المغادرة لكلٍّ من: %(names)s"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid ""
+"Clause 25: a resignation gives at least %(days)s days' notice. Notice given "
+"on %(given)s means the last working day is %(earliest)s at the earliest."
+msgstr ""
+"بند 25: الاستقالة يسبقها إخطار لا يقل عن %(days)s يومًا. الإخطار بتاريخ "
+"%(given)s يقتضي أن آخر يوم عمل لا يكون قبل %(earliest)s."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__reason
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Clause 25: a resignation states its reason."
+msgstr "بند 25: الاستقالة يجب أن تكون مسببة."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__last_working_day
+msgid "Clause 25: at least 15 days after the notice is given, up to 30."
+msgstr "بند 25: بعد الإخطار بـ 15 يومًا على الأقل وحتى 30 يومًا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "Clause 27: custody is cleared with HR."
+msgstr "البند 27: إخلاء العهدة مع الموارد البشرية."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid ""
+"Clause 27: everything in the employee's custody is handed back before the "
+"clearance. Still outstanding: %(items)s."
+msgstr ""
+"بند 27: كل ما في عهدة الموظف يُسلَّم قبل إخلاء الطرف. ما زال متبقيًا: "
+"%(items)s."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__retail_documents_complete
+msgid ""
+"Clause 3 of the work regulation: the hiring documents are due within 30 days"
+" of the hire date. Tick once every document is on file."
+msgstr ""
+"بند 3 من لائحة العمل: مسوغات التعيين تُسلَّم خلال 30 يومًا من تاريخ التعيين."
+" علّم هنا بعد استلام كل المستندات."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__retail_probation_end
+msgid "Clause 9 of the work regulation: three months from the hire date."
+msgstr "بند 9 من لائحة العمل: ثلاثة أشهر من تاريخ التعيين."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Clear custody and close"
+msgstr "إخلاء الطرف والإغلاق"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__cleared
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_resignation__state__cleared
+msgid "Cleared"
+msgstr "تم إخلاء الطرف"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__cleared_by
+msgid "Cleared By"
+msgstr "أخلى الطرف"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_role_assign_wizard_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_return_form
+msgid "Coming back"
+msgstr "العودة"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_res_company
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Compensation"
+msgstr "الأجر"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_foreign_document__status__completed
+msgid "Completed"
+msgstr "مكتمل"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_wizard_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_hr_contract_type
+msgid "Contract Type"
+msgstr "نوع العقد"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "Contract ends on %(end)s"
+msgstr "ينتهي العقد يوم %(end)s"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_leaving_date_correct_form
+msgid "Correct"
+msgstr "تصحيح"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_leaving_date_correct
+msgid "Correct Leaving Date"
+msgstr "تصحيح تاريخ الترك"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__new_date
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_rc_status
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_leaving_date_correct_form
+msgid "Correct leaving date"
+msgstr "تصحيح تاريخ الترك"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid "Correct the Branch"
+msgstr "تصحيح الفرع"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer_wizard__kind__correction
+msgid "Correction: the branch was entered wrong"
+msgstr "تصحيح: الفرع سُجّل خطأً"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid ""
+"Could not allocate an employee code: the last %(attempts)s numbers the "
+"sequence produced are all in use. Ask an administrator to move the Employee "
+"Code sequence past the codes already taken."
+msgstr ""
+"تعذّر توليد رقم وظيفي: آخر %(attempts)s رقم أنتجها العدّاد كلها مستخدمة "
+"بالفعل. اطلب من مدير النظام تحريك عدّاد الرقم الوظيفي إلى ما بعد الأكواد "
+"المحجوزة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/employee_code_sequence.py:0
+msgid ""
+"Could not allocate an employee number for %(branch)s: the last 50 numbers "
+"its series produced are all in use. Move that branch's Employee Code "
+"sequence past the numbers already taken."
+msgstr ""
+"تعذّر إصدار رقم وظيفي لـ%(branch)s: آخر 50 رقمًا أنتجها مسلسل هذا الفرع كلها"
+" مستخدمة بالفعل. حرّك مسلسل الرقم الوظيفي للفرع إلى ما بعد الأرقام المحجوزة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/employee_code_sequence.py:0
+msgid ""
+"Could not find a free file number at %(branch)s: the next 50 all give codes "
+"already in use."
+msgstr ""
+"لم يُعثر على رقم ملف متاح في %(branch)s: الأرقام الـ50 التالية كلها تعطي "
+"أكوادًا مستخدمة بالفعل."
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer__situation__cover
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_search
+msgid "Covering"
+msgstr "يغطي"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer__kind__cover
+msgid "Covering another branch"
+msgstr "تغطية فرع آخر"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid ""
+"Covers %(branch)s from %(start)s%(end)s, recorded by %(who)s: %(reason)s"
+msgstr "يغطي %(branch)s من %(start)s%(end)s، سجّلها %(who)s: %(reason)s"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer_wizard__kind__cover
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer_wizard__move__cover
+msgid "Covers another branch and comes back"
+msgstr "يغطي فرعًا آخر ويعود"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_department__work_location_id
+msgid ""
+"Created and kept up to date automatically for every branch. Employees are "
+"posted to it so attendance can tell which branch they physically work at."
+msgstr ""
+"يُنشأ ويُحدَّث تلقائيًا لكل فرع. يُربط به الموظفون حتى يعرف الحضور الفرع "
+"الذي يعملون فيه فعليًا."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_refuse_wizard__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__create_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_refuse_wizard__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__create_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__create_date
+msgid "Created on"
+msgstr "أُنشئ في"
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "Ctrl K"
+msgstr "Ctrl K"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__role_holders
+msgid "Currently held by"
+msgstr "الحاصلون عليه حاليًا"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__custody_cleared
+msgid "Custody Cleared"
+msgstr "العهد مُسلَّمة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "Custody handed back (clause 27)"
+msgstr "سُلّمت العهدة (بند 27)"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_resignation_custody
+msgid "Custody to Hand Back"
+msgstr "عهدة للتسليم"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__custody_ids
+msgid "Custody to hand back"
+msgstr "العهد المطلوب تسليمها"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Custody to hand back (clause 27)"
+msgstr "العهد المطلوب تسليمها (بند 27)"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__hire_date
+msgid ""
+"Date the employee first joined the company. Distinct from the contract start"
+" date, which changes with every new contract version."
+msgstr ""
+"تاريخ التحاق الموظف بالشركة لأول مرة. يختلف عن تاريخ بداية العقد الذي يتغير "
+"مع كل نسخة عقد جديدة."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_search
+msgid "Day"
+msgstr "اليوم"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Decided by"
+msgstr "قرّره"
+
+#. module: ar_hr
+#: model:res.groups,comment:ar_hr.group_operations_manager
+msgid ""
+"Decides overtime and approves travel between branches. Grants no\n"
+"            access to salaries or to employee records beyond what the user already holds."
+msgstr ""
+"يقرّر الأجر الإضافي ويعتمد بدل الانتقال بين الفروع. لا يمنح أي وصول إلى "
+"الرواتب ولا إلى بيانات الموظفين أكثر مما يملكه المستخدم بالفعل."
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_hr_department
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__department_id
+msgid "Department"
+msgstr "القسم"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__departure_id
+msgid "Departure"
+msgstr "مغادرة"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_retail_departure
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_tree_retail_departure
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_departure_form
+msgid "Departures"
+msgstr "المغادرة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__description
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__note
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_assigned_task_form
+msgid "Details"
+msgstr "تفاصيل"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_probation
+msgid "Did not pass probation"
+msgstr "لم يجتز فترة الاختبار"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "Diploma"
+msgstr "دبلوم"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "قناة نقاش"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_dated_branch_mixin__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_approval_mixin__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_refuse_wizard__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_guarded_state__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_search__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_sql_view_sync__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_task_board__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_hr_contract_type__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_hr_department__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee_public__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_hr_job__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_hr_version__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_ir_http__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_ir_model_access__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_ir_rule__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_mail_thread__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_res_company__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_res_partner__display_name
+#: model:ir.model.fields,field_description:ar_hr.field_res_users__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_distance
+msgid "Distance from work"
+msgstr "بعد المسافة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "Do it, then press “Mark Done”."
+msgstr "نفّذها، ثم اضغط «تمت»."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "Doctorate"
+msgstr "دكتوراه"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__doc_type
+msgid "Document Type"
+msgstr "نوع المستند"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_assigned_task__state__done
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_assigned_task_list
+msgid "Done"
+msgstr "تمت"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__done_on
+msgid "Done on"
+msgstr "تمت في"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_return__state__draft
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_resignation__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__date_deadline
+msgid "Due"
+msgstr "الموعد"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__date
+msgid "Effective From"
+msgstr "ساري من"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__identification_id
+#: model:ir.model.fields,help:ar_hr.field_hr_version__identification_id
+msgid ""
+"Egyptian national ID. Exactly 14 digits. Leave empty for foreign workers, "
+"who are identified by passport and work permit instead."
+msgstr ""
+"الرقم القومي المصري. 14 رقمًا بالضبط. اتركه فارغًا للعمالة الأجنبية، إذ "
+"يُعرَّفون بجواز السفر وتصريح العمل بدلاً منه."
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_mail_thread
+msgid "Email Thread"
+msgstr "سلسلة البريد"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_foreign_document__doc_type__embassy_letter
+msgid "Embassy Letter"
+msgstr "خطاب سفارة"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_hr_employee
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__employee_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__employee_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__employee_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__employee_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__employee_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__employee_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__employee_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__employee_id
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_search
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__employee_code
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__employee_code
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee_public__employee_code
+msgid "Employee Code"
+msgstr "الرقم الوظيفي"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_hr_version
+msgid "Employee Contract / Version"
+msgstr "عقد الموظف / النسخة"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_grade
+msgid "Employee Grade"
+msgstr "الدرجة الوظيفية"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_employee_return
+msgid "Employee Return"
+msgstr "عودة موظف"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_employee_return
+#: model:ir.ui.menu,name:ar_hr.menu_employee_return
+msgid "Employee Returns"
+msgstr "عودة الموظفين"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_return_form
+msgid "Employee who left"
+msgstr "الموظف الذي ترك العمل"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_search.py:0
+msgid "Employees"
+msgstr "موظفين"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Employers, roles and dates before joining Retail Chain..."
+msgstr "جهات العمل والمسميات والتواريخ قبل الالتحاق بنخيل ماركت..."
+
+#. module: ar_hr
+#: model:ir.ui.menu,name:ar_hr.menu_hr_employment
+msgid "Employment"
+msgstr "شؤون التوظيف"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_employment_status
+msgid "Employment Status"
+msgstr "حالة التوظيف"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_login_attempt__user_id
+msgid "Empty when the name typed belongs to no account."
+msgstr "فارغ عندما لا يخص الاسم المكتوب أي حساب موجود."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_form
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_list
+msgid "End"
+msgstr "إنهاء"
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "Enter"
+msgstr "Enter"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__evaluation_type
+msgid "Evaluation Type"
+msgstr "نوع التقييم"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid ""
+"Every Egyptian employee needs their 14-digit card number on file. Open their"
+" form and fill it in, or tick \"Foreign Worker\" if they have no Egyptian "
+"national ID; this reminder closes itself either way."
+msgstr ""
+"كل موظف مصري يجب أن يكون رقم بطاقته (14 رقمًا) مسجَّلًا. افتح صفحته واملأ "
+"الرقم، أو علّم «عامل أجنبي» إذا لم يكن له رقم بطاقة مصري؛ هذا التذكير يُغلق "
+"تلقائيًا في الحالتين."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid ""
+"Every employee needs a mobile number on file. Open their form and fill in "
+"the phone field; this reminder closes itself once it is saved."
+msgstr ""
+"كل موظف يجب أن يكون له رقم موبايل مسجّل. افتح ملفه واملأ خانة الهاتف، "
+"وسيُغلق هذا التذكير تلقائيًا فور الحفظ."
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_login_attempt
+msgid ""
+"Every wrong password is kept here with the address it came from. Ten wrong\n"
+"               passwords on one account within fifteen minutes lock it for fifteen minutes,\n"
+"               whatever address they come from."
+msgstr ""
+"كل كلمة مرور خاطئة تُحفظ هنا مع العنوان الذي جاءت منه. عشر محاولات خاطئة على"
+" حساب واحد خلال ربع ساعة تقفله ربع ساعة، مهما تغيّر العنوان."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__is_foreign_worker
+#: model:ir.model.fields,help:ar_hr.field_hr_version__is_foreign_worker
+msgid "Exempts the employee from the 14-digit Egyptian national ID check."
+msgstr "يُعفي الموظف من التحقق من الرقم القومي المصري المكوَّن من 14 رقمًا."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__expiry_activity_scheduled
+msgid "Expiry Activity Scheduled"
+msgstr "تم جدولة تذكير الانتهاء"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__expiry_date
+msgid "Expiry Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_login_attempt
+msgid "Failed Sign-in"
+msgstr "محاولة دخول فاشلة"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_login_attempt
+#: model:ir.ui.menu,name:ar_hr.menu_login_attempt
+msgid "Failed Sign-ins"
+msgstr "محاولات الدخول الفاشلة"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_family
+msgid "Family circumstances"
+msgstr "ظروف عائلية"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_version.py:0
+msgid "Female"
+msgstr "أنثى"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_guarded_state
+msgid "Fields written by the record's own steps only"
+msgstr "حقول لا تكتبها إلا خطوات السجل نفسه"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/employee_code_sequence.py:0
+msgid ""
+"File number %(number)s at %(branch)s gives the code %(code)s, which another "
+"employee already has."
+msgstr ""
+"رقم الملف %(number)s في %(branch)s يعطي الكود %(code)s، وهو لدى موظف آخر "
+"بالفعل."
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_dated_branch_mixin
+msgid "Filed under the branch of its own date"
+msgstr "مسجّل على فرع تاريخه"
+
+#. module: ar_hr
+#: model:res.groups,name:ar_hr.group_finance_manager
+msgid "Finance Manager"
+msgstr "المدير المالي"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Financial Summary"
+msgstr "الملخص المالي"
+
+#. module: ar_hr
+#: model:res.groups,comment:ar_hr.group_finance_manager
+msgid "Financial employee data only, for every employee."
+msgstr "البيانات المالية للموظفين فقط، لكل الموظفين."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_follower_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_follower_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_follower_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_partner_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_partner_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_partner_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__activity_type_icon
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Foreign Documents"
+msgstr "مستندات العمالة الأجنبية"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__is_foreign_worker
+#: model:ir.model.fields,field_description:ar_hr.field_hr_version__is_foreign_worker
+msgid "Foreign Worker"
+msgstr "عامل أجنبي"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_foreign_document
+msgid "Foreign Worker Document"
+msgstr "مستند عامل أجنبي"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__foreign_document_ids
+msgid "Foreign Worker Documents"
+msgstr "مستندات العامل الأجنبي"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_employee_former
+#: model:ir.ui.menu,name:ar_hr.menu_employee_former
+msgid "Former Employees"
+msgstr "من تركوا العمل"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_grade__medical_insurance_tier
+msgid ""
+"Free text for now; HR has not supplied the medical insurance details per "
+"grade yet."
+msgstr ""
+"نص حر مؤقتًا؛ لم تصل بعد تفاصيل التأمين الطبي لكل درجة من الموارد البشرية."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__from_department_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__from_department_id
+msgid "From"
+msgstr "من"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__date
+msgid "From Day"
+msgstr "من يوم"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/login_security.py:0
+msgid "From address: %(address)s (%(count)s)"
+msgstr "من العنوان: %(address)s (%(count)s مرة)"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_form
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_list
+msgid "From today they no longer work at this branch. Go on?"
+msgstr "من اليوم لم يعد يعمل في هذا الفرع. هل نكمل؟"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__sex
+#: model:ir.model.fields,field_description:ar_hr.field_hr_version__sex
+msgid "Gender"
+msgstr "النوع"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_final_settlement__gm_approver__gm
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_gm_approval_mixin__gm_approver__gm
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_leave_carryover__gm_approver__gm
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_settlement_undo__gm_approver__gm
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_staffing_request__gm_approver__gm
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_violation__gm_approver__gm
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_wage_change__gm_approver__gm
+msgid "General Manager"
+msgstr "المدير العام"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_retail_assigned_task
+msgid ""
+"Give somebody a task: what, who and by when. It reaches them in their chat and\n"
+"               stays on their list until they mark it done."
+msgstr ""
+"أعطِ أحدًا مهمة: ماذا، ولمن، وموعدها. تصله في محادثته وتبقى في قائمته حتى "
+"يعلّمها تمت."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_assigned_task_search
+msgid "Given by me"
+msgstr "أعطيتُها"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_assigned_task_search
+msgid "Given to me"
+msgstr "أُعطيت لي"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__private_state_id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_version__private_state_id
+msgid "Governorate"
+msgstr "المحافظة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__grade_id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_version__grade_id
+#: model_terms:ir.ui.view,arch_db:ar_hr.retail_grade_view_form
+msgid "Grade"
+msgstr "الدرجة الوظيفية"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.retail_grade_action
+#: model:ir.ui.menu,name:ar_hr.retail_grade_menu
+#: model_terms:ir.ui.view,arch_db:ar_hr.retail_grade_view_list
+msgid "Grades"
+msgstr "الدرجات الوظيفية"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.retail_grade_action
+msgid ""
+"Grades are assigned to employees by hand and decide which appraisal model applies.\n"
+"                They are independent from job positions and from the reporting hierarchy."
+msgstr ""
+"الدرجات الوظيفية تُسنَد للموظفين يدويًا وتحدد نموذج التقييم المطبَّق.\n"
+"                وهي مستقلة تمامًا عن المسميات الوظيفية وعن الهيكل الإداري."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Retail Chain"
+msgstr "نخيل ماركت"
+
+#. module: ar_hr
+#: model:res.groups.privilege,name:ar_hr.res_groups_privilege_supervision
+msgid "Retail Chain Supervision"
+msgstr "إشراف نخيل ماركت"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__employee_code
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__employee_code
+msgid ""
+"Retail Chain staff number, assigned automatically as GH-0001, GH-0002, ..."
+msgstr ""
+"الرقم الوظيفي في نخيل ماركت، يُولَّد تلقائيًا بصيغة GH-0001، GH-0002، ..."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/login_security.py:0
+msgid "Retail Chain · %(count)s failed sign-ins yesterday"
+msgstr "نخيل ماركت · %(count)s محاولة دخول فاشلة أمس"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "Retail Chain · a new task"
+msgstr "نخيل ماركت · مهمة جديدة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_departure.py:0
+msgid "Retail Chain · people left"
+msgstr "نخيل ماركت · خروج موظفين"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_gm_refusal.py:0
+msgid "Retail Chain · refused"
+msgstr "نخيل ماركت · مرفوض"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_gm_approval.py:0
+msgid "Retail Chain · waiting for your approval"
+msgstr "نخيل ماركت · بانتظار موافقتك"
+
+#. module: ar_hr
+#: model:ir.actions.server,name:ar_hr.ir_cron_apply_due_transfers_ir_actions_server
+msgid "Retail Chain: Apply Branch Transfers"
+msgstr "نخيل ماركت: تنفيذ النقل بين الفروع"
+
+#. module: ar_hr
+#: model:ir.actions.server,name:ar_hr.ir_cron_login_report_ir_actions_server
+msgid "Retail Chain: Failed Sign-ins Report"
+msgstr "نخيل ماركت: تقرير محاولات الدخول الفاشلة"
+
+#. module: ar_hr
+#: model:ir.actions.server,name:ar_hr.ir_cron_notify_expiring_foreign_documents_ir_actions_server
+msgid "Retail Chain: Notify Expiring Foreign Worker Documents"
+msgstr "نخيل ماركت: تنبيه بقرب انتهاء مستندات العمالة الأجنبية"
+
+#. module: ar_hr
+#: model:ir.actions.server,name:ar_hr.ir_cron_remind_missing_national_ids_ir_actions_server
+msgid "Retail Chain: Remind About Employees With No Card Number"
+msgstr "نخيل ماركت: تذكير بالموظفين بدون رقم بطاقة"
+
+#. module: ar_hr
+#: model:ir.actions.server,name:ar_hr.ir_cron_remind_missing_phone_numbers_ir_actions_server
+msgid "Retail Chain: Remind About Employees With No Phone Number"
+msgstr "نخيل ماركت: تذكير بالموظفين بدون رقم تليفون"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_contract_end_alerted
+msgid "Retail Contract End Alerted"
+msgstr "تم التنبيه على نهاية العقد"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_contract_end_alerted_week
+msgid "Retail Contract End Alerted Week"
+msgstr "تم التنبيه على نهاية العقد قبلها بأسبوع"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_documents_alerted
+msgid "Retail Documents Alerted"
+msgstr "تم التنبيه على المستندات"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_probation_alerted
+msgid "Retail Probation Alerted"
+msgstr "تم التنبيه على فترة الاختبار"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_final_settlement__gm_approver__hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_gm_approval_mixin__gm_approver__hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_leave_carryover__gm_approver__hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_settlement_undo__gm_approver__hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_staffing_request__gm_approver__hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_violation__gm_approver__hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_wage_change__gm_approver__hr
+msgid "HR Officer"
+msgstr "الموارد البشرية"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__hr_approved_by
+msgid "HR approval by"
+msgstr "موافقة الموارد البشرية من"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__hr_approved_on
+msgid "HR approval on"
+msgstr "تاريخ موافقة الموارد البشرية"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_ir_http
+msgid "HTTP Routing"
+msgstr "توجيه HTTP"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__has_message
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__has_message
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__has_message
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__has_message
+msgid "Has Message"
+msgstr "به رسالة"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__hr_employee__retail_employment_status__left
+msgid "Has left"
+msgstr "ترك العمل"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_health
+msgid "Health"
+msgstr "ظروف صحية"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_job__held_by_employees_of
+msgid "Held by employees of"
+msgstr "يشغلها موظفو"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "High School"
+msgstr "ثانوية عامة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__hire_date
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Hire Date"
+msgstr "تاريخ التعيين"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_hire_contract_mismatch
+msgid "Hire Date Check"
+msgstr "مراجعة تاريخ التعيين"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_window.py:0
+msgid ""
+"Hired on %(hired)s, but the first contract starts on %(start)s. Pay starts "
+"on the later of the two: correct whichever is wrong."
+msgstr ""
+"تاريخ التعيين %(hired)s، لكن أول عقد يبدأ %(start)s. الراتب يُحسب من الأحدث "
+"بينهما: صحّح الخاطئ منهما."
+
+#. module: ar_hr
+#: model:ir.ui.menu,name:ar_hr.menu_hr_hiring
+msgid "Hiring"
+msgstr "التعيين"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_documents_complete
+msgid "Hiring documents complete"
+msgstr "مسوغات التعيين مكتملة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_documents_due
+msgid "Hiring documents due"
+msgstr "موعد تسليم المسوغات"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_filter_retail_employment_policy
+msgid "Hiring documents overdue"
+msgstr "مسوغات متأخرة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "Hiring documents overdue (clause 3)"
+msgstr "مسوغات التعيين متأخرة (بند 3)"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_gm_refusal.py:0
+msgid "His note"
+msgstr "ملحوظته"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_res_users__retail_zaki_name
+msgid ""
+"How Zaki greets this user on the Smart Sales and HR pages, title included "
+"(for example \"Mr. Amr\"). Empty: \"Mr.\" and the first name."
+msgstr ""
+"كيف ينادي زكي هذا المستخدم في صفحات المبيعات الذكية والموارد البشرية، باللقب"
+" (مثلًا \"مستر عمرو\"). إذا كان فارغًا: \"مستر\" والاسم الأول."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_discuss_channel__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_dated_branch_mixin__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_approval_mixin__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_refuse_wizard__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_guarded_state__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_search__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_sql_view_sync__id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_task_board__id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_contract_type__id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_department__id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee_public__id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_job__id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_version__id
+#: model:ir.model.fields,field_description:ar_hr.field_ir_attachment__id
+#: model:ir.model.fields,field_description:ar_hr.field_ir_http__id
+#: model:ir.model.fields,field_description:ar_hr.field_ir_model_access__id
+#: model:ir.model.fields,field_description:ar_hr.field_ir_rule__id
+#: model:ir.model.fields,field_description:ar_hr.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:ar_hr.field_mail_thread__id
+#: model:ir.model.fields,field_description:ar_hr.field_res_company__id
+#: model:ir.model.fields,field_description:ar_hr.field_res_partner__id
+#: model:ir.model.fields,field_description:ar_hr.field_res_users__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_exception_icon
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__activity_exception_icon
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تدل على نشاط استثنائي."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Identification"
+msgstr "الهوية"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_assigned_task__message_needaction
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__message_needaction
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__message_needaction
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج لاهتمامك."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_assigned_task__message_has_error
+#: model:ir.model.fields,help:ar_hr.field_retail_assigned_task__message_has_sms_error
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__message_has_error
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__message_has_sms_error
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__message_has_error
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__message_has_sms_error
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__message_has_error
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_friendly_errors.py:0
+msgid ""
+"If your work needs it, ask the system administrator to give you the right "
+"role."
+msgstr "إن كان عملك يتطلب ذلك، اطلب من مسؤول النظام منحك الدور المناسب."
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_foreign_document__status__in_progress
+msgid "In Progress"
+msgstr "جارٍ"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_filter_retail_employment_policy
+msgid "In probation"
+msgstr "في فترة الاختبار"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_initial
+msgid "Initial"
+msgstr "أول حرف"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__hr_employee__retail_insurance_status__insured
+msgid "Insured"
+msgstr "مؤمَّن عليه"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_is_follower
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_is_follower
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_is_follower
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_task_board.py:0
+msgid "It leaves this list once each one is approved or refused."
+msgstr "تختفي من هنا بمجرد اعتماد كل واحدة أو رفضها."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_task_board.py:0
+msgid "It leaves this list once each one is decided."
+msgstr "تختفي من هنا بمجرد اتخاذ قرار في كل واحدة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "It leaves this list once it is accepted or withdrawn."
+msgstr "تختفي من هنا بمجرد قبولها أو سحبها."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "It leaves this list once the clearance is closed."
+msgstr "تختفي من هنا بمجرد إغلاق إخلاء الطرف."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid ""
+"It leaves this list once you mark it done, or whoever gave it cancels it."
+msgstr "تختفي من هنا بمجرد أن تعلّمها «تمت»، أو يلغيها من أسندها إليك."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__name
+msgid "Item"
+msgstr "البند"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__job_id
+msgid "Job"
+msgstr "الوظيفة"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_hr_job
+msgid "Job Position"
+msgstr "المسمى الوظيفي"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_grade__evaluation_type__kpi
+msgid "KPIs"
+msgstr "مؤشرات الأداء"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__kind
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__kind
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_search
+msgid "Last 24 hours"
+msgstr "آخر 24 ساعة"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_search
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_refuse_wizard__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__write_uid
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_refuse_wizard__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__write_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__last_working_day
+msgid "Last Working Day"
+msgstr "آخر يوم عمل"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__departure_date
+msgid "Last day"
+msgstr "آخر يوم"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_wizard_form
+msgid "Leave empty while it goes on"
+msgstr "اتركها فارغة إن استمرت"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "Leavers to clear"
+msgstr "مغادرون يلزمهم إخلاء طرف"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "Leavers whose last working day has come, not yet cleared."
+msgstr "موظفون مغادرون حلّ آخر يوم عمل لهم ولم يكتمل إخلاء طرفهم بعد."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure__line_ids
+#: model:ir.model.fields.selection,name:ar_hr.selection__hr_employee__retail_employment_status__leaving
+msgid "Leaving"
+msgstr "المغادرون"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__exit_html
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Leaving checklist"
+msgstr "قائمة إخلاء الطرف"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Leaving date corrected from %(old)s to %(new)s by %(who)s: %(reason)s"
+msgstr "صُحّح تاريخ الترك من %(old)s إلى %(new)s، صحّحه %(who)s: %(reason)s"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__left_status
+msgid "Left as"
+msgstr "الحالة عند الترك"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__left_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__old_date
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__left_date
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__rc_status_date
+msgid "Left on"
+msgstr "تاريخ الترك"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__retail_is_executive
+msgid "Left out of employee lists, headcounts and the payroll run."
+msgstr "خارج قوائم الموظفين والأعداد ودفعة الرواتب."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_legacy_job_number
+msgid "Legacy Job Number"
+msgstr "الرقم الوظيفي السابق"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_department__branch_location_url
+msgid "Location link"
+msgstr "رابط الخريطة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__login
+msgid "Login"
+msgstr "اسم الدخول"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_version.py:0
+msgid "Male"
+msgstr "ذكر"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_approval_mixin__gm_state
+msgid "Management approval"
+msgstr "موافقة الإدارة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__gm_approved_by
+msgid "Management approval by"
+msgstr "موافقة الإدارة من"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__gm_approved_on
+msgid "Management approval on"
+msgstr "تاريخ موافقة الإدارة"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_assigned_task_form
+msgid "Mark Done"
+msgstr "تمت"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_retail_executives
+msgid "Mark an employee as senior management on their file to list them here."
+msgstr "علّم الموظف في ملفه على أنه من الإدارة العليا ليظهر هنا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "Master's Degree"
+msgstr "ماجستير"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__medical_insurance_tier
+msgid "Medical Insurance Tier"
+msgstr "شريحة التأمين الطبي"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_ir_ui_menu
+msgid "Menu"
+msgstr "قائمة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_has_error
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_has_error
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_has_error
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_military
+msgid "Military service"
+msgstr "التجنيد"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__national_id_reminder_activity_id
+msgid "Missing National ID Reminder"
+msgstr "تذكير رقم البطاقة الناقص"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__phone_reminder_activity_id
+msgid "Missing Phone Reminder"
+msgstr "تذكير رقم الهاتف الناقص"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee_public__mobile_phone
+msgid "Mobile Phone"
+msgstr "المحمول"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_ir_model_access
+msgid "Model Access"
+msgstr "صلاحيات النماذج"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer__situation__transfer
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_search
+msgid "Moved"
+msgstr "نُقل"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer_wizard__kind__transfer
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer_wizard__move__transfer
+msgid "Moved to another branch"
+msgstr "نُقل لفرع آخر"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/res_users.py:0
+msgid "Mr. %(name)s"
+msgstr "مستر %(name)s"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_users_form_zaki_name
+msgid "Mr. Amr"
+msgstr "مستر عمرو"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__employee_name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__name
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__identification_id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_version__identification_id
+msgid "National ID"
+msgstr "رقم البطاقة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_login_attempt__network
+msgid "Network"
+msgstr "الشبكة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__to_branch_id
+msgid "New branch"
+msgstr "الفرع الجديد"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_people_card.py:0
+msgid "New this month"
+msgstr "جديد هذا الشهر"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_calendar_event_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "فعالية التقويم للنشاط التالي"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_date_deadline
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_summary
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_type_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "No Certificate"
+msgstr "بدون"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_login_attempt
+msgid "No failed sign-ins"
+msgstr "لا محاولات دخول فاشلة"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_filter_retail_employment_policy
+msgid "No hire date"
+msgstr "بدون تاريخ تعيين"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_login_attempt__cleared
+msgid ""
+"No longer counts towards a lock: the account signed in since, or an "
+"administrator unlocked it."
+msgstr ""
+"لم تعد تُحسب في القفل: دخل الحساب بعدها بنجاح، أو فكّ مدير النظام القفل."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid "No longer works at %(branch)s from %(day)s, recorded by %(who)s."
+msgstr "لم يعد يعمل في %(branch)s منذ %(day)s، سجّلها %(who)s."
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_retail_assigned_task
+msgid "No open task"
+msgstr "لا توجد مهام مفتوحة"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_resignation
+msgid "No resignation recorded"
+msgstr "لا استقالات مسجلة"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_employee_return
+msgid "No return requested"
+msgstr "لا طلبات عودة"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_search
+msgid "No such account"
+msgstr "حساب غير موجود"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_employee_transfer
+msgid "No transfer recorded yet"
+msgstr "لم يُسجَّل نقل بعد"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_retail_executives
+msgid "Nobody in senior management on file"
+msgstr "لا أحد من الإدارة العليا مسجل"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__hr_employee__retail_insurance_status__uninsured
+msgid "Not Insured"
+msgstr "غير مؤمَّن عليه"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__note
+#: model:ir.model.fields,field_description:ar_hr.field_retail_return_to_work__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_refuse_wizard__note
+msgid "Note for whoever sent it"
+msgstr "ملحوظة لمن أرسله"
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "Nothing found for «"
+msgstr "لا نتائج لـ «"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Notice"
+msgstr "الإخطار"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__submitted_on
+msgid "Notice given on"
+msgstr "تاريخ الإخطار"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_needaction_counter
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_needaction_counter
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_needaction_counter
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_has_error_counter
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_has_error_counter
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_has_error_counter
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_assigned_task__message_needaction_counter
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__message_needaction_counter
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__message_needaction_counter
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_assigned_task__message_has_error_counter
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__message_has_error_counter
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__message_has_error_counter
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "Odoo commands"
+msgstr "أوامر أودو"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "Once everything is handed back, press “Clear custody and close”."
+msgstr "عندما يُعاد كل شيء، اضغط «إخلاء الطرف والإغلاق»."
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_departure_line
+msgid "One person leaving"
+msgstr "موظف مغادر"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_search
+msgid "One search for everything"
+msgstr "بحث واحد لكل شيء"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Only HR changes who comes back and when."
+msgstr "الموارد البشرية وحدها تغيّر من سيعود ومتى."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Only HR corrects a leaving date."
+msgstr "الموارد البشرية وحدها تصحح تاريخ الترك."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Only a draft or a refused return request is deleted."
+msgstr "لا يُحذف طلب العودة إلا مسودةً أو مرفوضًا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "Only an accepted resignation can be cleared."
+msgstr "لا يمكن إخلاء الطرف إلا لاستقالة مقبولة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/login_security.py:0
+msgid "Only an administrator unlocks an account."
+msgstr "فك قفل الحساب لمدير النظام فقط."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_department_form_retail
+msgid "Only set for a department that is a physical branch"
+msgstr "يُملأ فقط للقسم الذي هو فرع فعلي"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_gm_approval.py:0
+msgid "Only the %(who)s approves this."
+msgstr "لا يوافق على هذا إلا %(who)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_gm_refusal.py:0
+msgid "Only the General Manager refuses this."
+msgstr "المدير العام وحده يرفض هذا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Only the leaving date of somebody who left is corrected here."
+msgstr "هنا يُصحَّح تاريخ الترك فقط لمن ترك العمل."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "Only the person given the task, or whoever gave it, closes it."
+msgstr "يغلق المهمة صاحبها أو من أعطاها فقط."
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "Only what you may see"
+msgstr "كل شيء في حدود صلاحياتك فقط"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "Only whoever gave the task can cancel it."
+msgstr "يلغي المهمة من أعطاها فقط."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "Only whoever gave the task changes what it asks for."
+msgstr "من أسند المهمة هو وحده من يغيّر المطلوب فيها."
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_assigned_task__state__open
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_assigned_task_search
+msgid "Open"
+msgstr "مفتوحة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "Open each one and check the last working day."
+msgstr "افتح كل واحدة وتأكد من آخر يوم عمل."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_task_board.py:0
+msgid "Open each one and decide it with the buttons at its top."
+msgstr "افتح كل واحدة وأنهِها بالأزرار التي فوقها."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid ""
+"Open each one and go through its checklist: the custody and the advances."
+msgstr "افتح كل واحد وراجع القائمة الخاصة به: العهدة والسلف."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "Open each task and read what it asks for and by when."
+msgstr "افتح كل مهمة واقرأ المطلوب وآخر موعد."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_task_board.py:0
+msgid "Open the list: each line is one waiting on you."
+msgstr "افتح القائمة: كل سطر واحدة تنتظرك."
+
+#. module: ar_hr
+#: model:hr.contract.type,name:ar_hr.contract_type_open_ended
+msgid "Open-Ended"
+msgstr "غير محدد المدة"
+
+#. module: ar_hr
+#: model:res.groups.privilege,name:ar_hr.res_groups_privilege_operations
+msgid "Operations"
+msgstr "التشغيل"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_final_settlement__gm_approver__operations
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_gm_approval_mixin__gm_approver__operations
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_leave_carryover__gm_approver__operations
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_settlement_undo__gm_approver__operations
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_staffing_request__gm_approver__operations
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_violation__gm_approver__operations
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_wage_change__gm_approver__operations
+#: model:res.groups,name:ar_hr.group_operations_manager
+msgid "Operations Manager"
+msgstr "مدير التشغيل"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__secondary_phone
+msgid ""
+"Optional second number, typically a landline, so it may be shorter than a "
+"mobile."
+msgstr "رقم ثانٍ اختياري، غالبًا أرضي، ولذلك قد يكون أقصر من رقم المحمول."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_gm_refuse_wizard__note
+msgid "Optional. Sent with the refusal to the person waiting for it."
+msgstr "اختيارية. تُرسل مع الرفض للشخص المنتظر."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_grade__sequence
+msgid "Orders grades from the most senior to the most junior."
+msgstr "ترتيب الدرجات من الأعلى إلى الأدنى."
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_not_stated
+msgid "Out of service, no reason given"
+msgstr "خارج الخدمة، دون ذكر السبب"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_friendly_errors.py:0
+msgid ""
+"Part of the %(kind)s information is kept for the people whose work needs it,"
+" so your account cannot see it."
+msgstr ""
+"جزء من بيانات %(kind)s متاح فقط لمن يحتاجه في عمله، لذا لا يستطيع حسابك "
+"رؤيته."
+
+#. module: ar_hr
+#: model:hr.contract.type,name:ar_hr.contract_type_part_time
+msgid "Part-Time"
+msgstr "دوام جزئي"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_departure
+msgid "People leaving"
+msgstr "موظفون مغادرون"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__user_id
+msgid "Person"
+msgstr "الشخص"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Position"
+msgstr "الوظيفة"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_employee_transfer
+msgid ""
+"Press Record a transfer: somebody moved to another branch, covers one for a "
+"while, or works in more than one branch. Their attendance before the day "
+"stays where it was worked."
+msgstr ""
+"اضغط «سجّل نقل»: شخص نُقل إلى فرع آخر، أو يغطي فرعًا لفترة، أو يعمل في أكثر "
+"من فرع. حضوره قبل هذا اليوم يبقى في الفرع الذي عمل فيه."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid ""
+"Press “Accept”: the leaver then waits for the clearance from their last day."
+msgstr "اضغط «قبول»: بعدها ينتظر الموظف إخلاء الطرف من آخر يوم عمل له."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_task_board.py:0
+msgid "Press “Approve” or “Refuse”."
+msgstr "اضغط «اعتماد» أو «رفض»."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__previous_experience
+msgid "Previous Experience"
+msgstr "الخبرات السابقة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__private_country_id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_version__private_country_id
+msgid "Private Country"
+msgstr "الدولة في العنوان الخاص"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__private_phone
+msgid "Private Phone"
+msgstr "رقم الهاتف"
+
+#. module: ar_hr
+#: model:hr.contract.type,name:ar_hr.contract_type_probation
+msgid "Probation"
+msgstr "تحت الاختبار"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_probation_end
+msgid "Probation ends"
+msgstr "نهاية فترة الاختبار"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "Probation ends (clause 9)"
+msgstr "انتهاء فترة الاختبار (بند 9)"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_hr_employee_public
+msgid "Public Employee"
+msgstr "بيانات الموظف العامة"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_foreign_document__expiry_activity_scheduled
+msgid ""
+"Raised once a reminder has been scheduled, so the daily job does not repeat "
+"it."
+msgstr "يُفعَّل بمجرد جدولة تذكير، حتى لا تكرره المهمة اليومية."
+
+#. module: ar_hr
+#: model:res.groups,comment:ar_hr.group_executive_viewer
+msgid ""
+"Reads every detail the General Manager reads, payroll included. Approves "
+"nothing and has no tasks."
+msgstr ""
+"يقرأ كل التفاصيل التي يقرؤها المدير العام، والرواتب منها. لا يعتمد شيئًا "
+"وليس له مهام."
+
+#. module: ar_hr
+#: model:res.groups,comment:ar_hr.group_ceo
+msgid ""
+"Reads everything for the dashboard and approves reports. Deliberately not\n"
+"            implying hr.group_hr_manager, which would silently grant edit rights on all HR data."
+msgstr ""
+"يقرأ كل شيء للوحة المتابعة ويعتمد التقارير. **لا** يرث hr.group_hr_manager "
+"عن قصد، لأن ذلك كان سيمنح صلاحية تعديل على كل بيانات الموارد البشرية دون "
+"إشعار."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_departure_line__reason_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__reason
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__reason
+#: model:ir.model.fields,field_description:ar_hr.field_retail_leaving_date_correct__reason
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__reason
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Reason"
+msgstr "السبب"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__left_reason_id
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__rc_status_reason_id
+msgid "Reason for leaving"
+msgstr "السبب"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__refuse_reason
+msgid "Reason for refusal"
+msgstr "سبب الرفض"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail_departure
+msgid "Record Departure"
+msgstr "تسجيل مغادرة"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_ir_rule
+msgid "Record Rule"
+msgstr "قاعدة السجلات"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_list
+msgid "Record a transfer"
+msgstr "سجّل نقل"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_departure_form
+msgid "Record the departures"
+msgstr "سجّل المغادرة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_departure.py:0
+msgid "Recorded"
+msgstr "تم التسجيل"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__recorded_by_id
+msgid "Recorded By"
+msgstr "سجّله"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_return_form
+msgid "Refusal"
+msgstr "الرفض"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_gm_refusal.py:0
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_return_form
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_gm_refuse_wizard_form
+msgid "Refuse"
+msgstr "رفض"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_return__state__refused
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_final_settlement__gm_state__refused
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_gm_approval_mixin__gm_state__refused
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_leave_carryover__gm_state__refused
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_settlement_undo__gm_state__refused
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_staffing_request__gm_state__refused
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_violation__gm_state__refused
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_wage_change__gm_state__refused
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_search
+msgid "Refused while locked"
+msgstr "رُفضت والحساب مقفول"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_login_attempt__kind__locked
+msgid "Refused: account locked"
+msgstr "رُفضت: الحساب مقفول"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_role_assign_wizard__action__remove
+msgid "Remove from this role"
+msgstr "إزالة من هذا الدور"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_foreign_document__status__request
+msgid "Requested"
+msgstr "طلب"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_requests_to_hr
+msgid "Requests Go to HR"
+msgstr "طلباته للموارد البشرية"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_return_form
+msgid "Required to refuse: why the return is refused"
+msgstr "مطلوب للرفض: سبب رفض العودة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_refuse_wizard__res_ids
+msgid "Res"
+msgstr "السجلات"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_refuse_wizard__res_model
+msgid "Res Model"
+msgstr "النموذج"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_foreign_document__doc_type__residence
+msgid "Residence Permit"
+msgstr "إقامة"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_resignation
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__resignation_id
+msgid "Resignation"
+msgstr "استقالة"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employment_policy.py:0
+msgid "Resignation to review"
+msgstr "استقالة للمراجعة"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_resignation
+#: model:ir.ui.menu,name:ar_hr.menu_resignation
+msgid "Resignations"
+msgstr "الاستقالات"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "Resignations employees handed in, waiting for HR to accept them."
+msgstr "استقالات قدّمها موظفون، تنتظر قبول الموارد البشرية."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "Resignations to accept"
+msgstr "استقالات للقبول"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_return__left_status__resigned
+#: model:ir.model.fields.selection,name:ar_hr.selection__hr_employee__rc_status__resigned
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_search_former
+msgid "Resigned"
+msgstr "استقالة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__activity_user_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation_custody__returned
+msgid "Returned"
+msgstr "تم التسليم"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__role
+msgid "Role"
+msgstr "الدور"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_role_assign_wizard__role_description
+msgid "Role Description"
+msgstr "وصف الدور"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_role_assign_wizard_form
+msgid "Roles"
+msgstr "الأدوار"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_role_assign
+#: model:ir.ui.menu,name:ar_hr.menu_retail_roles
+msgid "Roles and Who Holds Them"
+msgstr "الأدوار وشاغلوها"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__message_has_sms_error
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__message_has_sms_error
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__message_has_sms_error
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_sql_view_sync
+msgid "SQL view consistency check"
+msgstr "فحص تطابق SQL views مع النماذج"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_salary
+msgid "Salary"
+msgstr "الراتب"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid "Say from which day the transfer takes effect."
+msgstr "حدّد يوم بدء سريان النقل."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__document_file
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail
+msgid "Scan"
+msgstr "صورة المستند"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__document_filename
+msgid "Scan Filename"
+msgstr "اسم ملف صورة المستند"
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.js:0
+msgid "Screens"
+msgstr "شاشات"
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "Search"
+msgstr "بحث"
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "Search (Ctrl K)"
+msgstr "بحث (Ctrl K)"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_job__held_by_employees_of
+msgid ""
+"Search handle: the company whose staff hold this position. Searching it for "
+"a company gives that branch's positions; searching it for nothing gives the "
+"positions held anywhere the reader can see."
+msgstr ""
+"مقبض بحث: الشركة التي يشغل موظفوها هذا المسمى. البحث به عن شركة يعطي مسميات "
+"ذلك الفرع، والبحث بلا شركة يعطي المسميات المشغولة في كل ما يستطيع القارئ "
+"رؤيته."
+
+#. module: ar_hr
+#: model:hr.contract.type,name:ar_hr.contract_type_seasonal
+msgid "Seasonal / Temporary"
+msgstr "موسمي / مؤقت"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__secondary_phone
+msgid "Secondary Phone"
+msgstr "رقم فرعي"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_wizard_form
+msgid "Section"
+msgstr "القسم"
+
+#. module: ar_hr
+#: model:res.groups,comment:ar_hr.group_team_leader
+msgid ""
+"Sees the basic data of the employees who report to them directly. No salary."
+msgstr "يرى البيانات الأساسية للموظفين التابعين له مباشرةً. بدون الراتب."
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_retail_executives
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_is_executive
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee_public__retail_is_executive
+#: model:ir.ui.menu,name:ar_hr.menu_retail_executives
+msgid "Senior Management"
+msgstr "الإدارة العليا"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_executive_rank
+msgid "Senior Management Order"
+msgstr "ترتيب الإدارة العليا"
+
+#. module: ar_hr
+#: model:res.groups,name:ar_hr.group_executive_viewer
+msgid "Senior Management Viewer"
+msgstr "متابعة الإدارة العليا"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_gm_approval_mixin__gm_requested_by_id
+msgid "Sent for approval by"
+msgstr "أرسله للموافقة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_grade__sequence
+msgid "Sequence"
+msgstr "الترتيب"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__settlement_date
+msgid "Settlement Date"
+msgstr "تاريخ التصفية"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__situation
+msgid "Situation"
+msgstr "الحالة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__ssnid
+#: model:ir.model.fields,field_description:ar_hr.field_hr_version__ssnid
+msgid "Social Insurance Number"
+msgstr "رقم التأمين الاجتماعي"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_insurance_status
+msgid "Social Insurance Status"
+msgstr "حالة التأمين الاجتماعي"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__ssnid
+#: model:ir.model.fields,help:ar_hr.field_hr_version__ssnid
+msgid "Social Security Number"
+msgstr "رقم التأمين الاجتماعي"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__state
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__state
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__state_rank
+msgid "State Rank"
+msgstr "ترتيب الحالة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_foreign_document__status
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__rc_status
+msgid "Status"
+msgstr "الحالة"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__activity_state
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة حسب الأنشطة\n"
+"متأخر: فات موعده\n"
+"اليوم: موعد النشاط اليوم\n"
+"مخطط: أنشطة قادمة."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_search
+msgid "Still counting towards a lock"
+msgstr "لا تزال تُحسب للقفل"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__exit_open
+msgid "Still to settle"
+msgstr "معلّق"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__hr_employee__retail_employment_status__working
+msgid "Still with us"
+msgstr "لا يزال معنا"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_return__left_status__absconded
+#: model:ir.model.fields.selection,name:ar_hr.selection__hr_employee__rc_status__absconded
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_search_former
+msgid "Stopped coming"
+msgstr "انقطاع"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_absconded
+msgid "Stopped coming to work"
+msgstr "انقطاع عن العمل"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_studies
+msgid "Studies"
+msgstr "الدراسة"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Submit"
+msgstr "تقديم"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_resignation__state__submitted
+msgid "Submitted"
+msgstr "مقدَّمة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__summary
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__name
+msgid "Task"
+msgstr "المهمة"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_retail_assigned_task
+#: model:ir.ui.menu,name:ar_hr.menu_retail_assigned_task
+msgid "Tasks"
+msgstr "المهام"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid ""
+"Tasks are given by management and HR. Whoever receives one marks it done in "
+"My Tasks."
+msgstr ""
+"تُسند الإدارة والموارد البشرية المهام. ومن يستلم مهمة يعلّم عليها في «مهامي»"
+" عند إنجازها."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "Tasks given to you"
+msgstr "مهام أُعطيت لك"
+
+#. module: ar_hr
+#: model:res.groups,name:ar_hr.group_team_leader
+msgid "Team Leader"
+msgstr "قائد الفريق"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "That is already the leaving date."
+msgstr "هذا هو تاريخ الترك فعلًا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+msgid "That role does not exist on this database."
+msgstr "هذا الدور غير موجود في قاعدة البيانات هذه."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_foreign_document.py:0
+msgid "The %(document)s of %(employee)s expired on %(date)s."
+msgstr "انتهى مستند (%(document)s) للموظف %(employee)s بتاريخ %(date)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_foreign_document.py:0
+msgid "The %(document)s of %(employee)s expires on %(date)s."
+msgstr "ينتهي مستند (%(document)s) للموظف %(employee)s بتاريخ %(date)s."
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_gm_refuse_wizard
+msgid "The General Manager refuses"
+msgstr "رفض المدير العام"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_login_attempt__network
+msgid "The address, or its /64 for IPv6: what the per-network lock counts."
+msgstr "العنوان، أو أول ٦٤ بت منه في IPv6: وهو ما يعدّه قفل الشبكة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_department.py:0
+msgid ""
+"The branch label for %(department)s must be one to five letters or digits "
+"(A-Z, 0-9). %(code)r is not."
+msgstr ""
+"تسمية الفرع لـ%(department)s يجب أن تكون من حرف إلى خمسة حروف أو أرقام (A-Z,"
+" 0-9). و%(code)r ليست كذلك."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_department.py:0
+msgid ""
+"The branch number for %(department)s must be one or two digits. %(number)r "
+"is not."
+msgstr ""
+"رقم الفرع لـ%(department)s يجب أن يكون رقمًا أو رقمين. و%(number)r ليس كذلك."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid "The covering ends before it starts."
+msgstr "التغطية تنتهي قبل أن تبدأ."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_department__branch_number
+msgid ""
+"The digit the company's employee codes put in front of the file number at "
+"this branch: file 11 at branch 3 is 30011. Left empty at a site nobody has "
+"numbered."
+msgstr ""
+"الرقم الذي يوضع أمام رقم الملف في الأرقام الوظيفية لهذا الفرع: الملف 11 في "
+"الفرع 3 يصبح 30011. ويُترك فارغًا في أي موقع لم يُرقَّم بعد."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid ""
+"The employee and the return date change only while the request is a draft."
+msgstr "لا يتغير الموظف وتاريخ العودة إلا والطلب مسودة."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_return_form
+msgid ""
+"The employee comes back to work on the return date, on a new contract. Go "
+"on?"
+msgstr "سيعود الموظف إلى العمل من تاريخ العودة بعقد جديد. هل نتابع؟"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__applied
+msgid ""
+"The employee has moved. A transfer dated in the future waits for its day; "
+"the nightly job applies it."
+msgstr ""
+"نُقل الموظف. النقل الذي لم يحن تاريخه ينتظر يومه، وتنفّذه المهمة الليلية."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__date
+msgid "The first day worked in the new branch."
+msgstr "أول يوم عمل في الفرع الجديد."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_role_assign_wizard__user_id
+msgid ""
+"The internal user to appoint. If they have no Retail login yet, create "
+"the user first -- a role is held by a login, not by an employee record."
+msgstr ""
+"المستخدم الداخلي الذي سيُعيَّن. إن لم يكن له حساب دخول على Retail بعد، "
+"فأنشئ المستخدم أولًا — الدور مرتبط بحساب دخول، لا بسجل موظف."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_department__branch_code
+msgid ""
+"The label this site is known by, e.g. LM1. It prefixes the device code shown"
+" on a punch (LM1-32) and the employee numbers issued at this branch "
+"(LM1-0001). The raw device number is never changed."
+msgstr ""
+"التسمية التي يُعرف بها هذا الموقع، مثل LM1. تسبق رمز الجهاز الظاهر على "
+"البصمة (LM1-32) والأرقام الوظيفية الصادرة من هذا الفرع (LM1-0001). ورقم "
+"الجهاز الخام لا يتغير أبدًا."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__date_end
+msgid "The last day of a cover; empty while it goes on."
+msgstr "آخر يوم في التغطية؛ فارغ ما دامت مستمرة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "The leaving date cannot come before the contract started."
+msgstr "لا يمكن أن يكون تاريخ الترك قبل بداية العقد."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_version.py:0
+msgid ""
+"The national ID %(value)s is already assigned to %(other)s. Each employee "
+"must have a unique national ID."
+msgstr ""
+"رقم البطاقة %(value)s مُسنَد بالفعل لـ%(other)s. يجب أن يكون لكل موظف رقم "
+"بطاقة فريد."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_version.py:0
+msgid ""
+"The national ID must be exactly 14 digits, but %(value)r has %(length)s "
+"character(s). Tick \"Foreign Worker\" if this employee has no Egyptian "
+"national ID."
+msgstr ""
+"يجب أن يكون الرقم القومي 14 رقمًا بالضبط، لكن %(value)r يحتوي على %(length)s"
+" حرفًا. علّم على \"عامل أجنبي\" إذا لم يكن لهذا الموظف رقم قومي مصري."
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "The people and the screens, in one place."
+msgstr "الموظفون والشاشات في مكان واحد."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid ""
+"The phone number must be an 11-digit Egyptian mobile starting with 01, for "
+"example 01012345678. %(value)r has %(length)s character(s) once spaces and "
+"dashes are removed."
+msgstr ""
+"يجب أن يكون رقم الهاتف رقم محمول مصري من 11 رقمًا يبدأ بـ 01، مثال "
+"01012345678. %(value)r يحتوي على %(length)s حرفًا بعد إزالة المسافات "
+"والشرطات."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_department__branch_location_url
+msgid "The place on Google Maps, sent to candidates with the address."
+msgstr "المكان على خرائط جوجل، ويُرسل إلى المتقدمين مع العنوان."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "The return date comes after the day they left (%(day)s)."
+msgstr "يجب أن يكون تاريخ العودة بعد يوم الترك (%(day)s)."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_role_assign_wizard__role
+msgid "The role to appoint somebody to."
+msgstr "الدور المراد التعيين فيه."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid ""
+"The secondary phone number must be between 7 and 11 digits. %(value)r has "
+"%(length)s character(s) once spaces and dashes are removed."
+msgstr ""
+"يجب أن يكون الرقم الفرعي بين 7 و11 رقمًا. %(value)r يحتوي على %(length)s "
+"حرفًا بعد إزالة المسافات والشرطات."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__retail_legacy_job_number
+msgid ""
+"The short per-branch staff number from the pre-Retail HR sheet (رقم "
+"وظيفي). Kept for reference only -- employee_code is the number now printed "
+"on contracts and payslips."
+msgstr ""
+"الرقم الوظيفي القصير الخاص بكل فرع من كشف الموارد البشرية قبل Retail "
+"(رقم وظيفي). محفوظ للرجوع إليه فقط، والرقم المطبوع على العقود وقسائم الرواتب"
+" هو الرقم الوظيفي الحالي."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_role_assign_wizard_form
+msgid ""
+"The system runs perfectly well with roles still empty. An approval that\n"
+"                       needs an unfilled role <b>stops and says which role it is waiting for</b> —\n"
+"                       it is never skipped, and the request is not lost."
+msgstr ""
+"النظام يعمل بشكل طبيعي والأدوار لا تزال فارغة. أي اعتماد يحتاج دورًا لم "
+"يُشغَل <b>يتوقف ويبيّن الدور الذي ينتظره</b> — لا يُتخطى أبدًا، ولا يضيع "
+"الطلب."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid "Their whole history moves to %(new)s."
+msgstr "ينتقل تاريخه كله لـ%(new)s."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid ""
+"They left on %(left)s, in the pay cycle that ends on %(end)s, which their "
+"final settlement pays. The return date falls in a later pay cycle: %(first)s"
+" at the earliest."
+msgstr ""
+"ترك العمل يوم %(left)s، في دورة الراتب التي تنتهي يوم %(end)s، وهذه تدفعها "
+"التصفية. يجب أن يكون تاريخ العودة في دورة راتب بعدها: من %(first)s على "
+"الأقل."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid ""
+"They stay in %(old)s and work at %(new)s as well, with no end date: their "
+"scans on either branch's terminal count."
+msgstr ""
+"يبقى في %(old)s ويعمل في %(new)s أيضًا دون تاريخ نهاية: بصمته على جهاز أي من"
+" الفرعين تُحتسب."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid ""
+"They stay in %(old)s; the covering at %(new)s is kept in their history."
+msgstr "سيبقى في %(old)s، وستُسجَّل التغطية في %(new)s في مسيرته."
+
+#. module: ar_hr
+#: model:ir.model.constraint,message:ar_hr.constraint_hr_employee_employee_code_uniq
+msgid "This employee code is already assigned to another employee."
+msgstr "هذا الرقم الوظيفي معيَّن لموظف آخر بالفعل."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_job.py:0
+msgid "This field can only be searched for a company."
+msgstr "لا يمكن البحث في هذا الحقل إلا عن شركة."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__sex
+#: model:ir.model.fields,help:ar_hr.field_hr_version__sex
+msgid "This is the legal sex recognized by the state."
+msgstr "هذا هو النوع القانوني المعترف به لدى الدولة."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_friendly_errors.py:0
+msgid ""
+"This record belongs to %(company)s. Choose it from the company list at the "
+"top of the screen and try again."
+msgstr ""
+"هذا السجل تابع لـ %(company)s. اختره من قائمة الشركات أعلى الشاشة وحاول مرة "
+"أخرى."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid ""
+"This request was made when %(name)s left on %(day)s. They have left again "
+"since: refuse it and make a new one."
+msgstr ""
+"أُنشئ هذا الطلب عندما ترك %(name)s العمل يوم %(day)s. وقد ترك العمل مرة أخرى"
+" بعدها: ارفضه وأنشئ طلبًا جديدًا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_contract_type.py:0
+msgid ""
+"Three months since the hire date: the probation contract is now annual (work"
+" regulation, clause 9)."
+msgstr ""
+"مرت ثلاثة أشهر من تاريخ التعيين: تحوّل عقد الاختبار إلى عقد سنوي (لائحة "
+"العمل، بند 9)."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__to_department_id
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__to_department_id
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_search
+msgid "To"
+msgstr "إلى"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/login_security.py:0
+msgid ""
+"Too many wrong passwords for this account. Try again in %(minutes)s minutes,"
+" or ask the administrator to unlock it."
+msgstr ""
+"كلمات مرور خاطئة كثيرة على هذا الحساب. حاول مرة أخرى بعد %(minutes)s دقيقة، "
+"أو اطلب من مدير النظام فك القفل."
+
+#. module: ar_hr
+#: model:hr.contract.type,name:ar_hr.contract_type_training
+msgid "Training"
+msgstr "تدريب"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer__kind__transfer
+msgid "Transfer"
+msgstr "نقل"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_retail_transfers
+msgid "Transfer / Cover a Branch"
+msgstr "نقل / تغطية فرع"
+
+#. module: ar_hr
+#: model:ir.actions.act_window,name:ar_hr.action_employee_transfer_wizard
+msgid "Transfer or Cover a Branch"
+msgstr "نقل أو تغطية فرع"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_employee_transfer_wizard
+msgid "Transfer to Another Branch"
+msgstr "نقل لفرع آخر"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid ""
+"Transferred from %(old)s to %(new)s from %(date)s by %(who)s: %(reason)s"
+msgstr "نُقل من %(old)s إلى %(new)s من %(date)s، سجّله %(who)s: %(reason)s"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid "Transfers between branches are recorded by HR."
+msgstr "تسجّل الموارد البشرية النقل بين الفروع."
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_travel
+msgid "Travelling abroad"
+msgstr "السفر للخارج"
+
+#. module: ar_hr
+#: model:ir.model.constraint,message:ar_hr.constraint_hr_department_branch_code_uniq
+msgid ""
+"Two departments cannot share the same branch letter -- it would make a label"
+" like 'D-1' mean two different people."
+msgstr ""
+"لا يمكن أن يشترك قسمان في حرف الفرع نفسه — فذلك يجعل كودًا مثل 'D-1' يدل على"
+" شخصين مختلفين."
+
+#. module: ar_hr
+#: model:ir.model.constraint,message:ar_hr.constraint_hr_department_branch_number_uniq
+msgid ""
+"Two departments cannot share the same branch number -- every employee code "
+"issued at either one would then name two different people."
+msgstr ""
+"لا يمكن أن يكون لقسمين رقم الفرع نفسه — وإلا فكل رقم وظيفي يصدر من أيٍّ "
+"منهما سيدل على شخصين مختلفين."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__activity_exception_decoration
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: ar_hr
+#: model:ir.actions.server,name:ar_hr.action_login_attempt_unlock
+msgid "Unlock the account"
+msgstr "فك قفل الحساب"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__date_end
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__date_end
+msgid "Until"
+msgstr "حتى يوم"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_res_users
+msgid "User"
+msgstr "المستخدم"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_foreign_document__doc_type__visa
+msgid "Visa"
+msgstr "تأشيرة"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_final_settlement__gm_state__pending
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_gm_approval_mixin__gm_state__pending
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_leave_carryover__gm_state__pending
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_settlement_undo__gm_state__pending
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_staffing_request__gm_state__pending
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_violation__gm_state__pending
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_wage_change__gm_state__pending
+msgid "Waiting for approval"
+msgstr "بانتظار الموافقة"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_search
+msgid "Waiting for its day"
+msgstr "ينتظر يومه"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_gm_approval_mixin
+msgid "Waits for the General Manager"
+msgstr "بانتظار المدير العام"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_assigned_task__website_message_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_return__website_message_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__website_message_ids
+#: model:ir.model.fields,field_description:ar_hr.field_retail_resignation__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_assigned_task__website_message_ids
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_return__website_message_ids
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__website_message_ids
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer_wizard__move
+msgid "What happened"
+msgstr "ما حدث"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_retail_assigned_task_form
+msgid "What needs doing"
+msgstr "المطلوب عمله"
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_task_board
+msgid "What waits on the current user"
+msgstr "المهام المنتظرة للمستخدم"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_list
+msgid "When"
+msgstr "الوقت"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_return_form
+msgid "When they left"
+msgstr "عند الترك"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_role_assign_wizard_form
+msgid "Who holds what right now"
+msgstr "من يشغل ماذا الآن"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_wizard_form
+msgid "Why"
+msgstr "السبب"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_leaving_date_correct_form
+msgid "Why the date on file is wrong"
+msgstr "سبب خطأ التاريخ المسجل"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__retail_tenure_label
+msgid "With us"
+msgstr "معنا منذ"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid "Withdraw"
+msgstr "سحب"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_resignation__state__cancelled
+msgid "Withdrawn"
+msgstr "مسحوبة"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__work_email
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee_public__work_email
+msgid "Work Email"
+msgstr "البريد الإلكتروني للعمل"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee_public__work_location_id
+msgid "Work Location"
+msgstr "مكان العمل"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__mobile_phone
+msgid "Work Mobile"
+msgstr "محمول العمل"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_foreign_document__doc_type__work_permit
+msgid "Work Permit"
+msgstr "تصريح عمل"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee__work_phone
+#: model:ir.model.fields,field_description:ar_hr.field_hr_employee_public__work_phone
+msgid "Work Phone"
+msgstr "هاتف العمل"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_environment
+msgid "Work environment"
+msgstr "بيئة العمل"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "Work management or HR gave you by name, with what it asks for."
+msgstr "عمل كلّفتك به الإدارة أو الموارد البشرية بالاسم، ومعه المطلوب."
+
+#. module: ar_hr
+#: model:ir.actions.server,name:ar_hr.ir_cron_retail_probation_to_annual_ir_actions_server
+msgid "Work regulation: a probation contract becomes annual after 3 months"
+msgstr "لائحة العمل: تحويل عقد الاختبار إلى سنوي بعد 3 أشهر"
+
+#. module: ar_hr
+#: model:ir.actions.server,name:ar_hr.ir_cron_retail_employment_alerts_ir_actions_server
+msgid "Work regulation: hiring documents and probation reminders"
+msgstr "لائحة العمل: تذكيرات مسوغات التعيين وفترة الاختبار"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_resignation_form
+msgid ""
+"Work regulation: notice of 15 to 30 days with the reason (clause 25);\n"
+"                        the final settlement is on the 10th of the month; every document and item\n"
+"                        in the employee's custody is handed back and cleared with the HR manager\n"
+"                        (clause 27)."
+msgstr ""
+"لائحة العمل: إخطار من 15 إلى 30 يومًا مع ذكر السبب (بند 25)، والتصفية "
+"النهائية يوم 10 من الشهر، وكل مستند أو عهدة مع الموظف تُسلَّم وتُصفّى مع "
+"مدير الموارد البشرية (بند 27)."
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_return__left_status__working
+#: model:ir.model.fields.selection,name:ar_hr.selection__hr_employee__rc_status__working
+msgid "Working"
+msgstr "يعمل"
+
+#. module: ar_hr
+#: model:hr.departure.reason,name:ar_hr.departure_reason_hours
+msgid "Working hours"
+msgstr "ساعات العمل"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer__situation__both
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_transfer_search
+msgid "Works in both branches"
+msgstr "يعمل في الفرعين"
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_employee_transfer_wizard__move__both
+msgid "Works in more than one branch"
+msgstr "يعمل في أكثر من فرع"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Write why the leaving date is corrected."
+msgstr "اكتب سبب تصحيح تاريخ الترك."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Write why the return is refused first."
+msgstr "اكتب سبب رفض العودة أولًا."
+
+#. module: ar_hr
+#: model:ir.model.fields.selection,name:ar_hr.selection__retail_login_attempt__kind__failed
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_login_attempt_search
+msgid "Wrong password"
+msgstr "كلمة سر خطأ"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_friendly_errors.py:0
+msgid "You do not have permission to %(operation)s %(kind)s."
+msgstr "ليس لديك صلاحية %(operation)s %(kind)s."
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_res_users__retail_zaki_name
+msgid "Zaki calls them"
+msgstr "يناديه زكي"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_friendly_errors.py:0
+msgid "change"
+msgstr "تعديل"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_friendly_errors.py:0
+msgid "create"
+msgstr "إنشاء"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_friendly_errors.py:0
+msgid "delete"
+msgstr "حذف"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_department_form_retail
+msgid "e.g. 3 -- file 11 here becomes 30011"
+msgstr "مثال: 3 — الملف 11 هنا يصبح 30011"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.retail_grade_view_form
+msgid "e.g. G7"
+msgstr "مثال: G7"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_department_form_retail
+msgid "e.g. L"
+msgstr "مثال: L"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_search.py:0
+msgid "first punch today %(time)s"
+msgstr "أول بصمة اليوم %(time)s"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_department_form_retail
+msgid "https://maps.app.goo.gl/..."
+msgstr "https://maps.app.goo.gl/..."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "no department"
+msgstr "بلا قسم"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_role.py:0
+msgid "nobody yet"
+msgstr "لا أحد"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_friendly_errors.py:0
+msgid "open"
+msgstr "فتح"
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branches_department
+msgid "الفروع"
+msgstr ""
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_egyptian_address
+msgid "المحافظة"
+msgstr ""
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branch_dept_6
+msgid "فرع الجيزة"
+msgstr ""
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branch_dept_1
+msgid "فرع المعادي"
+msgstr ""
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branch_dept_3
+msgid "فرع شبرا"
+msgstr ""
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branch_dept_4
+msgid "فرع زايد الجديدة"
+msgstr ""
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branch_dept_2
+msgid "فرع مدينة نصر"
+msgstr ""
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branch_dept_9
+msgid "فرع دار السعادة"
+msgstr ""
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branch_dept_7
+msgid "فرع الدقي"
+msgstr ""
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branch_dept_5
+msgid "فرع الكوربة"
+msgstr ""
+
+#. module: ar_hr
+#: model:hr.department,name:ar_hr.branch_dept_8
+msgid "فرع شيراتون"
+msgstr ""
+
+#. module: ar_hr
+#. odoo-javascript
+#: code:addons/ar_hr/static/src/search/rc_search.xml:0
+msgid "↑ ↓ to move · Enter to open · Esc to close"
+msgstr "↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق"
+
+#. module: ar_hr
+#: model:ir.model.fields,field_description:ar_hr.field_retail_employee_transfer__filed_from
+msgid "Month counted in the new branch from"
+msgstr "الشهر محسوب في الفرع الجديد من"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_employee_transfer__filed_from
+msgid ""
+"The first day whose attendance and deductions the new branch holds: the "
+"start of the financial month the transfer falls in, so the whole month is "
+"closed and paid in one branch. A month already closed or paid stays where it"
+" was."
+msgstr ""
+"أول يوم يُحتسب حضوره وخصوماته على الفرع الجديد: أول الشهر المالي الذي وقع "
+"فيه النقل، كي يُقفل الشهر كله ويُصرف في فرع واحد. أما الشهر الذي أُقفل أو "
+"صُرف من قبل فيبقى في مكانه."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_transfer.py:0
+msgid ""
+"They work in %(new)s from %(day)s, and their whole month from %(start)s "
+"moves there with them: it is closed and paid in %(new)s alone."
+msgstr ""
+"يعمل في %(new)s من %(day)s، وينتقل معه شهره كله من %(start)s: يُقفل ويُصرف "
+"في %(new)s وحده."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_task_board.py:0
+msgid "%(task)s: last month"
+msgstr "%(task)s: الشهر الماضي"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_task_board.py:0
+msgid ""
+"%(start)s to %(end)s, not closed yet: the month closes once these are done"
+msgstr "من %(start)s إلى %(end)s، لم يُقفل بعد: يُقفل الشهر عند إنجاز هذه"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_task_board.py:0
+msgid "From %(start)s"
+msgstr "من %(start)s"
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_retail_resignation__settlement_date
+msgid ""
+"Clause 25: the final settlement is paid on the 10th -- the 10th after the "
+"financial month of the last working day."
+msgstr "بند 25: التصفية تُصرف يوم 10، يوم 10 بعد الشهر المالي لآخر يوم عمل."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Employee returns to approve"
+msgstr "طلبات رجوع موظفين للاعتماد"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "It leaves this list once HR approves or refuses it."
+msgstr "يخرج من القائمة عندما تعتمده الـHR أو ترفضه."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Open each one and check the date they come back."
+msgstr "افتح كل طلب وراجع تاريخ الرجوع."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Requests to bring back somebody who left, waiting for HR."
+msgstr "طلبات إعادة من ترك العمل، تنتظر الـHR."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_chat.py:0
+msgid ""
+"Chat is open to senior management, operations and HR. Ask HR if you need it."
+msgstr ""
+"المحادثات مفتوحة للإدارة العليا والتشغيل والموارد البشرية. اطلبها من الموارد"
+" البشرية إن احتجت إليها."
+
+#. module: ar_hr
+#: model:res.groups,comment:ar_hr.group_chat
+msgid "Opens Discuss and may start conversations."
+msgstr "يفتح المحادثات ويمكنه بدء محادثة."
+
+#. module: ar_hr
+#: model:ir.model.fields,help:ar_hr.field_hr_employee__retail_requests_to_hr
+msgid ""
+"This person's permissions, leave and official errands are decided by HR -- "
+"any HR officer -- instead of their direct manager. Every HR officer sees "
+"them in My Tasks and is told when one is submitted."
+msgstr ""
+"أذونات هذا الشخص وإجازاته ومأمورياته تقرر فيها الموارد البشرية، أي موظف "
+"منها، بدلًا من مديره المباشر. ويراها جميعهم في «مهامي» ويصلهم إشعار فور "
+"تقديمها."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_chat.py:0
+msgid ""
+"You cannot start a conversation with %(names)s: you can chat with the "
+"management only."
+msgstr "لا يمكنك بدء محادثة مع %(names)s: يمكنك مراسلة الإدارة فقط."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid ""
+"%(name)s left the company. HR brings them back with the “Return to work” "
+"button on their file or on the Former Employees list."
+msgstr ""
+"%(name)s ترك العمل. تعيده الموارد البشرية بزر «العودة للعمل» من ملفه أو من "
+"قائمة «من تركوا العمل»."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_return_form
+msgid "Approval"
+msgstr "الموافقة"
+
+#. module: ar_hr
+#: model_terms:ir.actions.act_window,help:ar_hr.action_employee_return
+msgid ""
+"HR brings somebody back with “Return to work”, on their file or on the Former\n"
+"               Employees list. Every return is kept here."
+msgstr ""
+"تعيد الموارد البشرية الموظف بزر «العودة للعمل» من ملفه أو من قائمة «من تركوا"
+" العمل». وتبقى كل عودة مسجّلة هنا."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Only HR brings somebody back to work."
+msgstr "لا يعيد أحدًا إلى العمل إلا الموارد البشرية."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid "Only HR refuses a return."
+msgstr "رفض العودة للموارد البشرية فقط."
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_return_to_work_form
+msgid "Optional"
+msgstr "اختياري"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+msgid ""
+"Press “Return to work”: they are back on a new contract from that date. To "
+"refuse, write why first."
+msgstr ""
+"اضغط «العودة للعمل»: يعود بعقد جديد من هذا التاريخ. وإن أردت الرفض فاكتب "
+"السبب أولًا."
+
+#. module: ar_hr
+#: model:ir.model,name:ar_hr.model_retail_return_to_work
+msgid "Return to Work"
+msgstr "عودة للعمل"
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_form_rc_status
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_list_former
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_employee_return_form
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_return_to_work_form
+msgid "Return to work"
+msgstr "عودة للعمل"
+
+#. module: ar_hr
+#: model_terms:ir.ui.view,arch_db:ar_hr.view_return_to_work_form
+msgid ""
+"They are back under the same code, on a new contract from\n"
+"                    this date. Their terminal numbers come back with them."
+msgstr "يعود بالكود نفسه، بعقد جديد من هذا التاريخ، وتعود معه أرقام بصمته."
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "bachelor"
+msgstr ""
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "diploma"
+msgstr ""
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_version.py:0
+msgid "female"
+msgstr ""
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "high_school"
+msgstr ""
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "last_working_day"
+msgstr ""
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "master"
+msgstr ""
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/hr_employee.py:0
+msgid "none"
+msgstr ""
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_employee_return.py:0
+#: code:addons/ar_hr/models/retail_exit_checklist.py:0
+msgid "state"
+msgstr ""
+
+#. module: ar_hr
+#. odoo-python
+#: code:addons/ar_hr/models/retail_assigned_task.py:0
+msgid "user_id"
+msgstr ""

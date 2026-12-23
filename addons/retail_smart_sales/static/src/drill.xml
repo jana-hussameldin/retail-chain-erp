@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_smart_sales.Drill">
+        <div t-if="state.drill.length" class="gss_drill_backdrop" t-on-click.self="() => this.closeDrill()">
+            <div class="gss_drill">
+                <div class="gss_drill_head">
+                    <!-- The arrows are written left to right, as Odoo's own pager: under .o_rtl
+                         Odoo turns every fa-angle round, so a right-to-left arrow is turned twice. -->
+                    <nav class="gss_crumbs">
+                        <t t-foreach="state.drill" t-as="level" t-key="level_index">
+                            <button type="button" t-att-class="{ gss_on: level_last }"
+                                    t-on-click="() => this.backTo(level_index)" t-esc="level.result.title"/>
+                            <i t-if="!level_last" class="fa fa-angle-right"/>
+                        </t>
+                    </nav>
+                    <div class="gss_drill_tools">
+                        <button t-if="drillDays" type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.compareDrill()">
+                            <i class="fa fa-exchange"/> <span>Compare with last month</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-secondary" t-att-disabled="state.drillPrinting"
+                                t-on-click="() => this.printDrill()">
+                            <i class="fa" t-att-class="state.drillPrinting ? 'fa-spinner fa-spin' : 'fa-print'"/> <span>Print</span>
+                        </button>
+                        <button t-if="state.printing and state.printing.excel_drill_method" type="button" class="o_ar_changes btn btn-sm btn-secondary"
+                                t-att-disabled="state.exporting" t-on-click="() => this.excelDrill()">
+                            <i class="fa" t-att-class="state.exporting ? 'fa-spinner fa-spin' : 'fa-file-excel-o'"/> <span>Excel</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-secondary gss_drill_close" aria-label="Close" t-on-click="() => this.closeDrill()"><i class="fa fa-times"/></button>
+                    </div>
+                </div>
+                <t t-set="top" t-value="state.drill[state.drill.length - 1].result"/>
+                <!-- On paper the list's own name and days instead of the way down to it. -->
+                <div class="gss_print_head">
+                    <h4 t-esc="top.title"/>
+                    <small t-if="drillDays" t-esc="drillPeriod"/>
+                </div>
+                <div class="gss_drill_body">
+                    <!-- Zaki's strip first: red for money given away, amber for data missing,
+                         green for good news; each opens its rows. -->
+                    <div t-if="top.alerts and top.alerts.length" class="gss_alerts">
+                        <button t-foreach="top.alerts" t-as="alert" t-key="alert.key" type="button" class="gss_alert"
+                                t-att-class="'gss_alert_' + alert.tone + (alert.drill ? ' gss_click' : '')"
+                                t-on-click="() => alert.drill and this.openDrill(alert.drill)">
+                            <i class="fa" t-att-class="noteIcon(alert)"/>
+                            <span><b t-esc="alert.title"/> <t t-esc="readableText(alert.text)"/></span>
+                        </button>
+                    </div>
+                    <!-- An item at a glance before its branches. -->
+                    <div t-if="top.facts and top.facts.length" class="gss_facts_band">
+                        <div t-foreach="top.facts" t-as="fact" t-key="fact.key" class="gss_fact"
+                             t-att-class="factClass(fact)" t-on-click="() => fact.drill and this.openDrill(fact.drill)">
+                            <small t-esc="fact.label"/>
+                            <b t-esc="fact.kind === 'text' ? (fact.value || '—') : format(fact.value, fact.kind)"/>
+                            <small t-if="fact.sub" t-esc="fact.sub"/>
+                            <span t-if="fact.flag" class="gss_two_prices" t-esc="fact.flag"/>
+                        </div>
+                    </div>
+                    <div t-if="top.zaki" class="gss_drill_zaki"><i class="fa fa-magic"/> <t t-esc="top.zaki"/></div>
+                    <div t-if="(top.bars and top.bars.length) or top.price_track" class="gss_drill_charts">
+                        <!-- Its branches (or departments) as bars, the margin beside each. -->
+                        <div t-if="top.bars and top.bars.length" class="gss_drill_chart">
+                            <h6>Net sales and margin</h6>
+                            <div t-foreach="top.bars" t-as="bar" t-key="bar_index" class="gss_mbar"
+                                 t-att-class="{ gss_click: bar.drill }" t-on-click="() => bar.drill and this.openDrill(bar.drill)">
+                                <span class="gss_mbar_label" t-esc="bar.label"/>
+                                <span class="gss_mbar_track"><span class="gss_mbar_fill" t-att-style="'width: ' + bar.share + '%;'"/></span>
+                                <span class="gss_mbar_value" t-esc="format(bar.value, 'amount')"/>
+                                <span class="gss_mbar_margin" t-att-class="marginClass(bar.margin)" t-esc="format(bar.margin, 'pct')"/>
+                            </div>
+                        </div>
+                        <!-- The price over the period, and the branches whose till still rings up an old one. -->
+                        <t t-set="track" t-value="top.price_track and priceTrack(top.price_track)"/>
+                        <div t-if="track" class="gss_drill_chart">
+                            <h6>The price over the period <small t-esc="top.price_track.note"/></h6>
+                            <svg class="gss_track" viewBox="0 0 600 120" preserveAspectRatio="none" role="img">
+                                <line t-foreach="track.old" t-as="old" t-key="old_index" class="gss_track_old"
+                                      x1="10" x2="590" t-att-y1="old.y" t-att-y2="old.y"/>
+                                <path class="gss_track_line" t-att-d="track.d"/>
+                                <circle t-foreach="track.changes" t-as="change" t-key="change_index" class="gss_track_dot"
+                                        r="4" t-att-cx="change.x" t-att-cy="change.y"/>
+                            </svg>
+                            <div class="gss_track_legend">
+                                <span class="gss_tagpill gss_tag_good"><t t-esc="format(track.end.price, 'money')"/> ✓</span>
+                                <span t-foreach="top.price_track.old" t-as="old" t-key="old_index" class="gss_tagpill gss_tag_bad">
+                                    <t t-esc="old.branch"/> · <t t-esc="format(old.price, 'money')"/>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <p t-if="top.sub" class="gss_card_sub" t-esc="top.sub"/>
+                    <t t-set="fillOnly" t-value="'net'"/>
+                    <t t-set="section" t-value="top"/>
+                    <t t-call="retail_smart_sales.Table"/>
+                    <div t-foreach="top.extra or []" t-as="part" t-key="part_index" class="gss_drill_family">
+                        <h6 t-esc="part.title"/>
+                        <t t-set="section" t-value="part"/>
+                        <t t-call="retail_smart_sales.Table"/>
+                    </div>
+                    <div t-if="top.family" class="gss_drill_family">
+                        <h6 t-esc="top.family.title"/>
+                        <t t-set="section" t-value="top.family"/>
+                        <t t-call="retail_smart_sales.Table"/>
+                    </div>
+                </div>
+                <div t-if="top.page and top.total > top.page" class="gss_pager">
+                    <button type="button" class="btn btn-sm btn-secondary" t-att-disabled="!top.offset"
+                            t-on-click="() => this.pageDrill(-1)"><i class="fa fa-angle-left"/></button>
+                    <span><t t-esc="top.offset + 1"/>-<t t-esc="Math.min(top.offset + top.page, top.total)"/> / <t t-esc="top.total"/></span>
+                    <button type="button" class="btn btn-sm btn-secondary" t-att-disabled="top.offset + top.page >= top.total"
+                            t-on-click="() => this.pageDrill(1)"><i class="fa fa-angle-right"/></button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

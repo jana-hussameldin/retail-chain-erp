@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        The branch fields get a section of their own under the core form rather than being
+        appended after `color` inside Odoo's own group. Anything without a label dropped into that
+        two-column group (a button, for one) takes a whole grid cell, and every label and value
+        after it slides one cell over: labels ended up in the value column and values under the
+        next row's label. A button that belongs to a field sits in an o_row beside it instead.
+    -->
+    <record id="view_department_form_retail" model="ir.ui.view">
+        <field name="name">hr.department.form.retail</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[@col='12']" position="after">
+                <group string="Branch Details" name="retail_branch">
+                    <group name="retail_branch_identity">
+                        <field name="branch_code" placeholder="e.g. L"/>
+                        <field name="branch_number" placeholder="e.g. 3 -- file 11 here becomes 30011"/>
+                    </group>
+                    <group name="retail_branch_contact">
+                        <field name="branch_address" placeholder="Only set for a department that is a physical branch"/>
+                        <field name="branch_location_url" widget="url" placeholder="https://maps.app.goo.gl/..."/>
+                        <field name="branch_phone_1"/>
+                        <field name="branch_phone_2"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

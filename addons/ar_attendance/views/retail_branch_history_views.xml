@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The number on the new branch's terminal, on the transfer screen itself: moving or
+         covering and the new fingerprint are one step. -->
+    <record id="view_employee_transfer_wizard_form_fingerprint" model="ir.ui.view">
+        <field name="name">retail.employee.transfer.wizard.form.fingerprint</field>
+        <field name="model">retail.employee.transfer.wizard</field>
+        <field name="inherit_id" ref="ar_hr.view_employee_transfer_wizard_form"/>
+        <field name="arch" type="xml">
+            <field name="date_end" position="after">
+                <field name="device_ids" invisible="1"/>
+                <field name="device_choice" invisible="1"/>
+                <field name="device_user_id" invisible="kind == 'correction' or not to_department_id"
+                       placeholder="Optional: if they were registered on its terminal"/>
+                <field name="device_id" options="{'no_create': True, 'no_open': True}"
+                       invisible="kind == 'correction' or not device_user_id or not device_choice"
+                       required="device_user_id and kind != 'correction'"/>
+            </field>
+            <xpath expr="//div[hasclass('alert-success')]" position="after">
+                <div class="alert alert-info mb-0 mt-2" role="status" invisible="not fingerprint_note">
+                    <i class="fa fa-hand-pointer-o me-1" aria-hidden="true"/>
+                    <field name="fingerprint_note" readonly="1" nolabel="1" class="oe_inline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- One tab for where the person has worked and the fingerprint they have there, in place of
+         the bare list of transfers. -->
+    <record id="view_employee_form_branch_history" model="ir.ui.view">
+        <field name="name">hr.employee.form.branch.history</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="ar_hr.view_employee_form_retail_transfers"/>
+        <field name="arch" type="xml">
+            <page name="retail_transfers" position="attributes">
+                <attribute name="string">Branches and Fingerprints</attribute>
+                <attribute name="invisible">False</attribute>
+            </page>
+            <field name="retail_transfer_ids" position="before">
+                <field name="retail_branch_history" nolabel="1" readonly="1"/>
+                <separator string="Transfers and covers"
+                           invisible="not retail_transfer_ids"/>
+            </field>
+            <field name="retail_transfer_ids" position="attributes">
+                <attribute name="invisible">not retail_transfer_ids</attribute>
+            </field>
+        </field>
+    </record>
+
+</odoo>

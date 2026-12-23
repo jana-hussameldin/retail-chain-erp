@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- A top-level app visible only to the owner's group, opening on the overview. -->
+    <menuitem id="menu_activity_root" name="Usage"
+              web_icon="retail_activity,static/description/icon.png"
+              groups="group_activity_owner" sequence="95"/>
+
+    <menuitem id="menu_activity_overview" name="Overview"
+              parent="menu_activity_root" action="action_activity_dashboard"
+              groups="group_activity_owner" sequence="1"/>
+
+    <menuitem id="menu_activity_sessions" name="Sessions"
+              parent="menu_activity_root" action="action_activity_session"
+              groups="group_activity_owner" sequence="2"/>
+
+    <menuitem id="menu_activity_events" name="Activity log"
+              parent="menu_activity_root" action="action_activity_event"
+              groups="group_activity_owner" sequence="3"/>
+
+</odoo>

@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_retail_final_settlement_form" model="ir.ui.view">
+        <field name="name">retail.final.settlement.form</field>
+        <field name="model">retail.final.settlement</field>
+        <field name="arch" type="xml">
+            <form string="End-of-Service Settlement">
+                <header>
+                    <!-- Waiting for approval: HR's; HR's own Settle no longer waits. -->
+                    <button name="action_retail_gm_approve" type="object" string="Approve"
+                            class="btn-primary" groups="hr.group_hr_user,ar_hr.group_ceo"
+                            invisible="gm_state != 'pending' or not user_may_act"/>
+                    <button name="action_retail_gm_refuse" type="object" string="Refuse"
+                            groups="hr.group_hr_user,ar_hr.group_ceo"
+                            invisible="gm_state != 'pending' or not user_may_act"/>
+                    <field name="gm_state" widget="badge" invisible="not gm_state"
+                           decoration-warning="gm_state == 'pending'"
+                           decoration-success="gm_state == 'approved'"
+                           decoration-danger="gm_state == 'refused'"/>
+                    <field name="user_may_act" invisible="1"/>
+                    <field name="undo_pending" invisible="1"/>
+                    <!-- The owner and the CCO hold these groups to read, so the buttons are also
+                         hidden from them by user_may_act; the server refuses them either way. -->
+                    <button name="action_retail_attach_final_payslip" type="object"
+                            string="Prepare the Final Month" class="btn-secondary"
+                            groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_finance_manager"
+                            invisible="state != 'draft' or gm_state == 'pending' or not user_may_act"/>
+                    <button name="action_retail_refresh" type="object"
+                            string="Refresh the Figures" class="btn-secondary"
+                            groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_finance_manager"
+                            invisible="state != 'draft' or not user_may_act"/>
+                    <button name="action_retail_settle" type="object" string="Settle"
+                            class="oe_highlight"
+                            groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_finance_manager"
+                            invisible="state != 'draft' or gm_state == 'pending' or not user_may_act"
+                            confirm="Settle this? The final month's payslip is confirmed with it, the advance still owed is recorded as recovered, and the figures are frozen."/>
+                    <!-- On a settled settlement both act at once for HR, and open a request to
+                         HR instead of acting for anybody else. -->
+                    <button name="action_retail_draft" type="object" string="Set to Draft"
+                            groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_finance_manager"
+                            invisible="state == 'draft' or undo_pending or not user_may_act"/>
+                    <button name="action_retail_cancel" type="object" string="Cancel"
+                            groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_finance_manager"
+                            invisible="state == 'cancel' or gm_state == 'pending' or undo_pending or not user_may_act"/>
+                    <!-- Paid by the General Manager's final approval. -->
+                    <button name="action_retail_unpay" type="object"
+                            string="Take the Payment Back" groups="ar_hr.group_ceo"
+                            invisible="not retail_paid_on"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <div class="alert alert-success d-flex flex-wrap align-items-center gap-3 mb-0"
+                     role="status" invisible="not retail_paid_on">
+                    <b><i class="fa fa-money me-1"/>Paid</b>
+                    <field name="retail_paid_on" readonly="1"/>
+                    <field name="retail_paid_method" readonly="1"/>
+                    <span>Final approval by
+                        <field name="retail_paid_by_id" readonly="1" class="d-inline"
+                               options="{'no_open': True}"/></span>
+                    <field name="retail_paid_note" readonly="1"
+                           invisible="not retail_paid_note"/>
+                </div>
+                <div class="alert alert-info mb-0" role="alert" invisible="not undo_pending">
+                    Undoing this settlement is waiting for approval.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="not leave_balance_unknown">
+                    <b>The unused leave is unknown, not zero.</b> There is no hire date on the
+                    employee's file, so the leave year and the days due in it cannot be worked
+                    out. Record the hire date, then refresh the figures; settling is refused
+                    until then.
+                </div>
+                <field name="departure_on_file" invisible="1"/>
+                <field name="file_gaps" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="final_payslip_created_here" invisible="1"/>
+                <field name="leave_balance_unknown" invisible="1"/>
+                <sheet class="o_rc_settlement">
+                    <!-- The system's own look: who is leaving and what is paid at a glance,
+                         then each part of it as a card, then what HR enters by hand. -->
+                    <div class="o_rc_st_hero">
+                        <div class="o_rc_st_who">
+                            <small class="o_rc_st_ref"><field name="name" readonly="1"/></small>
+                            <h2><field name="employee_id" readonly="state != 'draft'"
+                                       placeholder="Who is leaving"
+                                       options="{'no_create': True}"/></h2>
+                            <div class="text-muted">
+                                <field name="department_id" class="oe_inline"
+                                       context="{'hierarchical_naming': False}"/>
+                            </div>
+                        </div>
+                        <div class="o_rc_st_total">
+                            <label for="total_amount"/>
+                            <b><field name="total_amount"/></b>
+                            <div class="text-muted small">
+                                <label for="pay_date" class="me-1"/>
+                                <field name="pay_date" class="d-inline"/>
+                                <field name="retail_pay_state" widget="badge" class="ms-2"
+                                       invisible="not retail_pay_state"
+                                       decoration-success="retail_pay_state == 'paid'"
+                                       decoration-muted="retail_pay_state == 'waiting'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaving: asked here when the file has none. -->
+                    <div class="o_rc_st_ask" invisible="departure_on_file or state != 'draft'">
+                        <i class="fa fa-question-circle" aria-hidden="true"/>
+                        <div>No departure is recorded for this employee. Choose why they left and their last working day: settling records both on their file.</div>
+                    </div>
+                    <div class="o_rc_st_row">
+                        <div class="o_rc_st_card">
+                            <label for="last_working_day"/>
+                            <field name="last_working_day" readonly="state != 'draft'"/>
+                        </div>
+                        <div class="o_rc_st_card">
+                            <label for="departure_reason_id"/>
+                            <field name="departure_reason_id"
+                                   readonly="state != 'draft' or departure_on_file"
+                                   required="state == 'draft' and not departure_on_file"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                        </div>
+                        <div class="o_rc_st_card" groups="base.group_multi_company">
+                            <label for="company_id"/>
+                            <field name="company_id"/>
+                        </div>
+                    </div>
+
+                    <!-- What the pay needs from the file, completed here. -->
+                    <div class="o_rc_st_fix" invisible="not file_gaps or state != 'draft'">
+                        <div class="o_rc_st_fix_head">
+                            <i class="fa fa-pencil-square-o" aria-hidden="true"/>
+                            <div>The employee's file is missing what the pay needs. Enter it here: it is saved on their file and the figures are worked out again.</div>
+                        </div>
+                        <div class="o_rc_st_row">
+                            <div class="o_rc_st_card">
+                                <label for="employee_wage"/>
+                                <field name="employee_wage"/>
+                            </div>
+                            <div class="o_rc_st_card">
+                                <label for="employee_hire_date"/>
+                                <field name="employee_hire_date"/>
+                            </div>
+                            <div class="o_rc_st_card">
+                                <label for="employee_contract_start"/>
+                                <field name="employee_contract_start"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="o_rc_st_title">What the system worked out</h3>
+                    <div class="o_rc_st_figures">
+                        <div class="o_rc_st_figure">
+                            <label for="final_payslip_net"/>
+                            <b><field name="final_payslip_net"/></b>
+                            <field name="final_payslip_id" readonly="1" class="o_rc_st_link"
+                                   invisible="not final_payslip_id"/>
+                            <div class="o_rc_st_note" invisible="not final_payslip_created_here">Made by the settlement, confirmed with it.</div>
+                            <field name="final_payslip_confirmed_before" invisible="1"/>
+                            <div invisible="not final_payslip_confirmed_before">
+                                <div class="o_rc_st_note">This payslip was confirmed before the settlement. Was it paid with the month's payroll?</div>
+                                <field name="final_month_paid" widget="radio"
+                                       readonly="state != 'draft'"
+                                       required="final_payslip_confirmed_before and state == 'draft'"/>
+                            </div>
+                        </div>
+                        <div class="o_rc_st_figure">
+                            <label for="leave_cash_amount"/>
+                            <b><field name="leave_cash_amount"/></b>
+                            <div class="o_rc_st_sub">
+                                <label for="leave_days_unused"/>
+                                <field name="leave_days_unused"/>
+                            </div>
+                            <div class="o_rc_st_sub">
+                                <label for="daily_rate"/>
+                                <field name="daily_rate"/>
+                            </div>
+                        </div>
+                        <div class="o_rc_st_figure o_rc_st_minus">
+                            <label for="advance_residual"/>
+                            <b><field name="advance_residual"/></b>
+                            <div class="o_rc_st_note">Taken off the settlement.</div>
+                        </div>
+                        <div class="o_rc_st_figure o_rc_st_minus" invisible="not deductions_amount">
+                            <label for="deductions_amount"/>
+                            <b><field name="deductions_amount"/></b>
+                            <div class="o_rc_st_note">Approved on the employee and taken by no payslip.</div>
+                        </div>
+                        <div class="o_rc_st_figure" invisible="not payroll_correction_amount">
+                            <label for="payroll_correction_amount"/>
+                            <b><field name="payroll_correction_amount"/></b>
+                            <div class="o_rc_st_note">Owed to the employee adds, owed by the employee takes off.</div>
+                        </div>
+                    </div>
+
+                    <!-- Entered by hand, and labelled as such: the gratuity rules have not been
+                         issued, so nothing here computes it. -->
+                    <h3 class="o_rc_st_title">Entered by hand</h3>
+                    <div class="o_rc_st_hand">
+                        <div class="o_rc_st_card">
+                            <label for="penalty_handling"/>
+                            <field name="penalty_handling" widget="radio"
+                                   readonly="state != 'draft'"/>
+                        </div>
+                        <div class="o_rc_st_card">
+                            <label for="gratuity_amount"/>
+                            <field name="gratuity_amount" readonly="state != 'draft'"/>
+                            <field name="gratuity_note" readonly="state != 'draft'"
+                                   required="gratuity_amount != 0"
+                                   placeholder="How the gratuity was worked out"/>
+                        </div>
+                        <div class="o_rc_st_card">
+                            <div class="o_rc_st_pair">
+                                <div>
+                                    <label for="other_additions"/>
+                                    <field name="other_additions" readonly="state != 'draft'"/>
+                                </div>
+                                <div>
+                                    <label for="other_deductions"/>
+                                    <field name="other_deductions" readonly="state != 'draft'"/>
+                                </div>
+                            </div>
+                            <field name="other_note" readonly="state != 'draft'"
+                                   required="other_additions != 0 or other_deductions != 0"
+                                   placeholder="Reason for the other amounts"/>
+                        </div>
+                    </div>
+
+                    <notebook>
+                        <!-- Every item changeable by hand, with the reason: the final month's
+                             lines on its payslip, the settlement's own figures here, the
+                             system's figure kept beside each. -->
+                        <page string="Final Month Lines" name="final_month_lines"
+                              invisible="not final_payslip_id">
+                            <field name="final_payslip_open" invisible="1"/>
+                            <field name="final_payslip_line_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="total"/>
+                                </list>
+                            </field>
+                            <separator string="Corrections to the Final Month"/>
+                            <div class="text-muted" invisible="final_payslip_open">
+                                The final month's payslip is already confirmed: change the final
+                                month net under "Figures Set by Hand" instead.
+                            </div>
+                            <field name="final_payslip_adjustment_ids"
+                                   readonly="state != 'draft' or not final_payslip_open">
+                                <list editable="bottom">
+                                    <field name="kind"/>
+                                    <field name="addition_type" invisible="kind != 'addition'"
+                                           required="kind == 'addition'"/>
+                                    <field name="for_month"
+                                           invisible="addition_type != 'settlement' or kind != 'addition'"
+                                           required="kind == 'addition' and addition_type == 'settlement'"/>
+                                    <field name="amount"/>
+                                    <field name="reason" placeholder="Which line, and why"/>
+                                    <field name="create_uid" string="Entered By" readonly="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Figures Set by Hand" name="corrections">
+                            <field name="correction_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="item" readonly="id"/>
+                                    <field name="system_value" readonly="1"/>
+                                    <field name="value" readonly="id"/>
+                                    <field name="reason" readonly="id"/>
+                                    <field name="create_uid" readonly="1"/>
+                                    <field name="create_date" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Deductions Taken Here" name="deductions"
+                              invisible="not deduction_charge_ids">
+                            <field name="deduction_charge_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="reason_type"/>
+                                    <field name="reason"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Corrections Taken Here" name="payroll_corrections"
+                              invisible="not payroll_correction_ids">
+                            <field name="payroll_correction_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="corrected_payslip_id"/>
+                                    <field name="direction"/>
+                                    <field name="reason"/>
+                                    <field name="signed_amount" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Advances Recovered Here" name="advances">
+                            <field name="advance_charge_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="amount"/>
+                                    <field name="amount_repaid"/>
+                                    <field name="residual"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retail_final_settlement_list" model="ir.ui.view">
+        <field name="name">retail.final.settlement.list</field>
+        <field name="model">retail.final.settlement</field>
+        <field name="arch" type="xml">
+            <list string="End-of-Service Settlements">
+                <!-- The month's leavers are paid on the 10th, approved here together, the
+                     transfers and the cash each from the person's own file. -->
+                <header>
+                    <button name="action_retail_final_approval" type="object"
+                            string="Final Approval" class="btn-success"
+                            groups="ar_hr.group_ceo"/>
+                    <button name="action_retail_settlement_sheet" type="object"
+                            string="Final Settlements Sheet" icon="fa-file-excel-o"
+                            groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_finance_manager,ar_hr.group_executive_viewer"/>
+                </header>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="last_working_day"/>
+                <field name="final_payslip_net"/>
+                <field name="leave_cash_amount"/>
+                <field name="gratuity_amount"/>
+                <field name="advance_residual"/>
+                <field name="deductions_amount" optional="hide"/>
+                <field name="payroll_correction_amount" optional="hide"/>
+                <field name="total_amount" sum="Total Payable"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="pay_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-muted="state in ('draft', 'cancel')"/>
+                <field name="retail_pay_state" widget="badge"
+                       decoration-success="retail_pay_state == 'paid'"
+                       decoration-muted="retail_pay_state == 'waiting'"/>
+                <field name="retail_paid_method" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_retail_final_settlement_search" model="ir.ui.view">
+        <field name="name">retail.final.settlement.search</field>
+        <field name="model">retail.final.settlement</field>
+        <field name="arch" type="xml">
+            <search string="End-of-Service Settlements">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="settled" string="Settled" domain="[('state','=','done')]"/>
+                <separator/>
+                <filter name="pay_waiting" string="Not Paid Yet"
+                        domain="[('retail_pay_state', '=', 'waiting')]"/>
+                <filter name="pay_paid" string="Paid"
+                        domain="[('retail_pay_state', '=', 'paid')]"/>
+                <separator/>
+                <filter name="leave_unknown" string="Leave Balance Unknown"
+                        domain="[('leave_balance_unknown','=',True)]"/>
+                <group>
+                    <filter name="by_pay_date" string="Pay Date"
+                            context="{'group_by': 'pay_date:day'}"/>
+                    <filter name="by_branch" string="Branch"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="by_reason" string="Reason for Leaving"
+                            context="{'group_by': 'departure_reason_id'}"/>
+                </group>
+                <!-- The branches always beside the list. -->
+                <searchpanel>
+                    <field name="department_id" string="Branches" icon="fa-building" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_retail_final_settlement" model="ir.actions.act_window">
+        <field name="name">End-of-Service Settlements</field>
+        <field name="res_model">retail.final.settlement</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_retail_final_settlement_search"/>
+        <field name="context">{'search_default_by_pay_date': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Draw up a settlement for somebody who left</p>
+            <p>The final month's pay, the annual leave they never took, the advance they still
+               owe, and the gratuity. The final month comes from that month's payslip: the one
+               already made, or one the settlement makes and confirms with it.</p>
+        </field>
+    </record>
+
+    <record id="view_retail_settlement_undo_form" model="ir.ui.view">
+        <field name="name">retail.settlement.undo.form</field>
+        <field name="model">retail.settlement.undo</field>
+        <field name="arch" type="xml">
+            <form string="Undo a Settled Settlement">
+                <header>
+                    <button name="action_send" type="object" string="Send for Approval"
+                            class="btn-primary" invisible="gm_state"/>
+                    <button name="action_retail_gm_approve" type="object" string="Approve"
+                            class="btn-primary" groups="hr.group_hr_user,ar_hr.group_ceo"
+                            invisible="gm_state != 'pending'"/>
+                    <button name="action_retail_gm_refuse" type="object" string="Refuse"
+                            groups="hr.group_hr_user,ar_hr.group_ceo"
+                            invisible="gm_state != 'pending'"/>
+                    <field name="gm_state" widget="badge" invisible="not gm_state"
+                           decoration-warning="gm_state == 'pending'"
+                           decoration-success="gm_state == 'approved'"
+                           decoration-danger="gm_state == 'refused'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <!-- The settlement's name, not the link: the operations manager does not
+                                 read settlements, whose figures come from pay. -->
+                            <field name="settlement_name"/>
+                            <field name="employee_id" options="{'no_open': True}"/>
+                            <field name="last_working_day"/>
+                        </group>
+                        <group>
+                            <field name="act" force_save="1"/>
+                            <field name="gm_requested_by_id" invisible="not gm_requested_by_id"/>
+                            <field name="gm_note" invisible="not gm_note"/>
+                        </group>
+                    </group>
+                    <field name="reason" readonly="gm_state"
+                           placeholder="Why it is undone. What it recovered becomes owed again."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retail_settlement_undo_list" model="ir.ui.view">
+        <field name="name">retail.settlement.undo.list</field>
+        <field name="model">retail.settlement.undo</field>
+        <field name="arch" type="xml">
+            <list string="Settlement Cancellations">
+                <field name="settlement_name"/>
+                <field name="employee_id"/>
+                <field name="act"/>
+                <field name="reason"/>
+                <field name="gm_requested_by_id"/>
+                <field name="gm_state" widget="badge"
+                       decoration-warning="gm_state == 'pending'"
+                       decoration-success="gm_state == 'approved'"
+                       decoration-danger="gm_state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_retail_settlement_undo" model="ir.actions.act_window">
+        <field name="name">Settlement Cancellations</field>
+        <field name="res_model">retail.settlement.undo</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('gm_state', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No settlement cancelled</p>
+            <p>HR cancels a confirmed final settlement at once. One that anybody else asks to
+               cancel waits here for HR, with who asked and why.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_retail_final_settlement"
+              name="End-of-Service Settlements"
+              action="action_retail_final_settlement"
+              parent="payroll.payroll_menu_root"
+              sequence="45"/>
+
+</odoo>

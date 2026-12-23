@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- One group per report the owner gives to an account himself, for the four reports whose
+         readers were left open: the General Manager and senior management on consecutive
+         absence, senior management on holiday cash-out, finance on wage changes, operations on
+         the monthly close. Each has a privilege of its own: Odoo 19 shows a privilege on the
+         user form as one choice among its groups, so four groups under one privilege could not
+         be ticked together. The group opens the report and nothing else. Who the sheet reads
+         stays the account's role: a role that reads every branch prints every branch, a branch
+         accountant stays on his own branch and is refused the three pay-derived ones (house
+         rule 10), and an account with no role is refused (retail.report.wizard._check_source).
+         Nobody is put in them here (house rule 4): the owner ticks them on the accounts. -->
+    <record id="module_category_retail_reports" model="ir.module.category">
+        <field name="name">Reports</field>
+        <field name="sequence">45</field>
+    </record>
+
+    <record id="res_groups_privilege_report_absence_streak" model="res.groups.privilege">
+        <field name="name">Consecutive Absence Report</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="module_category_retail_reports"/>
+    </record>
+    <record id="group_report_absence_streak" model="res.groups">
+        <field name="name">Reports: Consecutive Absence</field>
+        <field name="privilege_id" ref="res_groups_privilege_report_absence_streak"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Opens the Consecutive Absence report to an account whose role reads every branch, such as the General Manager or senior management.</field>
+    </record>
+
+    <record id="res_groups_privilege_report_holiday_cash" model="res.groups.privilege">
+        <field name="name">Holiday Balance Cash-out Report</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="module_category_retail_reports"/>
+    </record>
+    <record id="group_report_holiday_cash" model="res.groups">
+        <field name="name">Reports: Holiday Balance Cash-out</field>
+        <field name="privilege_id" ref="res_groups_privilege_report_holiday_cash"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Opens the Holiday Balance Cash-out report, amounts included, to an account whose role reads every branch, such as senior management.</field>
+    </record>
+
+    <record id="res_groups_privilege_report_wage_change" model="res.groups.privilege">
+        <field name="name">Wage Changes Report</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="module_category_retail_reports"/>
+    </record>
+    <record id="group_report_wage_change" model="res.groups">
+        <field name="name">Reports: Wage Changes</field>
+        <field name="privilege_id" ref="res_groups_privilege_report_wage_change"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Opens the Wage Changes report, old and new wages included, to an account whose role reads every branch, such as finance.</field>
+    </record>
+
+    <record id="res_groups_privilege_report_month_close" model="res.groups.privilege">
+        <field name="name">Monthly Close Report</field>
+        <field name="sequence">40</field>
+        <field name="category_id" ref="module_category_retail_reports"/>
+    </record>
+    <record id="group_report_month_close" model="res.groups">
+        <field name="name">Reports: Monthly Close</field>
+        <field name="privilege_id" ref="res_groups_privilege_report_month_close"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Opens the Monthly Close report, days deducted included, to an account whose role reads every branch, such as operations.</field>
+    </record>
+
+    <!-- Every report, for the roles the owner named: the two owners hold the General Manager's role, so three roles carry it, and
+         the administrator with them. They imply it, so whoever holds the role gets every report now and every report added later;
+         the owner can tick it on another account. Like the four above it opens the report and not what it reads past the role: a
+         branch manager given it still prints his own branch only and none of the pay. -->
+    <record id="res_groups_privilege_report_all" model="res.groups.privilege">
+        <field name="name">Every Report</field>
+        <field name="sequence">5</field>
+        <field name="category_id" ref="module_category_retail_reports"/>
+    </record>
+    <record id="group_report_all" model="res.groups">
+        <field name="name">Reports: Every Report</field>
+        <field name="privilege_id" ref="res_groups_privilege_report_all"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Opens every report in the Reports app to an account whose role reads every branch.</field>
+    </record>
+    <record id="hr.group_hr_user" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_report_all'))]"/>
+    </record>
+    <record id="ar_hr.group_operations_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_report_all'))]"/>
+    </record>
+    <record id="ar_hr.group_ceo" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_report_all'))]"/>
+    </record>
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_report_all'))]"/>
+    </record>
+
+</odoo>

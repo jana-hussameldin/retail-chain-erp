@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- OCA payroll calls this "Contribution Registers" (سجلات المساهمة): a generic bucket for
+         whatever a payslip pays out to a third party. Here it is used for one thing (tax), so it
+         is relabelled to say so. The record is OCA's; we only override its display name from our
+         own module, touching none of their files, which is the rule for every third-party module
+         in this repository. Both the menu and the action are renamed so the breadcrumb agrees
+         with the menu that opened it. -->
+    <record id="payroll.hr_contribution_register_menu" model="ir.ui.menu">
+        <field name="name">Taxes</field>
+    </record>
+
+    <!-- OCA's payroll app in the flat style of the other apps on the grid. -->
+    <record id="payroll.payroll_menu_root" model="ir.ui.menu">
+        <field name="web_icon">ar_payroll,static/description/icon.png</field>
+    </record>
+
+    <record id="payroll.hr_contribution_register_action" model="ir.actions.act_window">
+        <field name="name">Taxes</field>
+    </record>
+
+</odoo>

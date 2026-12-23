@@ -1,0 +1,247 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ar_theme
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 20:52+0000\n"
+"PO-Revision-Date: 2026-12-22 20:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.js:0
+msgid "%(time)s left"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/quick_list/quick_list.js:0
+msgid "All months"
+msgstr ""
+
+#. module: ar_theme
+#: model_terms:ir.ui.view,arch_db:ar_theme.webclient_offline_brand
+msgid ""
+"Check your network connection and come back here. Retail will load as "
+"soon as you're back online."
+msgstr ""
+
+#. module: ar_theme
+#: model:ir.model.fields,field_description:ar_theme.field_res_users_settings__retail_color_scheme
+msgid "Colour Scheme"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/maintenance_notice.js:0
+msgid "Connection lost. Trying to reconnect..."
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/maintenance_notice.js:0
+msgid "Connection restored. You are back online."
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/quick_list/quick_list.js:0
+msgid "Custom period"
+msgstr ""
+
+#. module: ar_theme
+#: model:ir.model.fields.selection,name:ar_theme.selection__res_users_settings__retail_color_scheme__dark
+msgid "Dark"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/color_scheme_menu.js:0
+#: code:addons/ar_theme/static/src/color_scheme_switch.js:0
+msgid "Dark mode"
+msgstr ""
+
+#. module: ar_theme
+#: model:ir.model.fields,field_description:ar_theme.field_retail_update_notice__display_name
+#: model:ir.model.fields,field_description:ar_theme.field_ir_http__display_name
+#: model:ir.model.fields,field_description:ar_theme.field_res_users_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.xml:0
+msgid "Got it"
+msgstr ""
+
+#. module: ar_theme
+#: model_terms:ir.ui.view,arch_db:ar_theme.webclient_offline_brand
+msgid "Retail"
+msgstr ""
+
+#. module: ar_theme
+#: model:ir.model,name:ar_theme.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: ar_theme
+#: model:ir.model.fields,field_description:ar_theme.field_retail_update_notice__id
+#: model:ir.model.fields,field_description:ar_theme.field_ir_http__id
+#: model:ir.model.fields,field_description:ar_theme.field_res_users_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: ar_theme
+#: model:ir.model.fields.selection,name:ar_theme.selection__res_users_settings__retail_color_scheme__light
+msgid "Light"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/color_scheme_menu.js:0
+#: code:addons/ar_theme/static/src/color_scheme_switch.js:0
+msgid "Light mode"
+msgstr ""
+
+#. module: ar_theme
+#: model:ir.model.fields,help:ar_theme.field_res_users_settings__retail_color_scheme
+msgid ""
+"Light or dark for every screen. Chosen from the user menu and kept per "
+"person."
+msgstr ""
+
+#. module: ar_theme
+#: model:ir.model,name:ar_theme.model_retail_update_notice
+msgid "Notice that an update is about to start"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/brand.xml:0
+msgid "Session Expired"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/maintenance_notice.js:0
+msgid "The system is back. Carry on."
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/maintenance_notice.js:0
+msgid ""
+"The system is being updated and will be back in a few minutes. Everything "
+"already saved is safe."
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/stale_assets.js:0
+msgid "The system was updated. Opening the new version…"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.js:0
+msgid ""
+"The system will be updated at %(time)s for a few minutes. Save your work "
+"before then."
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.js:0
+msgid "The update is starting now and takes a few minutes."
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.js:0
+msgid "Update at %(time)s. Save your work."
+msgstr ""
+
+#. module: ar_theme
+#: model:ir.model,name:ar_theme.model_res_users_settings
+msgid "User Settings"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/brand.xml:0
+msgid "Your session expired. The current page is about to be refreshed."
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "إلغاء"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "الشهر التالي"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "الشهر الحالي"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "الشهر السابق"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "الشهر المالي ·"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/quick_list/quick_list.xml:0
+msgid "الكل"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "عرض"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "فترة مخصصة"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "كل الشهور"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "لـ"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "من"
+msgstr ""

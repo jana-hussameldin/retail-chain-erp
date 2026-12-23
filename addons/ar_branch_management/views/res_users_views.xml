@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_users_form_branches" model="ir.ui.view">
+        <field name="name">res.users.form.branches</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <!-- Placed on the access-rights page, next to where allowed companies already live,
+                 because that is the same decision said in the vocabulary the company uses.
+                 Editing either one moves the other: this field IS company_ids, read as branches. -->
+            <xpath expr="//field[@name='company_ids']" position="before">
+                <field name="branch_ids" widget="many2many_tags"
+                       options="{'no_create': True, 'no_open': True}"
+                       placeholder="Head office, one branch, or several"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_recruitment.InterviewSlots">
+        <div class="o_rc_slots_field">
+            <div t-if="board.chosen" class="o_rc_when">
+                <div class="o_rc_cal">
+                    <i t-esc="board.chosen.month"/>
+                    <b t-esc="board.chosen.day"/>
+                </div>
+                <div>
+                    <div class="o_rc_when_time"><t t-esc="board.chosen.weekday"/> · <t t-esc="board.chosen.hour"/></div>
+                    <div class="o_rc_when_place"><span>Head office (Administration)</span><t t-esc="' · ' + length"/></div>
+                </div>
+            </div>
+            <div t-else="" class="alert alert-warning mb-0" role="status">No date yet. Choose a free time below, or set it by hand.</div>
+            <div t-if="board.days.length" class="o_rc_slots">
+                <t t-foreach="board.days" t-as="day" t-key="day.label">
+                    <div class="o_rc_slots_day" t-esc="day.label"/>
+                    <t t-foreach="day.slots" t-as="slot" t-key="slot.value">
+                        <button type="button" class="o_rc_slot" t-att-class="slotClass(slot)"
+                                t-att-disabled="slot.taken or slot.chosen or !board.can_choose or props.readonly"
+                                t-att-aria-pressed="slot.chosen ? 'true' : 'false'"
+                                t-on-click="() => this.choose(slot)" t-esc="slot.label"/>
+                    </t>
+                </t>
+            </div>
+            <div t-if="board.days.length" class="text-muted small mt-2">The first free time of the job's interview hours. Struck out: held by another applicant.</div>
+        </div>
+    </t>
+</templates>

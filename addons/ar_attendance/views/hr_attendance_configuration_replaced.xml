@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo's own Attendance > Configuration is taken down.
+
+         WHY IT GOES
+         "Overtime Rulesets" is Odoo's own overtime engine: rate combinations, per-country legal
+         rules, a "Regenerate overtimes" button. This company's overtime is worked out by
+         retail.overtime against the branch policy and the shift, approved by
+         the General Manager. Two engines answering "how much overtime"
+         is not a redundancy, it is a disagreement waiting to reach a payslip, and the Odoo one is
+         the one with a button that rewrites the numbers.
+
+         Archived rather than deleted, and outside noupdate, so an hr_attendance upgrade cannot
+         quietly put them back — the same treatment the kiosk menus were given. -->
+
+    <function model="ir.ui.menu" name="write">
+        <function eval="[[('id', 'in', [
+            ref('hr_attendance.menu_hr_attendance_overtime_rulesets'),
+            ref('hr_attendance.menu_hr_attendance_settings'),
+            ref('hr_attendance.menu_hr_attendance_onboarding'),
+        ])]]" model="ir.ui.menu" name="search"/>
+        <value eval="{'active': False}"/>
+    </function>
+
+    <!-- The Exceptions dropdown that stood here (Manual Attendance, Permissions) is gone: it
+         lived in Odoo's own attendance app, which only administrators can open. Permissions
+         are on the Biometric Attendance app's top bar, and the manual attendances are the
+         "Entered by hand" filter on Daily Check In / Out. -->
+
+    <!-- Its ruleset on every employee's file went with it: "Overtime Ruleset · Default
+         Ruleset", in English, on a setting nothing here reads. -->
+    <record id="view_employee_form_no_overtime_ruleset" model="ir.ui.view">
+        <field name="name">hr.employee.form.no.overtime.ruleset</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_attendance.view_employee_form_inherit_hr_attendance"/>
+        <field name="arch" type="xml">
+            <field name="ruleset_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

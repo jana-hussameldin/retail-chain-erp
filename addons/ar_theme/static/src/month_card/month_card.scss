@@ -1,0 +1,64 @@
+// The month card (month_card.js): one look for the month on every screen, the lists, the
+// client screens and the forms alike.
+.o_rc_monthrow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
+}
+.o_rc_monthcard {
+    display: inline-flex; align-items: stretch;
+    background-color: $o-view-background-color;
+    border: 1px solid $border-color; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+
+    .o_rc_mc_step, > .btn.o_rc_mc_step {
+        width: 2.75rem; display: grid; place-items: center; border: 0; border-radius: 0;
+        background: transparent; color: var(--rc-plum-ink, #{$o-brand-primary}); font-size: 1rem;
+        padding: 0;
+        &:hover, &:focus-visible { background-color: color-mix(in srgb, var(--rc-plum) 10%, transparent); }
+        > span { display: none; }  // a form button's label: the arrow says it
+    }
+    .o_rc_mc_mid {
+        display: flex; align-items: center; gap: .75rem; padding: .5rem 1.1rem; min-width: 17rem;
+        border-inline: 1px solid $border-color;
+    }
+    .o_rc_mc_icon {
+        width: 2.25rem; height: 2.25rem; border-radius: 10px; flex: none;
+        display: grid; place-items: center; font-size: 1rem;
+        color: var(--rc-plum-ink, #{$o-brand-primary}); background-color: color-mix(in srgb, var(--rc-plum) 12%, transparent);
+    }
+    .o_rc_mc_text {
+        display: flex; flex-direction: column; line-height: 1.35;
+        b, b .o_field_widget, b span { font-size: 1.05rem; font-weight: 700; color: $o-main-text-color; }
+        small, small .o_field_widget, small span { font-size: .78rem; color: $text-muted; }
+        .o_field_widget { display: inline; width: auto; }
+    }
+    .o_rc_mc_now {
+        margin-inline-start: auto; white-space: nowrap;
+        font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 20px;
+        color: var(--rc-ok, #{$o-success}); background-color: var(--rc-ok-soft, #{rgba($o-success, .12)});
+    }
+}
+.o_rc_mc_link {
+    font-weight: 600; padding-inline: .25rem;
+    &.active { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+// The reader's own range, opened under the card, in the card's look.
+.o_rc_mc_custom {
+    flex-basis: 100%;
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem;
+    padding: .6rem .9rem; border: 1px solid $border-color; border-radius: 14px;
+    background-color: $o-view-background-color; box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+    width: fit-content;
+    label { display: inline-flex; align-items: center; gap: .4rem; margin: 0; color: $text-muted; }
+    input[type="date"] { width: 10.5rem; color: $o-main-text-color; }
+    .o_rc_mc_arrow { color: $text-muted; }
+    .btn { border-radius: 10px; }
+}
+
+// On a phone the card takes the row and its middle gives way: 17rem plus two arrows was wider than a
+// 360-375px screen, so the whole page scrolled sideways.
+@media (max-width: 575.98px) {
+    .o_rc_monthrow { gap: .5rem; }
+    .o_rc_monthcard { display: flex; width: 100%; }
+    .o_rc_monthcard .o_rc_mc_mid { min-width: 0; flex: 1 1 auto; padding: .5rem .75rem; }
+}

@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ overtime classes -->
+    <record id="view_overtime_class_list" model="ir.ui.view">
+        <field name="name">retail.overtime.class.list</field>
+        <field name="model">retail.overtime.class</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="base_shift_hours"/>
+                <field name="job_ids" widget="many2many_tags"/>
+                <field name="is_default" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_overtime_class_form" model="ir.ui.view">
+        <field name="name">retail.overtime.class.form</field>
+        <field name="model">retail.overtime.class</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Standard, Accountants, ..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="base_shift_hours"/>
+                            <field name="is_default"/>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="job_ids" widget="many2many_tags"
+                                   invisible="is_default"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        <p><b>Paid hours per day is the divisor in the hourly rate</b>, not the
+                           length of the shift:</p>
+                        <p class="ms-3">
+                            hourly rate = basic salary ÷ days per month ÷ paid hours per day
+                        </p>
+                        <p>When overtime <i>starts</i> is a different question, answered by the
+                           shift the employee was rostered on. The two can legitimately differ: an
+                           accountant on a nine hour shift is still paid at an eight hour divisor.</p>
+                    </div>
+                    <group>
+                        <field name="note" nolabel="1"
+                               placeholder="Anything a colleague would need to know."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_overtime_class" model="ir.actions.act_window">
+        <field name="name">Overtime Classes</field>
+        <field name="res_model">retail.overtime.class</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define a classification</p>
+            <p>How many hours a day a kind of employee is paid for, which is what sets their
+               hourly overtime rate. Attach job positions to a class rather than editing code.</p>
+        </field>
+    </record>
+
+    <!-- ============================================================ overtime on attendance -->
+    <record id="view_attendance_overtime_list" model="ir.ui.view">
+        <field name="name">hr.attendance.overtime.list</field>
+        <field name="model">hr.attendance</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" edit="false" js_class="retail_quick_list"
+                  decoration-success="retail_overtime_state == 'approved'"
+                  decoration-danger="retail_overtime_state == 'refused'"
+                  decoration-muted="retail_overtime_state in ('none', 'not_eligible')"
+                  decoration-bf="retail_overtime_state == 'draft'">
+                <header>
+                    <button name="action_overtime_approve" type="object"
+                            string="Approve" class="btn-primary"
+                            groups="ar_hr.group_ceo"/>
+                    <button name="action_overtime_refuse" type="object" string="Refuse"
+                            class="btn-secondary" groups="ar_hr.group_ceo"/>
+                </header>
+                <!-- Short headings that read whole, hours as 8:56, and the three decisions as
+                     words on the row. -->
+                <field name="retail_shift_day" string="Day"/>
+                <field name="employee_id" string="Employee"/>
+                <field name="department_id" string="Branch" optional="show"/>
+                <field name="check_in" optional="hide"/>
+                <field name="check_out" string="Left at" optional="hide"/>
+                <field name="retail_overtime_minutes" string="Minutes after shift" optional="hide"/>
+                <field name="retail_overtime_calculated_hours" string="Terminal hours" widget="float_time" optional="show"/>
+                <field name="retail_overtime_hours" string="Hours" widget="float_time" sum="Overtime hours"/>
+                <field name="retail_overtime_adjusted" string="Edited" optional="show"/>
+                <field name="retail_overtime_base_hours" optional="hide" groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager"/>
+                <field name="retail_overtime_class_id" optional="hide" groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager"/>
+                <!-- Money is for HR, operations and finance only: nobody else sees what the
+                     hours pay. -->
+                <field name="retail_overtime_rate" optional="hide" groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager"/>
+                <field name="retail_overtime_amount" string="Value" sum="Overtime pay" optional="show"
+                       groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager"/>
+                <field name="retail_overtime_rate_unknown" optional="hide" groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager"/>
+                <field name="retail_overtime_job_unset" optional="hide" groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager"/>
+                <field name="retail_overtime_exception_id" optional="hide"/>
+                <field name="retail_overtime_state" string="Status" widget="badge"
+                       decoration-warning="retail_overtime_state == 'draft'"
+                       decoration-info="retail_overtime_state == 'proposed'"
+                       decoration-success="retail_overtime_state == 'approved'"
+                       decoration-danger="retail_overtime_state == 'refused'"/>
+                <field name="retail_overtime_decided_by" optional="hide"/>
+                <field name="retail_overtime_currency_id" column_invisible="1"/>
+                <button name="action_overtime_approve" type="object" string="Approve" icon="fa-check"
+                        class="btn-link text-success" groups="ar_hr.group_ceo"
+                        invisible="retail_overtime_state not in ('draft', 'proposed')"/>
+                <field name="retail_overtime_may_adjust" column_invisible="1"/>
+                <button name="action_overtime_adjust" type="object" string="Edit" icon="fa-pencil"
+                        class="btn-link" invisible="not retail_overtime_may_adjust"/>
+                <button name="action_overtime_refuse" type="object" string="Refuse" icon="fa-times"
+                        class="btn-link text-danger" groups="ar_hr.group_ceo"
+                        invisible="retail_overtime_state not in ('draft', 'proposed')"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- The overtime as cards: who, which day, the hours and their value at a glance, the
+         status as a coloured edge, and the three decisions on the card. The month card and the
+         status figures sit above it as over the list (ar_theme's retail_quick_kanban). Money
+         for its readers only. -->
+    <record id="view_attendance_overtime_kanban" model="ir.ui.view">
+        <field name="name">hr.attendance.overtime.kanban</field>
+        <field name="model">hr.attendance</field>
+        <field name="arch" type="xml">
+            <kanban create="false" js_class="retail_quick_kanban" class="o_rc_ot_kanban"
+                    sample="1">
+                <field name="employee_id"/>
+                <field name="retail_overtime_state"/>
+                <field name="retail_overtime_rest_day"/>
+                <field name="retail_overtime_adjusted"/>
+                <field name="retail_overtime_month_closed"/>
+                <field name="retail_overtime_currency_id"/>
+                <field name="retail_overtime_may_adjust"/>
+                <templates>
+                    <t t-name="card">
+                        <t t-set="state" t-value="record.retail_overtime_state.raw_value"/>
+                        <t t-set="closed" t-value="record.retail_overtime_month_closed.raw_value"/>
+                        <div t-attf-class="o_rc_ot_card o_rc_ot_{{ closed and state in ['draft', 'proposed'] ? 'held' : state }}">
+                            <div class="o_rc_ot_card_head">
+                                <field name="retail_overtime_avatar" widget="image" class="o_rc_ot_avatar"
+                                       options="{'size': [40, 40], 'img_class': 'rounded-3 object-fit-cover'}"/>
+                                <div class="o_rc_ot_card_who">
+                                    <field name="employee_id" class="fw-bold"/>
+                                    <div class="o_rc_ot_sub">
+                                        <field name="department_id" context="{'hierarchical_naming': False}"/> · <field name="retail_shift_day"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_rc_ot_card_figures">
+                                <div>
+                                    <div class="o_rc_ot_label">Overtime hours</div>
+                                    <field name="retail_overtime_hours" widget="float_time" class="o_rc_ot_hours"/>
+                                </div>
+                                <div class="o_rc_ot_card_value"
+                                     groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo">
+                                    <div class="o_rc_ot_label">Value</div>
+                                    <field name="retail_overtime_amount" widget="monetary"
+                                           options="{'currency_field': 'retail_overtime_currency_id'}"/>
+                                </div>
+                            </div>
+                            <div class="o_rc_ot_card_foot">
+                                <div class="o_rc_ot_badges">
+                                    <span t-if="closed and state in ['draft', 'proposed']" class="o_rc_ot_badge o_rc_ot_badge_held">Month closed</span>
+                                    <t t-else="">
+                                        <span t-if="['draft', 'proposed'].includes(state)" class="o_rc_ot_badge o_rc_ot_badge_draft">With the General Manager</span>
+                                        <span t-if="state == 'approved'" class="o_rc_ot_badge o_rc_ot_badge_approved">Approved</span>
+                                        <span t-if="state == 'refused'" class="o_rc_ot_badge o_rc_ot_badge_refused">Refused</span>
+                                        <span t-if="state == 'compensated'" class="o_rc_ot_badge o_rc_ot_badge_rest">Compensatory rest day</span>
+                                    </t>
+                                    <span t-if="record.retail_overtime_rest_day.raw_value" class="o_rc_ot_badge o_rc_ot_badge_rest">Rest day</span>
+                                    <span t-if="record.retail_overtime_adjusted.raw_value" class="o_rc_ot_badge o_rc_ot_badge_rest">Hours changed</span>
+                                </div>
+                                <div class="o_rc_ot_actions" t-if="!closed">
+                                    <button name="action_overtime_approve" type="object" title="Approve"
+                                            class="btn o_rc_ot_act o_rc_ot_act_yes"
+                                            invisible="retail_overtime_state not in ('draft', 'proposed')"
+                                            groups="ar_hr.group_ceo">
+                                        <i class="fa fa-check" aria-hidden="true"/>
+                                    </button>
+                                    <button name="action_overtime_adjust" type="object" title="Adjust Hours"
+                                            class="btn o_rc_ot_act"
+                                            invisible="not retail_overtime_may_adjust">
+                                        <i class="fa fa-pencil" aria-hidden="true"/>
+                                    </button>
+                                    <button name="action_overtime_refuse" type="object" title="Refuse"
+                                            class="btn o_rc_ot_act o_rc_ot_act_no"
+                                            invisible="retail_overtime_state not in ('draft', 'proposed')"
+                                            groups="ar_hr.group_ceo">
+                                        <i class="fa fa-times" aria-hidden="true"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- One record: who and which day, four figure cards, one line saying where it stands and
+         one saying why. Nothing in two columns to read across. -->
+    <record id="view_attendance_overtime_form" model="ir.ui.view">
+        <field name="name">hr.attendance.overtime.form</field>
+        <field name="model">hr.attendance</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <header>
+                    <field name="retail_overtime_month_closed" invisible="1"/>
+                    <button name="action_overtime_approve" type="object"
+                            string="Approve" class="btn-primary"
+                            groups="ar_hr.group_ceo"
+                            invisible="retail_overtime_month_closed or retail_overtime_state not in ('draft', 'proposed')"/>
+                    <field name="retail_overtime_may_adjust" invisible="1"/>
+                    <button name="action_overtime_adjust" type="object"
+                            string="Adjust Hours" class="btn-secondary" icon="fa-pencil"
+                            invisible="not retail_overtime_may_adjust"/>
+                    <button name="action_overtime_refuse" type="object" string="Refuse"
+                            class="btn-secondary" groups="ar_hr.group_ceo"
+                            invisible="retail_overtime_month_closed or retail_overtime_state not in ('draft', 'proposed')"/>
+                    <!-- HR, for a week the run cannot see as seven worked days. Names the day
+                         only; the hours stay the scans'. -->
+                    <button name="action_overtime_rest_day" type="object"
+                            string="Weekly Rest Worked" class="btn-secondary"
+                            icon="fa-calendar-check-o"
+                            groups="hr.group_hr_user"
+                            invisible="retail_overtime_month_closed or retail_overtime_rest_day or retail_overtime_state in ('proposed', 'approved', 'refused')"/>
+                    <button name="action_overtime_reset_to_draft" type="object"
+                            string="Reopen" class="btn-secondary"
+                            groups="ar_hr.group_ceo"
+                            invisible="retail_overtime_month_closed or retail_overtime_state not in ('approved', 'refused')"/>
+                    <button name="action_overtime_recalculate" type="object"
+                            string="Recalculate" class="btn-secondary"
+                            groups="hr.group_hr_user"
+                            invisible="retail_overtime_month_closed"/>
+                    <field name="retail_overtime_state" widget="statusbar"
+                           statusbar_visible="none,draft,approved"/>
+                </header>
+                <sheet class="o_rc_ot_form">
+                    <field name="retail_overtime_rest_day" invisible="1"/>
+                    <field name="retail_overtime_currency_id" invisible="1"/>
+                    <div class="o_rc_ot_hero">
+                        <field name="employee_id" widget="many2one_avatar_employee" readonly="1"
+                               class="o_rc_ot_hero_name" options="{'no_open': True}"/>
+                        <div class="o_rc_ot_chips">
+                            <span class="o_rc_ot_chip"><i class="fa fa-calendar-o" aria-hidden="true"/>
+                                <field name="retail_shift_day" readonly="1"/></span>
+                            <span class="o_rc_ot_chip"><field name="department_id" readonly="1"
+                                options="{'no_open': True}" context="{'hierarchical_naming': False}"/></span>
+                            <div class="o_rc_ot_chip o_rc_ot_chip_rest"
+                                 invisible="not retail_overtime_rest_day">Weekly rest day</div>
+                            <div class="o_rc_ot_chip o_rc_ot_chip_held"
+                                 invisible="not retail_overtime_month_closed or retail_overtime_state not in ('draft', 'proposed')">Month closed</div>
+                        </div>
+                    </div>
+
+                    <div class="o_rc_ot_tiles">
+                        <div class="o_rc_ot_tile o_rc_ot_tile_in">
+                            <span class="o_rc_ot_tile_icon"><i class="fa fa-sign-in" aria-hidden="true"/></span>
+                            <div><div class="o_rc_ot_label">Arrived</div>
+                                <field name="retail_overtime_in_clock"/>
+                                <div class="o_rc_ot_sub">First scan</div></div>
+                        </div>
+                        <div class="o_rc_ot_tile o_rc_ot_tile_in">
+                            <span class="o_rc_ot_tile_icon"><i class="fa fa-sign-out" aria-hidden="true"/></span>
+                            <div><div class="o_rc_ot_label">Left</div>
+                                <field name="retail_overtime_out_clock"/>
+                                <div class="o_rc_ot_sub">Last scan</div></div>
+                        </div>
+                        <div class="o_rc_ot_tile o_rc_ot_tile_hours">
+                            <span class="o_rc_ot_tile_icon"><i class="fa fa-clock-o" aria-hidden="true"/></span>
+                            <div><div class="o_rc_ot_label">Overtime hours</div>
+                                <field name="retail_overtime_hours" widget="float_time"/>
+                                <field name="retail_overtime_hours_note" class="o_rc_ot_sub"/></div>
+                        </div>
+                        <div class="o_rc_ot_tile o_rc_ot_tile_value"
+                             groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo">
+                            <span class="o_rc_ot_tile_icon"><i class="fa fa-money" aria-hidden="true"/></span>
+                            <div><div class="o_rc_ot_label">Overtime value</div>
+                                <field name="retail_overtime_amount" widget="monetary"
+                                       options="{'currency_field': 'retail_overtime_currency_id'}"/>
+                                <div class="o_rc_ot_sub"><field name="retail_overtime_rate" class="d-inline"/> <span>per hour</span></div></div>
+                        </div>
+                    </div>
+
+                    <div class="o_rc_ot_line o_rc_ot_line_info"
+                         invisible="retail_overtime_month_closed and retail_overtime_state in ('draft', 'proposed')">
+                        <i class="fa fa-info-circle" aria-hidden="true"/>
+                        <field name="retail_overtime_status_note"/>
+                    </div>
+                    <div class="o_rc_ot_line o_rc_ot_line_held"
+                         invisible="not retail_overtime_month_closed or retail_overtime_state not in ('draft', 'proposed')">
+                        <i class="fa fa-lock" aria-hidden="true"/>
+                        <field name="retail_overtime_status_note"/>
+                    </div>
+                    <div class="o_rc_ot_line o_rc_ot_line_refused"
+                         invisible="retail_overtime_state != 'refused' or not retail_overtime_refusal_reason">
+                        <i class="fa fa-times-circle" aria-hidden="true"/>
+                        <field name="retail_overtime_refusal_reason"/>
+                    </div>
+
+                    <div class="alert alert-danger" role="alert" groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager"
+                         invisible="not retail_overtime_job_unset">
+                        <field name="retail_overtime_job_unset" invisible="1"/>
+                        <div class="fw-bold">No job position on file.</div>
+                        <div>The standard rate was used. Set the job position and recalculate.</div>
+                    </div>
+
+                    <div class="o_rc_ot_why" groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo"
+                         invisible="not retail_overtime_reason">
+                        <span class="o_rc_ot_tile_icon"><i class="fa fa-lightbulb-o" aria-hidden="true"/></span>
+                        <div><div class="o_rc_ot_label">Why</div>
+                            <field name="retail_overtime_reason" nolabel="1" readonly="1"/></div>
+                    </div>
+
+                    <!-- The week around the day, Saturday to Friday, so the rest worked can be
+                         judged on the whole week rather than taken on trust. -->
+                    <field name="retail_overtime_week" widget="rc_overtime_week" nolabel="1"
+                           readonly="1" class="w-100"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_overtime_search" model="ir.ui.view">
+        <field name="name">hr.attendance.overtime.search</field>
+        <field name="model">hr.attendance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="retail_shift_day"/>
+                <filter name="waiting_me" string="Waiting for me"
+                        domain="[('retail_overtime_waiting_me', '=', True)]"/>
+                <!-- Waiting means waiting in a month still open: a closed month's leftovers
+                     are under their own filter. -->
+                <filter name="awaiting" string="Waiting for the General Manager"
+                        domain="[('retail_overtime_state', 'in', ('draft', 'proposed')), ('retail_overtime_month_closed', '=', False)]"/>
+                <filter name="held_closed" string="Undecided when its month closed"
+                        domain="[('retail_overtime_state', 'in', ('draft', 'proposed')), ('retail_overtime_month_closed', '=', True)]"/>
+                <filter name="rest_day" string="Weekly rest worked"
+                        domain="[('retail_overtime_rest_day', '=', True)]"/>
+                <filter name="approved" string="Approved"
+                        domain="[('retail_overtime_state', '=', 'approved')]"/>
+                <filter name="refused" string="Refused"
+                        domain="[('retail_overtime_state', '=', 'refused')]"/>
+                <filter name="compensated" string="Compensatory rest day"
+                        domain="[('retail_overtime_state', '=', 'compensated')]"/>
+                <separator/>
+                <filter name="has_hours" string="Carries overtime"
+                        domain="[('retail_overtime_hours', '&gt;', 0)]"/>
+                <filter name="rate_unknown" string="No salary on file"
+                        domain="[('retail_overtime_rate_unknown', '=', True)]"/>
+                <filter name="job_unset" string="No job position (rate is provisional)"
+                        domain="[('retail_overtime_job_unset', '=', True)]"/>
+                <filter name="manager_exception" string="Under a manager exception"
+                        domain="[('retail_overtime_exception_id', '!=', False)]"/>
+                <separator/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('retail_shift_day', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('retail_shift_day', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('retail_shift_day', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_department" string="Branch"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="by_state" string="Status"
+                            context="{'group_by': 'retail_overtime_state'}"/>
+                    <filter name="by_month" string="Month"
+                            context="{'group_by': 'retail_shift_day:month'}"/>
+                </group>
+                <!-- The branches always beside the list. -->
+                <searchpanel>
+                    <field name="department_id" string="Branches" icon="fa-building" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_overtime_approvals" model="ir.actions.act_window">
+        <field name="name">Overtime</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_attendance_overtime_search"/>
+        <!-- One screen for the queue and the record: opens on what waits on the person
+             looking, in this month, and one button shows the rest. -->
+        <field name="domain">['|', ('retail_overtime_state', 'in', ('draft', 'proposed')), ('retail_overtime_hours', '&gt;', 0)]</field>
+        <!-- Not grouped by employee any more: on the cards a grouping is a column per person,
+             and every card already names its person. -->
+        <field name="context">{'search_default_waiting_me': 1, 'search_default_this_month': 1,
+                               'retail_quick_months': 1,
+                               'retail_quick_filters': ['waiting_me', 'awaiting', 'approved', 'refused'],
+                               'retail_quick_tones': {'waiting_me': ['fa-bell', 'warn'], 'awaiting': ['fa-hourglass-half', 'manual'], 'approved': ['fa-check-circle', 'ok'], 'refused': ['fa-times-circle', 'bad']},
+                               'retail_quick_summary': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing waiting on you</p>
+            <p>Overtime is calculated from the terminals, HR corrects it, and the <b>General
+               Manager</b> decides whether it is paid. Nothing reaches payroll before that.</p>
+            <p><a class="o_rc_nocontent_link" href="/odoo/action-ar_attendance.action_overtime_all">See all the overtime recorded</a></p>
+        </field>
+    </record>
+
+    <record id="action_overtime_all" model="ir.actions.act_window">
+        <field name="name">Overtime</field>
+        <field name="res_model">hr.attendance</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_attendance_overtime_search"/>
+        <field name="domain">[('retail_overtime_hours', '&gt;', 0)]</field>
+        <field name="context">{'search_default_this_month': 1, 'retail_quick_months': 1,
+                               'retail_quick_filters': ['awaiting', 'approved', 'refused', 'held_closed'],
+                               'retail_quick_tones': {'awaiting': ['fa-hourglass-half', 'manual'], 'approved': ['fa-check-circle', 'ok'], 'refused': ['fa-times-circle', 'bad'], 'held_closed': ['fa-lock', 'warn']}}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No overtime recorded</p>
+            <p>Every attendance record carrying payable overtime hours, whatever its status.</p>
+        </field>
+    </record>
+
+    <!-- Bound to the actions rather than made the default hr.attendance views: Odoo's own
+         Attendances app still needs its own list, and replacing it would put overtime columns in
+         front of people who are looking for hours. -->
+    <record id="action_overtime_approvals_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">0</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_attendance_overtime_kanban"/>
+        <field name="act_window_id" ref="action_overtime_approvals"/>
+    </record>
+    <record id="action_overtime_approvals_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_attendance_overtime_list"/>
+        <field name="act_window_id" ref="action_overtime_approvals"/>
+    </record>
+    <record id="action_overtime_approvals_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_attendance_overtime_form"/>
+        <field name="act_window_id" ref="action_overtime_approvals"/>
+    </record>
+    <record id="action_overtime_all_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">0</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_attendance_overtime_kanban"/>
+        <field name="act_window_id" ref="action_overtime_all"/>
+    </record>
+    <record id="action_overtime_all_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_attendance_overtime_list"/>
+        <field name="act_window_id" ref="action_overtime_all"/>
+    </record>
+    <record id="action_overtime_all_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_attendance_overtime_form"/>
+        <field name="act_window_id" ref="action_overtime_all"/>
+    </record>
+
+    <!-- ============================================================ manager exceptions -->
+    <record id="view_overtime_exception_list" model="ir.ui.view">
+        <field name="name">retail.overtime.exception.list</field>
+        <field name="model">retail.overtime.exception</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'approved'"
+                  decoration-danger="state == 'refused'"
+                  decoration-bf="state == 'draft'">
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="reason_type"/>
+                <field name="covered_hours" sum="Hours"/>
+                <field name="state"/>
+                <field name="decided_by" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_overtime_exception_form" model="ir.ui.view">
+        <field name="name">retail.overtime.exception.form</field>
+        <field name="model">retail.overtime.exception</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" invisible="state == 'approved'"
+                            groups="ar_hr.group_ceo"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            class="btn-secondary" invisible="state == 'refused'"
+                            groups="ar_hr.group_ceo"/>
+                    <button name="action_reset_to_draft" type="object" string="Reopen"
+                            class="btn-secondary" invisible="state == 'draft'"
+                            groups="ar_hr.group_ceo"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_overtime" type="object"
+                                class="oe_stat_button" icon="fa-clock-o">
+                            <field name="covered_hours" widget="statinfo" string="Hours"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_id"/>
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="state != 'draft'"/>
+                            <field name="reason_type" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="requested_by"/>
+                            <field name="decided_by"/>
+                            <field name="decided_on"/>
+                        </group>
+                    </group>
+                    <group string="Why">
+                        <field name="reason" nolabel="1" readonly="state != 'draft'"
+                               placeholder="What happened, in enough detail that somebody reading the payslip in six months understands it."/>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        Branch managers earn no overtime as a rule. This record is the exception,
+                        and only the <b>General Manager</b> can approve it.
+                        Approving here recalculates the overtime already sitting in this
+                        period, so nothing has to be re-run by hand.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_overtime_exception_search" model="ir.ui.view">
+        <field name="name">retail.overtime.exception.search</field>
+        <field name="model">retail.overtime.exception</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="draft" string="Awaiting the General Manager"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="refused" string="Refused" domain="[('state', '=', 'refused')]"/>
+                <separator/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('date_from', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('date_from', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date_from', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_department" string="Branch"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_overtime_exception" model="ir.actions.act_window">
+        <field name="name">Manager Overtime Exceptions</field>
+        <field name="res_model">retail.overtime.exception</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_overtime_exception_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No exceptions on file</p>
+            <p>Branch managers are not paid overtime. Raise a record here to grant it for a
+               specific period, such as a stocktake; the General Manager decides.</p>
+        </field>
+    </record>
+
+    <!-- ============================================================ refusal wizard -->
+    <record id="view_overtime_refusal_wizard_form" model="ir.ui.view">
+        <field name="name">retail.overtime.refusal.wizard.form</field>
+        <field name="model">retail.overtime.refusal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Refuse Overtime">
+                <group>
+                    <field name="attendance_ids" invisible="1"/>
+                    <field name="summary" readonly="1"/>
+                </group>
+                <group string="Why are these hours not being paid?">
+                    <field name="reason" nolabel="1"
+                           placeholder="The employee may well be shown this."/>
+                </group>
+                <div class="alert alert-info" role="alert">
+                    The hours stay on the record. A refused figure that has been wiped cannot be
+                    queried, and the reason is stored precisely because somebody may want to.
+                </div>
+                <footer>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ branch policy page -->
+    <record id="view_branch_policy_form_overtime" model="ir.ui.view">
+        <field name="name">retail.branch.policy.form.overtime</field>
+        <field name="model">retail.branch.policy</field>
+        <field name="inherit_id" ref="view_branch_policy_form"/>
+        <field name="arch" type="xml">
+            <page name="lateness" position="after">
+                <page string="Overtime" name="overtime">
+                    <group>
+                        <group string="Entitlement">
+                            <field name="overtime_eligible"/>
+                            <field name="overtime_needs_manager_approval"
+                                   invisible="not overtime_eligible"/>
+                        </group>
+                        <group string="How it is counted"
+                               invisible="not overtime_eligible">
+                            <field name="overtime_increment_minutes"/>
+                            <field name="overtime_days_per_month"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert"
+                         invisible="not overtime_eligible">
+                        <p>Overtime starts at the end of the shift the employee was rostered on,
+                           never at their own arrival plus a shift length. Somebody who arrives an
+                           hour late and leaves an hour late therefore earns no overtime for it,
+                           and the lateness is settled separately on the attendance day.</p>
+                        <p>The hourly rate is the basic salary ÷ days per month ÷ the paid hours a
+                           day set by the employee's <b>overtime class</b>, which is 9 for most
+                           people and 8 for accountants.</p>
+                    </div>
+                    <div class="alert alert-secondary" role="alert"
+                         invisible="overtime_eligible">
+                        This department is salaried for the month, so no overtime is calculated for
+                        anybody in it. Head office is set this way deliberately.
+                    </div>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <!-- ============================================================ employee -->
+    <!-- The employee's attendance calendar, one press from their record. -->
+    <record id="view_employee_form_attendance_calendar" model="ir.ui.view">
+        <field name="name">hr.employee.form.attendance.calendar</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <!-- The new employee's onboarding, until it is complete. -->
+            <xpath expr="//div[@name='button_box']" position="before">
+                <field name="retail_onboarding_open" invisible="1"/>
+                <div class="alert alert-warning mb-3" role="status"
+                     invisible="not retail_onboarding_open"
+                     groups="hr.group_hr_user">
+                    <div class="fw-bold mb-1">
+                        <span>New employee: still being set up</span>
+                        (<field name="retail_onboarding_progress" class="oe_inline" readonly="1"/>)
+                    </div>
+                    <field name="retail_onboarding_html" readonly="1" nolabel="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_retail_attendance_calendar" type="object"
+                        class="oe_stat_button" icon="fa-calendar-check-o"
+                        groups="hr.group_hr_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Attendance Calendar</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_form_overtime" model="ir.ui.view">
+        <field name="name">hr.employee.form.overtime</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <field name="job_id" position="after">
+                <field name="retail_overtime_class_id" readonly="1"
+                       groups="hr.group_hr_user"/>
+                <field name="retail_overtime_job_unset" readonly="1"
+                       groups="hr.group_hr_user"/>
+                <field name="retail_manages_a_branch" readonly="1"
+                       groups="hr.group_hr_user"/>
+            </field>
+        </field>
+    </record>
+
+
+    <record id="view_overtime_rest_day_wizard_form" model="ir.ui.view">
+        <field name="name">retail.overtime.rest.day.wizard.form</field>
+        <field name="model">retail.overtime.rest.day.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Weekly Rest Worked">
+                <group>
+                    <field name="attendance_id" options="{'no_open': True}"/>
+                    <field name="reason" placeholder="Why this day was the weekly rest: the roster, a swap, a scan missing on another day"/>
+                </group>
+                <div class="alert alert-info" role="status">
+                    Every hour worked this day becomes overtime, counted from the fingerprint, and
+                    goes straight to the General Manager to decide.
+                </div>
+                <footer>
+                    <button name="action_apply" type="object" string="Send to the General Manager"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_overtime_adjust_wizard_form" model="ir.ui.view">
+        <field name="name">retail.overtime.adjust.wizard.form</field>
+        <field name="model">retail.overtime.adjust.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Adjust Overtime Hours">
+                <group>
+                    <field name="attendance_id" options="{'no_open': True}"/>
+                    <field name="calculated_hours" widget="float_time"/>
+                    <field name="hours" widget="float_time"/>
+                    <field name="reason" placeholder="Why the approved hours differ from the fingerprint"/>
+                </group>
+                <div class="alert alert-info" role="status">
+                    The hours can be lowered, never raised above what the fingerprint shows. After
+                    saving, approve them for the General Manager to confirm.
+                </div>
+                <div class="alert alert-warning" role="status" groups="hr.group_hr_user">
+                    HR may set 0:00 to take the day's overtime off altogether. The reason is
+                    required, and your name and the reason are recorded and shown when the
+                    payroll is reviewed.
+                </div>
+                <footer>
+                    <button name="action_apply" type="object" string="Save" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

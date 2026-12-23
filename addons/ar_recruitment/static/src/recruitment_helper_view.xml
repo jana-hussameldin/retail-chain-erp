@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- The empty Job Positions screen offers only "create a job position". Its "Load sample
+         data" button writes invented records into the live database; models/hr_job.py refuses it
+         on the server as well. -->
+    <t t-inherit="hr_recruitment.RecruitmentActionHelper" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='!state.hasDemoData and isRecruitmentUser']" position="replace"/>
+    </t>
+</templates>

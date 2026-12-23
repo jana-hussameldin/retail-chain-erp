@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Outside noupdate on purpose: it runs on every upgrade, and it only ever fills a job whose
+         description is empty, so an edited description is never touched. -->
+    <function model="hr.job" name="_retail_seed_job_descriptions"/>
+</odoo>

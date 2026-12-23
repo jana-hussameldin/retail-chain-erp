@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_attendance_analytics.RankingList">
+        <section class="ga_panel">
+            <header class="ga_panel_head">
+                <h3 class="ga_panel_title" t-esc="props.block.title"/>
+                <span t-if="props.block.subtitle" class="ga_panel_subtitle" t-esc="props.block.subtitle"/>
+            </header>
+            <div class="ga_ranking">
+                <div t-if="!props.block.items.length" class="ga_empty">
+                    <i class="fa fa-list-ol"/>
+                    <span t-esc="emptyText"/>
+                </div>
+                <button t-foreach="props.block.items" t-as="item" t-key="item_index" type="button"
+                        class="ga_rank_row" t-att-class="{ ga_rank_top: item.top }"
+                        t-on-click="() => this.open(item)">
+                    <span class="ga_rank_position">
+                        <i t-if="item.top" class="fa fa-trophy"/>
+                        <t t-else="" t-esc="item_index + 1"/>
+                    </span>
+                    <span class="ga_rank_main">
+                        <span class="ga_rank_head">
+                            <span class="ga_rank_name" t-esc="item.name"/>
+                            <span t-if="item.secondary" class="ga_rank_secondary" t-esc="item.secondary"/>
+                            <span class="ga_rank_value" t-esc="format(item)"/>
+                        </span>
+                        <span class="ga_rank_bar"><span class="ga_rank_fill" t-att-style="'width: ' + width(item)"/></span>
+                        <span t-if="item.note" class="ga_rank_note" t-esc="item.note"/>
+                    </span>
+                </button>
+            </div>
+        </section>
+    </t>
+
+</templates>

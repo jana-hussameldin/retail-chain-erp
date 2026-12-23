@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- OCA's salary-rule form leaves two tab names and all of its help in English (the theme's
+         own ar.po translates "Child Rules" and "Inputs" but not these). It is developer help that
+         HR reads while building a rule, so it is put into plain Egyptian Arabic here. This is an
+         inherited view in our module: OCA's file is untouched, and the code tokens (payslip,
+         result, ...) stay English because they are Python names, not prose. -->
+    <record id="view_salary_rule_form_help_ar" model="ir.ui.view">
+        <field name="name">hr.salary.rule.form.help.ar</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="inherit_id" ref="payroll.hr_salary_rule_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- This page carries no name in OCA's arch, and inheritance may not select on a
+                 string, so it is reached through the Conditions group that only it contains. -->
+            <xpath expr="//page[.//group[@name='conditions']]" position="attributes">
+                <attribute name="string">إعداد القاعدة</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='help']" position="attributes">
+                <attribute name="string">شرح</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='rules']//div[hasclass('alert')]/p" position="replace">
+                <p>
+                    تفيد القواعد التابعة عندما تحتاج إلى حساب قواعد أخرى قبل القاعدة الأصلية.
+                    <br/>
+                    أي قاعدة معرّفة كتابعة لقاعدة أصلية تُضاف إلى الحساب ما دامت القاعدة الأصلية موجودة
+                    في هيكل الراتب، أي أن القواعد التابعة لا تُحسب إلا عند حساب الأصلية.
+                    <br/>
+                    هذا مفيد للحسابات المساعدة التي تُستخدم كمدخلات للقاعدة الأصلية (مثلًا قواعد
+                    لازمة لحساب ضرائب معقّد يتطلب بيانات من أكثر من موديول).
+                </p>
+            </xpath>
+
+            <xpath expr="//page[@name='help']/div" position="replace">
+                <div style="margin-top: 4px;">
+                    <h3>تعريف صيغة قواعد الرواتب (Python)</h3>
+                    <p>
+                        في تعريف الـPython لقواعد الرواتب يمكنك كتابة أي كود كما تكتبه في Python
+                        العادي، وأي عملية حسابية أو دالة Python مدعومة.
+                    </p>
+                    <p>هذه الكائنات والمتغيرات متاحة لاستخدامها في حسابات قواعد الرواتب:</p>
+                    <ul>
+                        <li><code>payslip:</code> بيانات قسيمة الراتب الحالية (hr.payslip)</li>
+                        <li><code>payslips:</code> بيانات الإيصالات (كائن قابل للتصفّح)</li>
+                        <li><code>employee:</code> بيانات الموظف الحالي (hr.employee)</li>
+                        <li><code>contract:</code> بيانات العقد الحالي (hr.contract)</li>
+                        <li><code>rules:</code> أكواد القواعد التي حُسبت من قبل</li>
+                        <li><code>categories:</code> مجموع مبالغ كل القواعد في الفئة نفسها</li>
+                        <li><code>worked_days:</code> بيانات أيام العمل المحسوبة</li>
+                        <li><code>inputs:</code> بيانات المدخلات المحسوبة</li>
+                        <li><code>payroll:</code> قيم متنوعة خاصة بالرواتب</li>
+                        <li><code>current_contract:</code> قيم محسوبة للعقد الحالي</li>
+                        <li><code>result_rules:</code> قيم البنود التي حُسبت من قبل (الكمية، السعر، المبلغ، الإجمالي)</li>
+                        <li><code>tools:</code> أدوات ومكتبات تساعد في العمليات الحسابية</li>
+                    </ul>
+                    <p>
+                        يُجرى الحساب بالكائنات والمتغيرات المذكورة أعلاه، ثم تُستخدم متغيرات نتيجة
+                        محددة تخزّن ناتج حساب القاعدة:
+                    </p>
+                    <ul>
+                        <li><code>result:</code> يجب وضع القيمة الناتجة في هذا المتغير، وهي التي تظهر في عمود «المبلغ»</li>
+                        <li><code>result_rate:</code> النسبة التي تُطبَّق على <code>result</code></li>
+                        <li><code>result_qty:</code> عدد الوحدات الذي يُضرب في <code>result</code></li>
+                        <li><code>result_name:</code> يغيّر اسم القاعدة الحالي ويسمح بأسماء ديناميكية</li>
+                    </ul>
+                    <h3>أمثلة</h3>
+                    <ul>
+                        <li><code>result = contract.wage * 0.10</code></li>
+                        <li><code>result = contract.wage
+result_qty = worked_days.WORK100.number_of_days</code></li>
+                        <li><code>result = contract.wage
+result_rate = 10.0</code></li>
+                    </ul>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

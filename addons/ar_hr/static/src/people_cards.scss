@@ -1,0 +1,61 @@
+// The people board (views/hr_employee_views.xml): the face large and first, the name and the
+// job under it, the rest in small chips. Odoo's card is a photo strip beside a column of lines.
+.o_hr_employee_kanban.o_rc_people {
+    .o_kanban_renderer { --KanbanRecord-width: 250px; }
+    .o_kanban_record {
+        flex-direction: column !important; align-items: center; text-align: center;
+        padding: 2.2rem .8rem .6rem; border-radius: 16px; position: relative;
+        transition: transform .15s ease, box-shadow .15s ease;
+        &:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(74, 44, 111, .13); }
+        > aside.o_kanban_aside_full {
+            flex: 0 0 auto; width: 84px; height: 84px; min-height: 0; margin: 0 auto .6rem;
+            border-radius: 24px; overflow: hidden; box-shadow: 0 6px 14px rgba(74, 44, 111, .15);
+            position: relative;
+            > * { width: 100%; height: 100%; position: relative; z-index: 1; }
+            > .o_rc_people_initial {
+                position: absolute; inset: 0; z-index: 0;
+                display: flex; align-items: center; justify-content: center;
+                font-size: 2.2rem; font-weight: 800; color: #fff;
+            }
+            // Odoo's grey silhouette for a person with no photo: the initial says more.
+            > .bg-100 { display: none !important; }
+        }
+        > main {
+            margin: 0 !important; width: 100%; align-items: center;
+            > div:first-child .o_field_widget { display: block; }
+            .float-end { position: absolute; top: .7rem; inset-inline-end: .7rem; }
+        }
+        .fa-suitcase { display: none; }
+        // The e-mail is on the form; on a card it only pushed the figures down.
+        div:has(> .fa-envelope) { display: none; }
+        footer { justify-content: center; }
+    }
+    .o_rc_people_meta {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .7rem;
+        margin-top: .3rem; font-size: .8rem; color: $text-muted;
+        .o_field_widget { display: inline; }
+    }
+}
+
+// The month in three figures (ar_attendance) and today's device activity under the tick.
+.o_hr_employee_kanban.o_rc_people {
+    .o_rc_people_month {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%;
+        margin-top: .6rem; padding-top: .5rem; border-top: 1px dashed $border-color;
+        b { display: block; font-size: 1.05rem; font-weight: 800; }
+        span { font-size: .75rem; color: $text-muted; }
+        .o_field_widget { display: inline; }
+    }
+    // Today's activity, centred under the tick and above the month.
+    .o_retail_punch_activity {
+        display: flex; justify-content: center; width: 100%; margin: .45rem 0 0 !important;
+        small { display: none; }
+        .badge { font-size: .75rem; padding: .35em .8em; white-space: normal; }
+    }
+}
+
+.o_rc_people {
+    .o_rc_tone_0 { background-color: var(--rc-tone-0); } .o_rc_tone_1 { background-color: var(--rc-tone-1); }
+    .o_rc_tone_2 { background-color: var(--rc-tone-2); } .o_rc_tone_3 { background-color: var(--rc-tone-3); }
+    .o_rc_tone_4 { background-color: var(--rc-tone-4); } .o_rc_tone_5 { background-color: var(--rc-tone-5); }
+}

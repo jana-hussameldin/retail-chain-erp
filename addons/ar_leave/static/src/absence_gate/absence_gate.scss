@@ -1,0 +1,81 @@
+// The month close's absence panel: soft surfaces, red kept for the one number, and motion that
+// plays once and stops. Surfaces and ink come from Odoo's own variables so the panel follows the
+// light or dark setting like the rest of the form.
+@keyframes o_rc_gate_up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes o_rc_gate_fill {
+    from { stroke-dashoffset: 251.3; }
+}
+
+.o_rc_gate {
+    background: $o-view-background-color;
+    border: 1px solid $o-gray-200;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+    overflow: hidden;
+    animation: o_rc_gate_up 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.o_rc_gate_head { display: flex; align-items: center; gap: 22px; padding: 20px 24px; flex-wrap: wrap; }
+.o_rc_gate_ring { position: relative; width: 96px; height: 96px; flex: 0 0 auto; }
+.o_rc_gate_ring svg { transform: rotate(-90deg); }
+.o_rc_gate_track { fill: none; stroke: $o-gray-200; stroke-width: 9; }
+.o_rc_gate_done {
+    fill: none; stroke: var(--rc-warn-fill); stroke-width: 9; stroke-linecap: round;
+    animation: o_rc_gate_fill 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+}
+.o_rc_gate_count {
+    position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+    line-height: 1.1;
+    b { display: block; font-size: 30px; color: var(--rc-bad); }
+    small { font-size: 12px; color: $o-gray-600; }
+}
+.o_rc_gate_title { flex: 1; min-width: 220px;
+    b { display: block; font-size: 19px; margin-bottom: 4px; }
+    span { color: $o-gray-600; }
+}
+.o_rc_gate_cta { border-radius: 10px; padding: 10px 20px; font-weight: 700; }
+// The arrow points the way the reader goes on: forward is left in Arabic, right in English.
+.o_rc_gate_arrow { display: inline-block; margin-inline-start: 4px; }
+.o_web_client:not(.o_rtl) .o_rc_gate_arrow { transform: scaleX(-1); }
+.o_rc_gate_chips { display: flex; gap: 8px; padding: 0 24px 14px; flex-wrap: wrap; }
+.o_rc_gate_chip {
+    border: 1px solid $o-gray-300; border-radius: 999px; padding: 4px 12px; font-size: 13px;
+    background: $o-view-background-color; color: $o-main-text-color;
+    i { font-style: normal; background: $o-gray-100; border-radius: 999px; padding: 0 7px;
+        margin-inline-start: 6px; font-size: 12px; }
+    &.o_rc_on { background: rgba($o-brand-primary, 0.1); border-color: rgba($o-brand-primary, 0.3);
+                color: var(--rc-plum-ink); font-weight: 600; }
+}
+.o_rc_gate_rows { border-top: 1px solid $o-gray-200; }
+.o_rc_gate_row {
+    display: grid; grid-template-columns: 44px 1.4fr 1fr 1fr 100px; align-items: center;
+    padding: 10px 24px; border-bottom: 1px solid $o-gray-100; cursor: pointer;
+    animation: o_rc_gate_up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transition: background-color 140ms ease;
+    &:hover, &:focus { background: rgba($o-brand-primary, 0.05); outline: none; }
+    &:hover .o_rc_gate_go { background: $o-brand-primary; color: #fff; border-color: $o-brand-primary; }
+}
+.o_rc_gate_avatar {
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba($o-brand-primary, 0.1); color: var(--rc-plum-ink); font-size: 12.5px; font-weight: 700;
+}
+.o_rc_gate_name { font-weight: 600; }
+.o_rc_gate_muted { color: $o-gray-600; }
+.o_rc_gate_go {
+    justify-self: end; border: 1px solid rgba($o-brand-primary, 0.3); color: var(--rc-plum-ink);
+    border-radius: 8px; padding: 4px 12px; font-weight: 600; font-size: 13px;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+.o_rc_gate_more {
+    display: block; width: 100%; text-align: start; border: 0; background: transparent;
+    padding: 12px 24px; color: var(--rc-plum-ink); font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+    .o_rc_gate, .o_rc_gate_row, .o_rc_gate_done { animation: none; }
+}
+@media (max-width: 767px) {
+    .o_rc_gate_row { grid-template-columns: 36px 1fr auto; }
+    .o_rc_gate_row .o_rc_gate_muted { display: none; }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- After branch_company_setup.xml on purpose: branch_company_id has to already be set for
+        the guard in _retail_correct_branch_calendar_hours to do anything, and that field is
+        what the setup step above this one fills in. Runs on every install and upgrade. The
+        correction is idempotent — once every branch calendar reads nine hours and every
+        employee sits on their own branch's calendar, both functions find nothing left to do.
+        Neither undoes HR: a calendar's rows are written once, and an employee is moved only
+        off a calendar that is not their own branch company's. -->
+    <function model="hr.department" name="_retail_correct_branch_calendar_hours"/>
+    <function model="hr.employee" name="_retail_backfill_working_calendars"/>
+</odoo>

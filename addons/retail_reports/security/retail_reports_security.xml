@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A report wizard is read only by whoever made it. Odoo 19 has no such rule of its own for
+         transient records, and without it anybody holding the report could put a colleague's
+         wizard id into /report/pdf/... and read which people and branches that colleague was
+         looking into. Global, so it holds for every role; the superuser (cron, upgrades) is not
+         subject to rules anyway. -->
+    <record id="rule_report_overtime_own" model="ir.rule">
+        <field name="name">Overtime report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_overtime"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_leave_own" model="ir.rule">
+        <field name="name">Leave report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_leave"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_violation_own" model="ir.rule">
+        <field name="name">Violations report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_violation"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_charge_own" model="ir.rule">
+        <field name="name">Deductions and advances report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_charge"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_payslip_own" model="ir.rule">
+        <field name="name">Payslips report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_payslip"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_records_own" model="ir.rule">
+        <field name="name">Printed list: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_records"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_bank_letter_own" model="ir.rule">
+        <field name="name">Bank letter: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_bank_letter"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_employee_own" model="ir.rule">
+        <field name="name">Employee register: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_employee"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_departure_own" model="ir.rule">
+        <field name="name">Departures report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_departure"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_travel_own" model="ir.rule">
+        <field name="name">Travel report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_travel"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_applicant_own" model="ir.rule">
+        <field name="name">Applicants report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_applicant"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_sales_own" model="ir.rule">
+        <field name="name">Smart Sales report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_sales"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_permission_own" model="ir.rule">
+        <field name="name">Permissions report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_permission"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_mission_own" model="ir.rule">
+        <field name="name">Official errands report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_mission"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_absence_streak_own" model="ir.rule">
+        <field name="name">Consecutive absence report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_absence_streak"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_waiver_own" model="ir.rule">
+        <field name="name">Deductions waived report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_waiver"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_payroll_correction_own" model="ir.rule">
+        <field name="name">Payroll corrections report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_payroll_correction"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_wage_change_own" model="ir.rule">
+        <field name="name">Wage changes report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_wage_change"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_employee_salary_own" model="ir.rule">
+        <field name="name">Employee salaries report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_employee_salary"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_transfer_own" model="ir.rule">
+        <field name="name">Branch transfers report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_transfer"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_resignation_own" model="ir.rule">
+        <field name="name">Resignations report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_resignation"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_task_own" model="ir.rule">
+        <field name="name">Tasks and directives report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_task"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_roster_own" model="ir.rule">
+        <field name="name">Shifts and roster report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_roster"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_device_own" model="ir.rule">
+        <field name="name">Attendance terminals report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_device"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_month_close_own" model="ir.rule">
+        <field name="name">Monthly close report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_month_close"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_leave_balance_own" model="ir.rule">
+        <field name="name">Leave balance report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_leave_balance"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_sick_leave_own" model="ir.rule">
+        <field name="name">Sick leave report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_sick_leave"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_holiday_cash_own" model="ir.rule">
+        <field name="name">Holiday cash-out report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_holiday_cash"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_salary_receipt_own" model="ir.rule">
+        <field name="name">Salary receipt sheet: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_salary_receipt"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_report_fingerprint_own" model="ir.rule">
+        <field name="name">Fingerprint report: own wizards only</field>
+        <field name="model_id" ref="model_retail_report_fingerprint"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

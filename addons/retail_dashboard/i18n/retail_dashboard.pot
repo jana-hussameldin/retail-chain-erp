@@ -1,0 +1,2534 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* retail_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 00:01+0000\n"
+"PO-Revision-Date: 2026-12-23 00:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "%(branch)s has the most late arrivals this period: %(count)s."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid ""
+"%(branch)s is not late with its roster any more: there is nothing to ask "
+"for."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"%(branch)s loses the most people for its size: %(rate)s%% in the last 12 "
+"months."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "%(branch)s: without a full week"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"%(count)s archived employees have no leaving date, so none of the figures "
+"here counts them. Open them and give each a last day and a reason."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "%(count)s late arrivals past the grace period"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "%(count)s not arrived yet"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"%(count)s of the %(total)s who left in the last 12 months went within three "
+"months of joining: hiring and the first weeks are where people are lost."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "%(count)s terminal(s) silent"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "%(count)s terminals"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_unlinked_fingerprint.py:0
+msgid "%(days)s days"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "%(delta)s against the previous period: better."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "%(delta)s against the previous period: worth a look."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_unlinked_fingerprint.py:0
+msgid "%(device)s · %(count)s scans · %(when)s"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "%(from)s to %(to)s"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "%(hours)s hours are left before it locks."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "%(hours)s hours left"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid ""
+"%(name)s already asked HR for %(branch)s's roster at %(time)s. It can be "
+"sent again an hour after that."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.js:0
+msgid "%(name)s is marked as not expected to scan."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/zaki.js:0
+msgid ""
+"%(name)s… could you open an employee file for me? I would love to be one of "
+"you in HR."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "%(plain)s plain absence · %(unexcused)s without permission"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "%(present)s of %(expected)s · %(rate)s%%"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "%(present)s ÷ %(expected)s = %(rate)s%"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid ""
+"%(sender)s asks for the roster of %(branch)s for the week starting %(week)s."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "%(sub)s · the close is in %(days)s days"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "%s min ago"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "1 to 2 years"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "3 to 6 months"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "6 to 12 months"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"A beautiful morning, %(name)s 🌼 May blessings reach you from where you least"
+" expect"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "A branch leaves this list once its weeks are wholly entered."
+msgstr ""
+
+#. module: retail_dashboard
+#: model_terms:ir.actions.act_window,help:retail_dashboard.action_late_roster_branches
+msgid "A branch that misses the roster deadline appears here."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.js:0
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "A click opens the rows behind this figure."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "A day off instead of the overtime of a rest day worked"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "A happy morning, %(name)s ✨ Today is your day, enjoy it"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"A morning full of energy, %(name)s 💪 A new day and a new success, God "
+"willing"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"A morning of roses, %(name)s 🌸 May today be happy for you and everyone "
+"around you"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"A pleasant morning, %(name)s ☕ Your coffee is hot, and may your day be "
+"sweeter"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "A positive start makes a productive day. You've got this ☀️"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/res_users.py:0
+msgid ""
+"A welcome page token must be at least %(length)s characters long, so that it"
+" cannot be guessed."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Absence, lateness and forgotten punches; time not worked is apart"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Absences"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Absences of last month"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"Absences the system found this financial month. The number is how many are "
+"not classified yet."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Absences this month"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Absent"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Absent without permission"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Accepted"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model,name:retail_dashboard.model_retail_alert_log
+msgid "Alert already sent"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "All branches"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Already sent. It can be sent again at %(time)s."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"An optimistic morning, %(name)s 🌞 Every day is a chance to do something good"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Applications submitted in the period, from the website or by HR"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Approve or refuse each one."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Approved this period"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Archived with no leaving date"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "As the payroll sheet counts them"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:retail_dashboard.view_late_roster_branches_list
+msgid "Ask HR"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Attendance today"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Attendance today so far"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__department_id
+#: model_terms:ir.ui.view,arch_db:retail_dashboard.view_late_roster_branches_list
+msgid "Branch"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Branches"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.actions.act_window,name:retail_dashboard.action_late_roster_branches
+msgid "Branches That Missed the Roster Deadline"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Branches late with their roster"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Branches that missed the roster deadline"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid ""
+"Branches that missed the roster deadline: somebody's week is not wholly "
+"entered."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Branches whose week has started with no roster at all."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Branches with no roster this week"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "By branch"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "CVs received"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "Came late"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Candidate evaluations after the interviews."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Candidates"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Candidates on trial not evaluated yet"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.js:0
+msgid "Choose a number first"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Choose the first and the last day"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_unlinked_fingerprint.py:0
+msgid "Choose the number and the terminal first."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Classify each one: with permission, casual leave or without permission, then"
+" approve or refuse it."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/zaki.xml:0
+msgid "Close"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"Closing the financial month, once every absence and every overtime request "
+"of it is decided."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Collapse"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Commitment"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Compensatory rest days given"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_alert_log__create_uid
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__create_uid
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_alert_log__create_date
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__create_date
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Custom"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Custom period"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.actions.client,name:retail_dashboard.action_retail_dashboard
+#: model:ir.ui.menu,name:retail_dashboard.menu_retail_dashboard_root
+msgid "Dashboard"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Days absent"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Days of pay deducted"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Deducted on the payslip by the minute"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Deductions and advances"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Deductions are more than the month pays: not confirmed until fixed"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Deductions, advances and penalties on the wages."
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model,name:retail_dashboard.model_hr_department
+msgid "Department"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_alert_log__display_name
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_dashboard__display_name
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__display_name
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__display_name
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_task_board__display_name
+#: model:ir.model.fields,field_description:retail_dashboard.field_hr_department__display_name
+#: model:ir.model.fields,field_description:retail_dashboard.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:retail_dashboard.field_res_users__display_name
+#: model:ir.model.fields,field_description:retail_dashboard.field_res_users_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Draft payslips of the period whose deductions are more than they pay."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "EGP"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Each is a number the terminal knows and no employee here has: open them and "
+"record whose it is."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "Employees"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Employees now"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Employees on staff no terminal knows yet, apart from those marked as not "
+"expected to scan."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"Employees whose probation is ending. The number is how many wait for your "
+"review."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Employees with no fingerprint number"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "End of probation"
+msgstr ""
+
+#. module: retail_dashboard
+#: model_terms:ir.ui.view,arch_db:retail_dashboard.view_late_roster_branches_list
+msgid "Enter Roster"
+msgstr ""
+
+#. module: retail_dashboard
+#: model_terms:ir.actions.act_window,help:retail_dashboard.action_late_roster_branches
+msgid "Every branch's roster was entered on time"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Every customer served well is a success. Let's go 🛒"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Every day in the period the payslip deducts for, added up: absence, lateness"
+" and forgotten punches, the same days the payslip reads. Time not worked is "
+"deducted by the minute and has a card of its own."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Every employee you may see: open a file, search, or add someone."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Every great day starts with one small step. Let's make today count 💪"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Every rostered day in the period with no scan, no leave and no errand, and "
+"every day of somebody who stopped scanning with no shift entered, one per "
+"employee and day."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Everybody expected at work by now"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Everybody on staff has a fingerprint number."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Everybody on staff in the chosen branches, the executives left out."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "Everybody who scanned in today, out of those expected on a shift."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Everything of the day in one place: the board 📋"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Everything the branches and HR entered in the period: penalties, shortages, "
+"damages, uniforms and other deductions; drafts and refused ones are left "
+"out."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Expected so far"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Expenses to approve"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Expenses waiting for your signature before they are paid."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid ""
+"Financial months, 21st to 20th. The rate is out of the average head count."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.xml:0
+msgid "Find an employee: name, code, national ID or phone"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Fingerprint terminals at their branch"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Finish these first: the month cannot close while one waits."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Focus, energy and a smile: that is how we win today 🏆"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Follow the branches today from the board 👀"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+#: model:ir.ui.menu,name:retail_dashboard.menu_retail_dashboard_board
+msgid "Follow-up Board"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid ""
+"For somebody whose work is not at one door: they are not meant to be on any "
+"terminal."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "From %(sender)s"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "From %(start)s to %(end)s"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.xml:0
+msgid "Get your tasks and reminders as notifications."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Good morning from Retail Chain ☀️"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Good morning ☀️ %(count)s waiting for you"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"Good morning, %(name)s ☀️ May your day be lovely and full of good things"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"Good morning, %(name)s 💚 Thank you for your effort. May your day be light "
+"and kind"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"Good morning, %(name)s 😊 Start your day with a smile and the rest gets "
+"easier"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Retail Chain · %(branch)s: enter the roster"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Retail Chain · %(what)s"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Retail Chain · new for your approval"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.actions.server,name:retail_dashboard.cron_live_alerts_ir_actions_server
+msgid "Retail Chain: live alerts to HR"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.actions.server,name:retail_dashboard.cron_task_reminder_ir_actions_server
+msgid "Retail Chain: morning reminder of waiting tasks"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_res_users_settings__retail_dashboard_filters
+msgid "Retail Dashboard Filters"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_res_users__retail_welcome_token
+msgid "Retail Welcome Token"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__greeted_on
+msgid "Greeted On"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model,name:retail_dashboard.model_retail_dashboard
+msgid "HR dashboard figures"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "HR was asked for the roster of %(branch)s."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Have a look at how the day is going, from the board ☕"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/zaki.js:0
+msgid "Hello %(name)s! I am Zaki"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Hired in the period"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "How attendance today is counted"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/zaki.js:0
+msgid "I love the figures… but I love the people behind them more."
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_alert_log__id
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_dashboard__id
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__id
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__id
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_task_board__id
+#: model:ir.model.fields,field_description:retail_dashboard.field_hr_department__id
+#: model:ir.model.fields,field_description:retail_dashboard.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:retail_dashboard.field_res_users__id
+#: model:ir.model.fields,field_description:retail_dashboard.field_res_users_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "In progress"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "Interviews"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.xml:0
+msgid "Interviews today and tomorrow"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "It leaves this list once you approve or refuse it."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Its deadline has passed."
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_alert_log__key
+msgid "Key"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Last 12 months"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Last 12 months: hiring that did not hold"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_hr_department__retail_roster_last_notice
+msgid "Last Reminder"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__last_sent
+msgid "Last Sent"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_alert_log__write_uid
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__write_uid
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_alert_log__write_date
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__write_date
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Last connection %(ago)s ago"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Last connection just now"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Last month's absences still waiting, while that month is not closed."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Last notice: %(name)s, %(ago)s ago"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Last notice: %(name)s, just now"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Late, not in yet"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/zaki.js:0
+msgid "Later"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Leave"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Leave figures are not visible to you."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Leave requests sent and not yet approved or refused."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Left in the period"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Left within 3 months of joining"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.js:0
+msgid "Link"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.js:0
+msgid "Link number %(code)s"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Loading…"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Locked: HR or operations enters it"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.xml:0
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Logo"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model,name:retail_dashboard.model_ir_ui_menu
+msgid "Menu"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Minutes late"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid ""
+"Missed the deadline, 24 hours before Saturday, with somebody's week not "
+"wholly entered"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Month Map"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "Month close"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Morning light to you, %(name)s 🌿 A new day and a fine start. Good luck"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/user_menu/my_guide.js:0
+msgid "My Guide"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+#: model:ir.actions.client,name:retail_dashboard.action_branch_home
+#: model:ir.ui.menu,name:retail_dashboard.menu_branch_home
+msgid "My Tasks"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Needs follow-up"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "New hires the job positions are still recruiting for"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Next week, starting %(date)s"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "No HR officer has an active login, so there is nobody to send this to."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_unlinked_fingerprint.py:0
+msgid "No branch"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "No branch is visible to you."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/kpi_card.xml:0
+msgid "No comparison yet"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "No reason recorded"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "No terminal is registered at this branch."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "No terminal registered"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid ""
+"No unknown numbers on these terminals: they are probably not registered on the\n"
+"                                        terminal yet. Register them there first, or type their number if you know it."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Nobody is expected yet."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Nobody left in the last 12 months."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.xml:0
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Nobody matches."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "Not arrived yet"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Not arrived yet, thirty minutes after their shift began:"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Not expected to scan"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid ""
+"Not in yet, but their terminal has not reported lately: their scan may still"
+" be on it."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+msgid "Nothing here is late. Start with %(task)s, the first in line."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.xml:0
+msgid "Nothing is waiting for you. Well done."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.xml:0
+msgid ""
+"Notifications are blocked for this site. Allow them in the browser's site "
+"settings to get your reminders."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_unlinked_fingerprint.py:0
+msgid ""
+"Number %(code)s on %(device)s is now %(name)s's: %(count)s waiting scans "
+"attached to them."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Numbers on the terminals linked to nobody"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Numbers seen on their branch's terminals and linked to nobody"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Number…"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Of which penalties"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "On leave today"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.constraint,message:retail_dashboard.constraint_retail_reminder_state_user_unique
+msgid "One reminder state per user."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "One terminal"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_unlinked_fingerprint.py:0
+msgid "Only HR links a fingerprint number to an employee."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid ""
+"Only the general management, operations and HR can see who is missing from a"
+" branch's roster."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid ""
+"Only the general management, operations and senior management can ask HR for"
+" a branch's roster."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Open each one and move a deduction to next month: it cannot be confirmed "
+"below zero."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Open each one and read what it is for: “Full Detail” shows all of it."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Open my tasks"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Open staffing requests"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Open the board"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Open the employee"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Open the employee and enter the number they are registered under on the "
+"branch terminal: the scans already waiting under that number are attached to"
+" them at once."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Open the employee and enter the number they are registered under on the "
+"terminal."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Open the list, branch by branch"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid ""
+"Open the list: each branch, how many of its people have no full week, and "
+"its last reminder."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/kpi_card.xml:0
+msgid "Open the records"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Open them"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:res.groups,comment:retail_dashboard.group_watch_only
+msgid ""
+"Opens on the follow-up board, with the market's snapshot every morning and "
+"every hour instead of task reminders."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Or press “Enter Roster” and enter the week yourself."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Or type their number on the terminal:"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Over 2 years"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Overtime"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Overtime requests. The number is how many wait for your decision."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Overview"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Payslips below zero"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"Penalties, shortages, damages, uniforms and others, entered by the branches "
+"and HR"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "People"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_hr_department__retail_roster_missing_count
+msgid "People Without a Full Week"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Permissions"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Permissions to leave and errands, asked for and decided."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Places the branches asked for, waiting for HR or still being filled"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Places to fill"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Present"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid ""
+"Present, out of everybody expected at work by now: present + absent + late "
+"and not arrived yet."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.xml:0
+msgid "Press a card to open exactly what it counts"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Press “Ask HR”: HR gets it in the chat and on the phone."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Press “Enter Roster” and enter the week."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Previous financial month"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Previous month"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Probably them"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Recorded deductions"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Recruitment"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Recruitment figures are not visible to you."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.xml:0
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Refresh"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Refused"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Refused in the period"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model,name:retail_dashboard.model_retail_reminder_state
+msgid "Reminder state per user"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Requests awaiting approval"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Reset"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Resignations and turnover"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Resignations in their notice period"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/zaki.js:0
+msgid "Rest on any figure and I will tell you how it is counted."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Roster notices: %(branch)s"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model,name:retail_dashboard.model_retail_roster_notice
+msgid "Roster reminder"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Save as my default"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Saved. This dashboard will open on these filters."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid ""
+"Scanned in after their shift began, past the branch's minutes of grace."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Search by employee name…"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__sent_at
+msgid "Sent At"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__user_id
+msgid "Sent By"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__recipient_ids
+msgid "Sent To"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.js:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Shall I show you what it counts?"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Shall we open them now?"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Shifts"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Small things done well add up to a great market. Have a strong day ✨"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__snapshot
+msgid "Snapshot"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Something new is waiting for your approval:"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Staffing requests"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Start strong, finish proud. Wishing you a great day 🔥"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+msgid "Start with %(first)s and %(second)s: those are late."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+msgid "Start with %(task)s: it is late."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+msgid "Start with the %(count)s cards in red, %(task)s first: those are late."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.xml:0
+msgid "Start with the first"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Still at work: a conversation now may keep them"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Still moving through the stages"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__task_signature
+msgid "Task Signature"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.ui.menu,name:retail_dashboard.menu_branch_home_assigned_tasks
+msgid "Tasks"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "That month closes only once these are done. Not closed yet."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"The absences of the month still waiting for HR to classify and approve."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "The attendance and the sales of the day, on the board when you like 📈"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"The branches' requests for new staff. The number is how many wait for HR."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "The chosen period"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"The days absent that HR decided are without permission, and a single day "
+"missed that nobody excused. Two days or more in a row count as plain absence"
+" until HR decides."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "The figures did not come in."
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,help:retail_dashboard.field_res_users_settings__retail_dashboard_filters
+msgid ""
+"The filter the person chose to keep, as JSON. Stored rather than derived "
+"because it is a preference, not a fact about the data."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "The interview calendar: who comes, and when."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid ""
+"The latest figures did not come in. What you see is from the last time they "
+"loaded."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid ""
+"The leave module has not been built yet, so there is nothing here to show."
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,help:retail_dashboard.field_retail_reminder_state__snapshot
+msgid "The market snapshot last sent, as JSON."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"The minutes past the start of the shift on every day judged late in the "
+"period, after the grace minutes, added up."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"The minutes short of the shift on every day in the period, past the grace "
+"minutes, added up. The payslip deducts them by the minute; a day HR waived "
+"is left out."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"The most common reason for leaving in the last 12 months: %(reason)s, "
+"%(share)s%% of those who left. That is the first thing to work on."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "The part of them that is a punishment"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"The penalties alone, out of the recorded deductions of the period; drafts "
+"and refused ones are left out."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+msgid "The rest can wait for later today."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/kpi_card.xml:0
+msgid ""
+"The rule behind this figure began after the previous period started; the "
+"comparison returns by itself once both periods are covered."
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,help:retail_dashboard.field_retail_reminder_state__task_signature
+msgid "The tasks and their counts last seen, as JSON."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "The team is counting on you today, and you are up to it 🚀"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid ""
+"The weekly rest days worked in the period that HR gave back as a day off "
+"instead of overtime."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"The weekly shift schedule: enter it and review it. The number is what is "
+"still missing or late."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Their scans reach nobody until HR records their number on the device"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "Their shift has begun, no scan yet, and their terminal is reporting."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid ""
+"Their shift has ended without a scan, and their terminal reported after it."
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.constraint,message:retail_dashboard.constraint_retail_alert_log_key_unique
+msgid "This alert has already been sent."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "This financial month"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"This fingerprint terminal has sent nothing for two hours. Check its power "
+"and its connection:"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "This month"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "This terminal has never reported"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "This week"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "This week, started %(date)s with no roster"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Those who left, out of the average number employed in the period."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Time in the job, last 12 months"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Time not worked"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Today"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Today is a fresh page. Write something you will be proud of 🌟"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Today's attendance"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid ""
+"Today's attendance, branch by branch: who scanned in, who came late, who has"
+" not arrived yet and who is absent, from the terminals' scans."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Today's figures"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Today's figures are on the board whenever you want to follow them 📊"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Together we grow every day. Thank you for being part of Retail Chain 🤝"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "Tomorrow"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Transfers awaiting approval"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Transfers between branches sent for approval."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Travel"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Travel allowance requests."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Trials waiting to be evaluated"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Try again"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.xml:0
+msgid "Turn on notifications"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Turnover"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Turnover figures are not visible to you."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Turnover in the last 12 months, highest first"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Turnover in the period"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Turnover, last 12 months"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Under 3 months"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model,name:retail_dashboard.model_res_users
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_reminder_state__user_id
+msgid "User"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model,name:retail_dashboard.model_res_users_settings
+msgid "User Settings"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_hr_home.py:0
+msgid "Waiting for the terminal"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.xml:0
+msgid "Waiting for you"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Waiting for you today:"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:res.groups,name:retail_dashboard.group_watch_only
+msgid "Watch Only (Senior Management)"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model.fields,field_description:retail_dashboard.field_retail_roster_notice__week_start
+msgid "Week Starting"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_roster_notice.py:0
+msgid "Week starting %(week)s"
+msgstr ""
+
+#. module: retail_dashboard
+#: model:ir.model,name:retail_dashboard.model_retail_task_board
+msgid "What waits on the current user"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "What you do today builds tomorrow. Make it a good one 🌱"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "When they leave"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Who left, month by month"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "Why they left"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "With permission, casual leave or without permission"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Without a roster their attendance cannot be judged: remind the branch."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "Working since"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.js:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Yes, show me"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_home.py:0
+msgid "Your effort makes the difference others feel. Keep going 💚"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "Yours: approve or refuse each one."
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/zaki.js:0
+#: code:addons/retail_dashboard/static/src/components/zaki.xml:0
+msgid "Zaki"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/zaki.js:0
+msgid "Zaki is reading…"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/branch_home.js:0
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "Zaki · %(card)s"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.xml:0
+msgid "Zaki:"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "absent"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "applications"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "arrived late"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "attendance today"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "branches"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "came late"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "days"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "employees"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.js:0
+msgid "just now"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "minutes"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "no manager set"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "no one expected yet"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "not arrived yet"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "not in yet"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/unlinked_fingerprints/unlinked_fingerprints.xml:0
+msgid "numbers"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "payslips"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "present"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "punches"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "requests"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "terminals not visible to you"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/kpi_card.xml:0
+msgid "vs previous period"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/dashboard.xml:0
+msgid "waiting for the terminal"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-python
+#: code:addons/retail_dashboard/models/retail_dashboard.py:0
+msgid "waiting for you"
+msgstr ""
+
+#. module: retail_dashboard
+#. odoo-javascript
+#: code:addons/retail_dashboard/static/src/components/tasks_bar.js:0
+msgid "“%(task)s” (%(count)s)"
+msgstr ""

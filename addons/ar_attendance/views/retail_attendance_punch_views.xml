@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_attendance_punch_list" model="ir.ui.view">
+        <field name="name">retail.attendance.punch.list</field>
+        <field name="model">retail.attendance.punch</field>
+        <field name="arch" type="xml">
+            <!-- The state is coloured on its badge alone, not the whole row; a done row is
+                 muted. -->
+            <list string="Punches" create="false" js_class="retail_quick_list"
+                  decoration-muted="state == 'processed'">
+                <!-- Approved design: the time, the person with their face and code, the branch
+                     by its own name, in or out as a coloured word, the shift, the state and
+                     why; short headings that read whole. -->
+                <field name="punch_time" string="Time" widget="datetime"
+                       options="{'show_seconds': false}"/>
+                <!-- No faces: house rule 10. -->
+                <field name="employee_id" string="Employee"/>
+                <!-- The label is the column; the raw number is one click away.
+                     "L-32" already contains the number, so showing "32" beside it was a column
+                     that repeated its neighbour. The raw value is still reachable from the
+                     optional-columns menu, and it is still what the search box matches and what
+                     the form, the enrolment screens and the link wizard all show, because it is
+                     half of the (device, number) pair enrolment matches on and the thing a
+                     terminal's own staff report is reconciled against — that reconciliation is
+                     how the Giza/Administration serial mix-up was actually settled.
+                     One consequence to know: a site with no letter yet has an empty label, so
+                     with the raw column hidden its rows show nothing identifying. That is what
+                     the "Branch Letter Not Set" filter below is for, and on production all ten
+                     sites have a letter. -->
+                <field name="device_user_label" string="Code" optional="show"/>
+                <field name="device_user_id" optional="hide"/>
+                <field name="branch_code_missing" column_invisible="1"/>
+                <field name="device_id" string="Device" optional="hide"/>
+                <field name="department_id" string="Branch" context="{'hierarchical_naming': False}"/>
+                <field name="punch_type" string="Type" widget="badge"
+                       decoration-success="punch_type == 'in'" decoration-info="punch_type == 'out'"/>
+                <field name="retail_shift_label" string="Shift" optional="show"/>
+                <field name="state" column_invisible="1"/>
+                <field name="state_display" widget="badge"
+                       decoration-success="state_display in ('matched', 'paired')"
+                       decoration-danger="state_display in ('unmatched', 'error')"
+                       decoration-warning="state_display == 'review'"
+                       decoration-info="state_display == 'manual'"/>
+                <!-- Why a row needs a human: the pairing warning for an accepted-but-odd pair,
+                     and the review/error reason for one that could not be paired at all. -->
+                <field name="error_message" string="Why" optional="show" class="text-warning"/>
+                <field name="pairing_warning" string="Pairing" optional="hide"/>
+                <button name="action_open_link_wizard" type="object" icon="fa-link"
+                        title="Say who this number is on this terminal"
+                        invisible="state != 'unmatched'"
+                        groups="hr.group_hr_user"/>
+                <button name="action_create_employee" type="object" icon="fa-user-plus"
+                        title="Create a new employee with this badge"
+                        invisible="state != 'unmatched'"
+                        groups="hr.group_hr_user"/>
+                <button name="action_rebuild_attendances" type="object" icon="fa-recycle"
+                        title="Try pairing these again, after correcting whatever was wrong"
+                        invisible="state not in ('review', 'error', 'processed')"
+                        groups="hr.group_hr_user"/>
+                <button name="action_open_manual_wizard" type="object" icon="fa-check-square-o"
+                        title="Confirm by hand as an ordinary working day, without pairing"
+                        invisible="state not in ('review', 'error')"
+                        groups="hr.group_hr_user"/>
+                <button name="action_resolve_employee" type="object" icon="fa-refresh"
+                        title="Try matching the employee again"
+                        invisible="state not in ('new', 'unmatched')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_attendance_punch_form" model="ir.ui.view">
+        <field name="name">retail.attendance.punch.form</field>
+        <field name="model">retail.attendance.punch</field>
+        <field name="arch" type="xml">
+            <form string="Punch" create="false">
+                <header>
+                    <button name="action_open_link_wizard" type="object" string="Link to Employee"
+                            class="btn-primary" invisible="state != 'unmatched'"
+                            groups="hr.group_hr_user"/>
+                    <button name="action_create_employee" type="object" string="Create Employee"
+                            invisible="state != 'unmatched'"
+                            groups="hr.group_hr_user"/>
+                    <button name="action_build_attendances" type="object"
+                            string="Build Attendance Now"
+                            invisible="state != 'matched'"
+                            groups="hr.group_hr_user"/>
+                    <button name="action_rebuild_attendances" type="object"
+                            string="Pair Again"
+                            invisible="state not in ('review', 'error', 'processed')"
+                            groups="hr.group_hr_user"
+                            confirm="This throws away the attendance these punches produced and pairs them again from scratch. The raw scans are never modified, so nothing is lost."/>
+                    <button name="action_open_manual_wizard" type="object"
+                            string="Confirm by Hand"
+                            invisible="state not in ('review', 'error')"
+                            groups="hr.group_hr_user"/>
+                    <button name="action_resolve_employee" type="object" string="Match Employee"
+                            class="btn-primary" invisible="state not in ('new', 'unmatched')"/>
+                    <!-- A scan on the wrong person, and its number's other scans with it. -->
+                    <button name="action_open_owner_correction" type="object"
+                            string="Correct Who These Scans Belong To"
+                            invisible="not employee_id or state == 'error'"
+                            groups="hr.group_hr_user"/>
+                    <field name="state" invisible="1"/>
+                    <field name="state_display" widget="badge"
+                           decoration-success="state_display in ('matched', 'paired')"
+                           decoration-danger="state_display in ('unmatched', 'error')"
+                           decoration-warning="state_display == 'review'"
+                           decoration-info="state_display == 'manual'"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="state != 'unmatched'">
+                        لا يوجد موظف مسجَّل تحت الرقم
+                        <field name="device_user_id" class="oe_inline" readonly="1"/>
+                        على هذا الجهاز. اربط الرقم بالموظف الصحيح ثم اضغط «مطابقة الموظف».
+                    </div>
+                    <!-- Approved design: who and when at a glance, what it is in three cards,
+                         and the person's other scans that day beside it. -->
+                    <div class="o_rc_punch_hero">
+                        <div class="o_rc_punch_who">
+                            <h2><field name="employee_id" readonly="1" placeholder="No employee"/></h2>
+                            <div class="text-muted">
+                                <field name="device_user_label" readonly="1" class="oe_inline"/> ·
+                                <field name="department_id" readonly="1" class="oe_inline"
+                                       context="{'hierarchical_naming': False}"/>
+                            </div>
+                        </div>
+                        <div class="o_rc_punch_when">
+                            <b><field name="retail_clock"/></b>
+                            <small><field name="retail_day_words"/></small>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-lg-7">
+                            <div class="o_rc_punch_cards">
+                                <div class="o_rc_punch_card">
+                                    <small>Type</small>
+                                    <field name="punch_type" widget="badge" readonly="1"
+                                           decoration-success="punch_type == 'in'"
+                                           decoration-info="punch_type == 'out'"/>
+                                </div>
+                                <div class="o_rc_punch_card">
+                                    <small>Device</small>
+                                    <field name="device_id" readonly="1"/>
+                                </div>
+                                <div class="o_rc_punch_card">
+                                    <small>Shift</small>
+                                    <field name="retail_shift_label" readonly="1"/>
+                                </div>
+                            </div>
+                            <div class="o_rc_punch_why" invisible="not error_message and not pairing_warning">
+                                <i class="fa fa-info-circle" aria-hidden="true"/>
+                                <field name="error_message" readonly="1" invisible="not error_message"/>
+                                <field name="pairing_warning" readonly="1" invisible="not pairing_warning"/>
+                            </div>
+                            <group>
+                                <field name="attendance_id" invisible="not attendance_id"/>
+                                <field name="punch_time" string="Time (as stored)" groups="base.group_no_one"/>
+                            </group>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="o_rc_punch_day">
+                                <b>That day's scans</b>
+                                <field name="retail_day_punch_ids" readonly="1" nolabel="1">
+                                    <list create="false" delete="false" no_open="1">
+                                        <field name="retail_clock"/>
+                                        <field name="punch_type" widget="badge"
+                                               decoration-success="punch_type == 'in'"
+                                               decoration-info="punch_type == 'out'"/>
+                                        <field name="state_display" widget="badge"
+                                               decoration-success="state_display in ('matched', 'paired')"
+                                               decoration-danger="state_display in ('unmatched', 'error')"
+                                               decoration-warning="state_display == 'review'"
+                                               decoration-info="state_display == 'manual'"/>
+                                    </list>
+                                </field>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- No device JSON here, not even behind developer mode: everything useful
+                         in it is already one of the fields above. It is still stored on the
+                         record, untouched, for the day somebody needs to prove what a terminal
+                         sent. -->
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_punch_search" model="ir.ui.view">
+        <field name="name">retail.attendance.punch.search</field>
+        <field name="model">retail.attendance.punch</field>
+        <field name="arch" type="xml">
+            <search string="Punches">
+                <field name="employee_id"/>
+                <!-- One box for both spellings: "32" still matches the raw number exactly as it
+                     did before the label existed, and "L-32" now matches too. The raw clause is
+                     first and unchanged, so nothing that used to be findable stopped being. -->
+                <field name="device_user_id" string="Device Number"
+                       filter_domain="['|', ('device_user_id', 'ilike', self), ('device_user_label', 'ilike', self)]"/>
+                <field name="device_id"/>
+                <field name="department_id"/>
+                <filter name="needs_attention" string="Needs Attention"
+                        domain="[('state', 'in', ('unmatched', 'review', 'error'))]"/>
+                <filter name="unknown" string="Unknown"
+                        domain="[('state', '=', 'unmatched')]"/>
+                <filter name="to_review" string="Needs review"
+                        domain="['|', ('state', 'in', ('review', 'error')), ('pairing_warning', '!=', False)]"/>
+                <filter name="needs_review" string="Needs Review"
+                        domain="[('state', '=', 'review')]"/>
+                <filter name="unprocessed" string="Not Yet Processed"
+                        domain="[('state', '!=', 'processed')]"/>
+                <filter name="normal_attendance" string="Normal Attendance"
+                        domain="[('state_display', '=', 'paired')]"/>
+                <filter name="converted_by_hand" string="Converted to Attendance"
+                        domain="[('state_display', '=', 'manual')]"/>
+                <!-- Deliberately in the same OR group as the filters above, and deliberately not
+                     a screen of its own. The list opens on "Not Yet Processed" because the
+                     unfinished work is what somebody came here to act on; but a punch that has
+                     already become an attendance record is still the evidence behind it, and
+                     "show me everything this person ever scanned" has to be answerable from the
+                     same place. An empty domain ORed against whatever else is ticked widens the
+                     list to the whole register in one click, and un-ticking it puts the working
+                     filter back. -->
+                <filter name="all_punches" string="All"
+                        domain="[]"/>
+                <separator/>
+                <!-- A flag nobody can list is not a reminder. This is how "which sites still need
+                     a letter?" becomes a question the system answers. -->
+                <filter name="branch_letter_missing" string="Branch Letter Not Set"
+                        domain="[('branch_code_missing', '=', True)]"/>
+                <separator/>
+                <filter name="today" string="Today"
+                        domain="[('punch_time', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                <separator/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('punch_time', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('punch_time', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('punch_time', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Branch" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_device" string="Device" context="{'group_by': 'device_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state_display'}"/>
+                    <filter name="group_review_reason" string="Review Reason"
+                            context="{'group_by': 'review_reason'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'punch_time:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_unknown_punches" model="ir.actions.act_window">
+        <field name="name">Unknown Punches</field>
+        <field name="res_model">retail.attendance.punch</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'unmatched')]</field>
+        <!-- This financial month and the last, until HR links them; any other period from the
+             month picker. -->
+        <field name="context">{'search_default_group_device': 1, 'search_default_this_month': 1,
+                               'search_default_this_month_previous': 1,
+                               'retail_quick_months': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Every punch has an owner</p>
+            <p>A punch lands here when somebody is enrolled on a terminal but not in this database,
+               or is enrolled under a badge id nobody has recorded yet. Use <b>Link to Employee</b>
+               if they already exist, or <b>Create Employee</b> if they do not. Rows leave this
+               list by themselves once the badge is known.</p>
+        </field>
+    </record>
+
+    <record id="action_punches_needing_review" model="ir.actions.act_window">
+        <field name="name">Needs Review</field>
+        <field name="res_model">retail.attendance.punch</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">['|', ('state', 'in', ('review', 'error')), ('pairing_warning', '!=', False)]</field>
+        <field name="context">{'search_default_this_month': 1, 'retail_quick_months': 1,
+                               'search_default_group_review_reason': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing needs a human</p>
+            <p>Scans land here when pairing could not make sense of them: a check-in with no
+               check-out, a gap too long to be one shift, or a timestamp the terminal's clock
+               cannot have produced. The original scan is kept exactly as received.</p>
+            <p>Also listed: pairs that were accepted but look unusual, such as a shift longer than
+               the guideline. Those already have an attendance record -- they are here for a
+               glance, not because anything is broken.</p>
+        </field>
+    </record>
+
+    <record id="action_attendance_punch" model="ir.actions.act_window">
+        <field name="name">Punches</field>
+        <field name="res_model">retail.attendance.punch</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_unprocessed': 1, 'search_default_this_month': 1,
+                               'retail_quick_months': 1,
+                               'retail_quick_filters': ['unprocessed', 'unknown', 'to_review', 'normal_attendance'],
+                               'retail_quick_tones': {'unprocessed': ['fa-hourglass-half', 'manual'],
+                                                          'unknown': ['fa-question-circle', 'bad'],
+                                                          'to_review': ['fa-exclamation-triangle', 'warn'],
+                                                          'normal_attendance': ['fa-check-circle', 'ok']},
+                               'retail_quick_summary': 1,
+                               'retail_quick_notice': ['retail.attendance.punch', 'retail_quick_notice'],
+                               'retail_quick_filter_actions': {'unknown': 'ar_attendance.action_unknown_numbers'}}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No punches yet</p>
+            <p>Raw scans appear here as the terminals report them, before they are paired into
+               attendance records.</p>
+            <p>The list opens on the scans that have not been turned into attendance yet. Tick
+               <b>All</b> in the filters to see the whole register, including the ones already
+               paired -- those are the evidence behind the hours on a payslip.</p>
+        </field>
+    </record>
+
+</odoo>

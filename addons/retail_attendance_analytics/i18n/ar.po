@@ -1,0 +1,1294 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06 19:10+0000\n"
+"PO-Revision-Date: 2026-09-17 09:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(branch)s · %(committed)s of %(counted)s days"
+msgstr "%(branch)s · %(committed)s من %(counted)s يوم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(branch)s. Most committed there: %(name)s, %(rate)s%%"
+msgstr "%(branch)s. الأكثر التزامًا هناك: %(name)s، %(rate)s%%"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(branch)s. Nobody there has %(days)s counted days yet"
+msgstr "%(branch)s. لا أحد هناك لديه %(days)s يوم محسوب بعد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(committed)s of %(counted)s days"
+msgstr "%(committed)s من %(counted)s يوم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(committed)s of %(counted)s days committed"
+msgstr "ملتزم %(committed)s من %(counted)s يوم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(count)s absences"
+msgstr "%(count)s غياب"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(count)s days counted"
+msgstr "%(count)s يوم محسوب"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(count)s days still in review, not counted"
+msgstr "%(count)s يوم ما زالت قيد المراجعة، غير محسوبة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(count)s days with a deduction"
+msgstr "%(count)s يوم عليه خصم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "%(count)s late days"
+msgstr "%(count)s يوم تأخير"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "%(hours)s hours"
+msgstr "%(hours)s ساعة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(minutes)s minutes late"
+msgstr "%(minutes)s دقيقة تأخير"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "%(ranked)s of %(people)s people ranked"
+msgstr "%(ranked)s من %(people)s شخص في الترتيب"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/format.js:0
+msgid "%(value)s h"
+msgstr "%(value)s ساعة"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/format.js:0
+msgid "%(value)s min"
+msgstr "%(value)s دقيقة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Absent"
+msgstr "غياب"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Absent days"
+msgstr "أيام الغياب"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Active employees"
+msgstr "الموظفون النشطون"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.xml:0
+msgid "All branches"
+msgstr "كل الفروع"
+
+#. module: retail_attendance_analytics
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_root
+msgid "Analytics"
+msgstr "التحليلات"
+
+#. module: retail_attendance_analytics
+#: model:ir.actions.client,name:retail_attendance_analytics.action_analytics_overview
+msgid "Analytics Overview"
+msgstr "التحليلات - نظرة عامة"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Applications received, where they stand, and the places still to fill."
+msgstr "الطلبات الواردة، وأين وصلت، والأماكن التي ما زالت شاغرة."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Approved and awaiting approval"
+msgstr "المعتمد وما ينتظر الاعتماد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Approved hours"
+msgstr "الساعات المعتمدة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Approved overtime"
+msgstr "الأجر الإضافي المعتمد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Approved overtime pay"
+msgstr "قيمة الأجر الإضافي المعتمد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Assigned to an employee"
+msgstr "منسوبة لموظف"
+
+#. module: retail_attendance_analytics
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_attendance
+msgid "Attendance & Deductions"
+msgstr "الحضور والخصومات"
+
+#. module: retail_attendance_analytics
+#: model:ir.actions.client,name:retail_attendance_analytics.action_analytics_attendance
+msgid "Attendance Analytics"
+msgstr "تحليلات الحضور والخصومات"
+
+#. module: retail_attendance_analytics
+#: model:ir.model,name:retail_attendance_analytics.model_retail_attendance_analytics
+msgid "Attendance analytics figures"
+msgstr "أرقام تحليلات الحضور"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Attendance and deductions"
+msgstr "الحضور والخصومات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Attendance days"
+msgstr "أيام الحضور"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Attendance days by result"
+msgstr "أيام الحضور حسب النتيجة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Attendance days by result, day by day"
+msgstr "نتيجة أيام الحضور يومًا بيوم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Attendance days by shift source"
+msgstr "أيام الحضور حسب مصدر الوردية"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Attendance overview"
+msgstr "نظرة عامة على الحضور"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Awaiting approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Awaiting approval, approved or in a payslip"
+msgstr "بانتظار الاعتماد أو معتمدة أو في كشف راتب"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Best branch"
+msgstr "أفضل فرع"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/components/branch_table.js:0
+#: code:addons/retail_attendance_analytics/static/src/components/branch_table.xml:0
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Branch report"
+msgstr "تقرير الفروع"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Branches by commitment"
+msgstr "الفروع حسب الالتزام"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Branches on a fixed shift need no roster."
+msgstr "الفروع ذات الوردية الثابتة لا تحتاج إلى جدول ورديات."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "CVs received"
+msgstr "السير الذاتية الواردة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "CVs received per day"
+msgstr "السير الذاتية الواردة يوميًا"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "CVs received, by branch"
+msgstr "السير الذاتية الواردة حسب الفرع"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "CVs received, by job"
+msgstr "السير الذاتية الواردة حسب الوظيفة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Checked in"
+msgstr "حضور"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Checked in, late and absent, day by day"
+msgstr "الحضور والتأخير والغياب يومًا بيوم"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.xml:0
+msgid "Click any figure to open the records it was counted from."
+msgstr "اضغط أي رقم لفتح السجلات التي حُسب منها."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+#: model:ir.actions.client,name:retail_attendance_analytics.action_analytics_commitment
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_commitment
+msgid "Commitment"
+msgstr "الالتزام"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Commitment this month"
+msgstr "التزام هذا الشهر"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Committed days out of counted days, everybody in the branch together."
+msgstr "الأيام الملتزمة من الأيام المحسوبة، للفرع كله معًا."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid ""
+"Committed: within the rules, covered by a permission, or on an official "
+"errand. Not committed: a warning, a deduction or an absence. Rest days and "
+"approved leave neither earn nor cost. %(rule)s"
+msgstr "ملتزم: في حدود اللائحة، أو مغطّى بإذن، أو في مأمورية رسمية. غير ملتزم: إنذار أو خصم أو غياب. أيام الراحة والإجازات المعتمدة لا تزيد ولا تُنقص. %(rule)s"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Compared with %(range)s"
+msgstr "مقارنة بفترة %(range)s"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Custom"
+msgstr "فترة مخصصة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Days needing review"
+msgstr "أيام تحتاج مراجعة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Days worked without a roster"
+msgstr "أيام عمل بدون جدول ورديات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Deduction days"
+msgstr "أيام الخصم"
+
+#. module: retail_attendance_analytics
+#: model:ir.model.fields,field_description:retail_attendance_analytics.field_retail_attendance_analytics__display_name
+#: model:ir.model.fields,field_description:retail_attendance_analytics.field_retail_dashboard__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Early departures"
+msgstr "الانصراف المبكر"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Employees"
+msgstr "الموظفون"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Employees on the roster"
+msgstr "موظفون في جدول الورديات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Employees with no roster"
+msgstr "موظفون بدون جدول ورديات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Errors"
+msgstr "بصمات بها خطأ"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Every figure opens the records it was counted from."
+msgstr "كل رقم يفتح السجلات التي حُسب منها."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/components/branch_table.xml:0
+msgid "Export CSV"
+msgstr "تصدير CSV"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid ""
+"First of everybody in every branch you can see. Ranked from %(days)s counted"
+" days."
+msgstr "الأول على جميع الموظفين في كل الفروع المتاحة لك. الترتيب من %(days)s يوم محسوب."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Forgotten punches"
+msgstr "نسيان البصمة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Friday"
+msgstr "الجمعة"
+
+#. module: retail_attendance_analytics
+#: model:ir.model,name:retail_attendance_analytics.model_retail_dashboard
+msgid "HR dashboard figures"
+msgstr "أرقام لوحة متابعة الموارد البشرية"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Hired"
+msgstr "المعيّنون"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Hours awaiting approval"
+msgstr "ساعات بانتظار الاعتماد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Hours worked"
+msgstr "ساعات العمل"
+
+#. module: retail_attendance_analytics
+#: model:ir.model.fields,field_description:retail_attendance_analytics.field_retail_attendance_analytics__id
+#: model:ir.model.fields,field_description:retail_attendance_analytics.field_retail_dashboard__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "In progress"
+msgstr "تحت الإجراء"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "In progress, by stage"
+msgstr "تحت الإجراء حسب المرحلة"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Last 7 days"
+msgstr "آخر 7 أيام"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Last 90 days"
+msgstr "آخر 90 يوم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Late"
+msgstr "تأخير"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Late days"
+msgstr "أيام التأخير"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Late minutes"
+msgstr "دقائق التأخير"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Late minutes by department"
+msgstr "دقائق التأخير حسب القسم"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid ""
+"Lateness, early departures, forgotten punches and what the policy deducted "
+"for them."
+msgstr "التأخير والانصراف المبكر والبصمات المنسية، وما خصمته اللائحة عنها."
+
+#. module: retail_attendance_analytics
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_leave
+msgid "Leave"
+msgstr "الإجازات"
+
+#. module: retail_attendance_analytics
+#: model:ir.actions.client,name:retail_attendance_analytics.action_analytics_leave
+msgid "Leave Analytics"
+msgstr "تحليل الإجازات"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Leave analytics"
+msgstr "تحليل الإجازات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Left"
+msgstr "غادروا"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Left within 3 months"
+msgstr "غادروا خلال 3 أشهر"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Monday"
+msgstr "الاثنين"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Most committed across the branches"
+msgstr "الأكثر التزامًا على مستوى الفروع"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Most committed here: %(name)s, %(rate)s%%"
+msgstr "الأكثر التزامًا هنا: %(name)s، %(rate)s%%"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Most committed in %(branch)s"
+msgstr "الأكثر التزامًا في %(branch)s"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Most committed in the best branch"
+msgstr "الأكثر التزامًا في أفضل فرع"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Most committed of the period"
+msgstr "موظف الفترة الأكثر التزامًا"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Most committed overall"
+msgstr "الأكثر التزامًا عمومًا"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Most days worked without a roster"
+msgstr "الأكثر عملًا بدون جدول ورديات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Most deduction days"
+msgstr "الأكثر في أيام الخصم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Most late minutes"
+msgstr "الأكثر في دقائق التأخير"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Most overtime hours"
+msgstr "أكثر ساعات إضافي"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Most overtime pay"
+msgstr "الأعلى في الأجر الإضافي"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Needs review"
+msgstr "تحتاج مراجعة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "New hires the job positions are still recruiting for."
+msgstr "التعيينات الجديدة التي لا تزال المسميات الوظيفية توظّف لها."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "No basic salary on file, so these hours are priced at zero."
+msgstr "لا يوجد راتب أساسي مسجل، فحُسبت هذه الساعات بصفر."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "No branch"
+msgstr "بدون فرع"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "No branch has a counted day in this period yet."
+msgstr "لا يوجد فرع لديه يوم محسوب في هذه الفترة بعد."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/components/kpi_card.js:0
+msgid "No comparison yet: the rule began after the previous period started"
+msgstr "لا توجد مقارنة: القاعدة بدأت بعد بداية الفترة السابقة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "No job position, so the default overtime class was used."
+msgstr "لا يوجد مسمى وظيفي، فطُبقت فئة الأجر الإضافي الافتراضية."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "No reason recorded"
+msgstr "بدون سبب مسجل"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Nobody has %(days)s counted days yet"
+msgstr "لا أحد لديه %(days)s يوم محسوب بعد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Nobody has %(days)s counted days yet."
+msgstr "لم يصل أحد إلى %(days)s يوم محسوب بعد."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Nobody here has %(days)s counted days yet."
+msgstr "لا أحد هنا لديه %(days)s يوم محسوب بعد."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Nobody there has %(days)s counted days yet"
+msgstr "لا أحد هناك لديه %(days)s يوم محسوب بعد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Not judged yet, so not counted as late or absent."
+msgstr "لم تُحسم بعد، فلا تُحسب تأخيرًا ولا غيابًا."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Not recorded"
+msgstr "غير مسجل"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Not set"
+msgstr "غير محدد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "Nothing counted yet"
+msgstr "لم يُحسب شيء بعد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Nothing is judged on these days, so no lateness is counted."
+msgstr "لا يُحسب تأخير في هذه الأيام لعدم وجود وردية محددة."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/components/chart_card.js:0
+#: code:addons/retail_attendance_analytics/static/src/components/ranking_list.js:0
+msgid "Nothing to show for this period."
+msgstr "لا توجد بيانات في هذه الفترة."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "On leave today"
+msgstr "في إجازة اليوم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Other departments"
+msgstr "أقسام أخرى"
+
+#. module: retail_attendance_analytics
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_overtime
+msgid "Overtime"
+msgstr "الأجر الإضافي"
+
+#. module: retail_attendance_analytics
+#: model:ir.actions.client,name:retail_attendance_analytics.action_analytics_overtime
+msgid "Overtime Analytics"
+msgstr "تحليلات الأجر الإضافي"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Overtime analytics"
+msgstr "تحليلات الأجر الإضافي"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Overtime by approval"
+msgstr "الأجر الإضافي حسب الاعتماد"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid ""
+"Overtime hours and pay: approved, still waiting for a signature, and "
+"refused."
+msgstr "ساعات وقيمة الأجر الإضافي: المعتمد، وما ينتظر التوقيع، والمرفوض."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Overtime hours per day"
+msgstr "ساعات الإضافي في اليوم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Overtime pay by department"
+msgstr "قيمة الأجر الإضافي حسب القسم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Overtime pay per day"
+msgstr "قيمة الأجر الإضافي يوميًا"
+
+#. module: retail_attendance_analytics
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_overview
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Pay awaiting approval"
+msgstr "قيمة بانتظار الاعتماد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Pay not calculable"
+msgstr "قيمة غير قابلة للحساب"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Places to fill"
+msgstr "الأماكن المطلوب شغلها"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Places to fill, by job"
+msgstr "الأماكن المطلوب شغلها حسب الوظيفة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Portions of a day's pay under the attendance policy."
+msgstr "أجزاء من أجر اليوم حسب لائحة الحضور."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Previous month"
+msgstr "الشهر السابق"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/components/kpi_card.js:0
+msgid "Previous period: %(value)s"
+msgstr "الفترة السابقة: %(value)s"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Provisional rate"
+msgstr "سعر ساعة مؤقت"
+
+#. module: retail_attendance_analytics
+#: model:ir.actions.client,name:retail_attendance_analytics.action_analytics_punches
+msgid "Punch Analytics"
+msgstr "تحليلات البصمات"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Punch analytics"
+msgstr "تحليلات البصمات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_punches
+msgid "Punches"
+msgstr "البصمات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Punches by branch"
+msgstr "البصمات حسب الفرع"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Punches by day of the week"
+msgstr "البصمات حسب يوم الأسبوع"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Punches by hour of day"
+msgstr "البصمات حسب ساعة اليوم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Punches by status"
+msgstr "البصمات حسب الحالة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Punches per day"
+msgstr "البصمات يوميًا"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid ""
+"Ranked from %(days)s counted days. Between equal shares: fewer absences, "
+"fewer days with a deduction, fewer minutes late, then more days counted."
+msgstr "الترتيب من %(days)s يوم محسوب. عند تساوي النسبة: الأقل غيابًا، ثم الأقل أيام خصم، ثم الأقل دقائق تأخير، ثم الأكثر أيامًا محسوبة."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+#: model:ir.actions.client,name:retail_attendance_analytics.action_analytics_recruitment
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_recruitment
+msgid "Recruitment"
+msgstr "التوظيف"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.xml:0
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Requests"
+msgstr "الطلبات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Requests by department"
+msgstr "الطلبات حسب القسم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Requests by status"
+msgstr "الطلبات حسب الحالة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Requests by type"
+msgstr "الطلبات حسب النوع"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid ""
+"Requests filed, awaiting approval, approved or refused. No balance yet: this"
+" counts requests, never a day against an allowance."
+msgstr "الطلبات المقدَّمة، بانتظار الاعتماد، معتمدة أو مرفوضة. بلا رصيد حتى الآن: هذا يعدّ الطلبات، وليس يومًا من رصيد."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Requests per day"
+msgstr "الطلبات يوميًا"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Rest days"
+msgstr "أيام الراحة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Roster coverage"
+msgstr "تغطية جدول الورديات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid ""
+"Rostered days whose branch terminal has not delivered yet: nobody is counted"
+" absent until it does."
+msgstr "أيام مجدولة لم يُرسل جهاز فرعها بعد: لا يُحسب أحد غائبًا حتى يُرسل."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Rostered shifts"
+msgstr "ورديات مجدولة"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Rostered shifts by department"
+msgstr "الورديات المجدولة حسب القسم"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Salary deductions"
+msgstr "خصومات الرواتب"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Salary deductions by reason"
+msgstr "خصومات الرواتب حسب السبب"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Saturday"
+msgstr "السبت"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Share of active employees with at least one rostered day."
+msgstr "نسبة الموظفين النشطين الذين لهم يوم واحد على الأقل في جدول الورديات."
+
+#. module: retail_attendance_analytics
+#: model:ir.actions.client,name:retail_attendance_analytics.action_analytics_shifts
+msgid "Shift Analytics"
+msgstr "تحليلات الورديات"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Shift analytics"
+msgstr "تحليلات الورديات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_shifts
+msgid "Shifts"
+msgstr "الورديات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Shifts and rest days per day"
+msgstr "الورديات وأيام الراحة يوميًا"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Shifts by type"
+msgstr "الورديات حسب النوع"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Sunday"
+msgstr "الأحد"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Terminals by punches"
+msgstr "الأجهزة حسب عدد البصمات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid ""
+"The best branch's committed days out of its counted days. Opens the "
+"commitment ranking."
+msgstr "الأيام الملتزمة لأفضل فرع من أيامه المحسوبة. يفتح ترتيب الالتزام."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "The branch: %(rate)s%% of %(counted)s days"
+msgstr "الفرع: %(rate)s%% من %(counted)s يوم"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid ""
+"The branches and the people who keep to the attendance rules, best first, to"
+" reward them."
+msgstr "الفروع والموظفون الملتزمون بلائحة الحضور، الأفضل أولًا، لمكافأتهم."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.xml:0
+msgid "The figures did not come in."
+msgstr "لم تصل الأرقام."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "The headline figures for the period and how every branch compares."
+msgstr "أهم أرقام الفترة ومقارنة الفروع ببعضها."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.xml:0
+msgid ""
+"The latest figures did not come in. What you see is from the last time they "
+"loaded."
+msgstr "لم تصل أحدث الأرقام. المعروض من آخر مرة حُمّلت فيها."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "The terminal sent a code no employee is enrolled under."
+msgstr "أرسل الجهاز كودًا غير مسجل عليه أي موظف."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid ""
+"These figures cover %(active)s of your %(allowed)s companies. Tick the "
+"others in the company switcher to include them."
+msgstr "تغطي هذه الأرقام %(active)s من %(allowed)s شركة متاحة لك. علّم الباقي من مبدّل الشركات لإضافتها."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "This month"
+msgstr "هذا الشهر"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Those who left, out of the average number employed in the period."
+msgstr "من تركوا العمل، من متوسط عدد العاملين في الفترة."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Thursday"
+msgstr "الخميس"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Today"
+msgstr "اليوم"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/components/branch_table.js:0
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.xml:0
+msgid "Try again"
+msgstr "جرب ثانية"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+#: model:ir.actions.client,name:retail_attendance_analytics.action_analytics_people
+#: model:ir.ui.menu,name:retail_attendance_analytics.menu_analytics_people
+msgid "Turnover"
+msgstr "معدل الدوران"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Unknown employee"
+msgstr "موظف غير معروف"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Unknown punches"
+msgstr "بصمات غير معروفة"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Updated at %(time)s"
+msgstr "آخر تحديث %(time)s"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Waiting for the terminal"
+msgstr "في انتظار الجهاز"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Warnings"
+msgstr "الإنذارات"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_commitment.py:0
+msgid "What the ranking rests on"
+msgstr "أساس الترتيب"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid ""
+"What the terminals sent, whether each scan found its employee, and when "
+"people scan."
+msgstr "ما أرسلته الأجهزة، وهل وجدت كل بصمة موظفها، ومتى يبصم الموظفون."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Where the CVs came from"
+msgstr "مصادر السير الذاتية"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid ""
+"Who is on the roster, which shifts they work, and who worked without one."
+msgstr "من في جدول الورديات، وأي ورديات يعمل بها، ومن عمل بدون جدول."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Who left, by branch"
+msgstr "المغادرون حسب الفرع"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.js:0
+msgid "Who left, when and why."
+msgstr "من غادر، ومتى، ولماذا."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Why they left"
+msgstr "أسباب المغادرة"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.xml:0
+msgid "Your access does not include the records behind these figures."
+msgstr "صلاحياتك لا تشمل السجلات خلف هذه الأرقام."
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.xml:0
+msgid "لـ"
+msgstr "لـ"
+
+#. module: retail_attendance_analytics
+#. odoo-javascript
+#: code:addons/retail_attendance_analytics/static/src/analytics.xml:0
+msgid "من"
+msgstr "من"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Absent without permission"
+msgstr "غياب بدون إذن"
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Deducted on the payslip by the minute, apart from the deduction days."
+msgstr "يُخصم في القسيمة بالدقيقة، بخلاف أيام الخصم."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "The rest of the absent days are plain absence, excused or waiting for HR to decide."
+msgstr "باقي أيام الغياب غياب عادي: قبلته الـHR، أو ما زال ينتظر قرارها."
+
+#. module: retail_attendance_analytics
+#. odoo-python
+#: code:addons/retail_attendance_analytics/models/retail_attendance_analytics.py:0
+msgid "Time not worked"
+msgstr "وقت متمم"

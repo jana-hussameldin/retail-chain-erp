@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The request says, before it is sent, what the regulation allows. -->
+    <record id="hr_leave_view_form_retail_policy" model="ir.ui.view">
+        <field name="name">hr.leave.form.retail.policy</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <field name="dashboard_warning_message" position="after">
+                <field name="retail_policy_note" class="alert alert-info d-flex mt-2"
+                       role="status" invisible="not retail_policy_note"/>
+            </field>
+            <field name="holiday_status_id" position="after">
+                <field name="retail_is_unpaid" invisible="1"/>
+                <field name="retail_unpaid_reason" invisible="not retail_is_unpaid"
+                       required="retail_is_unpaid"/>
+                <field name="retail_unpaid_details" invisible="not retail_is_unpaid"
+                       required="retail_unpaid_reason == 'other'"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Where HR reads a person's annual leave. The GM and senior management read the same
+         fields (ar_hr widens them in _register_hook), so the tab is theirs to see too; branch
+         managers still see none of it. -->
+    <record id="view_employee_form_retail_leave_balance" model="ir.ui.view">
+        <field name="name">hr.employee.form.retail.leave.balance</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <page name="hr_settings" position="before">
+                <page name="retail_annual_leave" string="Annual Leave"
+                      groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer">
+                    <group>
+                        <group string="This leave year">
+                            <field name="retail_leave_year"/>
+                            <field name="retail_annual_entitlement"/>
+                            <field name="retail_annual_carried"/>
+                            <field name="retail_annual_taken"/>
+                            <field name="retail_annual_balance" class="fw-bold"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="status">
+                        Work regulation, clause 10: nothing is due before six months of service;
+                        the first year is proportional to the time served; then 21 days a year,
+                        30 after ten continuous years or at fifty. The balance is renewed for everybody
+                        on 1 January, from 2027. Days left at the end of a year are carried or paid
+                        in cash, as HR decides.
+                    </div>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="view_leave_carryover_list" model="ir.ui.view">
+        <field name="name">retail.leave.carryover.list</field>
+        <field name="model">retail.leave.carryover</field>
+        <field name="arch" type="xml">
+            <!-- The status cards on top and the same columns as every other list. -->
+            <list create="false" js_class="retail_quick_list">
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" optional="show" context="{'hierarchical_naming': False}"/>
+                <field name="year_start"/>
+                <field name="year_end"/>
+                <field name="days" sum="Days"/>
+                <field name="decision" widget="badge"
+                       decoration-info="decision == 'carry'" decoration-success="decision == 'cash'"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'"
+                       decoration-success="state == 'decided'"/>
+                <field name="paid" widget="boolean_toggle" readonly="1" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_leave_carryover_form" model="ir.ui.view">
+        <field name="name">retail.leave.carryover.form</field>
+        <field name="model">retail.leave.carryover</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <!-- HR decides; the GM and senior management read this form too, and the
+                         button only refused them. -->
+                    <button name="action_decide" type="object" string="Confirm the decision"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="state != 'pending' or gm_state == 'pending'"/>
+                    <!-- Cash waits for the General Manager. -->
+                    <button name="action_retail_gm_approve" type="object" string="Approve"
+                            class="btn-primary" groups="ar_hr.group_ceo"
+                            invisible="gm_state != 'pending'"/>
+                    <button name="action_retail_gm_refuse" type="object" string="Refuse"
+                            groups="ar_hr.group_ceo" invisible="gm_state != 'pending'"/>
+                    <field name="gm_state" widget="badge" invisible="not gm_state"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="year_start"/>
+                            <field name="year_end"/>
+                            <field name="days" readonly="state != 'pending'"/>
+                        </group>
+                        <group>
+                            <field name="decision" widget="radio" readonly="state != 'pending'"/>
+                            <field name="decided_by"/>
+                            <field name="decided_on"/>
+                            <field name="paid"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="status">
+                        Carried days are added to the next leave year. Days paid in cash are added
+                        to the next payslip at the daily wage.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_leave_carryover" model="ir.actions.act_window">
+        <field name="name">Unused Annual Leave</field>
+        <field name="res_model">retail.leave.carryover</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1,
+                               'retail_quick_filters': ['pending', 'carried', 'cash_due', 'paid'],
+                               'retail_quick_tones': {'pending': ['fa-hourglass-half', 'warn'], 'carried': ['fa-share', 'info'], 'cash_due': ['fa-money', 'manual'], 'paid': ['fa-check-circle', 'ok']}}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing to decide</p>
+            <p>When an employee's leave year ends with days unused, they appear here for HR to
+               carry them into the next year or pay them in cash.</p>
+        </field>
+    </record>
+
+    <record id="view_leave_carryover_search" model="ir.ui.view">
+        <field name="name">retail.leave.carryover.search</field>
+        <field name="model">retail.leave.carryover</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="pending" string="Awaiting decision" domain="[('state', '=', 'pending')]"/>
+                <filter name="carried" string="Carried into the next year"
+                        domain="[('state', '=', 'decided'), ('decision', '=', 'carry')]"/>
+                <filter name="cash_due" string="Cash, not paid yet"
+                        domain="[('state', '=', 'decided'), ('decision', '=', 'cash'), ('paid', '=', False)]"/>
+                <filter name="paid" string="Paid" domain="[('paid', '=', True)]"/>
+                <group>
+                    <filter name="by_branch" string="Branch" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- On the Time Off app's own bar: it sat under Management, which only the Time Off
+         officers open, and the HR officers who decide these are not among them. -->
+    <menuitem id="menu_leave_carryover" name="Unused Annual Leave"
+              parent="hr_holidays.menu_hr_holidays_root"
+              action="action_leave_carryover" groups="hr.group_hr_user" sequence="4"/>
+
+    <record id="cron_close_leave_years" model="ir.cron">
+        <field name="name">Work regulation: unused annual leave at the end of each leave year</field>
+        <field name="model_id" ref="model_retail_leave_carryover"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_close_leave_years()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Sick leave (clause 12) and paternity leave (clause 16) are granted against a document.
+         Outside the noupdate seed on purpose, so it reaches databases already installed. -->
+    <function model="hr.leave.type" name="write">
+        <value eval="[ref('ar_leave.leave_type_sick'), ref('ar_leave.leave_type_paternity')]"/>
+        <value eval="{'support_document': True}"/>
+    </function>
+
+</odoo>

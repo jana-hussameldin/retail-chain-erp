@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Attendance devices are infrastructure, not employee data: registering a terminal is an IT
+         act, reading punches is an HR one. They are kept apart so that whoever wires up the
+         branches does not thereby gain the ability to read everyone's movements. -->
+    <!-- Its own privilege rather than ar_hr's supervision one. A privilege is one select in the
+         user form, and whoever wires up the terminals is usually somebody who already holds a
+         supervision role: sharing meant one of the two silently disappeared on the next save. -->
+    <record id="res_groups_privilege_attendance_devices" model="res.groups.privilege">
+        <field name="name">Attendance Devices</field>
+        <field name="sequence">33</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+    <record id="group_device_administrator" model="res.groups">
+        <field name="name">Attendance Device Administrator</field>
+        <field name="privilege_id" ref="res_groups_privilege_attendance_devices"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Registers and maintains the fingerprint terminals. Does not grant any
+            access to employee records beyond what the user already holds.</field>
+    </record>
+
+    <!-- The Operations Manager (مدير التشغيل) used to be defined here, and is now
+         ar_hr.group_operations_manager. Same role, same people, one group instead of two:
+         ar_travel had its own copy of the same human, and appointing them meant ticking two
+         boxes. The reasoning for the role itself is in ar_hr/security/retail_security.xml.
+
+         What has not changed: every final decision about overtime is that role's, HR is
+         deliberately not in it, and if nobody holds it no overtime can be approved by anyone.
+         That is the safe direction to fail in, and the buttons say so in as many words rather
+         than reporting the waiting approver as unauthorised. -->
+
+    <data noupdate="0">
+        <!-- Record rules are rewritten on every upgrade on purpose: a security boundary that only
+             reaches freshly installed databases is not a boundary. Same reasoning as ar_hr. -->
+
+        <record id="permission_rule_own_people" model="ir.rule">
+            <field name="name">Permissions: your own, and the people who report to you</field>
+            <field name="model_id" ref="model_retail_attendance_permission"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">['|',
+                ('employee_id.user_id', '=', user.id),
+                ('employee_id.parent_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <!-- Read only: with no perm flags this rule also opened write, create and unlink on
+             every branch's permissions to operations and the general manager, who read them
+             and decide none. Recording is the decider's or HR's, checked in the code
+             (_retail_check_decider). -->
+        <record id="permission_rule_readers" model="ir.rule">
+            <field name="name">Permissions: operations and the general manager read all</field>
+            <field name="model_id" ref="model_retail_attendance_permission"/>
+            <!-- (6, 0, ...) and not (4, ...): a link only ADDS, so when the group this rule pointed at
+                 moved to ar_hr the old link stayed behind, and Postgres then refused to delete the
+                 group it still referenced. Replacing the whole set is also the honest reading of a
+                 security rule: these are the groups it applies to, not some of them. -->
+            <field name="groups" eval="[(6, 0, [ref('ar_hr.group_operations_manager'),
+                                                ref('ar_hr.group_ceo'),
+                                                ref('ar_hr.group_executive_viewer')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- A branch manager's own permission, and an HR officer's, are the General Manager's
+             to decide, and recording a permission IS deciding it. The readers' rule above
+             deliberately keeps him out of write and create, so without this one the person the
+             system sends the request to cannot record it. Found by the staging run of, on a
+             copy of production: a fresh database has no General Manager at all, so the decider
+             fell back to the direct manager and CI never saw it. The domain is open because
+             the code is what scopes this, not the rule. _retail_check_decider lets through
+             only the people whose requests he actually decides, and it reads who the General
+             Manager is the way the groups do: the owner, who only watches, is never a decider
+             and so records nothing. -->
+        <record id="permission_rule_general_manager_records" model="ir.rule">
+            <field name="name">Permissions: the General Manager records what he decides</field>
+            <field name="model_id" ref="model_retail_attendance_permission"/>
+            <field name="groups" eval="[(6, 0, [ref('ar_hr.group_ceo')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="permission_rule_hr" model="ir.rule">
+            <field name="name">Permissions: HR records and corrects them for everyone</field>
+            <field name="model_id" ref="model_retail_attendance_permission"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Official errands: recorded by HR, not by every direct manager the way a
+             permission is, so there is no equivalent of permission_rule_own_people. -->
+        <record id="mission_rule_readers" model="ir.rule">
+            <field name="name">Official errands: HR, operations and the general manager see all</field>
+            <field name="model_id" ref="model_retail_attendance_mission"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'),
+                                                ref('ar_hr.group_operations_manager'),
+                                                ref('ar_hr.group_ceo'),
+                                                ref('ar_hr.group_executive_viewer')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Somebody whose requests go to HR asks for his own errand: he reads and creates his
+             own, and nothing else. Which of them may ask at all, and that what he creates is
+             only a request, is the model's own check (create). No write: once asked, it is
+             HR's to approve or refuse. -->
+        <record id="mission_rule_own_request" model="ir.rule">
+            <field name="name">Official errands: your own requests</field>
+            <field name="model_id" ref="model_retail_attendance_mission"/>
+            <field name="groups" eval="[(6, 0, [ref('base.group_user')])]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="roster_rule_readers" model="ir.rule">
+            <field name="name">Roster: HR, operations and the CEO see all</field>
+            <field name="model_id" ref="model_retail_shift_roster"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'),
+                                                ref('ar_hr.group_operations_manager'),
+                                                ref('ar_hr.group_ceo'),
+                                                ref('ar_hr.group_executive_viewer')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- A team leader supervises people, not a site, so theirs is scoped by employee rather
+             than by branch. `in ...ids` and never `= ...id`: an unlinked user makes the latter
+             `= False`, which matches every punch that has no employee yet, precisely the
+             unmatched ones, which are the punches of people we cannot yet name. -->
+        <record id="punch_rule_team_leader" model="ir.rule">
+            <field name="name">Punches: team leader sees their direct reports</field>
+            <field name="model_id" ref="model_retail_attendance_punch"/>
+            <field name="groups" eval="[(4, ref('ar_hr.group_team_leader'))]"/>
+            <field name="domain_force">[('employee_id.parent_id', 'in', user.employee_id.ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- The rule above narrows whoever holds that group, and Odoo ORs only the rules of a
+             user's own groups: a group with no rule on the model opens nothing. So HR, the
+             operations manager or the CEO who is ALSO a team leader was cut down to their own
+             people. Same readers as the roster. -->
+        <record id="punch_rule_readers" model="ir.rule">
+            <field name="name">Punches: HR, operations and the CEO see all</field>
+            <field name="model_id" ref="model_retail_attendance_punch"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'),
+                                                ref('ar_hr.group_operations_manager'),
+                                                ref('ar_hr.group_ceo'),
+                                                ref('ar_hr.group_executive_viewer')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- HR reads all attendance.
+
+             HR no longer decides overtime — the operations manager does — but this rule stays,
+             because the reason it is right outlived the reason it was written. "Every HR user
+             sees all attendance" is the confirmed design already recorded for the raw punches,
+             and hr.attendance has to agree with the punches it was built from or the same person
+             can read the evidence and not the conclusion.
+
+             Odoo grants unrestricted attendance to hr_attendance.group_hr_attendance_manager
+             ("Officer: Manage all attendances"), which hr.group_hr_manager does NOT imply. So an
+             HR manager fell back to the base rule "read his own attendances" and got an
+             AccessError on somebody else's record — while holding the ACL that says they may
+             read the model. ACL and record rule are two different gates and this sat between them.
+
+             Read only, deliberately. Nothing HR does here needs write, and granting Odoo's
+             officer group instead would have handed over create and unlink on attendance as
+             well. -->
+        <record id="attendance_rule_hr_all" model="ir.rule">
+            <field name="name">Attendance: HR sees all</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- The operations manager reads all attendance, for the same reason HR does and with
+             the same care: they decide every overtime figure in the chain, so a record they
+             cannot open is a decision they are being asked to take blind. The ACL and this rule
+             are two different gates and a role that holds only one of them fails at the other,
+             which is exactly how HR's approval hole was found.
+
+             Read only. Approve, refuse and reopen all run in sudo after an explicit group check,
+             so nothing here needs write — and write on hr.attendance would carry check_in and
+             check_out with it, which are evidence rather than opinion. -->
+        <record id="attendance_rule_operations_manager" model="ir.rule">
+            <field name="name">Attendance: operations manager sees all</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <!-- (6, 0, ...) and not (4, ...): a link only ADDS, so when the group this rule pointed at
+                 moved to ar_hr the old link stayed behind, and Postgres then refused to delete the
+                 group it still referenced. Replacing the whole set is also the honest reading of a
+                 security rule: these are the groups it applies to, not some of them. -->
+            <!-- The General Manager too: he approves overtime. -->
+            <field name="groups" eval="[(6, 0, [ref('ar_hr.group_operations_manager'), ref('ar_hr.group_ceo')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="overtime_exception_rule_readers" model="ir.rule">
+            <field name="name">Manager overtime exceptions: HR, operations and the CEO see all</field>
+            <field name="model_id" ref="model_retail_overtime_exception"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'),
+                                                ref('ar_hr.group_operations_manager'),
+                                                ref('ar_hr.group_ceo'),
+                                                ref('ar_hr.group_executive_viewer')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+        <!-- The daily check in/out rows carry the same two boundaries as the scans they are built
+             from, and for the same reasons written above. Anything looser would make the derived
+             row a way round the rule on its source: a team leader who cannot read a punch must
+             not be able to read the day that punch produced. -->
+        <record id="daily_attendance_rule_team_leader" model="ir.rule">
+            <field name="name">Daily check in/out: team leader sees their direct reports</field>
+            <field name="model_id" ref="model_ar_daily_attendance"/>
+            <field name="groups" eval="[(4, ref('ar_hr.group_team_leader'))]"/>
+            <field name="domain_force">[('employee_id.parent_id', 'in', user.employee_id.ids)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- The judged days and today's board carry the same boundaries as the punches they are
+             built from. The finance manager reads them too: payroll is built from these days. -->
+        <record id="attendance_day_rule_team_leader" model="ir.rule">
+            <field name="name">Attendance days: team leader sees their direct reports</field>
+            <field name="model_id" ref="model_retail_attendance_day"/>
+            <field name="groups" eval="[(6, 0, [ref('ar_hr.group_team_leader')])]"/>
+            <field name="domain_force">[('employee_id.parent_id', 'in', user.employee_id.ids)]</field>
+        </record>
+        <record id="attendance_day_rule_readers" model="ir.rule">
+            <field name="name">Attendance days: HR, operations, finance and the CEO see all</field>
+            <field name="model_id" ref="model_retail_attendance_day"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'),
+                                                ref('ar_hr.group_operations_manager'),
+                                                ref('ar_hr.group_finance_manager'),
+                                                ref('ar_hr.group_ceo'),
+                                                ref('ar_hr.group_executive_viewer')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+        <record id="attendance_today_rule_team_leader" model="ir.rule">
+            <field name="name">Today's board: team leader sees their direct reports</field>
+            <field name="model_id" ref="model_retail_attendance_today"/>
+            <field name="groups" eval="[(6, 0, [ref('ar_hr.group_team_leader')])]"/>
+            <field name="domain_force">[('employee_id.parent_id', 'in', user.employee_id.ids)]</field>
+        </record>
+        <record id="attendance_today_rule_readers" model="ir.rule">
+            <field name="name">Today's board: HR, operations, finance and the CEO see all</field>
+            <field name="model_id" ref="model_retail_attendance_today"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'),
+                                                ref('ar_hr.group_operations_manager'),
+                                                ref('ar_hr.group_finance_manager'),
+                                                ref('ar_hr.group_ceo'),
+                                                ref('ar_hr.group_executive_viewer')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- The readers of the punches read the rows built from them; see punch_rule_readers. -->
+        <record id="daily_attendance_rule_readers" model="ir.rule">
+            <field name="name">Daily check in/out: HR, operations and the CEO see all</field>
+            <field name="model_id" ref="model_ar_daily_attendance"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'),
+                                                ref('ar_hr.group_operations_manager'),
+                                                ref('ar_hr.group_ceo'),
+                                                ref('ar_hr.group_executive_viewer')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- A report wizard is read only by whoever made it, as in retail_reports: otherwise
+             a colleague's wizard id in /report/pdf/... shows which branches and people they
+             were looking into. Global, so it holds for every role. -->
+        <record id="attendance_report_rule_own" model="ir.rule">
+            <field name="name">Attendance report: own wizards only</field>
+            <field name="model_id" ref="model_retail_attendance_report"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+
+        <!-- The month's overtime as the days under it: HR, operations, finance and the General Manager all of it. -->
+        <record id="overtime_month_rule_all" model="ir.rule">
+            <field name="name">Monthly overtime: HR, operations, finance and the General Manager see all</field>
+            <field name="model_id" ref="model_retail_overtime_month"/>
+            <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'), ref('ar_hr.group_operations_manager'), ref('ar_hr.group_finance_manager'), ref('ar_hr.group_ceo')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+
+
+</odoo>

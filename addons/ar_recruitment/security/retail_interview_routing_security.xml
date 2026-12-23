@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The second interview: the person it was routed to reads it, and nobody else outside
+         HR. Rewritten on every upgrade, like every other boundary. -->
+    <data noupdate="0">
+        <record id="applicant_decision_rule_decider" model="ir.rule">
+            <field name="name">Second interviews: the person who decides</field>
+            <field name="model_id" ref="model_retail_applicant_decision"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">[('decider_id', '=', user.id)]</field>
+        </record>
+        <record id="applicant_decision_rule_hr" model="ir.rule">
+            <field name="name">Second interviews: HR sees all</field>
+            <field name="model_id" ref="model_retail_applicant_decision"/>
+            <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>

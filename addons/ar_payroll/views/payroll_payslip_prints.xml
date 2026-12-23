@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- OCA's two payslip prints read "Address" off the employee's work contact, name included.
+         That contact has no address of its own, so the employee's name printed as the address. -->
+    <template id="report_payslip_address" inherit_id="payroll.report_payslip">
+        <xpath expr="//div[@t-field='o.employee_id.work_contact_id']" position="replace">
+            <span class="rc-address" t-out="o.employee_id._retail_printed_address()"/>
+        </xpath>
+    </template>
+
+    <template id="report_payslipdetails_address" inherit_id="payroll.report_payslipdetails">
+        <xpath expr="//div[@t-field='o.employee_id.work_contact_id']" position="replace">
+            <span class="rc-address" t-out="o.employee_id._retail_printed_address()"/>
+        </xpath>
+    </template>
+
+</odoo>

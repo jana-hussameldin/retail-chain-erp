@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_retail_departure_form_suggest" model="ir.ui.view">
+        <field name="name">retail.departure.form.suggest</field>
+        <field name="model">retail.departure</field>
+        <field name="inherit_id" ref="ar_hr.view_retail_departure_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_suggest_absent" type="object" icon="fa-user-times"
+                            string="Add who stopped coming (no scan for 7 days)"/>
+                </header>
+                <!-- What the button does, said where it is. -->
+                <div class="alert alert-info mb-0" role="status">
+                    <p class="mb-0">The button adds a line for everyone whose last scan is more than 7 days old, dated on their last scan, with absconded as the reason. Nobody is archived until you press Record the departures: delete any line that does not belong.</p>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

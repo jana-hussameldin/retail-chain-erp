@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The reasons people actually give for leaving a supermarket job, next to Odoo's own
+         three. noupdate: HR adds, renames and orders them from then on. -->
+    <data noupdate="1">
+        <record id="departure_reason_absconded" model="hr.departure.reason">
+            <field name="name">Stopped coming to work</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="departure_reason_salary" model="hr.departure.reason">
+            <field name="name">Salary</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="departure_reason_better_offer" model="hr.departure.reason">
+            <field name="name">A better offer</field>
+            <field name="sequence">3</field>
+        </record>
+        <record id="departure_reason_distance" model="hr.departure.reason">
+            <field name="name">Distance from work</field>
+            <field name="sequence">4</field>
+        </record>
+        <record id="departure_reason_hours" model="hr.departure.reason">
+            <field name="name">Working hours</field>
+            <field name="sequence">5</field>
+        </record>
+        <record id="departure_reason_environment" model="hr.departure.reason">
+            <field name="name">Work environment</field>
+            <field name="sequence">6</field>
+        </record>
+        <record id="departure_reason_probation" model="hr.departure.reason">
+            <field name="name">Did not pass probation</field>
+            <field name="sequence">7</field>
+        </record>
+        <record id="departure_reason_military" model="hr.departure.reason">
+            <field name="name">Military service</field>
+            <field name="sequence">8</field>
+        </record>
+        <record id="departure_reason_studies" model="hr.departure.reason">
+            <field name="name">Studies</field>
+            <field name="sequence">9</field>
+        </record>
+        <record id="departure_reason_health" model="hr.departure.reason">
+            <field name="name">Health</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="departure_reason_family" model="hr.departure.reason">
+            <field name="name">Family circumstances</field>
+            <field name="sequence">11</field>
+        </record>
+        <record id="departure_reason_travel" model="hr.departure.reason">
+            <field name="name">Travelling abroad</field>
+            <field name="sequence">12</field>
+        </record>
+        <!-- For a list that says who left and not why. Recording a guessed reason instead
+             would read as a fact in every report after it. -->
+        <record id="departure_reason_not_stated" model="hr.departure.reason">
+            <field name="name">Out of service, no reason given</field>
+            <field name="sequence">13</field>
+        </record>
+    </data>
+</odoo>

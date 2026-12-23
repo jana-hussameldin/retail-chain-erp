@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The choices of «قرار الـ HR (يدوي)» that are leave, in HR's order: with permission
+         before "Absent without permission", then annual, sick, casual, the official holiday
+         day off and the compensatory rest day after it, before the rest day. -->
+    <record id="view_attendance_day_form_leave_decision" model="ir.ui.view">
+        <field name="name">retail.attendance.day.form.leave.decision</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_day_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='hr_decision_choices']/button[hasclass('o_rc_decide_unexcused')]"
+                   position="before">
+                <button name="action_open_hr_decision" type="object"
+                        string="Absent with permission" class="btn-outline-primary btn-sm"
+                        context="{'retail_decision': 'excused'}"/>
+            </xpath>
+            <xpath expr="//div[@name='hr_decision_choices']/button[hasclass('o_rc_decide_unexcused')]"
+                   position="after">
+                <button name="action_open_hr_decision" type="object"
+                        string="Annual leave" class="btn-outline-primary btn-sm"
+                        context="{'retail_decision': 'annual'}"/>
+                <button name="action_open_hr_decision" type="object"
+                        string="Sick leave" class="btn-outline-primary btn-sm"
+                        context="{'retail_decision': 'sick'}"/>
+                <button name="action_open_hr_decision" type="object"
+                        string="Casual leave" class="btn-outline-primary btn-sm"
+                        context="{'retail_decision': 'casual'}"/>
+                <button name="action_open_hr_decision" type="object"
+                        string="Day off for an official holiday" class="btn-outline-primary btn-sm"
+                        context="{'retail_decision': 'holiday'}"/>
+                <button name="action_open_hr_decision" type="object"
+                        string="Compensatory rest day" class="btn-outline-primary btn-sm"
+                        context="{'retail_decision': 'rest_compensation'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The medical certificate of a sick day, attached here when HR has it and put on the
+         leave the decision records; never required. -->
+    <record id="view_attendance_day_decision_form_leave" model="ir.ui.view">
+        <field name="name">retail.attendance.day.decision.form.leave</field>
+        <field name="model">retail.attendance.day.decision</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_day_decision_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='choice_note']" position="after">
+                <field name="certificate_name" invisible="1"/>
+                <field name="certificate" filename="certificate_name"
+                       invisible="choice != 'sick'"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

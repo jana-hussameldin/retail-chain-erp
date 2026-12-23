@@ -1,0 +1,148 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_charge_accountant,salary charge branch accountant,model_retail_salary_charge,group_branch_accountant,1,1,1,0
+access_charge_hr_manager,salary charge HR manager,model_retail_salary_charge,hr.group_hr_manager,1,1,1,1
+access_charge_hr_user,salary charge HR officer,model_retail_salary_charge,hr.group_hr_user,1,1,1,0
+access_charge_finance,salary charge finance manager,model_retail_salary_charge,ar_hr.group_finance_manager,1,1,0,0
+access_charge_ceo,salary charge general manager,model_retail_salary_charge,ar_hr.group_ceo,1,1,0,0
+access_charge_executive_viewer,salary charge senior management viewer,model_retail_salary_charge,ar_hr.group_executive_viewer,1,0,0,0
+access_charge_operations_manager,salary charge operations manager,model_retail_salary_charge,ar_hr.group_operations_manager,1,1,0,0
+access_charge_user,salary charge own,model_retail_salary_charge,base.group_user,1,0,0,0
+access_payroll_summary_finance,payroll detail finance manager,model_retail_payroll_summary,ar_hr.group_finance_manager,1,0,0,0
+access_payroll_summary_line_finance,payroll detail row finance manager,model_retail_payroll_summary_line,ar_hr.group_finance_manager,1,0,0,0
+access_payroll_summary_hr,payroll detail HR manager,model_retail_payroll_summary,hr.group_hr_manager,1,1,1,1
+access_payroll_summary_line_hr,payroll detail row HR manager,model_retail_payroll_summary_line,hr.group_hr_manager,1,1,1,1
+access_payslip_finance,payslip finance manager read only,payroll.model_hr_payslip,ar_hr.group_finance_manager,1,0,0,0
+access_payslip_line_finance,payslip line finance manager read only,payroll.model_hr_payslip_line,ar_hr.group_finance_manager,1,0,0,0
+access_charge_report_accountant,charge report wizard branch accountant,model_retail_salary_charge_report,group_branch_accountant,1,1,1,1
+access_charge_report_hr,charge report wizard HR officer,model_retail_salary_charge_report,hr.group_hr_user,1,1,1,1
+access_charge_report_ceo,charge report wizard general manager,model_retail_salary_charge_report,ar_hr.group_ceo,1,1,1,1
+access_charge_report_executive_viewer,charge report wizard senior management viewer,model_retail_salary_charge_report,ar_hr.group_executive_viewer,1,1,1,1
+access_repayment_payroll_user,advance repayment payroll officer,model_retail_advance_repayment,payroll.group_payroll_user,1,0,0,0
+access_repayment_payroll_manager,advance repayment payroll manager,model_retail_advance_repayment,payroll.group_payroll_manager,1,1,1,1
+access_repayment_hr_manager,advance repayment HR manager,model_retail_advance_repayment,hr.group_hr_manager,1,0,0,0
+access_repayment_accountant,advance repayment branch accountant,model_retail_advance_repayment,group_branch_accountant,1,0,0,0
+access_repayment_finance,advance repayment finance manager,model_retail_advance_repayment,ar_hr.group_finance_manager,1,0,0,0
+access_adjustment_payroll_user,payslip adjustment payroll officer,model_retail_payslip_adjustment,payroll.group_payroll_user,1,1,1,1
+access_adjustment_finance,payslip adjustment finance manager,model_retail_payslip_adjustment,ar_hr.group_finance_manager,1,0,0,0
+access_waiver_hr_user,deduction waiver HR officer,model_retail_deduction_waiver,hr.group_hr_user,1,0,1,0
+access_waiver_payroll_user,deduction waiver payroll officer,model_retail_deduction_waiver,payroll.group_payroll_user,1,0,0,0
+access_waiver_finance,deduction waiver finance manager,model_retail_deduction_waiver,ar_hr.group_finance_manager,1,0,0,0
+access_waive_wizard_hr_user,waive wizard HR officer,model_retail_deduction_waive_wizard,hr.group_hr_user,1,1,1,1
+access_line_detail_payroll_user,payslip line detail payroll officer,model_retail_payslip_line_detail,payroll.group_payroll_user,1,1,1,1
+access_line_detail_hr_user,payslip line detail HR officer,model_retail_payslip_line_detail,hr.group_hr_user,1,1,1,1
+access_line_detail_finance,payslip line detail finance manager,model_retail_payslip_line_detail,ar_hr.group_finance_manager,1,1,1,1
+access_line_exclusion_hr_user,payslip line exclusion HR officer,model_retail_payslip_line_exclusion,hr.group_hr_user,1,0,1,0
+access_line_exclusion_payroll_user,payslip line exclusion payroll officer,model_retail_payslip_line_exclusion,payroll.group_payroll_user,1,0,0,0
+access_line_exclusion_finance,payslip line exclusion finance manager,model_retail_payslip_line_exclusion,ar_hr.group_finance_manager,1,0,0,0
+access_line_exclusion_wizard_hr_user,exclude line wizard HR officer,model_retail_payslip_line_exclusion_wizard,hr.group_hr_user,1,1,1,1
+access_violation_hr_user,violation HR officer,model_retail_violation,hr.group_hr_user,1,1,1,0
+access_violation_hr_manager,violation HR manager,model_retail_violation,hr.group_hr_manager,1,1,1,1
+access_violation_accountant,violation branch accountant,model_retail_violation,group_branch_accountant,1,1,1,0
+access_violation_ceo,violation general manager,model_retail_violation,ar_hr.group_ceo,1,0,0,0
+access_violation_executive_viewer,violation senior management viewer,model_retail_violation,ar_hr.group_executive_viewer,1,0,0,0
+access_violation_user,violation own,model_retail_violation,base.group_user,1,0,0,0
+access_retail_sick_refund_hr,retail_sick_refund HR,model_retail_sick_refund,hr.group_hr_user,1,1,1,1
+access_retail_sick_refund_finance,retail_sick_refund finance,model_retail_sick_refund,ar_hr.group_finance_manager,1,0,0,0
+access_violation_ops,violation operations manager,model_retail_violation,ar_hr.group_operations_manager,1,0,0,0
+access_shift_violation_wizard_hr,shift violation wizard HR officer,model_retail_shift_violation_wizard,hr.group_hr_user,1,1,1,1
+access_shift_violation_wizard_ceo,shift violation wizard general manager,model_retail_shift_violation_wizard,ar_hr.group_ceo,1,1,1,1
+access_shift_violation_wizard_ops,shift violation wizard operations manager,model_retail_shift_violation_wizard,ar_hr.group_operations_manager,1,1,1,1
+access_final_settlement_hr,final settlement HR officer,model_retail_final_settlement,hr.group_hr_user,1,1,1,0
+access_final_settlement_hr_manager,final settlement HR manager,model_retail_final_settlement,hr.group_hr_manager,1,1,1,1
+access_final_settlement_ceo,final settlement general manager,model_retail_final_settlement,ar_hr.group_ceo,1,1,1,1
+access_final_settlement_executive_viewer,final settlement senior management viewer,model_retail_final_settlement,ar_hr.group_executive_viewer,1,0,0,0
+access_final_settlement_finance,final settlement finance manager,model_retail_final_settlement,ar_hr.group_finance_manager,1,1,1,0
+access_settlement_undo_hr,settlement undo HR officer,model_retail_settlement_undo,hr.group_hr_user,1,1,1,0
+access_settlement_undo_hr_manager,settlement undo HR manager,model_retail_settlement_undo,hr.group_hr_manager,1,1,1,0
+access_settlement_undo_ceo,settlement undo general manager,model_retail_settlement_undo,ar_hr.group_ceo,1,1,1,0
+access_settlement_undo_finance,settlement undo finance manager,model_retail_settlement_undo,ar_hr.group_finance_manager,1,1,1,0
+access_settlement_undo_operations,settlement undo operations manager,model_retail_settlement_undo,ar_hr.group_operations_manager,1,0,0,0
+access_settlement_undo_executive_viewer,settlement undo senior management viewer,model_retail_settlement_undo,ar_hr.group_executive_viewer,1,0,0,0
+access_payroll_officer_payslip,payroll officer payslip,payroll.model_hr_payslip,ar_payroll.group_payroll_officer,1,1,1,0
+access_payroll_officer_payslip_run,payroll officer payslip run,payroll.model_hr_payslip_run,ar_payroll.group_payroll_officer,1,1,1,0
+access_payroll_officer_payslip_line,payroll officer payslip line,payroll.model_hr_payslip_line,ar_payroll.group_payroll_officer,1,1,1,1
+access_payroll_officer_payslip_input,payroll officer payslip input,payroll.model_hr_payslip_input,ar_payroll.group_payroll_officer,1,1,1,1
+access_payroll_officer_worked_days,payroll officer worked days,payroll.model_hr_payslip_worked_days,ar_payroll.group_payroll_officer,1,1,1,1
+access_payroll_officer_rule_input,payroll officer rule input,payroll.model_hr_rule_input,ar_payroll.group_payroll_officer,1,1,1,1
+access_payroll_officer_structure,payroll officer salary structure,payroll.model_hr_payroll_structure,ar_payroll.group_payroll_officer,1,0,0,0
+access_payroll_officer_salary_rule,payroll officer salary rule,payroll.model_hr_salary_rule,ar_payroll.group_payroll_officer,1,0,0,0
+access_payroll_officer_rule_category,payroll officer salary rule category,payroll.model_hr_salary_rule_category,ar_payroll.group_payroll_officer,1,0,0,0
+access_payroll_officer_contribution,payroll officer contribution register,payroll.model_hr_contribution_register,ar_payroll.group_payroll_officer,1,0,0,0
+access_payroll_officer_adjustment,payroll officer manual adjustment,model_retail_payslip_adjustment,ar_payroll.group_payroll_officer,1,1,1,1
+access_payroll_officer_repayment,payroll officer advance repayment,model_retail_advance_repayment,ar_payroll.group_payroll_officer,1,0,0,0
+access_payroll_officer_summary,payroll officer payroll summary,model_retail_payroll_summary,ar_payroll.group_payroll_officer,1,0,0,0
+access_payroll_officer_summary_line,payroll officer payroll summary line,model_retail_payroll_summary_line,ar_payroll.group_payroll_officer,1,0,0,0
+access_repayment_ceo,advance repayment general manager,model_retail_advance_repayment,ar_hr.group_ceo,1,0,0,0
+access_repayment_executive_viewer,advance repayment senior management viewer,model_retail_advance_repayment,ar_hr.group_executive_viewer,1,0,0,0
+access_payroll_officer_line_detail,payroll officer payslip line detail,model_retail_payslip_line_detail,ar_payroll.group_payroll_officer,1,1,1,1
+access_payroll_officer_line_exclusion,payroll officer payslip line exclusion,model_retail_payslip_line_exclusion,ar_payroll.group_payroll_officer,1,0,0,0
+access_payroll_officer_waiver,payroll officer deduction waiver,model_retail_deduction_waiver,ar_payroll.group_payroll_officer,1,0,0,0
+access_waiver_ceo,deduction waiver general manager,model_retail_deduction_waiver,ar_hr.group_ceo,1,0,0,0
+access_waiver_executive_viewer,deduction waiver senior management viewer,model_retail_deduction_waiver,ar_hr.group_executive_viewer,1,0,0,0
+access_payslip_ceo,payslip general manager read only,payroll.model_hr_payslip,ar_hr.group_ceo,1,0,0,0
+access_payslip_line_ceo,payslip line general manager read only,payroll.model_hr_payslip_line,ar_hr.group_ceo,1,0,0,0
+access_payslip_run_ceo,payslip run general manager read only,payroll.model_hr_payslip_run,ar_hr.group_ceo,1,0,0,0
+access_payslip_executive_viewer,payslip senior management viewer,payroll.model_hr_payslip,ar_hr.group_executive_viewer,1,0,0,0
+access_payslip_line_executive_viewer,payslip line senior management viewer,payroll.model_hr_payslip_line,ar_hr.group_executive_viewer,1,0,0,0
+access_payslip_run_executive_viewer,payslip run senior management viewer,payroll.model_hr_payslip_run,ar_hr.group_executive_viewer,1,0,0,0
+access_wage_change_hr_user,wage change HR officer,model_retail_wage_change,hr.group_hr_user,1,0,0,0
+access_wage_change_ceo,wage change general manager,model_retail_wage_change,ar_hr.group_ceo,1,0,0,0
+access_wage_change_executive_viewer,wage change senior management viewer,model_retail_wage_change,ar_hr.group_executive_viewer,1,0,0,0
+access_directive_ceo,directive general manager,model_retail_directive,ar_hr.group_ceo,1,1,1,0
+access_directive_operations,directive operations manager,model_retail_directive,ar_hr.group_operations_manager,1,1,1,0
+access_directive_hr_user,directive HR officer,model_retail_directive,hr.group_hr_user,1,1,1,0
+access_directive_hr_manager,directive HR manager,model_retail_directive,hr.group_hr_manager,1,1,1,1
+access_directive_executive_viewer,directive senior management viewer,model_retail_directive,ar_hr.group_executive_viewer,1,1,1,0
+access_retail_payroll_summary_ceo,retail.payroll.summary ceo read,model_retail_payroll_summary,ar_hr.group_ceo,1,0,0,0
+access_retail_payroll_summary_executive_viewer,retail.payroll.summary executive viewer read,model_retail_payroll_summary,ar_hr.group_executive_viewer,1,0,0,0
+access_retail_payroll_summary_line_ceo,retail.payroll.summary.line ceo read,model_retail_payroll_summary_line,ar_hr.group_ceo,1,0,0,0
+access_retail_payroll_summary_line_executive_viewer,retail.payroll.summary.line executive viewer read,model_retail_payroll_summary_line,ar_hr.group_executive_viewer,1,0,0,0
+access_retail_payslip_adjustment_ceo,retail.payslip.adjustment ceo read,model_retail_payslip_adjustment,ar_hr.group_ceo,1,0,0,0
+access_retail_payslip_adjustment_executive_viewer,retail.payslip.adjustment executive viewer read,model_retail_payslip_adjustment,ar_hr.group_executive_viewer,1,0,0,0
+access_retail_payslip_line_detail_ceo,retail.payslip.line.detail ceo read,model_retail_payslip_line_detail,ar_hr.group_ceo,1,0,0,0
+access_retail_payslip_line_detail_executive_viewer,retail.payslip.line.detail executive viewer read,model_retail_payslip_line_detail,ar_hr.group_executive_viewer,1,0,0,0
+access_retail_payslip_line_exclusion_ceo,retail.payslip.line.exclusion ceo read,model_retail_payslip_line_exclusion,ar_hr.group_ceo,1,0,0,0
+access_retail_payslip_line_exclusion_executive_viewer,retail.payslip.line.exclusion executive viewer read,model_retail_payslip_line_exclusion,ar_hr.group_executive_viewer,1,0,0,0
+access_retail_sick_refund_ceo,retail.sick.refund ceo read,model_retail_sick_refund,ar_hr.group_ceo,1,0,0,0
+access_retail_sick_refund_executive_viewer,retail.sick.refund executive viewer read,model_retail_sick_refund,ar_hr.group_executive_viewer,1,0,0,0
+access_hr_contribution_register_ceo,hr.contribution.register ceo read,payroll.model_hr_contribution_register,ar_hr.group_ceo,1,0,0,0
+access_hr_contribution_register_executive_viewer,hr.contribution.register executive viewer read,payroll.model_hr_contribution_register,ar_hr.group_executive_viewer,1,0,0,0
+access_hr_payroll_structure_ceo,hr.payroll.structure ceo read,payroll.model_hr_payroll_structure,ar_hr.group_ceo,1,0,0,0
+access_hr_payroll_structure_executive_viewer,hr.payroll.structure executive viewer read,payroll.model_hr_payroll_structure,ar_hr.group_executive_viewer,1,0,0,0
+access_hr_payslip_input_ceo,hr.payslip.input ceo read,payroll.model_hr_payslip_input,ar_hr.group_ceo,1,0,0,0
+access_hr_payslip_input_executive_viewer,hr.payslip.input executive viewer read,payroll.model_hr_payslip_input,ar_hr.group_executive_viewer,1,0,0,0
+access_hr_payslip_worked_days_ceo,hr.payslip.worked.days ceo read,payroll.model_hr_payslip_worked_days,ar_hr.group_ceo,1,0,0,0
+access_hr_payslip_worked_days_executive_viewer,hr.payslip.worked.days executive viewer read,payroll.model_hr_payslip_worked_days,ar_hr.group_executive_viewer,1,0,0,0
+access_hr_rule_input_ceo,hr.rule.input ceo read,payroll.model_hr_rule_input,ar_hr.group_ceo,1,0,0,0
+access_hr_rule_input_executive_viewer,hr.rule.input executive viewer read,payroll.model_hr_rule_input,ar_hr.group_executive_viewer,1,0,0,0
+access_hr_salary_rule_ceo,hr.salary.rule ceo read,payroll.model_hr_salary_rule,ar_hr.group_ceo,1,0,0,0
+access_hr_salary_rule_executive_viewer,hr.salary.rule executive viewer read,payroll.model_hr_salary_rule,ar_hr.group_executive_viewer,1,0,0,0
+access_hr_salary_rule_category_ceo,hr.salary.rule.category ceo read,payroll.model_hr_salary_rule_category,ar_hr.group_ceo,1,0,0,0
+access_hr_salary_rule_category_executive_viewer,hr.salary.rule.category executive viewer read,payroll.model_hr_salary_rule_category,ar_hr.group_executive_viewer,1,0,0,0
+access_payslip_gm_approve_wizard_ceo,general manager approves with a note,model_retail_payslip_gm_approve_wizard,ar_hr.group_ceo,1,1,1,0
+access_holiday_cash_hr,holiday cash request HR officer,model_retail_holiday_cash_request,hr.group_hr_user,1,1,1,1
+access_holiday_cash_ceo,holiday cash request general manager,model_retail_holiday_cash_request,ar_hr.group_ceo,1,0,0,0
+access_holiday_cash_finance,holiday cash request finance manager,model_retail_holiday_cash_request,ar_hr.group_finance_manager,1,0,0,0
+access_payroll_run_branch_officer,payroll run branch payroll officer,model_retail_payroll_run_branch,ar_payroll.group_payroll_officer,1,0,0,0
+access_payroll_run_branch_manager,payroll run branch payroll manager,model_retail_payroll_run_branch,payroll.group_payroll_manager,1,0,0,0
+access_payroll_run_branch_ceo,payroll run branch general manager,model_retail_payroll_run_branch,ar_hr.group_ceo,1,0,0,0
+access_payroll_run_branch_executive_viewer,payroll run branch senior management viewer,model_retail_payroll_run_branch,ar_hr.group_executive_viewer,1,0,0,0
+access_insurance_settings_payroll_officer,social insurance settings payroll officer,model_retail_insurance_settings,group_payroll_officer,1,1,1,1
+access_month_close_fix_charge_hr_user,settle the month close deductions HR officer,model_retail_month_close_fix_charge,hr.group_hr_user,1,1,1,0
+access_month_close_fix_charge_ceo,settle the month close deductions general manager,model_retail_month_close_fix_charge,ar_hr.group_ceo,1,1,1,0
+access_month_close_fix_charge_operations,settle the month close deductions operations manager,model_retail_month_close_fix_charge,ar_hr.group_operations_manager,1,1,1,0
+access_month_close_fix_violation_hr_user,settle the month close violations HR officer,model_retail_month_close_fix_violation,hr.group_hr_user,1,1,1,0
+access_month_close_fix_violation_ceo,settle the month close violations general manager,model_retail_month_close_fix_violation,ar_hr.group_ceo,1,1,1,0
+access_month_close_fix_violation_operations,settle the month close violations operations manager,model_retail_month_close_fix_violation,ar_hr.group_operations_manager,1,1,1,0
+access_settlement_correction_hr,settlement correction HR officer,model_retail_final_settlement_correction,hr.group_hr_user,1,0,1,1
+access_settlement_correction_ceo,settlement correction general manager,model_retail_final_settlement_correction,ar_hr.group_ceo,1,0,1,1
+access_settlement_correction_finance,settlement correction finance manager,model_retail_final_settlement_correction,ar_hr.group_finance_manager,1,0,1,1
+access_settlement_correction_executive_viewer,settlement correction senior management viewer,model_retail_final_settlement_correction,ar_hr.group_executive_viewer,1,0,0,0
+access_final_approval_wizard_ceo,final approval wizard general manager,model_retail_final_approval_wizard,ar_hr.group_ceo,1,1,1,1
+access_payment_takeback_wizard_ceo,take payment back wizard general manager,model_retail_payment_takeback_wizard,ar_hr.group_ceo,1,1,1,1
+access_payroll_correction_hr,payroll correction HR officer,model_retail_payroll_correction,hr.group_hr_user,1,1,1,1
+access_payroll_correction_payroll_user,payroll correction payroll user,model_retail_payroll_correction,payroll.group_payroll_user,1,1,1,0
+access_payroll_correction_payroll_officer,payroll correction payroll officer,model_retail_payroll_correction,ar_payroll.group_payroll_officer,1,1,1,0
+access_payroll_correction_ceo,payroll correction general manager,model_retail_payroll_correction,ar_hr.group_ceo,1,1,1,0
+access_payroll_correction_finance,payroll correction finance manager,model_retail_payroll_correction,ar_hr.group_finance_manager,1,0,0,0
+access_payroll_correction_executive_viewer,payroll correction senior management viewer,model_retail_payroll_correction,ar_hr.group_executive_viewer,1,0,0,0

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- «التسويات»: a salary already paid put right with the next one. -->
+
+    <record id="view_retail_payroll_correction_form" model="ir.ui.view">
+        <field name="name">retail.payroll.correction.form</field>
+        <field name="model">retail.payroll.correction</field>
+        <field name="arch" type="xml">
+            <form string="Payroll Correction">
+                <header>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="oe_highlight" groups="hr.group_hr_user,ar_hr.group_ceo"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            groups="hr.group_hr_user,ar_hr.group_ceo"
+                            invisible="state == 'cancel' or stage in ('carried', 'settled', 'paid')"
+                            confirm="Cancel this correction? A line it put on an open payslip comes off with it."/>
+                    <button name="action_reset_to_draft" type="object" string="Set to Draft"
+                            groups="hr.group_hr_user,ar_hr.group_ceo"
+                            invisible="state != 'cancel'"/>
+                    <field name="state" invisible="1"/>
+                    <field name="stage" widget="statusbar"
+                           statusbar_visible="draft,waiting,on_payslip,carried" invisible="stage in ('with_payslip', 'paid')"/>
+                    <field name="stage" widget="statusbar" statusbar_visible="draft,with_payslip,paid"
+                           invisible="stage not in ('with_payslip', 'paid')"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <small class="text-muted"><field name="name" readonly="1"/></small>
+                        <h2><field name="employee_id" readonly="state != 'draft'"
+                                   placeholder="Whose pay was wrong"
+                                   options="{'no_create': True}"
+                                   context="{'active_test': False}"/></h2>
+                        <field name="department_id" class="text-muted" readonly="1"
+                               context="{'hierarchical_naming': False}"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="corrected_payslip_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}"/>
+                            <field name="direction" widget="radio" readonly="state != 'draft'"/>
+                            <field name="amount" readonly="state != 'draft'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="payslip_id" invisible="not payslip_id"/>
+                            <field name="final_settlement_id" invisible="not final_settlement_id"/>
+                            <field name="paid_with_payslip_id" invisible="not paid_with_payslip_id"/>
+                            <field name="approved_by_id" invisible="not approved_by_id"/>
+                            <field name="approved_on" invisible="not approved_on"/>
+                        </group>
+                    </group>
+                    <field name="reason" readonly="state != 'draft'"
+                           placeholder="What was wrong with that payslip, as the employee would be told"/>
+                    <div class="alert alert-info mt-3 mb-0" role="status"
+                         invisible="stage != 'waiting'">
+                        Approved: it goes on the employee's next payslip the moment that payslip
+                        is made, or on their final settlement if they have left.
+                    </div>
+                    <div class="alert alert-info mt-3 mb-0" role="status"
+                         invisible="stage != 'with_payslip'">
+                        Approved: the payslip it corrects is not paid yet, so it is paid with it,
+                        by the same final approval, beside its net on the payroll sheet.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retail_payroll_correction_list" model="ir.ui.view">
+        <field name="name">retail.payroll.correction.list</field>
+        <field name="model">retail.payroll.correction</field>
+        <field name="arch" type="xml">
+            <list string="Payroll Corrections"
+                  decoration-muted="stage == 'cancel'"
+                  decoration-success="stage in ('carried', 'settled', 'paid')">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="department_id" context="{'hierarchical_naming': False}"/>
+                <field name="corrected_payslip_id"/>
+                <field name="direction"/>
+                <field name="signed_amount" sum="Net Effect"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="reason" optional="show"/>
+                <field name="payslip_id" optional="show"/>
+                <field name="stage" widget="badge"
+                       decoration-info="stage in ('waiting', 'on_payslip', 'with_payslip')"
+                       decoration-success="stage in ('carried', 'settled', 'paid')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_retail_payroll_correction_search" model="ir.ui.view">
+        <field name="name">retail.payroll.correction.search</field>
+        <field name="model">retail.payroll.correction</field>
+        <field name="arch" type="xml">
+            <search string="Payroll Corrections">
+                <field name="employee_id"/>
+                <field name="name"/>
+                <field name="reason"/>
+                <filter name="draft" string="Draft" domain="[('stage', '=', 'draft')]"/>
+                <filter name="pending" string="Not Paid Yet"
+                        domain="[('stage', 'in', ('waiting', 'on_payslip', 'with_payslip'))]"/>
+                <filter name="done" string="Carried or Settled"
+                        domain="[('stage', 'in', ('carried', 'settled', 'paid'))]"/>
+                <separator/>
+                <filter name="to_employee" string="Owed to the Employee"
+                        domain="[('direction', '=', 'to_employee')]"/>
+                <filter name="from_employee" string="Owed by the Employee"
+                        domain="[('direction', '=', 'from_employee')]"/>
+                <separator/>
+                <filter name="this_month" string="This financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_stage" string="Where It Is" context="{'group_by': 'stage'}"/>
+                    <filter name="by_branch" string="Branch"
+                            context="{'group_by': 'department_id'}"/>
+                </group>
+                <searchpanel>
+                    <field name="department_id" string="Branches" icon="fa-building"
+                           enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_retail_payroll_correction" model="ir.actions.act_window">
+        <field name="name">Payroll Corrections</field>
+        <field name="res_model">retail.payroll.correction</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_retail_payroll_correction_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record a correction to a salary already paid</p>
+            <p>Choose the payslip that was wrong, which way the money goes and why. Approved, it
+               goes on the employee's next payslip, or on their final settlement if they left.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_retail_payroll_correction"
+              name="Payroll Corrections"
+              action="action_retail_payroll_correction"
+              parent="payroll.payroll_menu_root"
+              groups="hr.group_hr_user,payroll.group_payroll_user,ar_payroll.group_payroll_officer,ar_hr.group_ceo,ar_hr.group_finance_manager,ar_hr.group_executive_viewer"
+              sequence="44"/>
+</odoo>

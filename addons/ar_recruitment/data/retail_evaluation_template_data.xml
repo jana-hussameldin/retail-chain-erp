@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The company's paper form, "إشعار تعيين موظف جديد". The general template is the whole
+         form; the butchers' one leaves out the trial dates and the three days' attendance.
+         noupdate: HR adjusts them from the configuration screen, and an upgrade must not put
+         them back. -->
+    <data noupdate="1">
+        <record id="evaluation_template_general" model="retail.evaluation.template">
+            <field name="name">التقييم العام</field>
+            <field name="sequence">10</field>
+            <field name="is_default" eval="True"/>
+            <field name="show_period" eval="True"/>
+            <field name="show_attendance" eval="True"/>
+        </record>
+        <record id="evaluation_template_butcher" model="retail.evaluation.template">
+            <field name="name">تقييم الجزارين</field>
+            <field name="sequence">5</field>
+            <field name="show_period" eval="False"/>
+            <field name="show_attendance" eval="False"/>
+        </record>
+
+        <record id="criterion_general_1" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_general"/>
+            <field name="sequence">1</field>
+            <field name="name">الالتزام بمواعيد الحضور والانصراف</field>
+        </record>
+        <record id="criterion_general_2" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_general"/>
+            <field name="sequence">2</field>
+            <field name="name">الانطباع المباشر والمظهر العام</field>
+        </record>
+        <record id="criterion_general_3" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_general"/>
+            <field name="sequence">3</field>
+            <field name="name">روح المبادرة والعمل الجماعي</field>
+        </record>
+        <record id="criterion_general_4" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_general"/>
+            <field name="sequence">4</field>
+            <field name="name">المعلومات الأساسية للوظيفة والخبرات السابقة</field>
+        </record>
+        <record id="criterion_general_5" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_general"/>
+            <field name="sequence">5</field>
+            <field name="name">النشاط والقدرة الذهنية والنفسية على تحمل ضغوط العمل</field>
+        </record>
+
+        <record id="criterion_butcher_1" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_butcher"/>
+            <field name="sequence">1</field>
+            <field name="name">الالتزام بمواعيد الحضور والانصراف</field>
+        </record>
+        <record id="criterion_butcher_2" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_butcher"/>
+            <field name="sequence">2</field>
+            <field name="name">الانطباع المباشر والمظهر العام</field>
+        </record>
+        <record id="criterion_butcher_3" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_butcher"/>
+            <field name="sequence">3</field>
+            <field name="name">روح المبادرة والعمل الجماعي</field>
+        </record>
+        <record id="criterion_butcher_4" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_butcher"/>
+            <field name="sequence">4</field>
+            <field name="name">المعلومات الأساسية للوظيفة والخبرات السابقة</field>
+        </record>
+        <record id="criterion_butcher_5" model="retail.evaluation.template.criterion">
+            <field name="template_id" ref="evaluation_template_butcher"/>
+            <field name="sequence">5</field>
+            <field name="name">النشاط والقدرة الذهنية والنفسية على تحمل ضغوط العمل</field>
+        </record>
+    </data>
+
+    <!-- The butchers' template goes to the butcher jobs that exist, found by name: the jobs are
+         the company's own records, not this module's. -->
+    <function model="retail.evaluation.template" name="_retail_link_butcher_jobs"/>
+    <!-- hr_skills arrives with recruitment, after ar_hr, so its Learning dropdown is folded into
+         the skills one here, where the menus exist. The method is ar_hr's and does nothing twice. -->
+    <function model="ir.ui.menu" name="_retail_fold_learning_into_reporting"/>
+    <function model="ir.ui.menu" name="_retail_apply_menu_renames"/>
+
+</odoo>

@@ -1,0 +1,1095 @@
+// Surfaces and text come from Odoo's own variables, so this screen follows the system's light or
+// dark setting without a switch of its own. It had one, with its own hard-coded pair of palettes,
+// and that is exactly what left it bright while every other screen went dark. Green, amber and red
+// are the exception and stay fixed: they are not decoration here, they are what a branch card
+// means. Each is chosen to hold its contrast on both backgrounds.
+.rc_dash {
+    --rc-bg: #{$o-webclient-background-color};
+    --rc-panel: #{$o-view-background-color};
+    --rc-ink: #{$o-main-text-color};
+    --rc-muted: #{$o-gray-600};
+    --rc-line: #{$o-gray-300};
+    --rc-brand: #{$o-brand-primary};
+    // Text, lines and bars in the meaning's text reading (palette, ar_hr rc_ui): these were fills, which
+    // left amber figures at 2.8:1 on their tinted backgrounds.
+    --rc-good: var(--rc-ok);
+    --rc-idle: #{$o-gray-500};
+
+    display: flex;
+    // The action container does not scroll on its own; without this the branch grid runs off
+    // the bottom of the screen on a laptop.
+    height: 100%;
+    overflow: auto;
+    background: var(--rc-bg);
+    color: var(--rc-ink);
+
+    // A heading does not inherit the page's ink: it takes Odoo's $headings-color, which the dark
+    // palette leaves at its near-black $o-black -- black titles on the dark page.
+    h1, h2, h3, h4, h5, h6 { color: var(--rc-ink); }
+}
+
+// ---------------------------------------------------------------- the rail
+
+.rc_rail {
+    width: 240px;
+    flex: 0 0 auto;
+    background: var(--rc-panel);
+    border-right: 1px solid var(--rc-line);
+    padding: 12px 8px;
+    transition: width 160ms ease;
+
+    &.rc_rail_closed {
+        width: 64px;
+        .rc_rail_label { display: none; }
+    }
+}
+
+.rc_rail_toggle,
+.rc_rail_item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--rc-ink);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover { background: rgba(127, 127, 127, 0.1); }
+}
+
+.rc_rail_active {
+    background: var(--rc-brand);
+    color: #fff;
+    &:hover { background: var(--rc-brand); }
+}
+
+.rc_rail_blocked {
+    color: var(--rc-muted);
+    cursor: not-allowed;
+}
+
+.rc_rail_lock { margin-inline-start: auto; font-size: 12px; }
+
+// ---------------------------------------------------------------- main column
+
+.rc_main {
+    flex: 1 1 auto;
+    padding: 16px 20px 32px;
+    min-width: 0;
+}
+
+.rc_topbar,
+.rc_filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.rc_chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.rc_chip {
+    border: 1px solid var(--rc-line);
+    background: var(--rc-panel);
+    color: var(--rc-ink);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+    cursor: pointer;
+
+    &.rc_chip_on {
+        background: var(--rc-brand);
+        border-color: var(--rc-brand);
+        color: #fff;
+    }
+}
+
+.rc_date {
+    border: 1px solid var(--rc-line);
+    border-radius: 8px;
+    padding: 4px 8px;
+    background: var(--rc-panel);
+    color: var(--rc-ink);
+}
+
+.rc_topbar_right { display: flex; align-items: center; gap: 8px; }
+
+.rc_updated { color: var(--rc-muted); font-size: 12px; display: flex; gap: 6px; }
+
+.rc_icon_btn {
+    border: 1px solid var(--rc-line);
+    background: var(--rc-panel);
+    color: var(--rc-ink);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+}
+
+.rc_link_btn {
+    border: 0;
+    background: transparent;
+    color: var(--rc-brand);
+    font-size: 13px;
+    cursor: pointer;
+
+    &[disabled] { color: var(--rc-muted); cursor: default; }
+}
+
+// ---------------------------------------------------------------- insight
+
+.rc_insight {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--rc-panel);
+    border: 1px solid var(--rc-line);
+    border-inline-start: 3px solid var(--rc-warn);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+// ---------------------------------------------------------------- KPI cards
+
+.rc_kpi_row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.rc_kpi {
+    background: var(--rc-panel);
+    border: 1px solid var(--rc-line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    // A resting shadow rather than none: on the flat panel background a 1px border alone reads
+    // as a table row, not a card. Kept faint so it still holds on a light background.
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+    transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(16, 24, 40, 0.09);
+        border-color: var(--rc-muted);
+    }
+}
+
+// What a card means, said quietly: a thin edge on the reading side, never a filled card. Red is
+// kept for the one card that is a problem by definition (absent), amber for late.
+.rc_kpi_warning { border-inline-start: 3px solid var(--rc-warn); }
+.rc_kpi_alert { border-inline-start: 3px solid var(--rc-bad); }
+.rc_kpi_positive { border-inline-start: 3px solid var(--rc-good); }
+
+.rc_kpi_head { display: flex; align-items: center; gap: 6px; }
+.rc_kpi_label {
+    color: var(--rc-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+.rc_kpi_hint_icon { color: var(--rc-muted); font-size: 12px; cursor: help; }
+.rc_kpi_value { font-size: 32px; font-weight: 700; line-height: 1.2; margin: 8px 0; letter-spacing: -0.01em; }
+.rc_kpi_foot { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+.rc_kpi_hint { color: var(--rc-muted); }
+
+.rc_trend { display: flex; gap: 4px; align-items: center; font-weight: 600; }
+.rc_trend_good { color: var(--rc-good); }
+.rc_trend_bad { color: var(--rc-bad); }
+.rc_trend_flat { color: var(--rc-muted); }
+
+// ---------------------------------------------------------------- branches
+
+.rc_section_title { font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+
+.rc_branch_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.rc_branch {
+    background: var(--rc-panel);
+    border: 1px solid var(--rc-line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+    transition: box-shadow 140ms ease, border-color 140ms ease;
+
+    &:hover {
+        box-shadow: 0 6px 16px rgba(16, 24, 40, 0.08);
+        border-color: var(--rc-muted);
+    }
+}
+
+.rc_branch_head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.rc_branch_name { font-weight: 600; }
+.rc_branch_figure { font-size: 24px; font-weight: 600; small { font-size: 12px; color: var(--rc-muted); margin-inline-start: 6px; } }
+.rc_branch_meta { color: var(--rc-muted); font-size: 12px; margin-top: 6px; }
+.rc_muted { color: var(--rc-muted); }
+
+.rc_dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rc-idle); }
+// Traffic light. Grey is left for "you are not allowed to see terminals": it is the only state that
+// says nothing about the branch, so it is the only one that must not look like a verdict.
+.rc_branch_fresh .rc_dot { background: var(--rc-good); }
+.rc_branch_stale .rc_dot { background: var(--rc-warn); }
+.rc_branch_silent .rc_dot,
+.rc_branch_none .rc_dot { background: var(--rc-bad); }
+.rc_branch_unknown .rc_dot { background: var(--rc-idle); }
+
+// Figures already on screen stay while new ones load, dimmed, instead of collapsing back to
+// skeletons on every chip click.
+.rc_refreshing { opacity: 0.6; transition: opacity 120ms ease; }
+
+// ---------------------------------------------------------------- loading and empty
+
+// A skeleton in the shape of the card it replaces, so the layout does not jump when the figures
+// land. A centred spinner tells the reader to wait; this tells them what is coming.
+.rc_skeleton { cursor: default; &:hover { transform: none; box-shadow: none; } }
+
+.rc_sk_line {
+    background: linear-gradient(90deg, var(--rc-line) 25%, var(--rc-bg) 50%, var(--rc-line) 75%);
+    background-size: 200% 100%;
+    animation: rc_shimmer 1.2s infinite;
+    border-radius: 6px;
+    height: 12px;
+    margin: 8px 0;
+}
+
+.rc_sk_short { width: 55%; }
+.rc_sk_tall { height: 28px; width: 75%; }
+
+@keyframes rc_shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+.rc_empty {
+    text-align: center;
+    color: var(--rc-muted);
+    padding: 60px 0;
+    i { font-size: 34px; display: block; margin-bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rc_sk_line { animation: none; }
+    .rc_kpi, .rc_rail { transition: none; }
+}
+
+// ================================================================ redesign Presentation only:
+// sections, a "today" panel, units beside every figure, branch chips by their own names. The
+// figures and what each card opens are unchanged.
+
+.rc_dash {
+    --rc-ring-rest: #{$o-gray-200};
+    --rc-good-soft: var(--rc-ok-soft);
+    --rc-brand-soft: color-mix(in srgb, var(--rc-plum) 10%, transparent);
+}
+
+.rc_title_block { display: flex; flex-direction: column; gap: 2px; }
+.rc_page_title { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+.rc_page_sub {
+    display: flex; gap: 8px; align-items: center; color: var(--rc-muted); font-size: 13px;
+    .rc_range {
+        background: var(--rc-brand-soft); color: var(--rc-brand); border-radius: 999px;
+        padding: 2px 10px; font-weight: 600;
+    }
+}
+
+.rc_segmented {
+    display: inline-flex; background: var(--rc-panel); border: 1px solid var(--rc-line);
+    border-radius: 12px; padding: 3px; gap: 2px;
+}
+.rc_seg {
+    border: 0; background: transparent; color: var(--rc-ink); padding: 6px 14px;
+    border-radius: 9px; font-size: 13px; cursor: pointer; transition: background 120ms ease;
+    &:hover { background: rgba(127, 127, 127, 0.08); }
+    &.rc_seg_on { background: var(--rc-brand); color: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); }
+}
+
+// ---------------------------------------------------------------- branch chips
+
+.rc_branch_chips {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; flex: 1 1 auto;
+    scrollbar-width: thin;
+}
+.rc_bchip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--rc-line); background: var(--rc-panel); color: var(--rc-ink);
+    border-radius: 12px; padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: border-color 120ms ease, background 120ms ease;
+    &:hover { border-color: var(--rc-brand); }
+    &.rc_bchip_on {
+        background: var(--rc-brand); border-color: var(--rc-brand); color: #fff;
+        .rc_bchip_count { background: rgba(255, 255, 255, 0.22); color: #fff; }
+    }
+}
+.rc_bchip_count {
+    background: var(--rc-brand-soft); color: var(--rc-brand); border-radius: 999px;
+    padding: 0 8px; font-size: 12px; line-height: 18px;
+}
+
+// ---------------------------------------------------------------- the "today" panel
+
+.rc_hero {
+    display: grid; grid-template-columns: auto 1fr; gap: 20px 28px; align-items: center;
+    background: var(--rc-panel); border: 1px solid var(--rc-line); border-radius: 18px;
+    padding: 20px 24px; margin-bottom: 22px; box-shadow: 0 6px 24px rgba(16, 24, 40, 0.06);
+}
+.rc_ring {
+    width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center;
+    transition: background 400ms ease;
+}
+.rc_ring_inner {
+    width: 104px; height: 104px; border-radius: 50%; background: var(--rc-panel);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.rc_ring_value { font-size: 28px; font-weight: 800; line-height: 1; }
+.rc_ring_label { font-size: 12px; color: var(--rc-muted); margin-top: 4px; }
+.rc_hero_figures {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+}
+.rc_hero_fig {
+    display: flex; align-items: center; gap: 12px; border-radius: 14px; padding: 12px 14px;
+    background: rgba(127, 127, 127, 0.06);
+    i { font-size: 22px; opacity: 0.9; }
+    strong { font-size: 24px; font-weight: 800; }
+    small { color: var(--rc-muted); font-size: 12px; margin-inline-start: 4px; }
+}
+.rc_fig_good { background: var(--rc-good-soft); i, strong { color: var(--rc-good); } }
+.rc_fig_warn { background: var(--rc-warn-soft); i, strong { color: var(--rc-warn); } }
+.rc_fig_bad { background: var(--rc-bad-soft); i, strong { color: var(--rc-bad); } }
+.rc_hero_insight {
+    grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; font-size: 13.5px;
+    border-top: 1px dashed var(--rc-line); padding-top: 12px;
+    i { color: var(--rc-warn); font-size: 16px; }
+}
+
+// ---------------------------------------------------------------- sections and cards
+
+.rc_section_title {
+    display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700;
+    margin: 6px 0 12px; color: var(--rc-ink);
+    i {
+        width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+        background: var(--rc-brand-soft); color: var(--rc-brand); font-size: 14px;
+    }
+}
+.rc_kpi { position: relative; overflow: hidden; }
+.rc_kpi_icon {
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--rc-brand-soft); color: var(--rc-brand); font-size: 14px; flex: 0 0 auto;
+}
+.rc_kpi_warning .rc_kpi_icon { background: var(--rc-warn-soft); color: var(--rc-warn); }
+.rc_kpi_alert .rc_kpi_icon { background: var(--rc-bad-soft); color: var(--rc-bad); }
+.rc_kpi_positive .rc_kpi_icon { background: var(--rc-good-soft); color: var(--rc-good); }
+.rc_kpi_label { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.rc_kpi_value {
+    display: flex; align-items: baseline; gap: 8px; margin: 10px 0 4px;
+    .rc_kpi_unit { font-size: 13px; font-weight: 600; color: var(--rc-muted); }
+}
+.rc_kpi_sub { color: var(--rc-muted); font-size: 12px; line-height: 1.4; min-height: 17px; }
+.rc_kpi_foot { margin-top: 8px; }
+.rc_kpi_open {
+    margin-inline-start: auto; color: var(--rc-muted); opacity: 0; transition: opacity 120ms ease;
+}
+.rc_kpi:hover .rc_kpi_open { opacity: 1; }
+.rc_kpi:focus-visible { outline: 2px solid var(--rc-brand); outline-offset: 2px; }
+
+// ---------------------------------------------------------------- branch cards
+
+.rc_branch_head .rc_branch_people { margin-inline-start: auto; color: var(--rc-muted); font-size: 12.5px; }
+.rc_branch_today {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0;
+}
+.rc_bt {
+    border-radius: 10px; padding: 8px 4px; text-align: center; min-width: 0;
+    strong { display: block; font-size: 20px; font-weight: 800; }
+    small { display: block; color: var(--rc-muted); font-size: 12px; line-height: 1.3; }
+}
+.rc_rate {
+    display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 700;
+    .rc_rate_bar {
+        flex: 1 1 auto; height: 8px; border-radius: 999px; background: var(--rc-ring-rest);
+        overflow: hidden;
+    }
+    .rc_rate_fill { height: 100%; border-radius: 999px; background: var(--rc-idle); transition: width 400ms ease; }
+    &.rc_rate_good { color: var(--rc-good); .rc_rate_fill { background: var(--rc-good); } }
+    &.rc_rate_warn { color: var(--rc-warn); .rc_rate_fill { background: var(--rc-warn); } }
+    &.rc_rate_bad { color: var(--rc-bad); .rc_rate_fill { background: var(--rc-bad); } }
+}
+.rc_branch_meta { display: grid; gap: 3px; margin-top: 10px; i { width: 14px; opacity: 0.7; } }
+
+@media (max-width: 768px) {
+    .rc_hero { grid-template-columns: 1fr; justify-items: center; }
+    .rc_rail { display: none; }
+}
+
+// minmax(0, 1fr), not 1fr: a column of 1fr is never narrower than its longest word, so five
+// tiles in a card at its narrowest pushed the last one out over the next card.
+.rc_branch_today_4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.rc_branch_today_5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.rc_fig_idle { background: rgba(127, 127, 127, 0.08); strong { color: var(--rc-muted); } }
+.rc_rate_label { font-size: 12px; color: var(--rc-muted); margin-bottom: 3px; }
+
+// ---------------------------------------------------------------- "waiting for you" Cards, one per
+// thing waiting, coloured by urgency: amber soon, red now. The logo sits beside the page title so
+// the board reads as the company's own.
+
+.rc_logo {
+    height: 46px;
+    width: auto;
+    margin-inline-end: 14px;
+    object-fit: contain;
+}
+
+.rc_title_row {
+    display: flex;
+    align-items: center;
+}
+
+.rc_tasks {
+    --rc-amber: var(--rc-warn-fill);
+    margin: 0 0 18px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--rc-panel);
+    border: 1px solid var(--rc-line);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.rc_tasks_head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.rc_tasks_bell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--rc-warn-soft);
+    color: var(--rc-warn);
+    font-size: 1.15rem;
+    flex: 0 0 auto;
+
+    &.rc_tasks_bell_ok {
+        background: var(--rc-good-soft);
+        color: var(--rc-good);
+    }
+}
+
+.rc_tasks_heading {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rc_tasks_title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--rc-ink);
+}
+
+.rc_tasks_hint {
+    font-size: 0.82rem;
+    color: var(--rc-muted);
+}
+
+.rc_tasks_total {
+    min-width: 36px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--rc-ink);
+    color: var(--rc-panel);
+    text-align: center;
+    font-weight: 800;
+}
+
+.rc_tasks_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+}
+
+.rc_task {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 14px;
+    border: 1px solid var(--rc-line);
+    border-inline-start: 5px solid var(--rc-amber);
+    border-radius: 12px;
+    background: var(--rc-bg);
+    color: var(--rc-ink);
+    text-align: start;
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .rc_task_icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(224, 161, 0, 0.14);
+        color: var(--rc-amber);
+        flex: 0 0 auto;
+    }
+
+    .rc_task_body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .rc_task_label {
+        font-weight: 700;
+        line-height: 1.3;
+    }
+
+    .rc_task_sub {
+        font-size: 0.8rem;
+        color: var(--rc-muted);
+    }
+
+    .rc_task_count {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--rc-amber);
+        flex: 0 0 auto;
+    }
+
+    &.rc_task_danger {
+        border-inline-start-color: var(--rc-bad);
+        .rc_task_icon { background: var(--rc-bad-soft); color: var(--rc-bad); }
+        .rc_task_count { color: var(--rc-bad); }
+        .rc_task_sub { color: var(--rc-bad); font-weight: 600; }
+    }
+
+    &.rc_task_neutral {
+        border-inline-start-color: var(--rc-idle);
+        .rc_task_icon { background: rgba(0, 0, 0, 0.05); color: var(--rc-muted); }
+        .rc_task_count { color: var(--rc-ink); }
+    }
+}
+
+.rc_tasks_big .rc_task {
+    min-height: 76px;
+
+    .rc_task_label { font-size: 1.05rem; }
+}
+
+.rc_tasks_done {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 575.98px) {
+    .rc_tasks_grid { grid-template-columns: 1fr; }
+    .rc_logo { height: 36px; }
+}
+
+// ---------------------------------------------------------------- Zaki on the cards His line above
+// the cards says where to start; resting the pointer on a card says how it is counted.
+
+.rc_tasks {
+    --rc-zaki: #6E61A8;
+    --rc-zaki-soft: rgba(110, 97, 168, 0.09);
+    --rc-zaki-line: rgba(110, 97, 168, 0.28);
+}
+.rc_zaki_face { width: 30px; height: 33px; flex: 0 0 auto; }
+.rc_tasks_lead {
+    display: flex; align-items: center; gap: 10px; margin: -2px 0 16px; padding: 8px 12px;
+    border-radius: 14px; background: var(--rc-zaki-soft); border: 1px solid var(--rc-zaki-line);
+    font-size: 0.9rem; line-height: 1.6;
+    b { color: var(--rc-zaki); }
+    .rc_zaki_face { width: 34px; height: 37px; }
+}
+.rc_tasks_lead_text { flex: 1 1 auto; min-width: 0; }
+.rc_tasks_lead_go {
+    flex: 0 0 auto; font-weight: 700; color: var(--rc-zaki); background: var(--rc-panel);
+    border: 1px solid var(--rc-zaki-line); border-radius: 10px;
+    &:hover { background: var(--rc-zaki); color: #fff; }
+}
+.rc_task_wrap {
+    position: relative; display: flex;
+    > .rc_task { flex: 1 1 auto; min-width: 0; }
+}
+@media (max-width: 767.98px) {
+    .rc_tasks_lead { flex-wrap: wrap; }
+    .rc_tasks_lead_go { margin-inline-start: auto; }
+}
+
+// ---------------------------------------------------------------- the branch home
+
+.rc_home .rc_main {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.rc_home_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+
+    .rc_page_title .fa { margin-inline-end: 8px; color: var(--rc-brand); }
+}
+
+.rc_home_tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.rc_home_tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 140px;
+    padding: 18px 12px;
+    border: 1px solid var(--rc-line);
+    border-radius: 18px;
+    background: var(--rc-panel);
+    color: var(--rc-ink);
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+
+    .fa {
+        font-size: 2.2rem;
+        color: var(--rc-brand);
+    }
+    .rc_home_label {
+        font-size: 1.1rem;
+        font-weight: 700;
+        text-align: center;
+    }
+    &:hover {
+        transform: translateY(-2px);
+        border-color: var(--rc-brand);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+}
+
+.rc_home_badge {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    min-width: 30px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--rc-bad-fill);
+    color: #fff;
+    font-weight: 800;
+}
+
+@media (max-width: 575.98px) {
+    .rc_home_tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .rc_home_tile { min-height: 120px; }
+    .rc_task { flex: 1 1 100%; justify-content: space-between; }
+}
+
+// ---------------------------------------------------------------- HR's home
+
+.rc_hr_find {
+    position: relative;
+    margin-bottom: 14px;
+    > .fa { position: absolute; top: 15px; inset-inline-start: 16px; color: var(--rc-muted); }
+    input { min-height: 48px; padding-inline-start: 42px; border-radius: 14px; font-size: 1.05rem; }
+}
+.rc_hr_found {
+    margin-top: 6px;
+    border: 1px solid var(--rc-line);
+    border-radius: 14px;
+    background: var(--rc-panel);
+    overflow: hidden;
+}
+.rc_hr_person, .rc_hr_interview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--rc-line);
+    background: transparent;
+    color: var(--rc-ink);
+    text-align: start;
+    &:last-child { border-bottom: 0; }
+    &:hover { background: rgba(127, 127, 127, 0.08); }
+}
+.rc_hr_person_name { font-weight: 700; }
+.rc_hr_person_meta { color: var(--rc-muted); flex: 1 1 auto; }
+.rc_hr_person_code { color: var(--rc-muted); font-variant-numeric: tabular-nums; }
+.rc_hr_none { padding: 12px 14px; color: var(--rc-muted); }
+
+.rc_hr_today {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.rc_hr_figure {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "icon value" "icon label" "sub sub";
+    align-items: center;
+    column-gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--rc-line);
+    border-inline-start: 5px solid var(--rc-tone, var(--rc-brand));
+    border-radius: 14px;
+    background: var(--rc-panel);
+    color: var(--rc-ink);
+    text-align: start;
+    cursor: pointer;
+    > .fa { grid-area: icon; font-size: 1.6rem; color: var(--rc-tone, var(--rc-brand)); }
+    &:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
+}
+.rc_hr_good { --rc-tone: var(--rc-good); }
+.rc_hr_warn { --rc-tone: var(--rc-warn); }
+.rc_hr_bad { --rc-tone: var(--rc-bad); }
+.rc_hr_idle { --rc-tone: var(--rc-idle); }
+.rc_hr_value { grid-area: value; font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+.rc_hr_label { grid-area: label; font-weight: 600; }
+.rc_hr_sub { grid-area: sub; margin-top: 6px; color: var(--rc-muted); font-size: 0.9rem; }
+
+.rc_hr_interviews {
+    margin-bottom: 16px;
+    border: 1px solid var(--rc-line);
+    border-radius: 14px;
+    background: var(--rc-panel);
+    overflow: hidden;
+    h3 { margin: 0; padding: 12px 14px; font-size: 1.05rem; font-weight: 700; border-bottom: 1px solid var(--rc-line); }
+    h3 .fa { color: var(--rc-brand); margin-inline-end: 6px; }
+}
+.rc_hr_when { min-width: 110px; }
+
+@media (max-width: 767.98px) {
+    .rc_hr_today { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
+
+// ---------------------------------------------------------------- phone tab strip The rail is
+// hidden below 768px and was the only way between tabs; on a phone the same tabs sit in a strip
+// that scrolls sideways, in the period switcher's own buttons.
+.rc_tabs_mobile { display: none; }
+
+@media (max-width: 768px) {
+    .rc_tabs_mobile {
+        display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+        .rc_seg {
+            flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+            border: 1px solid var(--rc-line); background: var(--rc-panel);
+            &.rc_seg_on { border-color: var(--rc-brand); background: var(--rc-brand); }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- turnover Panels are the KPI
+// cards' own surface; bars grow in once, over the rate bars' 400ms, the way the numbers count up --
+// and not at all for anybody who asked their phone for less motion.
+
+@keyframes rc_grow_x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rc_grow_y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.rc_turnover {
+    .rc_rate_good { --rc-bar: var(--rc-good); }
+    .rc_rate_warn { --rc-bar: var(--rc-warn); }
+    .rc_rate_bad { --rc-bar: var(--rc-bad); }
+}
+
+// Six cards read as two rows of three rather than five and an orphan.
+@media (min-width: 992px) {
+    .rc_kpi_row_3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+// The insight line as something to act on: red edge, the whole line opens the rows.
+.rc_insight_alert {
+    width: 100%; text-align: start; color: var(--rc-ink); cursor: pointer;
+    border-inline-start-color: var(--rc-bad);
+    > .fa:first-child { color: var(--rc-bad); }
+    .rc_insight_go { margin-inline-start: auto; color: var(--rc-muted); }
+    &:hover { border-color: var(--rc-muted); border-inline-start-color: var(--rc-bad); }
+}
+
+.rc_panel {
+    background: var(--rc-panel);
+    border: 1px solid var(--rc-line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+}
+
+.rc_panel_head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 4px 12px; margin-bottom: 12px;
+    .rc_muted { font-size: 12px; }
+}
+.rc_panel_title { font-size: 14px; font-weight: 700; }
+
+.rc_turnover_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0 14px;
+}
+
+// Month by month: one column per financial month, the count above, the rate below.
+.rc_months {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+    align-items: end;
+}
+
+.rc_month {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    border: 0; background: transparent; color: var(--rc-ink); padding: 4px 0; border-radius: 8px;
+    cursor: pointer; transition: background 120ms ease;
+    &:hover { background: rgba(127, 127, 127, 0.08); }
+}
+.rc_month_count { font-size: 13px; font-weight: 700; }
+.rc_month_track {
+    position: relative; width: 60%; max-width: 30px; height: 120px;
+    background: rgba(127, 127, 127, 0.10); border-radius: 6px; overflow: hidden;
+}
+.rc_month_fill {
+    position: absolute; inset-inline: 0; bottom: 0; border-radius: 6px;
+    background: var(--rc-bar, var(--rc-idle));
+    transform-origin: bottom; animation: rc_grow_y 400ms ease-out both;
+}
+.rc_month_rate { font-size: 12px; font-weight: 600; color: var(--rc-bar, var(--rc-muted)); }
+// Month above year when the column is narrow, rather than running into the next label.
+.rc_month_label { font-size: 12px; color: var(--rc-muted); text-align: center; line-height: 1.3; }
+
+// Horizontal bars: label, bar, value -- the label column fixed so the bars start in one line.
+.rc_hbar {
+    display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; align-items: center;
+    gap: 10px; width: 100%; padding: 6px 4px; border: 0; background: transparent;
+    color: var(--rc-ink); text-align: start; border-radius: 8px; cursor: pointer;
+    transition: background 120ms ease;
+    &:hover { background: rgba(127, 127, 127, 0.08); }
+}
+.rc_hbar_label { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc_hbar_track { height: 8px; background: rgba(127, 127, 127, 0.12); border-radius: 999px; overflow: hidden; }
+.rc_hbar_fill {
+    display: block; height: 100%; border-radius: 999px;
+    background: var(--rc-bar, var(--rc-idle));
+    // Written for left-to-right: Odoo's RTL bundle (rtlcss) flips it to grow from the right.
+    transform-origin: left; animation: rc_grow_x 400ms ease-out both;
+}
+.rc_hbar_brand { --rc-bar: var(--rc-brand); }
+.rc_hbar_warn { --rc-bar: var(--rc-warn); }
+.rc_hbar_bad { --rc-bar: var(--rc-bad); }
+.rc_hbar_value { font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--rc-muted); }
+
+@media (max-width: 575.98px) {
+    .rc_months { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 14px; }
+    .rc_month_track { height: 80px; }
+    // Two lines for every label, so a month that fits on one does not drop its bar lower.
+    .rc_month_label { min-height: 2.6em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rc_month_fill, .rc_hbar_fill { animation: none; }
+}
+
+// ---------------------------------------------------------------- late rosters One row per late
+// branch: amber while hours are left, red once it is locked.
+
+.rc_late_row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    padding: 10px 4px; border-top: 1px solid var(--rc-line);
+    &:first-of-type { border-top: 0; }
+}
+.rc_late_main { display: flex; flex-direction: column; flex: 1 1 220px; min-width: 0; font-size: 12.5px; }
+.rc_late_name { font-weight: 700; font-size: 14px; }
+.rc_late_status {
+    font-weight: 700; font-size: 12.5px; color: var(--rc-warn);
+    background: var(--rc-warn-soft); border-radius: 999px; padding: 2px 10px;
+}
+.rc_late_locked .rc_late_status { color: var(--rc-bad); background: var(--rc-bad-soft); }
+.rc_late_last { font-size: 12px; }
+
+@media (max-width: 575.98px) {
+    .rc_late_notify { flex: 1 1 100%; }
+}
+
+// A figure that opens its rows: the ring and every figure on a branch card.
+.rc_clickable { cursor: pointer; &:hover { filter: brightness(0.96); } }
+
+// ================================================================ the system's one look The. The
+// header a light card, titles and figures in Kufi, the same radius, shadow and plum as every other
+// screen of ours (ar_hr's rc_ui tokens), and type a step larger. Presentation only.
+
+.rc_topbar {
+    background: var(--rc-panel); border: 1px solid var(--rc-line); border-radius: var(--rc-radius-lg);
+    box-shadow: var(--rc-shadow); padding: 16px 20px;
+}
+.rc_page_title { font-family: var(--rc-kufi); font-size: 1.9rem; font-weight: 700; }
+.rc_page_sub { font-size: 0.95rem; .rc_range { font-size: 0.95rem; } }
+.rc_seg { font-size: 0.95rem; &.rc_seg_on { background: var(--rc-night); } }
+.rc_bchip { font-size: 0.95rem; border-radius: 999px; &.rc_bchip_on { background: var(--rc-plum); border-color: var(--rc-plum); } }
+
+.rc_hero, .rc_branch, .rc_kpi { border-radius: var(--rc-radius-lg); box-shadow: var(--rc-shadow); }
+.rc_kpi:hover { box-shadow: var(--rc-shadow-hover); }
+.rc_kpi_label { font-size: 0.95rem; }
+.rc_kpi_value { font-family: var(--rc-kufi); font-size: 2.1rem; }
+.rc_kpi_sub, .rc_kpi_foot { font-size: 0.86rem; }
+.rc_ring_value { font-family: var(--rc-kufi); }
+.rc_hero_fig strong, .rc_branch_figure, .rc_bt strong { font-family: var(--rc-kufi); }
+.rc_hero_fig small, .rc_ring_label, .rc_branch_meta { font-size: 0.86rem; }
+.rc_hero_insight { font-size: 0.98rem; }
+
+.rc_section_title { font-size: 1.15rem; font-weight: 800; }
+
+// «مهامي» in the same look: the head a light card, figures in Kufi, the shared radius and shadow.
+.rc_home_head {
+    background: var(--rc-panel); border: 1px solid var(--rc-line); border-radius: var(--rc-radius-lg);
+    box-shadow: var(--rc-shadow); padding: 14px 18px;
+}
+.rc_home .rc_page_title { font-family: var(--rc-kufi); }
+.rc_hr_figure, .rc_home_tile { border-radius: var(--rc-radius); box-shadow: var(--rc-shadow); }
+.rc_hr_value { font-family: var(--rc-kufi); }
+.rc_hr_find .form-control { border-radius: var(--rc-radius); }
+
+// ---------------------------------------------------------------- the header on a phone At 390px the
+// title, the logo and the period buttons shared one line: the title broke over two, the range
+// squeezed into a tall pill and «فترة مخصصة» ran off the edge. On a phone the title takes its own
+// line and the period buttons wrap onto a second one.
+@media (max-width: 575.98px) {
+    .rc_topbar { padding: 14px; }
+    .rc_title_row { flex: 1 1 100%; min-width: 0; }
+    .rc_title_block { flex: 1 1 auto; min-width: 0; }
+    .rc_logo { max-width: 30%; }
+    .rc_page_sub { flex-wrap: wrap; .rc_range { border-radius: var(--rc-radius); } }
+    .rc_topbar_right { flex: 1 1 100%; flex-wrap: wrap; }
+    .rc_segmented { display: flex; flex-wrap: wrap; width: 100%; }
+    .rc_segmented .rc_seg { flex: 1 1 auto; white-space: nowrap; }
+}
+
+// The month card every screen uses (ar_theme/static/src/month_card), under the board's title.
+.rc_monthbar { margin: 0 0 1rem; }
+
+// ---------------------------------------------------------------- Zaki The robot of the Smart
+// Sales pages, in the corner of this board: he follows the pointer, floats and blinks; he thinks
+// over the card the pointer rests on, and his face goes with what he reads.
+
+.rc_zaki {
+    --rc-zaki: #6E61A8;
+    position: fixed; inset-inline-end: 28px; bottom: 26px; z-index: 20;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none;
+}
+.rc_zaki_bot {
+    width: 78px; height: 85px; overflow: visible; cursor: pointer; pointer-events: auto;
+    filter: drop-shadow(0 6px 10px rgba(43, 29, 56, .25));
+    animation: rc-zaki-float 3s ease-in-out infinite;
+    transform: rotate(var(--rc-zaki-tilt, 0deg)); transform-origin: 50% 90%;
+    transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+}
+@keyframes rc-zaki-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.rc_zaki_eye { transform-origin: center; transform-box: fill-box; animation: rc-zaki-blink 3.5s infinite; }
+@keyframes rc-zaki-blink { 0%, 92%, 100% { scale: 1 1; } 95% { scale: 1 .1; } }
+.rc_zaki_arm_r { transform-origin: 44px 25px; transform-box: view-box; }
+.rc_zaki_near .rc_zaki_arm_r, .rc_zaki_wave .rc_zaki_arm_r { animation: rc-zaki-wave .7s ease-in-out infinite; }
+@keyframes rc-zaki-wave { 0%, 100% { transform: rotate(-150deg); } 50% { transform: rotate(-110deg); } }
+.rc_zaki_near .rc_zaki_ant { fill: #FFC66B; filter: drop-shadow(0 0 4px #FFC66B); }
+.rc_zaki_happy, .rc_zaki_blush, .rc_zaki_frown { opacity: 0; transition: opacity .2s; }
+// Thinking: his antenna pulses, and the card he reads is swept by a light.
+.rc_zaki_thinking .rc_zaki_ant { fill: #8FE3FF; animation: rc-zaki-think .6s ease-in-out infinite alternate; }
+@keyframes rc-zaki-think { from { filter: drop-shadow(0 0 2px #8FE3FF); } to { filter: drop-shadow(0 0 9px #8FE3FF); } }
+.rc_kpi.rc_scanning, .rc_task.rc_scanning, .rc_home_tile.rc_scanning, .rc_hr_figure.rc_scanning { position: relative; overflow: hidden; }
+.rc_kpi.rc_scanning::after, .rc_task.rc_scanning::after, .rc_home_tile.rc_scanning::after, .rc_hr_figure.rc_scanning::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(100deg, transparent 30%, rgba(143, 227, 255, .45) 50%, transparent 70%);
+    animation: rc-zaki-scan .7s ease-in-out;
+}
+@keyframes rc-zaki-scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+// His face: a frown on bad news, a smile with closed eyes on good news, a blush when shy.
+.rc_zaki_worried .rc_zaki_smile { opacity: 0; }
+.rc_zaki_worried .rc_zaki_frown { opacity: 1; }
+.rc_zaki_glad .rc_zaki_happy, .rc_zaki_shy .rc_zaki_happy, .rc_zaki_shy .rc_zaki_blush { opacity: 1; }
+.rc_zaki_glad .rc_zaki_eyes, .rc_zaki_shy .rc_zaki_eyes { opacity: 0; }
+.rc_zaki_shy .rc_zaki_bot { --rc-zaki-tilt: 8deg; }
+.rc_zaki_spin .rc_zaki_bot { animation: rc-zaki-spin .8s ease-in-out 1; }
+@keyframes rc-zaki-spin { 0% { rotate: 0deg; } 40% { translate: 0 -24px; rotate: 180deg; } 100% { rotate: 360deg; } }
+
+.rc_zaki_bubble {
+    position: relative; max-width: 380px; display: flex; flex-direction: column; gap: 4px;
+    background: var(--rc-panel); color: var(--rc-ink); pointer-events: auto;
+    border: 1.5px solid var(--rc-zaki); border-inline-start: 6px solid var(--rc-zaki); border-radius: 16px;
+    padding: 12px 16px; box-shadow: 0 14px 36px rgba(43, 29, 56, .28);
+    font-size: 1.05rem; font-weight: 500; line-height: 1.6; animation: rc-zaki-pop .22s ease-out;
+    b { color: var(--rc-zaki); font-size: .95rem; }
+    &::after {
+        content: ""; position: absolute; bottom: -9px; inset-inline-end: 32px; width: 16px; height: 16px;
+        background: var(--rc-panel); transform: rotate(45deg);
+        border-inline-end: 1.5px solid var(--rc-zaki); border-bottom: 1.5px solid var(--rc-zaki);
+    }
+    &.rc_zaki_mood_worried { border-color: var(--rc-bad); b { color: var(--rc-bad); } }
+    &.rc_zaki_mood_happy { border-color: var(--rc-good); b { color: var(--rc-good); } }
+}
+@keyframes rc-zaki-pop { from { opacity: 0; transform: translateY(6px) scale(.96); } }
+.rc_zaki_text { white-space: pre-line; }
+.rc_zaki_question { font-weight: 700; margin-top: 4px; }
+.rc_zaki_dots {
+    display: inline-flex; gap: 4px; padding: 4px 0;
+    i { width: 7px; height: 7px; border-radius: 50%; background: var(--rc-zaki); animation: rc-zaki-dot 1s infinite; }
+    i:nth-child(2) { animation-delay: .15s; }
+    i:nth-child(3) { animation-delay: .3s; }
+}
+@keyframes rc-zaki-dot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.rc_zaki_close { position: absolute; top: 6px; inset-inline-end: 8px; border: 0; background: transparent; color: var(--rc-muted); }
+.rc_zaki_actions { display: flex; gap: 6px; margin-top: 6px; }
+.rc_zaki_steps {
+    width: 100%; font-size: .95rem; border-collapse: collapse; font-variant-numeric: tabular-nums;
+    td { padding: 4px 6px; border-bottom: 1px solid var(--rc-line); }
+    .rc_zaki_sign { width: 1.2em; color: var(--rc-muted); font-weight: 700; text-align: center; }
+    .rc_zaki_num { text-align: end; font-weight: 700; }
+    tr.rc_zaki_click { cursor: pointer; &:hover td { background: var(--rc-bg); } }
+    tr.rc_zaki_total td { border-top: 2px solid var(--rc-ink); border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rc_zaki_bot, .rc_zaki_eye, .rc_zaki_near .rc_zaki_arm_r, .rc_zaki_wave .rc_zaki_arm_r,
+    .rc_zaki_thinking .rc_zaki_ant, .rc_kpi.rc_scanning::after, .rc_task.rc_scanning::after,
+    .rc_home_tile.rc_scanning::after, .rc_hr_figure.rc_scanning::after, .rc_zaki_dots i { animation: none; }
+}
+@media print { .rc_zaki { display: none; } }
+
+// The figures on screen are older than the filters asked for: said once, above them, with a way to try again.
+.rc_stale_note {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+    margin-bottom: 12px; padding: 10px 14px; border-radius: 12px;
+    background: var(--rc-warn-soft); color: $o-main-text-color;
+    > .fa { color: var(--rc-warn); }
+    > span { flex: 1 1 16rem; }
+}

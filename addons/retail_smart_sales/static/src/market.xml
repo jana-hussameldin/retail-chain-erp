@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- A card a competitor: how much cheaper or dearer than us, on how many items, when its
+         prices were pulled; «+ Add a competitor» last. The card opens its every price against
+         ours, each count the prices it counted. -->
+    <t t-name="retail_smart_sales.Rivals">
+        <div class="gss_rivals">
+            <article t-foreach="section.rows" t-as="rival" t-key="rival.competitor" class="gss_rival"
+                     t-att-class="{ gss_rival_bad: rival.tone === 'bad', gss_rival_good: rival.tone === 'good', gss_scanning: state.zaki.scan === cardKey(section, rival) }"
+                     t-on-click="() => this.openDrill(rival.drills.all)"
+                     t-on-mouseenter="() => this.zakiOnCard(section, rival)" t-on-mouseleave="() => this.zakiOffCard(section, rival)">
+                <b class="gss_rival_name" t-esc="rival.name"/>
+                <small class="gss_rival_where"><t t-esc="rival.area"/><t t-if="rival.area and rival.pulled"> · </t><t t-if="rival.pulled" t-esc="format(rival.pulled, 'date')"/></small>
+                <span class="gss_rival_head" t-esc="rival.headline"/>
+                <div class="gss_rival_bar">
+                    <i class="gss_rival_good_bar" t-att-style="rivalShare(rival, 'cheaper')"/>
+                    <i class="gss_rival_same_bar" t-att-style="rivalShare(rival, 'same')"/>
+                    <i class="gss_rival_bad_bar" t-att-style="rivalShare(rival, 'dearer')"/>
+                </div>
+                <div class="gss_rival_counts">
+                    <button type="button" class="gss_pill gss_pill_good" t-on-click.stop="() => this.openDrill(rival.drills.cheaper)">
+                        We are cheaper <b t-esc="rival.cheaper"/>
+                    </button>
+                    <button type="button" class="gss_pill gss_pill_bad" t-on-click.stop="() => this.openDrill(rival.drills.dearer)">
+                        We are dearer <b t-esc="rival.dearer"/>
+                    </button>
+                </div>
+            </article>
+            <button t-if="section.add" type="button" class="o_ar_changes gss_rival gss_rival_add" t-on-click="() => this.action.doAction(section.add.action)">
+                <span class="gss_rival_plus">+</span>
+                <b t-esc="section.add.label"/>
+                <small t-esc="section.add.sub"/>
+            </button>
+        </div>
+    </t>
+
+    <!-- Their products and ours: an item of ours looked up against every competitor, then
+         every link with what says they are one product. -->
+    <t t-name="retail_smart_sales.MarketLinks">
+        <t t-set="links" t-value="state.links"/>
+        <div class="gss_links">
+            <div class="gss_links_bar">
+                <div class="gss_search gss_search_small">
+                    <i class="fa fa-search gss_search_icon"/>
+                    <input type="search" class="form-control" placeholder="Look up one of our items, by name or barcode, against every competitor"
+                           t-att-value="links.term" t-on-input="(ev) => this.linksSearchSoon(ev.target.value)"/>
+                </div>
+                <div class="gss_segmented">
+                    <button type="button" t-att-class="{ gss_on: links.state === 'pending' }" t-on-click="() => this.setLinksState('pending')">
+                        Waiting for you <b t-esc="links.counts.pending or 0"/>
+                    </button>
+                    <button type="button" t-att-class="{ gss_on: links.state === 'approved' }" t-on-click="() => this.setLinksState('approved')">
+                        Approved <b t-esc="links.counts.approved or 0"/>
+                    </button>
+                    <button type="button" t-att-class="{ gss_on: links.state === 'rejected' }" t-on-click="() => this.setLinksState('rejected')">
+                        Rejected <b t-esc="links.counts.rejected or 0"/>
+                    </button>
+                </div>
+                <button t-if="links.confident and links.state === 'pending'" type="button" class="o_ar_changes gss_btn gss_btn_primary"
+                        t-on-click="() => this.approveConfident()">
+                    <i class="fa fa-check"/> <t t-esc="confidentLabel"/>
+                </button>
+                <button type="button" class="o_ar_changes gss_btn" t-on-click="() => this.refreshLinks()">
+                    <i class="fa fa-refresh" t-att-class="{ 'fa-spin': links.busy }"/> Suggest again from the newest prices
+                </button>
+            </div>
+
+            <div t-foreach="links.lookup or []" t-as="item" t-key="item.item_id + '-' + item.unit_id" class="o_gss_lookup_item">
+                <div class="o_gss_lookup_ours">
+                    <div>
+                        <small>Our item · <t t-esc="item.dept"/><t t-if="item.code"> · <bdi t-esc="item.code"/></t> · <t t-esc="item.unit"/></small>
+                        <b t-esc="item.name"/>
+                    </div>
+                    <span class="o_gss_lookup_price" t-esc="format(item.price, 'money')"/>
+                </div>
+                <div class="o_gss_lookup_rivals">
+                    <div t-foreach="item.rivals" t-as="rival" t-key="rival.competitor" class="o_gss_lookup_rival"
+                         t-att-class="'o_gss_rival_' + rival.state">
+                        <small><t t-esc="rival.name"/><t t-if="rival.area"> · <t t-esc="rival.area"/></t></small>
+                        <b t-if="rival.state === 'none'" class="text-muted">No close product of theirs yet</b>
+                        <t t-else="">
+                            <b t-esc="rival.their_name"/>
+                            <div class="o_gss_lookup_line">
+                                <span>Their price</span>
+                                <span class="o_gss_lookup_their" t-att-class="{ o_gss_cheaper: rival.price &lt; item.price }" t-esc="format(rival.price, 'money')"/>
+                            </div>
+                            <div class="o_gss_lookup_actions">
+                                <t t-if="rival.state === 'linked'">
+                                    <span class="o_gss_linked"><i class="fa fa-check"/> <t t-if="rival.how === 'barcode'">Linked by barcode</t><t t-else="">Linked</t></span>
+                                    <button t-if="rival.how !== 'barcode' and rival.link_id" type="button" class="o_ar_changes btn btn-link btn-sm"
+                                            t-on-click="() => this.decideFound(item, rival, false)">Unlink</button>
+                                </t>
+                                <t t-else="">
+                                    <button type="button" class="o_ar_changes btn btn-primary btn-sm" t-on-click="() => this.decideFound(item, rival, true)">Link</button>
+                                    <button type="button" class="o_ar_changes btn btn-secondary btn-sm" t-on-click="() => this.decideFound(item, rival, false)">Not it</button>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gss_link_rows">
+                <div t-foreach="links.rows" t-as="link" t-key="link.id" class="gss_link"
+                     t-att-class="{ gss_link_good: link.confident, gss_link_bad: link.other_brand, gss_scanning: state.zaki.scan === 'link:' + link.id }"
+                     t-on-mouseenter="() => this.zakiOnLink(link)" t-on-mouseleave="() => this.zakiOffLink(link)">
+                    <div class="gss_link_pair">
+                        <div>
+                            <small>Our item<t t-if="link.unit"> · <t t-esc="link.unit"/></t></small>
+                            <b t-esc="link.our_name"/>
+                            <span class="gss_link_price" t-esc="format(link.our_price, 'money')"/>
+                        </div>
+                        <span class="gss_link_vs" t-esc="link.other_brand ? '≠' : '='"/>
+                        <div>
+                            <small t-esc="link.competitor"/>
+                            <b t-esc="link.their_name"/>
+                            <span class="gss_link_price" t-esc="format(link.their_price, 'money')"/>
+                        </div>
+                    </div>
+                    <div class="gss_link_checks">
+                        <span t-foreach="link.checks" t-as="check" t-key="check_index" t-att-class="check.ok ? 'gss_check_ok' : 'gss_check_no'">
+                            <i class="fa" t-att-class="check.ok ? 'fa-check' : 'fa-times'"/> <t t-esc="check.text"/>
+                        </span>
+                    </div>
+                    <div class="gss_link_actions">
+                        <t t-if="link.state === 'pending'">
+                            <button type="button" class="o_ar_changes btn btn-sm" t-att-class="link.other_brand ? 'btn-secondary' : 'btn-primary'"
+                                    t-on-click="() => this.decideLink(link, 'action_approve')">Link</button>
+                            <button type="button" class="o_ar_changes btn btn-sm" t-att-class="link.other_brand ? 'btn-primary' : 'btn-secondary'"
+                                    t-on-click="() => this.decideLink(link, 'action_reject')">Not it</button>
+                        </t>
+                        <button t-elif="link.state === 'approved'" type="button" class="o_ar_changes btn btn-secondary btn-sm"
+                                t-on-click="() => this.decideLink(link, 'action_reject')">Unlink</button>
+                        <button t-else="" type="button" class="o_ar_changes btn btn-secondary btn-sm"
+                                t-on-click="() => this.decideLink(link, 'action_reset')">Back to waiting</button>
+                    </div>
+                </div>
+                <div t-if="links.loaded and !links.rows.length" class="gss_empty">Nothing here.</div>
+                <div t-if="!links.loaded" class="gss_loading"><i class="fa fa-spinner fa-spin"/></div>
+            </div>
+            <div t-if="links.total > links.page" class="gss_card_pager">
+                <button type="button" class="gss_btn gss_btn_ghost" t-att-disabled="!links.offset"
+                        t-on-click="() => this.loadLinks(Math.max(0, links.offset - links.page))">Previous</button>
+                <span><bdi t-esc="(links.offset + 1) + '–' + Math.min(links.offset + links.page, links.total)"/> <t>of</t> <bdi t-esc="links.total"/></span>
+                <button type="button" class="gss_btn" t-att-disabled="links.offset + links.page >= links.total"
+                        t-on-click="() => this.loadLinks(links.offset + links.page)">Next</button>
+            </div>
+        </div>
+    </t>
+
+</templates>

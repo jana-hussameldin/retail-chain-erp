@@ -1,0 +1,14 @@
+# Reading the terminal over the ZK protocol on port 4370.
+pyzk==0.9
+
+# Posting to Odoo over HTTPS. 2.32.4 or later: older ones could send .netrc credentials to the
+# wrong host (CVE-2024-47081).
+requests>=2.32.4
+
+# zoneinfo ships with Python 3.9+, but on Windows there is no system tz database behind it,
+# so ZoneInfo('Africa/Cairo') raises without this. Egypt observes DST again as of 2023, so a
+# fixed +02:00 or +03:00 offset would silently be an hour wrong for half the year.
+tzdata>=2024.1
+
+# Checking the signature of an update the server offers (agent.check_update): Ed25519.
+cryptography>=42.0

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_retail_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">retail_dashboard</field>
+    </record>
+
+    <!--
+        A root menu of its own rather than a page under Employees. The people this is for open it
+        first thing and go nowhere else, and burying it two levels down is how a dashboard becomes
+        a screen nobody remembers exists. The icon is deliberately not the gear: the gear is
+        Settings, and two identical icons in one bar cost more than an unfamiliar one.
+
+        Limited to the roles that supervise somebody. A cashier reads none of the attendance or
+        branch figures, so for them this would be a screen of one number. Each role still sees
+        only what its record rules allow, and any figure from a model the role cannot read is
+        left off rather than failing the page.
+
+        The leading -base.group_user is not redundant. On an upgrade, menuitem groups are only
+        ever added, so a database installed while the menu was open to every internal user keeps
+        that group forever unless it is removed by name.
+    -->
+    <menuitem id="menu_retail_dashboard_root"
+              name="Dashboard"
+              web_icon="retail_dashboard,static/description/icon.png"
+              action="action_retail_dashboard"
+              groups="-base.group_user,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,ar_hr.group_operations_manager,ar_hr.group_team_leader"
+              sequence="1"/>
+
+    <!-- The board itself as the first entry of the app's own bar, now that Analytics sits
+         beside it: without it, leaving an analytics page had no way back but the app icon. -->
+    <menuitem id="menu_retail_dashboard_board"
+              name="Follow-up Board"
+              parent="menu_retail_dashboard_root"
+              action="action_retail_dashboard"
+              sequence="1"/>
+
+    <!-- The home screen: what waits on the person, then big buttons for people who have never
+         used a system. Every login opens on it; see _retail_set_branch_home. -->
+    <record id="action_branch_home" model="ir.actions.client">
+        <field name="name">My Tasks</field>
+        <field name="tag">retail_branch_home</field>
+    </record>
+
+    <!-- Its own icon: it carried the Dashboard's, beside it in the drawer. The tasks icon is
+         free since the Tasks app folded into this one. -->
+    <menuitem id="menu_branch_home"
+              name="My Tasks"
+              web_icon="ar_hr,static/description/tasks_icon.png"
+              action="action_branch_home"
+              groups="base.group_user"
+              sequence="0"/>
+
+    <!-- The Tasks app folded in: the tasks people give one another. No "My Tasks" entry beside
+         it: the bar read «مهامي مهامي المهام», and the app's own name already opens My Tasks. -->
+    <!-- Management and HR only: the others read the tasks they are given on My Tasks.
+         "-group_chat" takes the old group off databases that had it: a menuitem's groups only
+         ever add on an upgrade. -->
+    <menuitem id="menu_branch_home_assigned_tasks"
+              name="Tasks"
+              parent="menu_branch_home"
+              action="ar_hr.action_retail_assigned_task"
+              groups="-ar_hr.group_chat,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,hr.group_hr_user"
+              sequence="10"/>
+
+    <!-- What «Last notice» on the late-roster panel opens: who asked for the branch's roster, when, and
+         who received it. Written by the button only. -->
+    <record id="view_roster_notice_list" model="ir.ui.view">
+        <field name="name">retail.roster.notice.list</field>
+        <field name="model">retail.roster.notice</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="sent_at"/>
+                <field name="user_id"/>
+                <field name="department_id"/>
+                <field name="week_start"/>
+                <field name="recipient_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <function model="retail.task.board" name="_retail_set_branch_home"/>
+    <function model="retail.task.board" name="_retail_brand_bot"/>
+    <function model="retail.task.board" name="_retail_assign_watch_only"/>
+    <function model="retail.task.board" name="_retail_drop_operational_roles"/>
+    <function model="retail.task.board" name="_retail_watch_only_in_arabic"/>
+
+    <!-- Every ten minutes, 8:00 to 22:00 Cairo time: the morning greeting, a new approval at once,
+         what still waits every half hour, the market hourly for the watch-only (the interval is
+         set by _retail_set_reminder_interval, the record is noupdate). -->
+    <data noupdate="1">
+        <record id="cron_task_reminder" model="ir.cron">
+            <field name="name">Retail Chain: morning reminder of waiting tasks</field>
+            <field name="model_id" ref="ar_hr.model_retail_task_board"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retail_task_reminder()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 07:00:00')"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Every quarter of an hour: who has not arrived, which terminal went quiet. -->
+        <record id="cron_live_alerts" model="ir.cron">
+            <field name="name">Retail Chain: live alerts to HR</field>
+            <field name="model_id" ref="ar_hr.model_retail_task_board"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retail_live_alerts()</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+
+    <!-- After the cron record: on a fresh install it does not exist before it, and the reminder
+         stayed once a day until a second upgrade. -->
+    <function model="retail.task.board" name="_retail_set_reminder_interval"/>
+
+</odoo>

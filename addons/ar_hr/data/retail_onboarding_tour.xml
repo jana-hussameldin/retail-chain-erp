@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Outside noupdate on purpose: it has to reach the administrators an earlier install
+         already switched the tour on for, on every upgrade. See models/res_users.py. -->
+    <function model="res.users" name="_retail_turn_off_onboarding_tour"/>
+</odoo>

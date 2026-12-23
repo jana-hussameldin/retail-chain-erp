@@ -1,0 +1,252 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-20 09:54+0000\n"
+"PO-Revision-Date: 2026-09-20 09:54+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/quick_list/quick_list.js:0
+msgid "All months"
+msgstr "كل الشهور"
+
+#. module: ar_theme
+#: model_terms:ir.ui.view,arch_db:ar_theme.webclient_offline_brand
+msgid ""
+"Check your network connection and come back here. Retail will load as "
+"soon as you're back online."
+msgstr "تأكد من الإنترنت وعُد إلى هنا. سيفتح Retail فور عودة الاتصال."
+
+#. module: ar_theme
+#: model:ir.model.fields,field_description:ar_theme.field_res_users_settings__retail_color_scheme
+msgid "Colour Scheme"
+msgstr "نظام الألوان"
+
+#. module: ar_theme
+#: model:ir.model.fields.selection,name:ar_theme.selection__res_users_settings__retail_color_scheme__dark
+msgid "Dark"
+msgstr "داكن"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/color_scheme_menu.js:0
+#: code:addons/ar_theme/static/src/color_scheme_switch.js:0
+msgid "Dark mode"
+msgstr "الوضع الداكن"
+
+#. module: ar_theme
+#: model:ir.model.fields,field_description:ar_theme.field_retail_update_notice__display_name
+#: model:ir.model.fields,field_description:ar_theme.field_ir_http__display_name
+#: model:ir.model.fields,field_description:ar_theme.field_res_users_settings__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: ar_theme
+#: model_terms:ir.ui.view,arch_db:ar_theme.webclient_offline_brand
+msgid "Retail"
+msgstr "Retail"
+
+#. module: ar_theme
+#: model:ir.model,name:ar_theme.model_ir_http
+msgid "HTTP Routing"
+msgstr "توجيه HTTP"
+
+#. module: ar_theme
+#: model:ir.model.fields,field_description:ar_theme.field_retail_update_notice__id
+#: model:ir.model.fields,field_description:ar_theme.field_ir_http__id
+#: model:ir.model.fields,field_description:ar_theme.field_res_users_settings__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: ar_theme
+#: model:ir.model.fields.selection,name:ar_theme.selection__res_users_settings__retail_color_scheme__light
+msgid "Light"
+msgstr "فاتح"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/color_scheme_menu.js:0
+#: code:addons/ar_theme/static/src/color_scheme_switch.js:0
+msgid "Light mode"
+msgstr "الوضع الفاتح"
+
+#. module: ar_theme
+#: model:ir.model.fields,help:ar_theme.field_res_users_settings__retail_color_scheme
+msgid ""
+"Light or dark for every screen. Chosen from the user menu and kept per "
+"person."
+msgstr "فاتح أو داكن لكل الشاشات. يُحدَّد من قائمة المستخدم ويُحفظ لكل شخص."
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/brand.xml:0
+msgid "Session Expired"
+msgstr "انتهت الجلسة"
+
+#. module: ar_theme
+#: model:ir.model,name:ar_theme.model_res_users_settings
+msgid "User Settings"
+msgstr "إعدادات المستخدم"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/brand.xml:0
+msgid "Your session expired. The current page is about to be refreshed."
+msgstr "انتهت جلستك، وستُحدَّث الصفحة الآن."
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "الشهر الحالي"
+msgstr "الشهر الحالي"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/quick_list/quick_list.xml:0
+msgid "الكل"
+msgstr "الكل"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "كل الشهور"
+msgstr "كل الشهور"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/quick_list/quick_list.js:0
+msgid "Custom period"
+msgstr "فترة مخصصة"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "فترة مخصصة"
+msgstr "فترة مخصصة"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "لـ"
+msgstr "لـ"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "عرض"
+msgstr "عرض"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "من"
+msgstr "من"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "الشهر المالي ·"
+msgstr "الشهر المالي ·"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "إلغاء"
+msgstr "إلغاء"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/stale_assets.js:0
+msgid "The system was updated. Opening the new version…"
+msgstr "تم تحديث النظام، جارٍ فتح النسخة الجديدة…"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/maintenance_notice.js:0
+msgid ""
+"The system is being updated and will be back in a few minutes. Everything "
+"already saved is safe."
+msgstr "يجري تحديث النظام الآن وسيعود تلقائيًا خلال دقائق. كل ما حُفظ آمن."
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/maintenance_notice.js:0
+msgid "The system is back. Carry on."
+msgstr "عاد النظام إلى العمل. أكمل عملك."
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/maintenance_notice.js:0
+msgid "Connection lost. Trying to reconnect..."
+msgstr "انقطع الاتصال. جارٍ محاولة إعادته…"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/maintenance_notice.js:0
+msgid "Connection restored. You are back online."
+msgstr "عاد الاتصال. أكمل عملك."
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.js:0
+msgid ""
+"The system will be updated at %(time)s for a few minutes. Save your work "
+"before then."
+msgstr ""
+"سيُحدَّث النظام الساعة %(time)s، ويستغرق التحديث دقائق. احفظ عملك قبل ذلك."
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.js:0
+msgid "The update is starting now and takes a few minutes."
+msgstr "يبدأ التحديث الآن ويستغرق دقائق."
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.js:0
+msgid "%(time)s left"
+msgstr "باقي %(time)s"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.xml:0
+msgid "Got it"
+msgstr "حسنًا"
+
+#. module: ar_theme
+#: model:ir.model,name:ar_theme.model_retail_update_notice
+msgid "Notice that an update is about to start"
+msgstr "تنبيه باقتراب بدء التحديث"
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/update_soon/update_soon.js:0
+msgid "Update at %(time)s. Save your work."
+msgstr "تحديث الساعة %(time)s. احفظ عملك."
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "الشهر التالي"
+msgstr ""
+
+#. module: ar_theme
+#. odoo-javascript
+#: code:addons/ar_theme/static/src/month_card/month_card.xml:0
+msgid "الشهر السابق"
+msgstr ""
+
+#~ msgid "الشهر اللي بعده"
+#~ msgstr "الشهر التالي"
+
+#~ msgid "الشهر اللي قبله"
+#~ msgstr "الشهر السابق"

@@ -1,0 +1,225 @@
+// The sign-in page (views/login_templates.xml). Everything is scoped to body.rc-login, the class
+// that template sets, so no other page of the site changes. Option «ب» in Odoo's own purple, then
+// animated: CSS only, nothing that slows signing in.
+
+$rc-purple: #714b67;
+$rc-purple-dark: #5a3a52;
+$rc-ink: #1f1a1e;
+$rc-muted: #6a5f67;
+$rc-line: #ddd3da;
+
+@font-face {
+    font-family: "GH Kufi";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/ar_theme/static/fonts/noto-kufi-arabic/noto-kufi-arabic-arabic-700-normal.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+    font-family: "GH Kufi";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/ar_theme/static/fonts/noto-kufi-arabic/noto-kufi-arabic-latin-700-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+
+body.rc-login {
+    min-height: 100vh;
+    background-color: #2a1b27;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.4px, transparent 1.4px);
+    background-size: 28px 28px;
+    animation: rc-drift 6s linear infinite;
+    overflow-x: hidden;
+
+    #wrapwrap, main, .oe_website_login_container {
+        background: transparent !important;
+        position: relative;
+        z-index: 1;
+    }
+    header, footer, .o_footer, #footer {
+        display: none !important;
+    }
+    // Without the website module the form sits in Odoo's own narrow card.
+    .card.o_database_list {
+        max-width: none !important;
+        background: transparent !important;
+        > .card-body > .text-center:first-child { display: none; }
+    }
+
+    .oe_website_login_container, .card.o_database_list > .card-body {
+        min-height: 100vh;
+        box-sizing: border-box;
+        padding: 40px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 26px;
+    }
+}
+
+// Three blurred discs of the purples drifting behind everything; fixed, so a phone that scrolls
+// the form keeps them where they are.
+.rc-login-glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    span {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.75;
+    }
+    span:nth-child(1) { width: 620px; height: 620px; background: $rc-purple; top: -160px; inset-inline-start: -120px; animation: rc-float-a 14s ease-in-out infinite; }
+    span:nth-child(2) { width: 520px; height: 520px; background: #9b6b8f; bottom: -180px; inset-inline-end: -100px; animation: rc-float-b 16s ease-in-out infinite; }
+    span:nth-child(3) { width: 380px; height: 380px; background: #c08ab5; top: 35%; left: 30%; opacity: 0.45; animation: rc-float-c 12s ease-in-out infinite; }
+}
+
+@keyframes rc-float-a { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(80px, 60px) scale(1.15); } }
+@keyframes rc-float-b { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-90px, -50px) scale(1.2); } }
+@keyframes rc-float-c { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(40px, -80px); } }
+@keyframes rc-drift { from { background-position: 0 0; } to { background-position: 56px 56px; } }
+@keyframes rc-rise { from { opacity: 0; transform: translateY(40px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes rc-pop { 0% { opacity: 0; transform: scale(0.4) rotate(-20deg); } 70% { transform: scale(1.08) rotate(4deg); } 100% { opacity: 1; transform: none; } }
+@keyframes rc-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rc-ring { from { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); } to { box-shadow: 0 0 0 26px rgba(255, 255, 255, 0); } }
+@keyframes rc-shine { 0% { left: -60%; } 60%, 100% { left: 130%; } }
+
+.rc-login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-align: center;
+}
+.rc-login-logo {
+    display: flex;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    // A thin white frame: on the purple ground the mark's own purple ring would vanish.
+    border: 5px solid #fff;
+    overflow: hidden;
+    background: #fff;
+    margin-bottom: 4px;
+    animation: rc-pop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.3) both, rc-ring 2.4s ease-out 1s infinite;
+    // The mark's purple ring stops at 80% of its square: drawn 125% so the ring is the edge.
+    img {
+        width: 125%;
+        height: 125%;
+        margin: -12.5%;
+    }
+}
+.rc-login-name {
+    font-family: "GH Kufi", sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.4;
+    color: #fff;
+    animation: rc-fade 0.7s ease 0.35s both;
+}
+.rc-login-sub {
+    font-size: 16px;
+    color: #e9d8e4;
+    animation: rc-fade 0.7s ease 0.5s both;
+}
+
+.rc-login-card {
+    // max-width rather than min(460px, 100%): Odoo's Sass compiler reads min as its own function
+    // and refuses mixed units, which failed the whole frontend bundle.
+    width: 100%;
+    max-width: 460px;
+    box-sizing: border-box;
+    padding: 40px 40px 30px;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+    color: $rc-ink;
+    animation: rc-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both;
+
+    .form-label {
+        font-weight: 600;
+        font-size: 15px;
+    }
+    .form-control {
+        height: 52px;
+        border-radius: 12px;
+        border: 1px solid $rc-line;
+        background: #faf8fa;
+        font-size: 16px;
+        &:focus {
+            border-color: $rc-purple;
+            box-shadow: 0 0 0 4px rgba(113, 75, 103, 0.18);
+            background: #fff;
+        }
+    }
+    // Odoo caps the form at 300px for its own narrow card; ours is the card.
+    .oe_login_form {
+        max-width: none;
+        width: 100%;
+    }
+    // Bootstrap rounds only the outer corners of an input group, on either side in either
+    // direction; the eye button just takes the field's border and fill.
+    .input-group .o_show_password {
+        border: 1px solid $rc-line !important;
+        background: #faf8fa;
+        min-width: 52px;
+    }
+    .oe_login_buttons .btn-primary {
+        height: 56px;
+        border: 0;
+        border-radius: 14px;
+        background: $rc-purple;
+        font-family: "GH Kufi", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        position: relative;
+        overflow: hidden;
+        &:hover, &:focus {
+            background: $rc-purple-dark;
+        }
+        // A light that crosses the button every few seconds.
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            animation: rc-shine 2.8s ease-in-out infinite;
+        }
+    }
+    a { color: $rc-purple; font-weight: 600; }
+}
+.rc-login-title {
+    margin: 0 0 20px;
+    text-align: center;
+    font-family: "GH Kufi", sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: $rc-purple;
+}
+
+.rc-login-foot {
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    color: #e9d8e4;
+    animation: rc-fade 0.7s ease 1.1s both;
+}
+
+// Whoever asked their system for less motion gets the page still.
+@media (prefers-reduced-motion: reduce) {
+    body.rc-login, .rc-login-glow span, .rc-login-logo, .rc-login-name, .rc-login-sub,
+    .rc-login-card, .rc-login-foot, .rc-login-card .oe_login_buttons .btn-primary::after {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .rc-login-card { padding: 30px 22px 24px; }
+    .rc-login-name { font-size: 24px; }
+}

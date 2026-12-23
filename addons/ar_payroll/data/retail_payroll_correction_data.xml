@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: a sequence whose number_next is rewritten on every upgrade starts re-issuing
+         references that already exist. -->
+    <data noupdate="1">
+        <record id="seq_retail_payroll_correction" model="ir.sequence">
+            <field name="name">Payroll correction</field>
+            <field name="code">retail.payroll.correction</field>
+            <field name="prefix">COR/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

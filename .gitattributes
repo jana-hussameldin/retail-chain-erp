@@ -1,0 +1,26 @@
+# Normalise line endings so a Windows checkout and a Linux one don't produce
+# whole-file diffs against each other. Without this, the server (Linux) and the
+# development machines (Windows) disagree on every line of every file they touch.
+* text=auto eol=lf
+
+# PowerShell is only run on Windows, and older hosts are unhappy with LF.
+*.ps1  text eol=crlf
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+
+# Binary — never touch these.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.xlsx binary
+*.dump binary
+*.gz   binary
+*.tgz  binary
+
+# Treat .po/.pot as text but keep them out of merge tooling that would reorder
+# entries: Odoo drops any msgid missing from the .pot when it merges, silently.
+*.po   text eol=lf
+*.pot  text eol=lf

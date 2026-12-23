@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_travel_root" name="Travel Allowances" sequence="86"
+              web_icon="ar_travel,static/description/icon.png"/>
+
+    <menuitem id="menu_travel_pending" name="Awaiting Approval"
+              parent="menu_travel_root" action="action_travel_pending"
+              groups="ar_hr.group_operations_manager,ar_hr.group_ceo,hr.group_hr_user"
+              sequence="10"/>
+
+    <menuitem id="menu_travel_requests" name="Travel Requests"
+              parent="menu_travel_root" action="action_travel_request"
+              sequence="20"/>
+
+    <!-- The tariffs and the rates are HR's figures to keep: hr.group_hr_manager holds nobody
+         but the administrator here, so under it the 27 tariffs HR owes could never have been
+         typed by HR. HR adds and changes rows, and archives one; it deletes none, since a
+         rate's history is what an old request was paid against. -->
+    <menuitem id="menu_travel_config" name="Configuration"
+              parent="menu_travel_root" groups="hr.group_hr_user" sequence="90"/>
+
+    <menuitem id="menu_travel_governorate" name="Governorate Tariffs"
+              parent="menu_travel_config" action="action_governorate" sequence="10"/>
+
+    <menuitem id="menu_travel_rate" name="Travel Rates"
+              parent="menu_travel_config" action="action_travel_rate" sequence="20"/>
+</odoo>

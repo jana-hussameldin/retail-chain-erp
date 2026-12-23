@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_monthly_report_list" model="ir.ui.view">
+        <field name="name">retail.monthly.report.list</field>
+        <field name="model">retail.monthly.report</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="sent_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_monthly_report_form" model="ir.ui.view">
+        <field name="name">retail.monthly.report.form</field>
+        <field name="model">retail.monthly.report</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="date_from"/> – <field name="date_to"/></h1>
+                    </div>
+                    <field name="page" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_monthly_report" model="ir.actions.act_window">
+        <field name="name">Monthly Report</field>
+        <field name="res_model">retail.monthly.report</field>
+        <field name="view_mode">list,form</field>
+        <!-- An empty list read as broken: it is empty until the first month is closed, and
+             says so. -->
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No month has been closed yet</p>
+            <p>The monthly report is written by itself the day the last branch of a month is
+                closed: every branch against the month before -- absence, lateness, days deducted,
+                overtime and its cost, the payroll, and who left. It is sent to the General Manager
+                and senior management, and kept here.</p>
+            <p>Closing a month is done from Attendance, by whoever closes it; nothing here closes
+                one.</p>
+        </field>
+    </record>
+
+    <!-- Sent when the month is closed; the menu keeps the months already told. -->
+    <menuitem id="menu_monthly_report"
+              name="Monthly Report"
+              parent="retail_dashboard.menu_retail_dashboard_root"
+              action="action_monthly_report"
+              groups="ar_hr.group_ceo,ar_hr.group_executive_viewer,hr.group_hr_user,base.group_system"
+              sequence="6"/>
+
+</odoo>

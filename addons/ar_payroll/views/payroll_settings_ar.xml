@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Test note, OCA's payroll settings read half English in Arabic, because OCA's own ar.po
+         carries these terms with an empty translation. OCA is cloned as it is, so its file is
+         never edited: the same words are written again here, in our view, and this module's
+         ar.po gives them their Arabic. The settings and what they do are unchanged. -->
+    <record id="res_config_settings_view_form_payroll_ar" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.payroll.ar</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="payroll.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[field[@name='module_payroll_account']]" position="attributes">
+                <attribute name="help">Post payslips in accounting</attribute>
+            </xpath>
+            <xpath expr="//block[@id='leaves_positive']" position="attributes">
+                <attribute name="title">Calculation Settings</attribute>
+            </xpath>
+            <xpath expr="//setting[field[@name='leaves_positive']]" position="attributes">
+                <attribute name="string">Leaves with positive values</attribute>
+                <attribute name="help">In payslip worked days, leave days/hours have positive values</attribute>
+            </xpath>
+            <xpath expr="//setting[field[@name='allow_cancel_payslips']]" position="attributes">
+                <attribute name="string">Allow canceling confirmed payslips</attribute>
+                <attribute name="help">Allow users to cancel confirmed payslips</attribute>
+            </xpath>
+            <xpath expr="//setting[field[@name='prevent_compute_on_confirm']]" position="attributes">
+                <attribute name="string">Confirm payslips without recomputing</attribute>
+                <attribute name="help">Prevent payslips from being recomputed when confirming them</attribute>
+            </xpath>
+            <xpath expr="//setting[field[@name='allow_edit_payslip_lines']]" position="attributes">
+                <attribute name="string">Allow editing payslip lines</attribute>
+                <attribute name="help">Allow users to edit some payslip line fields manually</attribute>
+            </xpath>
+            <xpath expr="//setting[field[@name='require_code_and_category']]" position="attributes">
+                <attribute name="string">Require code/category on rules, categories and structures</attribute>
+                <attribute name="help">Require rule.code, rule.category, category.code, structure.code</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

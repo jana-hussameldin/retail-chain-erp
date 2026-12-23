@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: the schedule is an operational setting. If HR or the administrator retunes or
+         disables it, a module upgrade must not silently switch it back. The logic itself lives in
+         Python, so fixes still ship normally. -->
+    <data noupdate="1">
+
+        <!-- Yesterday's failed sign-ins to the administrators, once a morning. 05:00 UTC is
+             07:00 or 08:00 in Cairo. -->
+        <record id="ir_cron_login_report" model="ir.cron">
+            <field name="name">Retail Chain: Failed Sign-ins Report</field>
+            <field name="model_id" ref="model_retail_login_attempt"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retail_login_report()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 05:00:00')"/>
+        </record>
+
+        <record id="ir_cron_notify_expiring_foreign_documents" model="ir.cron">
+            <field name="name">Retail Chain: Notify Expiring Foreign Worker Documents</field>
+            <field name="model_id" ref="model_retail_foreign_document"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_notify_expiring_documents()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+
+        <!-- The phone number is required on the employee form but not by the model, so that
+             Odoo's "Create Employee" button on a user still works. This is the other half of that
+             trade: whatever route an employee arrives by, if they have no number they end up on
+             somebody's to-do list rather than sitting there unnoticed. -->
+        <record id="ir_cron_remind_missing_phone_numbers" model="ir.cron">
+            <field name="name">Retail Chain: Remind About Employees With No Phone Number</field>
+            <field name="model_id" ref="model_hr_employee"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_remind_missing_phone_numbers()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+
+        <!-- The other half of letting the model accept a blank card number. Whatever route an
+             employee arrives by (the form, an import, the API, or the biometric roster), if
+             they have no number they end up on somebody's to-do list rather than sitting there
+             unnoticed. -->
+        <record id="ir_cron_remind_missing_national_ids" model="ir.cron">
+            <field name="name">Retail Chain: Remind About Employees With No Card Number</field>
+            <field name="model_id" ref="model_hr_employee"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_remind_missing_national_ids()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+        </record>
+
+    </data>
+</odoo>

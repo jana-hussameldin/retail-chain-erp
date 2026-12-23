@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Who sees which violations: the same boundaries as the deductions they can lead to.
+         Rewritten on every upgrade on purpose, like every other rule in this project. -->
+    <data noupdate="0">
+
+        <record id="violation_rule_accountant" model="ir.rule">
+            <field name="name">Violations: the accountant's own branch</field>
+            <field name="model_id" ref="model_retail_violation"/>
+            <field name="groups" eval="[(4, ref('group_branch_accountant'))]"/>
+            <field name="domain_force">[('department_id', 'in', user.employee_id.retail_charge_scope_ids.ids)]</field>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- The employee is told what was recorded against them, and why. -->
+        <record id="violation_rule_own" model="ir.rule">
+            <field name="name">Violations: an employee sees their own</field>
+            <field name="model_id" ref="model_retail_violation"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="violation_rule_hr_all" model="ir.rule">
+            <field name="name">Violations: HR, the General Manager and operations see all</field>
+            <field name="model_id" ref="model_retail_violation"/>
+            <field name="groups" eval="[(4, ref('hr.group_hr_user')), (4, ref('ar_hr.group_ceo')), (4, ref('ar_hr.group_executive_viewer')), (4, ref('ar_hr.group_operations_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+
+    <record id="cron_violation_continuous_absence" model="ir.cron">
+        <field name="name">Work regulation: continuous absence warnings (clause 26)</field>
+        <field name="model_id" ref="model_retail_violation"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_continuous_absence()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

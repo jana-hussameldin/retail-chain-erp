@@ -1,0 +1,126 @@
+// The system's one look, as tokens every screen of ours reads instead of each keeping its own
+// numbers. ar_hr carries them because every module depends on it. The look: light cards on Odoo's
+// surfaces, Odoo's plum as the one colour, the page's first figure as its only block of colour, Kufi
+// for titles and figures. Green, amber and red stay what a figure means -- one hue each, from
+// palette_variables.scss.
+
+// Kufi, bundled (OFL, static/fonts): titles and figures only. The Arabic and the Latin halves are
+// one family split by range, so a figure's digits are Kufi too.
+@font-face {
+    font-family: "GH Kufi";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/ar_hr/static/fonts/noto-kufi-arabic/noto-kufi-arabic-arabic-700-normal.woff2") format("woff2");
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+    font-family: "GH Kufi";
+    font-weight: 700;
+    font-display: swap;
+    src: url("/ar_hr/static/fonts/noto-kufi-arabic/noto-kufi-arabic-latin-700-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+
+.o_web_client {
+    // The system's one colour is Odoo's violet, as a fill; --rc-plum keeps its name so the screens
+    // that read it follow. Text and icons in it read --rc-plum-ink, which is lifted in the dark
+    // where the fill itself is 3:1 at best. The logo's plum stays on the login page and the logo
+    // only. Written out in the light reading: the handbook page cannot load this file and repeats
+    // these values (retail_guide, guide.css; a test keeps the copy honest). The dark reading
+    // follows.
+    --rc-plum: #71639e;
+    --rc-plum-ink: #{if(lightness($o-view-background-color) < 50%, #b3a6e6, mix($o-brand-primary, #000, 88%))};
+    --rc-night: #{if(lightness($o-view-background-color) < 50%, $o-brand-primary, #2B1D38)};
+    --rc-orange: #F48935;
+    --rc-kufi: "GH Kufi", #{$o-font-family-sans-serif};
+    --rc-radius: 16px;
+    --rc-radius-lg: 18px;
+    --rc-shadow: 0 1px 2px rgba(38, 33, 44, .05), 0 12px 30px -18px rgba(38, 33, 44, .28);
+    --rc-shadow-hover: 0 16px 30px -18px #{rgba($o-brand-primary, if(lightness($o-view-background-color) < 50%, .35, .6))};
+    // The headline card: the violet, warmed by orange at its corner.
+    --rc-lead: radial-gradient(circle at 0% 120%, rgba(244, 137, 53, .4), transparent 50%), linear-gradient(135deg, #5a4f7e, #71639e);
+    --rc-lead-shadow: 0 18px 36px -20px #{rgba(mix($o-brand-primary, #000, 80%), if(lightness($o-view-background-color) < 50%, .5, .9))};
+}
+@if lightness($o-view-background-color) < 50% {
+    .o_web_client {
+        --rc-plum: #{$o-brand-primary};
+        --rc-lead: radial-gradient(circle at 0% 120%, rgba(244, 137, 53, .4), transparent 50%), linear-gradient(135deg, #{mix($o-brand-primary, #000, 80%)}, #{$o-brand-primary});
+    }
+}
+
+// The five meanings as tokens (palette_variables.scss; the dark readings in ar_theme). -fill is a
+// block of colour with white on it, the bare name is text or an accent line, -soft a tinted
+// background under that text. Every screen of ours reads these; nobody keeps a hex of their own.
+$rc-dark: lightness($o-view-background-color) < 50%;
+@function rc-ink($colour) {
+    @return if($rc-dark, mix($colour, #fff, 82%), mix($colour, #000, 72%));
+}
+// A fill carries white text: the dark palette's lifted hues are too light for it (2.3-3.3:1), so in
+// the dark a fill is the hue taken down, 3.4:1 or better.
+@function rc-fill($colour) {
+    @return if($rc-dark, mix($colour, #000, 72%), $colour);
+}
+:root, .o_web_client {
+    --rc-ok: #{rc-ink($o-success)};
+    --rc-ok-fill: #{rc-fill($o-success)};
+    --rc-ok-soft: #{rgba($o-success, if($rc-dark, .2, .13))};
+    --rc-warn: #{rc-ink($o-warning)};
+    --rc-warn-fill: #{rc-fill($o-warning)};
+    --rc-warn-soft: #{rgba($o-warning, if($rc-dark, .2, .15))};
+    --rc-bad: #{rc-ink($o-danger)};
+    --rc-bad-fill: #{rc-fill($o-danger)};
+    --rc-bad-soft: #{rgba($o-danger, if($rc-dark, .2, .12))};
+    --rc-info: #{rc-ink($o-info)};
+    --rc-info-fill: #{rc-fill($o-info)};
+    --rc-info-soft: #{rgba($o-info, if($rc-dark, .2, .12))};
+    --rc-manual: #{rc-ink($rc-manual)};
+    --rc-manual-fill: #{rc-fill($rc-manual)};
+    --rc-manual-soft: #{rgba($rc-manual, if($rc-dark, .22, .13))};
+    @each $tone in $rc-tones {
+        --rc-tone-#{index($rc-tones, $tone) - 1}: #{$tone};
+    }
+}
+
+// An empty list that is good news: a green tick in a soft circle instead of Odoo's smiling face,
+// then the title, a sentence and, where there is one, a link to everything recorded.
+.o_view_nocontent .o_view_nocontent_rc_done:before {
+    content: "\f00c";
+    font-family: FontAwesome;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--rc-ok-soft);
+    color: var(--rc-ok);
+    font-size: 28px;
+    font-weight: normal;
+}
+// An empty list says so in the white space under its column titles, never over the titles or the
+// cards above them: Odoo lays its helper over the whole page, centred, and on a short or a narrow
+// screen it sat on them. The helper joins the list's own flow after the table instead. Not over
+// sample rows, which Odoo shows faded under it on purpose.
+.o_view_controller:not(.o_view_sample_data) .o_list_renderer:has(> .o_view_nocontent) {
+    display: flex;
+    flex-direction: column;
+    > .o_list_table { order: 1; flex: 0 0 auto; }
+    > .o_view_nocontent {
+        order: 2;
+        position: static;
+        padding: 16px 16px 40px;
+    }
+}
+.o_view_nocontent .o_nocontent_help .o_rc_nocontent_link {
+    font-weight: 600;
+    color: var(--rc-plum-ink);
+}
+
+// A good-news note on a page (nothing at risk, nothing waiting): the meaning's soft tint under the page's
+// own ink. Bootstrap's bg-success-subtle is a fixed pale green, which in the dark carried light text.
+.o_rc_ok_note {
+    background-color: var(--rc-ok-soft);
+    border: 1px solid var(--rc-ok-soft);
+    color: $o-main-text-color;
+}

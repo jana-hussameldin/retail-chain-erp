@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Work address and work location are answers, not choices: both are the branch, and the
+         branch is already decided by the company the employee sits in (which the multi-company
+         selector at the top of the screen sets) and by their department. So the two fields are
+         read-only and filled in for you.
+
+         The Work Address follows the company: an employee created while فرع الجيزة is the
+         selected company takes فرع الجيزة's name and street, with nothing typed. The dropdown
+         it replaces was the muddle HR pointed at: it listed two partners for every branch and
+         every employee's and login's own contact besides, so "where does this person work" asked
+         you to pick a person off a list. -->
+    <record id="view_employee_form_branch_work_address" model="ir.ui.view">
+        <field name="name">hr.employee.form.branch.work.address</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <field name="address_id" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="can_create">False</attribute>
+                <attribute name="can_write">False</attribute>
+                <attribute name="help">The branch this employee belongs to, taken from their company. Set automatically; change the company to change it.</attribute>
+            </field>
+            <field name="work_location_id" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="can_create">False</attribute>
+                <attribute name="can_write">False</attribute>
+                <attribute name="help">The branch the employee physically works at, taken from their department. Set automatically.</attribute>
+            </field>
+        </field>
+    </record>
+
+</odoo>

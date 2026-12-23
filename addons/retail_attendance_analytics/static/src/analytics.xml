@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_attendance_analytics.Analytics">
+        <div class="o_action ga_analytics">
+            <div class="ga_scroll">
+
+                <header class="ga_header">
+                    <div class="ga_heading">
+                        <h1>
+                            <i class="fa" t-att-class="page.icon"/>
+                            <span t-esc="page.title"/>
+                        </h1>
+                        <p t-esc="page.description"/>
+                    </div>
+                </header>
+
+                <section class="ga_filters">
+                    <div class="ga_filter_row">
+                        <div class="ga_segmented">
+                            <button t-foreach="periods" t-as="period" t-key="period.id" type="button"
+                                    t-att-class="{ ga_on: state.filters.period === period.id }"
+                                    t-on-click="() => this.setPeriod(period.id)"
+                                    t-esc="period.label"/>
+                        </div>
+                        <!-- The custom range in the month card's look, as on every screen. -->
+                        <div t-if="state.filters.period === 'custom'" class="ga_dates o_rc_mc_custom">
+                            <label>من <input type="date" class="o_input"
+                                   t-att-value="state.filters.date_from"
+                                   t-on-change="(ev) => this.setDate('date_from', ev.target.value)"/></label>
+                            <span class="o_rc_mc_arrow">←</span>
+                            <label>لـ <input type="date" class="o_input"
+                                   t-att-value="state.filters.date_to"
+                                   t-on-change="(ev) => this.setDate('date_to', ev.target.value)"/></label>
+                        </div>
+                        <div class="ga_period">
+                            <span class="ga_period_range"><i class="fa fa-calendar-o"/> <t t-esc="periodLabel"/></span>
+                            <span class="ga_period_compared" t-esc="comparedLabel"/>
+                        </div>
+                        <div class="ga_refresh">
+                            <span class="ga_updated" t-esc="updatedLabel"/>
+                            <button type="button" class="btn btn-sm btn-light" title="Refresh"
+                                    t-on-click="() => this.load()">
+                                <i class="fa fa-refresh" t-att-class="{ 'fa-spin': state.loading }"/>
+                            </button>
+                        </div>
+                    </div>
+                    <div t-if="state.branches.length" class="ga_filter_row ga_chips">
+                        <button type="button" class="ga_chip"
+                                t-att-class="{ ga_on: !state.filters.branch_ids.length }"
+                                t-on-click="() => this.clearBranches()">All branches</button>
+                        <button t-foreach="state.branches" t-as="branch" t-key="branch.id" type="button"
+                                class="ga_chip" t-att-class="{ ga_on: state.filters.branch_ids.includes(branch.id) }"
+                                t-on-click="() => this.toggleBranch(branch.id)"
+                                t-esc="branch.name"/>
+                    </div>
+                </section>
+
+                <div t-if="companiesNotice" class="ga_notice">
+                    <i class="fa fa-building-o"/>
+                    <span t-esc="companiesNotice"/>
+                </div>
+
+                <div t-if="state.failed" class="ga_notice ga_notice_warn" role="alert">
+                    <i class="fa fa-exclamation-triangle" aria-hidden="true"/>
+                    <span t-if="state.data">The latest figures did not come in. What you see is from the last time they loaded.</span>
+                    <span t-else="">The figures did not come in.</span>
+                    <button type="button" class="btn btn-sm btn-primary" t-on-click="() => this.load()">Try again</button>
+                </div>
+                <t t-if="!state.data and !state.failed">
+                    <div class="ga_kpis">
+                        <div t-foreach="[1, 2, 3, 4, 5, 6]" t-as="n" t-key="n" class="ga_kpi ga_skeleton"/>
+                    </div>
+                    <div class="ga_grid">
+                        <div class="ga_span_8 ga_panel ga_skeleton ga_skeleton_chart"/>
+                        <div class="ga_span_4 ga_panel ga_skeleton ga_skeleton_chart"/>
+                    </div>
+                </t>
+
+                <div t-elif="state.data and !hasFigures" class="ga_panel ga_no_access">
+                    <i class="fa fa-lock"/>
+                    <span>Your access does not include the records behind these figures.</span>
+                </div>
+
+                <div t-elif="state.data" class="ga_body" t-att-class="{ ga_reloading: state.loading }">
+                    <div class="ga_kpis">
+                        <AnalyticsKpiCard t-foreach="state.data.cards" t-as="card" t-key="card.key"
+                                          card="card" currencyId="state.data.currency_id"
+                                          onOpen.bind="openRecords"/>
+                    </div>
+                    <div class="ga_grid">
+                        <t t-foreach="state.data.blocks" t-as="block" t-key="state.page + block.key">
+                            <div t-att-class="blockClass(block)">
+                                <AnalyticsChartCard t-if="block.kind === 'chart'" block="block"
+                                                    currencyId="state.data.currency_id"
+                                                    onOpen.bind="openRecords"/>
+                                <AnalyticsCoverageLine t-elif="block.kind === 'coverage'" block="block"
+                                                       onOpen.bind="openRecords"/>
+                                <AnalyticsRankingList t-elif="block.kind === 'ranking'" block="block"
+                                                      currencyId="state.data.currency_id"
+                                                      onOpen.bind="openRecords"/>
+                                <AnalyticsSpotlight t-elif="block.kind === 'spotlight'" block="block"
+                                                    onOpen.bind="openRecords"/>
+                                <AnalyticsBranchTable t-elif="block.kind === 'table'" block="block"
+                                                      currencyId="state.data.currency_id"
+                                                      periodLabel="periodLabel"
+                                                      onOpen.bind="openRecords"/>
+                            </div>
+                        </t>
+                    </div>
+                    <p class="ga_footnote">
+                        <i class="fa fa-mouse-pointer"/>
+                        <span>Click any figure to open the records it was counted from.</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </t>
+
+</templates>

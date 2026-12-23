@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Days with no shift: every day somebody scanned with no shift on the roster, against
+         the full nine hours. Nine hours or more waits for HR to confirm a full day, a row or
+         the rows ticked; less has cost the time short, which HR may waive with a reason. -->
+    <record id="view_attendance_day_unrostered_list" model="ir.ui.view">
+        <field name="name">retail.attendance.day.unrostered.list</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="priority">41</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0" js_class="retail_quick_list"
+                  decoration-muted="full_day_confirmed_by or retail_waived">
+                <header>
+                    <button name="action_confirm_full_day_many" type="object"
+                            string="Confirm as full days" class="btn-primary"
+                            groups="hr.group_hr_user"
+                            confirm="The chosen days with nine hours present are confirmed as full days now: nothing is deducted for them. Go ahead?"/>
+                </header>
+                <field name="full_day_confirmable" column_invisible="1"/>
+                <field name="full_day_confirmed_by" column_invisible="1"/>
+                <field name="retail_waived" column_invisible="1"/>
+                <field name="state" column_invisible="1"/>
+                <field name="employee_id"/>
+                <field name="department_id" string="Branch" optional="show"
+                       context="{'hierarchical_naming': False}"/>
+                <field name="date" string="Day"/>
+                <field name="check_in_clock"/>
+                <field name="check_out_clock"/>
+                <field name="present_hours" string="Stayed" widget="float_time"/>
+                <field name="nine_hour_cover" widget="badge"
+                       decoration-success="full_day_confirmable"
+                       decoration-danger="state == 'deduction'"
+                       decoration-muted="full_day_confirmed_by"/>
+                <field name="deduction_days" string="Deducted" sum="Days deducted"
+                       decoration-danger="deduction_days and not retail_waived"/>
+                <field name="ladder_step" string="How it was reached"/>
+                <button name="action_confirm_full_day" type="object" string="Full day"
+                        class="btn-sm btn-outline-success"
+                        invisible="not full_day_confirmable" groups="hr.group_hr_user"/>
+                <button name="action_retail_waive" type="object" string="Waive, with a reason"
+                        class="btn-sm btn-link"
+                        invisible="state != 'deduction' or retail_waived"
+                        groups="hr.group_hr_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_attendance_day_search_unrostered" model="ir.ui.view">
+        <field name="name">retail.attendance.day.search.unrostered</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_day_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='deduction']" position="after">
+                <filter name="unrostered_nine" string="Nine hours (with the grace) · waiting for HR"
+                        domain="[('full_day_confirmable', '=', True)]"/>
+                <filter name="unrostered_short" string="Short of a full day · deducted"
+                        domain="[('state', '=', 'deduction'), ('retail_waived', '=', False)]"/>
+                <filter name="unrostered_done" string="Confirmed a full day or waived"
+                        domain="['|', ('full_day_confirmed_by', '!=', False), ('retail_waived', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_attendance_day_unrostered" model="ir.actions.act_window">
+        <field name="name">Days With No Shift</field>
+        <field name="res_model">retail.attendance.day</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_attendance_day_unrostered_list"/>
+        <field name="search_view_id" ref="ar_attendance.view_attendance_day_search"/>
+        <field name="domain">[('shift_source', '=', 'unset'), ('punch_count', '&gt;', 0)]</field>
+        <field name="context">{'search_default_this_month': 1, 'search_default_unrostered_nine': 1,
+                               'retail_quick_months': 1,
+                               'retail_quick_filters': ['unrostered_nine', 'unrostered_short', 'unrostered_done'],
+                               'retail_quick_tones': {'unrostered_nine': ['fa-check-circle', 'ok'], 'unrostered_short': ['fa-clock-o', 'warn'], 'unrostered_done': ['fa-pencil', 'manual']}}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No day without a shift</p>
+            <p>Days somebody scanned in with no shift on the roster, measured against the full
+               nine hours: when they came, when they left and how long they stayed.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_attendance_day_unrostered"
+              name="Days With No Shift"
+              parent="ar_attendance.menu_attendance_group"
+              action="action_attendance_day_unrostered"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer"
+              sequence="23"/>
+</odoo>

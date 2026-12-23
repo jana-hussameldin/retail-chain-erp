@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_attendance.MonthMap">
+        <div class="o_rc_month_map o_action h-100 overflow-auto">
+            <t t-set="map" t-value="state.map"/>
+            <div t-if="map" class="o_rc_mm_inner">
+                <div class="o_rc_mm_head">
+                    <div class="flex-grow-1">
+                        <h2 class="o_rc_mm_title">The month at a glance</h2>
+                    </div>
+                    <button t-attf-class="btn {{ state.worstFirst ? 'btn-primary' : 'btn-light' }}"
+                            t-on-click="() => this.state.worstFirst = !this.state.worstFirst">
+                        <i class="fa fa-sort-amount-asc" aria-hidden="true"/> Least kept first
+                    </button>
+                </div>
+                <div class="o_rc_mm_monthbar">
+                    <RetailMonthCard name="monthName" period="monthPeriod" current="isCurrentMonth"
+                                         onStep="(delta) => this.shiftMonth(delta)"
+                                         onCurrent="() => this.currentMonth()"/>
+                </div>
+
+                <!-- Every branch's month in a card: the one pressed fills the map below. -->
+                <div t-if="map.branches.length > 1" class="o_rc_mm_branches">
+                    <button t-foreach="map.branches" t-as="branch" t-key="branch.id" type="button"
+                            t-attf-class="o_rc_mm_branch {{ branch.id === map.department_id ? 'o_rc_on' : '' }}"
+                            t-on-click="() => this.selectBranch(branch.id)">
+                        <span class="o_rc_mm_branch_name" t-esc="branch.name"/>
+                        <span t-attf-class="o_rc_mm_branch_kept {{ keptTone(branch.kept) }}"
+                              t-esc="branch.kept === null ? '—' : branch.kept + '%'"/>
+                        <span class="o_rc_mm_branch_facts">
+                            <span class="o_rc_bad"><i class="fa fa-user-times" aria-hidden="true"/> <t t-esc="branch.absent"/></span>
+                            <span class="o_rc_mid"><i class="fa fa-clock-o" aria-hidden="true"/> <t t-esc="branch.late"/></span>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- The legend is the filter: press a kind of day to see it alone. -->
+                <div class="o_rc_mm_legend">
+                    <button type="button" t-att-aria-pressed="state.only === 'present' ? 'true' : 'false'" t-attf-class="o_rc_mm_key {{ state.only === 'present' ? 'o_rc_on' : '' }}" t-on-click="() => this.toggleOnly('present')">
+                        <i class="o_rc_mm_swatch o_rc_t_present"><i class="fa fa-check" aria-hidden="true"/></i>
+                        Kept <b t-esc="map.totals.present"/></button>
+                    <button type="button" t-att-aria-pressed="state.only === 'late' ? 'true' : 'false'" t-attf-class="o_rc_mm_key {{ state.only === 'late' ? 'o_rc_on' : '' }}" t-on-click="() => this.toggleOnly('late')">
+                        <i class="o_rc_mm_swatch o_rc_t_late">15</i>
+                        Late or a violation (minutes late) <b t-esc="map.totals.late"/></button>
+                    <button type="button" t-att-aria-pressed="state.only === 'motammem' ? 'true' : 'false'" t-attf-class="o_rc_mm_key {{ state.only === 'motammem' ? 'o_rc_on' : '' }}" t-on-click="() => this.toggleOnly('motammem')">
+                        <i class="o_rc_mm_swatch o_rc_t_motammem">20</i>
+                        Left early (minutes not worked) <b t-esc="map.totals.motammem"/></button>
+                    <button type="button" t-att-aria-pressed="state.only === 'absent' ? 'true' : 'false'" t-attf-class="o_rc_mm_key {{ state.only === 'absent' ? 'o_rc_on' : '' }}" t-on-click="() => this.toggleOnly('absent')">
+                        <i class="o_rc_mm_swatch o_rc_t_absent"><i class="fa fa-times" aria-hidden="true"/></i>
+                        Absent <b t-esc="map.totals.absent"/></button>
+                    <button type="button" t-att-aria-pressed="state.only === 'leave' ? 'true' : 'false'" t-attf-class="o_rc_mm_key {{ state.only === 'leave' ? 'o_rc_on' : '' }}" t-on-click="() => this.toggleOnly('leave')">
+                        <i class="o_rc_mm_swatch o_rc_t_leave"><i class="fa fa-plane" aria-hidden="true"/></i>
+                        On leave <b t-esc="map.totals.leave"/></button>
+                    <button type="button" t-att-aria-pressed="state.only === 'review' ? 'true' : 'false'" t-attf-class="o_rc_mm_key {{ state.only === 'review' ? 'o_rc_on' : '' }}" t-on-click="() => this.toggleOnly('review')">
+                        <i class="o_rc_mm_swatch o_rc_t_review">?</i>
+                        Needs review <b t-esc="map.totals.review"/></button>
+                    <span class="o_rc_mm_key o_rc_mm_key_static"><i class="o_rc_mm_swatch o_rc_t_rest"/> Rest</span>
+                </div>
+
+                <div t-if="!map.rows.length" class="o_rc_mm_empty">No attendance days in this month yet.</div>
+                <div t-elif="!rows.length" class="o_rc_mm_empty">No day of this kind in this month.</div>
+                <div t-else="" class="o_rc_mm_scroll">
+                    <div t-attf-class="o_rc_mm_grid {{ state.loading ? 'o_rc_mm_loading' : '' }}"
+                         t-attf-style="grid-template-columns: minmax(9rem, 12rem) repeat({{ map.days.length }}, 1.95rem) repeat(3, 2.2rem) 3.4rem;">
+                        <!-- The calendar months over the days: the 21st to the 20th crosses
+                             one, and a line marks where the next begins. -->
+                        <div class="o_rc_mm_corner"/>
+                        <div t-foreach="map.months or []" t-as="month" t-key="month_index"
+                             t-attf-class="o_rc_mm_month {{ month_index ? 'o_rc_mm_start' : '' }}"
+                             t-attf-style="grid-column: span {{ month.span }};">
+                            <span t-esc="month.label"/>
+                        </div>
+                        <div class="o_rc_mm_month_rest"/>
+                        <div class="o_rc_mm_corner"/>
+                        <div t-foreach="map.days" t-as="day" t-key="day.date"
+                             t-attf-class="o_rc_mm_day {{ day.friday ? 'o_rc_fri' : '' }} {{ day.month_start and day_index ? 'o_rc_mm_start' : '' }}">
+                            <small t-esc="day.weekday"/><b t-esc="day.day"/>
+                        </div>
+                        <div class="o_rc_mm_sum_head" title="Kept"><i class="fa fa-check o_rc_good" aria-hidden="true"/></div>
+                        <div class="o_rc_mm_sum_head" title="Late or a violation"><i class="fa fa-clock-o o_rc_mid" aria-hidden="true"/></div>
+                        <div class="o_rc_mm_sum_head" title="Absent"><i class="fa fa-times o_rc_bad" aria-hidden="true"/></div>
+                        <div class="o_rc_mm_sum_head">Kept</div>
+                        <t t-foreach="rows" t-as="row" t-key="row.id">
+                            <button type="button" class="o_rc_mm_name o_rc_mm_person text-truncate" t-esc="row.name"
+                                    t-att-title="row.name" t-on-click="() => this.openPerson(row)"/>
+                            <div t-foreach="row.cells" t-as="cell" t-key="cell_index"
+                                 t-att-class="cellClass(cell, cell_index)" t-att-title="cell.title"
+                                 t-on-click="() => this.openPerson(row, map.days[cell_index].date)">
+                                <i t-if="cell.tone === 'present'" class="fa fa-check" aria-hidden="true"/>
+                                <t t-elif="cell.tone === 'late'"><t t-if="cell.late" t-esc="cell.late"/><i t-else="" class="fa fa-exclamation" aria-hidden="true"/></t>
+                                <t t-elif="cell.tone === 'motammem'" t-esc="cell.motammem"/>
+                                <i t-elif="cell.tone === 'absent'" class="fa fa-times" aria-hidden="true"/>
+                                <i t-elif="cell.tone === 'leave'" class="fa fa-plane" aria-hidden="true"/>
+                                <t t-elif="cell.tone === 'review'">?</t>
+                            </div>
+                            <div class="o_rc_mm_sum" t-esc="row.present"/>
+                            <div class="o_rc_mm_sum o_rc_mid" t-esc="row.late"/>
+                            <div class="o_rc_mm_sum o_rc_bad" t-esc="row.absent"/>
+                            <div t-attf-class="o_rc_mm_kept {{ keptTone(row.kept) }}"
+                                 t-esc="row.kept === null ? '—' : row.kept + '%'"/>
+                        </t>
+                        <div class="o_rc_mm_name o_rc_mm_foot_label">Absent that day</div>
+                        <div t-foreach="map.days" t-as="day" t-key="'a' + day.date"
+                             t-attf-class="o_rc_mm_foot {{ day.absent ? 'o_rc_bad' : 'text-muted' }} {{ day.month_start and day_index ? 'o_rc_mm_start' : '' }}"
+                             t-esc="day.absent or '·'"/>
+                        <div class="o_rc_mm_sum" t-esc="map.totals.present"/>
+                        <div class="o_rc_mm_sum o_rc_mid" t-esc="map.totals.late"/>
+                        <div class="o_rc_mm_sum o_rc_bad" t-esc="map.totals.absent"/>
+                        <div t-attf-class="o_rc_mm_kept {{ keptTone(map.totals.kept) }}"
+                             t-esc="map.totals.kept === null ? '—' : map.totals.kept + '%'"/>
+                    </div>
+                </div>
+            </div>
+            <div t-elif="state.failed" class="o_view_nocontent" role="alert">
+                <p>The month could not be read.</p>
+                <button type="button" class="btn btn-secondary" t-on-click="() => this.retry()">Try again</button>
+            </div>
+            <!-- The grid's shape while the first month loads, where the screen stood empty. -->
+            <div t-else="" class="o_rc_skel p-3" role="status" aria-busy="true">
+                <div t-foreach="[1, 2, 3, 4, 5, 6, 7, 8]" t-as="n" t-key="n" class="o_rc_skel_row"/>
+            </div>
+        </div>
+    </t>
+</templates>

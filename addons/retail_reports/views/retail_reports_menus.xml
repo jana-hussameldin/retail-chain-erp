@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- One app for everything that prints. The section headers carry no action and no groups:
+         Odoo shows a menu with no action only while one of its children is visible, so each
+         person sees exactly the reports they may print. The app itself opens on a page of
+         every report the person may print: with no action of its own Odoo opened the first
+         child, and the app looked like the attendance report alone. The page is built from the
+         visible menus. A root with an action shows on its own groups, not its children's, so
+         it names every group a report below is open to: a report given to a new group needs
+         that group here too, or its people never see the app, and nobody sees an empty one.
+         Each entry carries the groups of the wizard it opens (its access lines, or the menu of
+         the module that owns it); the entries the owning modules already had stay where they
+         are, because people know them there, except the monthly payroll report below. -->
+    <record id="action_reports_home" model="ir.actions.client">
+        <field name="name">Reports</field>
+        <field name="tag">retail_reports_home</field>
+    </record>
+    <menuitem id="menu_reports_root" name="Reports" action="action_reports_home"
+              web_icon="retail_reports,static/description/icon.png" sequence="90"
+              groups="hr.group_hr_user,hr_recruitment.group_hr_recruitment_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,ar_hr.group_operations_manager,ar_payroll.group_branch_accountant,group_report_all,group_report_absence_streak,group_report_holiday_cash,group_report_month_close,group_report_wage_change,base.group_system"/>
+
+    <menuitem id="menu_reports_attendance" name="Attendance" parent="menu_reports_root"
+              sequence="10"/>
+    <menuitem id="menu_report_attendance_monthly" name="Monthly Attendance"
+              parent="menu_reports_attendance" action="ar_attendance.action_attendance_report"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,group_report_all"
+              sequence="10"/>
+    <menuitem id="menu_report_overtime" name="Overtime"
+              parent="menu_reports_attendance" action="action_overtime_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="20"/>
+    <menuitem id="menu_report_leave" name="Leave"
+              parent="menu_reports_attendance" action="action_leave_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="30"/>
+    <menuitem id="menu_report_permission" name="Permissions"
+              parent="menu_reports_attendance" action="action_permission_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="40"/>
+    <menuitem id="menu_report_mission" name="Official Errands"
+              parent="menu_reports_attendance" action="action_mission_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="50"/>
+    <menuitem id="menu_report_absence_streak" name="Consecutive Absence"
+              parent="menu_reports_attendance" action="action_absence_streak_report"
+              groups="hr.group_hr_user,group_report_absence_streak,group_report_all"
+              sequence="60"/>
+    <menuitem id="menu_report_roster" name="Shifts and Roster"
+              parent="menu_reports_attendance" action="action_roster_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="70"/>
+    <menuitem id="menu_report_device" name="Attendance Terminals"
+              parent="menu_reports_attendance" action="action_device_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="80"/>
+    <menuitem id="menu_report_month_close" name="Monthly Close"
+              parent="menu_reports_attendance" action="action_month_close_report"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,group_report_month_close,group_report_all"
+              sequence="90"/>
+
+    <menuitem id="menu_reports_payroll" name="Payroll and Deductions" parent="menu_reports_root"
+              sequence="20"/>
+    <menuitem id="menu_report_salary_charge" name="Monthly Payroll and Deductions"
+              parent="menu_reports_payroll" action="ar_payroll.action_salary_charge_monthly"
+              groups="ar_payroll.group_branch_accountant,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="10"/>
+    <menuitem id="menu_report_statement" name="Employee Statement (Deduction Details)"
+              parent="menu_reports_payroll" action="action_employee_statement"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="12"/>
+    <menuitem id="menu_report_bank_letter" name="Bank Letter"
+              parent="menu_reports_payroll" action="action_bank_letter"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="14"/>
+    <menuitem id="menu_report_violation" name="Violations"
+              parent="menu_reports_payroll" action="action_violation_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_payroll.group_branch_accountant,group_report_all"
+              sequence="20"/>
+    <menuitem id="menu_report_charge" name="Deductions and Advances"
+              parent="menu_reports_payroll" action="action_charge_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_payroll.group_branch_accountant,group_report_all"
+              sequence="22"/>
+    <menuitem id="menu_report_payslip" name="Payslips"
+              parent="menu_reports_payroll" action="action_payslip_report"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="24"/>
+    <menuitem id="menu_report_employee_salary" name="Employee Salaries"
+              parent="menu_reports_payroll" action="action_employee_salary_report"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="21"/>
+    <menuitem id="menu_report_salary_receipt" name="Salary Receipt Sheet"
+              parent="menu_reports_payroll" action="action_salary_receipt_report"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="25"/>
+    <menuitem id="menu_report_waiver" name="Deductions Waived"
+              parent="menu_reports_payroll" action="action_waiver_report"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="26"/>
+    <menuitem id="menu_report_payroll_correction" name="Payroll Corrections"
+              parent="menu_reports_payroll" action="action_payroll_correction_report"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,group_report_all"
+              sequence="27"/>
+    <menuitem id="menu_report_wage_change" name="Wage Changes"
+              parent="menu_reports_payroll" action="action_wage_change_report"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_wage_change,group_report_all"
+              sequence="28"/>
+    <menuitem id="menu_report_travel" name="Travel Allowances"
+              parent="menu_reports_payroll" action="action_travel_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="30"/>
+
+    <!-- The same report had a second entry under Violations and Deductions, which the review
+         found twice over: one way in, here, with the same groups. -->
+    <record id="ar_payroll.menu_salary_charge_monthly" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <menuitem id="menu_reports_employees" name="Employees" parent="menu_reports_root"
+              sequence="30"/>
+    <menuitem id="menu_report_employee" name="Employee Register"
+              parent="menu_reports_employees" action="action_employee_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="10"/>
+    <menuitem id="menu_report_departure" name="Departures"
+              parent="menu_reports_employees" action="action_departure_report"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,group_report_all"
+              sequence="20"/>
+    <menuitem id="menu_hr_letter_new" name="New HR Letter"
+              parent="menu_reports_employees" action="action_hr_letter_new"
+              groups="hr.group_hr_user" sequence="40"/>
+    <menuitem id="menu_hr_letter_register" name="Letters Issued"
+              parent="menu_reports_employees" action="action_hr_letter_register"
+              groups="hr.group_hr_user" sequence="41"/>
+    <menuitem id="menu_report_applicant" name="Applicants"
+              parent="menu_reports_employees" action="action_applicant_report"
+              groups="hr_recruitment.group_hr_recruitment_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,group_report_all"
+              sequence="30"/>
+    <menuitem id="menu_report_transfer" name="Branch Transfers"
+              parent="menu_reports_employees" action="action_transfer_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="22"/>
+    <menuitem id="menu_report_resignation" name="Resignations and Clearance"
+              parent="menu_reports_employees" action="action_resignation_report"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,group_report_all"
+              sequence="24"/>
+    <menuitem id="menu_report_task" name="Tasks and Directives"
+              parent="menu_reports_employees" action="action_task_report"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="26"/>
+
+    <!-- Beside Leave: the balance is a person's file (HR, GM, senior management), the sick pay
+         band and the holiday cash-out are pay, so none of the three is a branch's. -->
+    <menuitem id="menu_report_leave_balance" name="Leave Balance and Carry-over"
+              parent="menu_reports_attendance" action="action_leave_balance_report"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="31"/>
+    <menuitem id="menu_report_sick_leave" name="Sick Leave"
+              parent="menu_reports_attendance" action="action_sick_leave_report"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,group_report_all"
+              sequence="32"/>
+    <menuitem id="menu_report_holiday_cash" name="Holiday Balance Cash-out"
+              parent="menu_reports_attendance" action="action_holiday_cash_report"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,group_report_holiday_cash,group_report_all"
+              sequence="33"/>
+
+</odoo>

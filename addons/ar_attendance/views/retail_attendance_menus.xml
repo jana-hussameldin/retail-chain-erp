@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- These used to hang inside Odoo's own Attendances app, on the reasoning that the punches
+         feed hr.attendance and two applications would be one place too many to look. In practice
+         it hid them: the raw punches sat at Attendances > Management > Device Punches, two levels
+         down, under a "Management" entry whose own action opens Odoo's hr.attendance list, which
+         is empty here until pairing is built. Searching the app for attendance found the kiosk,
+         not the 5056 real punches. So this is now its own application, and Odoo's Attendances app
+         is left to mean what it has always meant: the kiosk and the paired records. -->
+
+    <menuitem id="menu_device_attendance_root"
+              name="Biometric Attendance"
+              web_icon="ar_attendance,static/description/icon.png"
+              sequence="85"/>
+
+    <!-- Thirteen entries sat flat on the top bar, one menuitem each, so the bar ran off the
+         screen and the thing anybody actually wanted was lost among the setup screens. They are
+         now four dropdowns plus Configuration, grouped by the question each one answers.
+
+         The section headers carry no action and no `groups`. A menu with no action is shown only
+         when it has a visible child, so each dropdown appears exactly when its contents do, for
+         exactly the people allowed to see them, without a group on the header being able to hide
+         a child it should not — the same reason Configuration has never needed one. -->
+
+    <!-- ============================================================ 1. Punches (the raw record) -->
+    <!-- On the top bar itself: a dropdown holding one entry was a click that led nowhere new.
+         The punches come first, because that is what anybody opening this is looking for. -->
+    <!-- The owner and the CCO read the attendance like HR does; their rights on these models
+         are read only, so they see and change nothing. -->
+    <menuitem id="menu_attendance_punches"
+              name="Device Punches"
+              parent="menu_device_attendance_root"
+              action="action_attendance_punch"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,-ar_hr.group_team_leader"
+              sequence="10"/>
+
+    <!-- Separate from "Device Punches" on purpose: this one is a to-do list rather than a log,
+         and a filter somebody has to remember to apply is not a to-do list. -->
+    <!-- Buttons on "Device Punches" (owner): one screen, with "Unknown" and "Needs review" at
+         the top of it. The actions stay for the dashboard and the tasks. -->
+    <menuitem id="menu_unknown_punches"
+              name="Unknown Punches"
+              parent="menu_device_attendance_root"
+              action="action_unknown_punches"
+              groups="hr.group_hr_user"
+              active="0"
+              sequence="20"/>
+
+    <menuitem id="menu_punches_needing_review"
+              name="Needs Review"
+              parent="menu_device_attendance_root"
+              action="action_punches_needing_review"
+              groups="hr.group_hr_user"
+              active="0"
+              sequence="30"/>
+
+    <!-- ==================================================== 2. Attendance and deductions (verdict) -->
+    <menuitem id="menu_attendance_group"
+              name="Attendance &amp; Deductions"
+              parent="menu_device_attendance_root"
+              sequence="20"/>
+
+    <!-- Owner's rule: every attendance screen shows which financial month it is looking at,
+         with one click either side to the neighbouring one. This is that screen's own entry
+         point, first in the group since it is where "which month am I looking at" starts. -->
+    <!-- Switched off (owner): every list now steps through the months itself, with the arrows
+         on its own bar, so a separate screen for the month is one too many. The action stays
+         for the links that open a board. -->
+    <menuitem id="menu_attendance_cycle_board"
+              name="This Month's Attendance"
+              parent="menu_attendance_group"
+              action="action_attendance_cycle_board_current"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"
+              active="0"
+              sequence="5"/>
+
+    <!-- The daily in/out comes first: the plain "who was here", before the days and deductions
+         that are built from it. Its action lives in ar_daily_attendance_views.xml, which loads
+         first, so naming it here is a backward reference and safe; the menu is defined here rather
+         than there because its parent group is defined here. -->
+    <menuitem id="menu_daily_attendance"
+              name="Daily Check In / Out"
+              parent="menu_attendance_group"
+              action="action_daily_attendance"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,-ar_hr.group_team_leader"
+              sequence="10"/>
+
+    <!-- The verdict, not the raw material: somebody chasing a deduction should not have to know it
+         came from scans. -->
+    <menuitem id="menu_attendance_days"
+              name="Attendance Days"
+              parent="menu_attendance_group"
+              action="action_attendance_day"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"
+              sequence="20"/>
+
+    <!-- The same days as a map of the month: a square per person per day. -->
+    <record id="action_month_map" model="ir.actions.client">
+        <field name="name">Month Map</field>
+        <field name="tag">retail_month_map</field>
+    </record>
+    <menuitem id="menu_month_map"
+              name="Month Map"
+              parent="menu_attendance_group"
+              action="action_month_map"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"
+              sequence="15"/>
+
+    <!-- Merged into "Attendance and Deductions": the same days, a button on that list away.
+         The action stays; the monthly board still opens it. -->
+    <menuitem id="menu_attendance_exceptions"
+              name="Lateness and Deductions"
+              parent="menu_attendance_group"
+              action="action_attendance_day_exceptions"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"
+              active="0"
+              sequence="30"/>
+
+    <!-- The days HR has to work through before a month can honestly be closed. Its own entry
+         rather than a filter on the list above, for the reason Unknown Punches has its own:
+         nobody works a queue they have to remember to ask for. -->
+    <!-- Days changed by hand waiting for approval: the General Manager's, HR's. The CCO reads
+         it as the GM does; his rights on it are read only. -->
+    <menuitem id="menu_manual_attendance_request"
+              name="Attendance Changed by HR"
+              parent="menu_attendance_group"
+              action="action_manual_attendance_request"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"
+              sequence="34"/>
+
+    <menuitem id="menu_attendance_forgotten"
+              name="Forgotten Punches"
+              parent="menu_attendance_group"
+              action="action_attendance_day_forgotten"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"
+              active="0"
+              sequence="35"/>
+
+    <!-- Back here, first in the list, beside the queues it waits on: closing the month is the
+         end of the attendance work, and the screen now lists every step of it. Still one way
+         in: the Payroll entry is archived. -->
+    <menuitem id="menu_attendance_month_close"
+              name="Month Close"
+              parent="menu_attendance_group"
+              action="action_attendance_month_close"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"
+              active="1"
+              sequence="4"/>
+
+    <!-- ====================================================================== 3. Overtime (extra pay) -->
+    <menuitem id="menu_overtime_group"
+              name="Overtime"
+              parent="menu_device_attendance_root"
+              sequence="30"/>
+
+    <!-- Approvals come first and separately for the reason "Unknown Punches" is separate from
+         "Device Punches" — a queue somebody has to remember to filter for is not a queue. -->
+    <!-- The operations manager too: he is the one who approves these hours, and reached them
+         only through his task list. -->
+    <menuitem id="menu_overtime_approvals"
+              name="Overtime Hours"
+              parent="menu_overtime_group"
+              action="action_overtime_approvals"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo"
+              sequence="10"/>
+
+    <!-- Merged into "Overtime Hours": its "All" button is this list. -->
+    <menuitem id="menu_overtime_all"
+              name="Overtime"
+              parent="menu_overtime_group"
+              action="action_overtime_all"
+              groups="hr.group_hr_user"
+              active="0"
+              sequence="20"/>
+
+    <menuitem id="menu_overtime_exception"
+              name="Manager Overtime Exceptions"
+              parent="menu_overtime_group"
+              action="action_overtime_exception"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo"
+              sequence="30"/>
+
+    <!-- ===================================================================== 4. Rosters (the week) -->
+    <!-- One press, one screen: the menu itself opens the entry screen, as the home tile and My
+         Tasks do. The week grid and the list are buttons on it, so their own menus below are
+         put away. -->
+    <record id="action_shift_entry" model="ir.actions.client">
+        <field name="name">Enter Shifts</field>
+        <field name="tag">retail_shift_entry</field>
+        <!-- What the home tile checks access against: the assignment screen's, so the tile shows for
+             exactly whom it showed before. -->
+        <field name="res_model">retail.shift.assignment.wizard</field>
+    </record>
+    <menuitem id="menu_roster_group"
+              name="Rosters"
+              parent="menu_device_attendance_root"
+              action="action_shift_entry"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager"
+              sequence="40"/>
+
+    <!-- The week as a grid: first under Rosters, for everyone who assigns shifts. It shows;
+         "Assign Shifts" changes. -->
+    <record id="action_roster_board" model="ir.actions.client">
+        <field name="name">Week Grid</field>
+        <field name="tag">retail_roster_board</field>
+    </record>
+    <menuitem id="menu_roster_board"
+              name="Week Grid"
+              parent="menu_roster_group"
+              action="action_roster_board"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager"
+              active="0"
+              sequence="5"/>
+
+    <!-- Roster entry is a weekly routine, not configuration, so it sits in the working part of
+         the menu rather than being buried with the setup screens. -->
+    <!-- One way in to the week (owner): "Assign Shifts" below, which copies last week in one
+         press. The day-by-day entry is a button inside it, for HR. -->
+    <menuitem id="menu_roster_wizard"
+              name="Enter a Week"
+              parent="menu_roster_group"
+              action="action_roster_wizard"
+              groups="hr.group_hr_user"
+              active="0"
+              sequence="10"/>
+
+    <!-- The one way in to entering shifts: names swept onto a shift and a day off, the whole
+         branch at once (wizards/retail_shift_entry.py). It is the branch manager's word that
+         sets the branch's shifts, so it is theirs to enter, on their branch only. -->
+    <menuitem id="menu_shift_assignment_wizard"
+              name="Enter Shifts"
+              parent="menu_roster_group"
+              action="action_shift_entry"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager"
+              active="0"
+              sequence="15"/>
+
+    <menuitem id="menu_shift_roster"
+              name="Weekly Roster"
+              parent="menu_roster_group"
+              action="action_shift_roster"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager"
+              active="0"
+              sequence="20"/>
+
+    <!-- ===================================================================== 5. Permissions -->
+    <!-- Named for what it is rather than "Requests": a permission is recorded here, not asked
+         for — there is no approval step to wait through. On the top bar itself (owner): its
+         dropdown held this one entry. One entry for everybody (owner): it opens the team
+         screen for whoever records permissions and the person's own requests for everybody
+         else (retail.attendance.permission._retail_entry_action); "Mine" on the team screen is
+         the old "My Permissions and Errands". -->
+    <menuitem id="menu_requests_permissions"
+              name="Permissions and Errands"
+              parent="menu_device_attendance_root"
+              action="action_permissions_and_errands"
+              groups="base.group_user"
+              sequence="45"/>
+
+    <!-- Merged into "Permissions and Errands" above. The actions stay: the welcome page and
+         the tasks open them. -->
+    <menuitem id="menu_my_requests"
+              name="My Permissions and Errands"
+              parent="menu_device_attendance_root"
+              action="action_my_attendance_permission"
+              groups="base.group_user"
+              active="0"
+              sequence="46"/>
+
+    <!-- Owner's rule: recorded by HR, the same audience as a permission — not by every direct
+         manager, which is why this sits beside it rather than inside it. -->
+    <!-- A button on "Permissions and Errands" (owner). -->
+    <menuitem id="menu_requests_missions"
+              name="Official Errands"
+              parent="menu_device_attendance_root"
+              action="action_attendance_mission"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager"
+              active="0"
+              sequence="20"/>
+
+    <!-- Odoo's own Attendances application is the kiosk, which nobody here uses: two apps
+         called attendance was one too many. Administrators keep it. -->
+    <record id="hr_attendance.menu_hr_attendance_root" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+
+    <!-- =================================================================== 6. Configuration (setup) -->
+    <menuitem id="menu_device_attendance_config"
+              name="Configuration"
+              parent="menu_device_attendance_root"
+              groups="hr.group_hr_user,ar_attendance.group_device_administrator"
+              sequence="90"/>
+
+    <!-- Registering a terminal is a setup act, so it sits with the other configuration. -->
+    <menuitem id="menu_attendance_devices"
+              name="Attendance Devices"
+              parent="menu_device_attendance_config"
+              action="action_biometric_device"
+              groups="ar_attendance.group_device_administrator,hr.group_hr_manager"
+              sequence="10"/>
+
+    <menuitem id="menu_device_enrolments"
+              name="Terminal Enrolments"
+              parent="menu_device_attendance_config"
+              action="action_device_enrolment"
+              groups="hr.group_hr_user,ar_attendance.group_device_administrator"
+              sequence="20"/>
+
+    <!-- The numbers whose scans are on more than one person, beside who is enrolled under each
+         number. The same list is the second tab of the unknown numbers, which the punches
+         screen opens; it has an entry here too, so the review HR asked for does not depend on
+         a number being unknown first. -->
+    <menuitem id="menu_split_numbers"
+              name="Numbers on More Than One Employee"
+              parent="menu_device_attendance_config"
+              action="action_split_numbers"
+              groups="hr.group_hr_user"
+              sequence="25"/>
+
+    <menuitem id="menu_branch_policy"
+              name="Branch Policies"
+              parent="menu_device_attendance_config"
+              action="action_branch_policy"
+              groups="hr.group_hr_manager"
+              sequence="30"/>
+
+    <menuitem id="menu_overtime_class"
+              name="Overtime Classes"
+              parent="menu_device_attendance_config"
+              action="action_overtime_class"
+              groups="hr.group_hr_manager"
+              sequence="35"/>
+
+    <menuitem id="menu_shift_type"
+              name="Shift Types"
+              parent="menu_device_attendance_config"
+              action="action_shift_type"
+              groups="hr.group_hr_user"
+              sequence="40"/>
+
+</odoo>

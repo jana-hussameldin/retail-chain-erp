@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- The labels are Arabic here rather than translatable strings: the pages and the card
+         they open exist in Arabic only, so there is nothing for a second language to point at.
+         A drawn «i» in a solid disc rather than a font glyph: the bar's other icons are thin
+         white outlines, and this is the one people are meant to find. The same disc for
+         everybody; only what it opens differs. -->
+    <t t-name="retail_guide.GuideSystray">
+        <a t-if="opensHandbook" class="o_nav_entry o_retail_guide px-2"
+           href="/retail/guide" target="_blank" rel="noopener"
+           title="طريقة الاستخدام" aria-label="طريقة الاستخدام">
+            <span class="o_retail_guide_disc" aria-hidden="true" t-translation="off">i</span>
+        </a>
+        <Dropdown t-else="" position="'bottom-end'" beforeOpen.bind="loadCard"
+                  menuClass="'o_retail_card_menu p-0'">
+            <button class="o_nav_entry o_retail_guide px-2" title="حسابك وصلاحياتك"
+                    aria-label="حسابك وصلاحياتك">
+                <span class="o_retail_guide_disc" aria-hidden="true" t-translation="off">i</span>
+            </button>
+            <t t-set-slot="content">
+                <div class="o_retail_card" dir="rtl" t-translation="off">
+                    <t t-if="state.card">
+                        <div class="o_rc_card_head">
+                            <span class="o_rc_card_avatar" aria-hidden="true" t-esc="state.card.initials"/>
+                            <div class="o_rc_card_who">
+                                <b t-esc="state.card.name"/>
+                                <span t-if="state.card.title" t-esc="state.card.title"/>
+                            </div>
+                            <span t-if="state.card.role !== state.card.title" class="o_rc_card_role" t-esc="state.card.role"/>
+                        </div>
+                        <div class="o_rc_card_label">صلاحياتك</div>
+                        <ul class="o_rc_card_perms">
+                            <li t-foreach="state.card.permissions" t-as="perm" t-key="perm_index"
+                                t-att-class="perm.allowed ? '' : 'o_rc_card_no'">
+                                <i t-att-class="perm.allowed ? 'fa fa-check' : 'fa fa-minus'" aria-hidden="true"/>
+                                <span t-esc="perm.line"/>
+                            </li>
+                        </ul>
+                        <t t-if="state.card.apps.length">
+                            <div class="o_rc_card_label">تطبيقاتك</div>
+                            <div class="o_rc_card_apps">
+                                <a t-foreach="state.card.apps" t-as="app" t-key="app.url"
+                                   class="o_rc_card_app" t-att-href="app.url">
+                                    <span aria-hidden="true" t-esc="app.icon"/>
+                                    <t t-esc="app.name"/>
+                                </a>
+                            </div>
+                        </t>
+                        <a class="o_rc_card_page" t-att-href="state.card.page_url" target="_blank"
+                           rel="noopener">
+                            صفحتك كاملة <i class="fa fa-arrow-left" aria-hidden="true"/>
+                        </a>
+                    </t>
+                    <div t-else="" class="o_rc_card_loading">
+                        <i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"/>
+                    </div>
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+
+</templates>

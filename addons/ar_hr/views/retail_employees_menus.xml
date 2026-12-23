@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The Employees app bar: eight entries side by side ran off the screen. They sit in two
+         dropdowns instead, each module's own entry naming one of these as its parent. No
+         action and no groups on either: a dropdown shows only when one of its entries is
+         visible to the person looking, so nobody gains a screen. -->
+    <menuitem id="menu_hr_employment"
+              name="Employment"
+              parent="hr.menu_hr_root"
+              sequence="60"/>
+
+    <menuitem id="menu_hr_hiring"
+              name="Hiring"
+              parent="hr.menu_hr_root"
+              sequence="65"/>
+
+    <!-- The General Manager, senior management and the Operations Manager read every employee,
+         and had only the Directory to reach one: the full file was HR's menu alone. The
+         Operations Manager reads it without the pay, the national ID or the bank. Outside
+         noupdate and by (4, ...), so it reaches every database and never takes HR off. -->
+    <record id="hr.menu_hr_employee_payroll" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('ar_hr.group_ceo')), (4, ref('ar_hr.group_executive_viewer')),
+                                       (4, ref('ar_hr.group_operations_manager'))]"/>
+    </record>
+</odoo>

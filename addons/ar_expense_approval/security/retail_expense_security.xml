@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The role that decides spending.
+         
+         Defined HERE rather than reusing ar_hr.group_finance_manager, and the difference
+         is the point of the module. That group carries read access to every employee's wage,
+         which is individual data; this one carries access to totals and nothing else. Somebody
+         may legitimately hold both, but they are two different permissions and collapsing them
+         would mean granting one to give the other. -->
+    <record id="group_expense_approver" model="res.groups">
+        <field name="name">Expense Approver</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Approves or refuses company spending on the total alone. Grants no
+            access to payroll, to attendance, or to any individual employee record.</field>
+    </record>
+
+    <!-- The second signature: every request needs the accounts manager AND the General
+         Manager. Its own group for the same reason as the first: this module knows nothing of
+         ar_hr; ar_payroll wires the General Manager into it. -->
+    <record id="group_expense_approver_gm" model="res.groups">
+        <field name="name">Expense Approver (General Manager)</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Gives the General Manager's signature on company spending, on the
+            total alone. Grants no access to payroll or to any individual employee record.</field>
+    </record>
+
+    <!-- The ACL lets an internal user read the model at all, so somebody who raised a request can
+         open it from the notification they were sent. These two rules decide WHICH rows, and the
+         split is the whole reason they exist: a month's total payroll is the company's wage bill
+         in one number, and an ACL alone would have put it in front of every cashier who happened
+         to guess the menu. Read access to the model and read access to the figure are two
+         questions, and only the second one is about money.
+
+         Written outside noupdate deliberately: a security boundary has to reach every database on
+         every upgrade, the rule recorded for this project since module 1. -->
+    <record id="rule_expense_approval_own" model="ir.rule">
+        <field name="name">Expense requests: your own only</field>
+        <field name="model_id" ref="model_retail_expense_approval"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">[('requested_by', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_expense_approval_approver" model="ir.rule">
+        <field name="name">Expense requests: the approver sees all</field>
+        <field name="model_id" ref="model_retail_expense_approval"/>
+        <field name="groups" eval="[(4, ref('group_expense_approver')), (4, ref('group_expense_approver_gm'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- The same split again for the rows, because a rule on the request does not reach them: the
+         row model is read on its own over RPC. The rows are the total broken down by branch, so
+         without these the request was private and every branch's wage bill was not. -->
+    <record id="rule_expense_approval_line_own" model="ir.rule">
+        <field name="name">Expense request rows: your own requests only</field>
+        <field name="model_id" ref="model_retail_expense_approval_line"/>
+        <field name="groups" eval="[(6, 0, [ref('base.group_user')])]"/>
+        <field name="domain_force">[('approval_id.requested_by', '=', user.id)]</field>
+    </record>
+
+    <record id="rule_expense_approval_line_approver" model="ir.rule">
+        <field name="name">Expense request rows: the approver sees all</field>
+        <field name="model_id" ref="model_retail_expense_approval_line"/>
+        <field name="groups" eval="[(6, 0, [ref('group_expense_approver'), ref('group_expense_approver_gm')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+</odoo>

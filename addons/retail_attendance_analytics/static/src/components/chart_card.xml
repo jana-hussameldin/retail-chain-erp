@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_attendance_analytics.ChartCard">
+        <section class="ga_panel">
+            <header class="ga_panel_head">
+                <h3 class="ga_panel_title" t-esc="props.block.title"/>
+                <span t-if="props.block.subtitle" class="ga_panel_subtitle" t-esc="props.block.subtitle"/>
+            </header>
+            <div class="ga_chart_body">
+                <div t-if="isEmpty" class="ga_empty">
+                    <i class="fa fa-bar-chart"/>
+                    <span t-esc="emptyText"/>
+                </div>
+                <canvas t-else="" t-ref="canvas"/>
+            </div>
+        </section>
+    </t>
+
+</templates>

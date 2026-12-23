@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The jobs site, for senior management. They hold no website right and are given none:
+         the Website app opens the public jobs page in a new tab, as any visitor reads it. The
+         app's Site menu opened the editor's preview, which shows a blank screen to anybody who
+         may not edit the site. It now asks for the website's own lowest right, so those who
+         edit the site keep it exactly as it was, and the app opens on the jobs page for those
+         who cannot. Nothing about who may do what on the website changes. -->
+    <record id="action_website_jobs_page" model="ir.actions.act_url">
+        <field name="name">Jobs on the website</field>
+        <field name="url">/jobs</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- After Site (10), so whoever edits the site still opens the app on it; before Reporting
+         (30), so senior management opens it on the jobs page. -->
+    <menuitem id="menu_website_jobs_page"
+              name="Jobs on the website"
+              parent="website.menu_website_configuration"
+              action="action_website_jobs_page"
+              sequence="20"
+              groups="ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+
+    <record id="website.menu_site" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('website.group_website_restricted_editor'))]"/>
+    </record>
+</odoo>

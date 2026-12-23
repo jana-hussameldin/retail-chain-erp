@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Egypt's twenty-seven governorates, so the list HR works from is the real one rather
+         than whatever has been typed in so far. WHY EVERY ROW HERE CARRIES NO FARE A fare is a
+         figure somebody approves, and none of these have been approved yet. Seeding them at
+         zero on an ordinary row would be the exact fault the tariff constraint exists to
+         prevent: a zero fare pays nothing for a real journey and looks like a decision. So
+         each row is marked `tariff_unknown`, which keeps it visible to HR, keeps it pickable
+         on a request, and keeps that request from being submitted until the fare is entered.
+         WHY EVERY ROW CARRIES AND NOT THE DAY IT WAS SEEDED A fare is found by `effective_date
+         <= the date of the trip`, so a row dated the day it was installed refuses every
+         journey made earlier that year, including, on the live database, the trips already
+         taken. The year's start is the honest floor: the fare HR enters is the fare that has
+         applied all along, and raising it later is a new row with a later date, which is what
+         effective_date is for. NAMES ARE ARABIC BECAUSE THAT IS WHAT THE SHEET SAYS
+         res.country.state holds Egypt in English only (the column is a plain varchar, not a
+         translatable one), so there was nothing Arabic to import from it. `code` carries that
+         model's two- and three-letter codes instead, which is the traceable half of it.
+         noupdate="1" because HR owns these rows the moment this lands: they will enter fares,
+         and an upgrade that reset them to zero would undo approved figures in silence. -->
+
+    <data noupdate="1">
+
+        <!-- Cairo is seeded like the rest. The row somebody typed in by hand before this file
+             existed is adopted into this external id by the 19.0.1.4.0 pre-migration, so the
+             database that has it keeps its approved fare and does not gain a second Cairo. -->
+        <record id="gov_cairo" model="retail.governorate.tariff">
+            <field name="name">القاهرة</field>
+            <field name="code">C</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_giza" model="retail.governorate.tariff">
+            <field name="name">الجيزة</field>
+            <field name="code">GZ</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_alexandria" model="retail.governorate.tariff">
+            <field name="name">الإسكندرية</field>
+            <field name="code">ALX</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_qalyubia" model="retail.governorate.tariff">
+            <field name="name">القليوبية</field>
+            <field name="code">KB</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_sharqia" model="retail.governorate.tariff">
+            <field name="name">الشرقية</field>
+            <field name="code">SHR</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_dakahlia" model="retail.governorate.tariff">
+            <field name="name">الدقهلية</field>
+            <field name="code">DK</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_beheira" model="retail.governorate.tariff">
+            <field name="name">البحيرة</field>
+            <field name="code">BH</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_monufia" model="retail.governorate.tariff">
+            <field name="name">المنوفية</field>
+            <field name="code">MNF</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_gharbia" model="retail.governorate.tariff">
+            <field name="name">الغربية</field>
+            <field name="code">GH</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_kafr_el_sheikh" model="retail.governorate.tariff">
+            <field name="name">كفر الشيخ</field>
+            <field name="code">KFS</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_damietta" model="retail.governorate.tariff">
+            <field name="name">دمياط</field>
+            <field name="code">DT</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_port_said" model="retail.governorate.tariff">
+            <field name="name">بورسعيد</field>
+            <field name="code">PTS</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_ismailia" model="retail.governorate.tariff">
+            <field name="name">الإسماعيلية</field>
+            <field name="code">IS</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_suez" model="retail.governorate.tariff">
+            <field name="name">السويس</field>
+            <field name="code">SUZ</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_north_sinai" model="retail.governorate.tariff">
+            <field name="name">شمال سيناء</field>
+            <field name="code">SIN</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_south_sinai" model="retail.governorate.tariff">
+            <field name="name">جنوب سيناء</field>
+            <field name="code">JS</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_red_sea" model="retail.governorate.tariff">
+            <field name="name">البحر الأحمر</field>
+            <field name="code">BA</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_matrouh" model="retail.governorate.tariff">
+            <field name="name">مطروح</field>
+            <field name="code">MT</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_new_valley" model="retail.governorate.tariff">
+            <field name="name">الوادي الجديد</field>
+            <field name="code">WAD</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_faiyum" model="retail.governorate.tariff">
+            <field name="name">الفيوم</field>
+            <field name="code">FYM</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_beni_suef" model="retail.governorate.tariff">
+            <field name="name">بني سويف</field>
+            <field name="code">BNS</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_minya" model="retail.governorate.tariff">
+            <field name="name">المنيا</field>
+            <field name="code">MN</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_asyut" model="retail.governorate.tariff">
+            <field name="name">أسيوط</field>
+            <field name="code">AST</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_sohag" model="retail.governorate.tariff">
+            <field name="name">سوهاج</field>
+            <field name="code">SHG</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_qena" model="retail.governorate.tariff">
+            <field name="name">قنا</field>
+            <field name="code">KN</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_luxor" model="retail.governorate.tariff">
+            <field name="name">الأقصر</field>
+            <field name="code">LX</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+        <record id="gov_aswan" model="retail.governorate.tariff">
+            <field name="name">أسوان</field>
+            <field name="code">ASN</field>
+            <field name="tariff">0.0</field>
+            <field name="tariff_unknown" eval="True"/>
+            <field name="effective_date" eval="'2026-01-01'"/>
+        </record>
+
+    </data>
+
+</odoo>

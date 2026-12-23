@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Deductions that may go: every deducted late or early day of the month, and the
+         forgotten punches, with when the person came and left against the shift, how the
+         deduction was reached, and whether the whole shift was still worked, eight hours or
+         nine. HR waives, by hand, a row at a time or the rows ticked; nothing is waived by
+         itself. -->
+    <record id="view_attendance_day_waivable_list" model="ir.ui.view">
+        <field name="name">retail.attendance.day.waivable.list</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0" js_class="retail_quick_list"
+                  decoration-info="retail_waived">
+                <header>
+                    <button name="action_retail_waive_full_shift_many" type="object"
+                            string="Waive the chosen" class="btn-primary"
+                            groups="hr.group_hr_user"
+                            confirm="The deductions of the chosen days whose whole shift was worked are waived now, each with that reason, and the General Manager is told. Go ahead?"/>
+                </header>
+                <field name="full_shift_worked" column_invisible="1"/>
+                <field name="retail_waived" column_invisible="1"/>
+                <field name="employee_id"/>
+                <field name="department_id" string="Branch" optional="show"
+                       context="{'hierarchical_naming': False}"/>
+                <field name="date" string="Day"/>
+                <field name="shift_window"/>
+                <field name="check_in_clock" decoration-warning="late_arrival"/>
+                <field name="late_arrival" column_invisible="1"/>
+                <field name="check_out_clock"/>
+                <field name="present_hours" string="Stayed" widget="float_time"/>
+                <field name="shift_cover" widget="badge"
+                       decoration-success="full_shift_worked"
+                       decoration-danger="not full_shift_worked"/>
+                <field name="deduction_days" string="Deducted" sum="Days deducted"
+                       decoration-danger="not retail_waived"/>
+                <field name="ladder_step" string="How it was reached"/>
+                <button name="action_retail_waive_full_shift" type="object" string="Waive"
+                        class="btn-sm btn-outline-success"
+                        invisible="retail_waived or not full_shift_worked"
+                        groups="hr.group_hr_user"/>
+                <button name="action_retail_waive" type="object" string="Waive, with a reason"
+                        class="btn-sm btn-link"
+                        invisible="retail_waived or full_shift_worked"
+                        groups="hr.group_hr_user"/>
+                <field name="retail_waiver_note" decoration-info="retail_waived"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_attendance_day_search_waivable" model="ir.ui.view">
+        <field name="name">retail.attendance.day.search.waivable</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_day_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='deduction']" position="after">
+                <filter name="waivable_full_shift" string="Whole shift worked (8 or 9 hours)"
+                        domain="[('full_shift_worked', '=', True), ('retail_waived', '=', False)]"/>
+                <filter name="waivable_nine_hours" string="Nine hours or more"
+                        domain="[('full_day_present', '=', True), ('retail_waived', '=', False)]"/>
+                <filter name="waivable_all" string="Every deducted day"
+                        domain="[('state', '=', 'deduction'), ('deduction_days', '&gt;', 0)]"/>
+                <filter name="waivable_done" string="Waived"
+                        domain="[('retail_waived', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_attendance_day_waivable" model="ir.actions.act_window">
+        <field name="name">Deductions That May Go</field>
+        <field name="res_model">retail.attendance.day</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_attendance_day_waivable_list"/>
+        <field name="search_view_id" ref="ar_attendance.view_attendance_day_search"/>
+        <field name="domain">[('state', '=', 'deduction'), ('deduction_days', '&gt;', 0)]</field>
+        <field name="context">{'search_default_this_month': 1, 'search_default_waivable_full_shift': 1,
+                               'retail_quick_months': 1,
+                               'retail_quick_filters': ['waivable_full_shift', 'waivable_nine_hours', 'waivable_done'],
+                               'retail_quick_tones': {'waivable_full_shift': ['fa-check-circle', 'ok'], 'waivable_nine_hours': ['fa-clock-o', 'info'], 'waivable_done': ['fa-eraser', 'manual']}}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No deduction to look at</p>
+            <p>Days deducted for coming late, leaving early or a forgotten punch, with when the person came and left
+               against the shift. Where the whole shift was still worked, HR can waive the
+               deduction here: a row at a time, or the rows ticked at once.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_attendance_day_waivable"
+              name="Deductions That May Go"
+              parent="ar_attendance.menu_attendance_group"
+              action="action_attendance_day_waivable"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer"
+              sequence="22"/>
+</odoo>

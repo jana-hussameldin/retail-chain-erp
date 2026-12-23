@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Transfers between branches: HR records them from the employee's form, and the list is
+         under Employment. -->
+    <record id="view_employee_transfer_wizard_form" model="ir.ui.view">
+        <field name="name">retail.employee.transfer.wizard.form</field>
+        <field name="model">retail.employee.transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="from_department_id" invisible="1"/>
+                <group>
+                    <!-- Chosen here when the screen opens from the transfers list; fixed when it
+                         opens from the employee's file. -->
+                    <field name="employee_id" readonly="context.get('default_employee_id')"
+                           options="{'no_create': True, 'no_open': True}"
+                           widget="many2one_avatar_employee"/>
+                    <field name="kind" invisible="1"/>
+                    <field name="move" widget="radio" options="{'horizontal': true}" nolabel="1"
+                           colspan="2" invisible="kind == 'correction'"/>
+                    <field name="to_branch_id" options="{'no_create': True, 'no_open': True}"
+                           context="{'hierarchical_naming': False}" required="1"/>
+                    <field name="to_department_id" string="Section" readonly="1"
+                           context="{'hierarchical_naming': False}"
+                           invisible="not to_branch_id or to_department_id == to_branch_id"/>
+                    <field name="date" invisible="kind == 'correction'"
+                           required="kind != 'correction'"/>
+                    <field name="date_end" invisible="kind != 'cover' or move == 'both'"
+                           placeholder="Leave empty while it goes on"/>
+                    <field name="reason" placeholder="Why"/>
+                </group>
+                <div class="alert alert-success mb-0" role="status" invisible="not summary">
+                    <i class="fa fa-check me-1" aria-hidden="true"/>
+                    <field name="summary" readonly="1" nolabel="1" class="oe_inline"/>
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                    <button name="action_correction" type="object" class="btn-link ms-auto small"
+                            string="Branch entered wrong? Correct it"
+                            invisible="kind == 'correction'"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_employee_transfer_wizard" model="ir.actions.act_window">
+        <field name="name">Transfer or Cover a Branch</field>
+        <field name="res_model">retail.employee.transfer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_employee_id': active_id}</field>
+        <!-- A button at the top of the employee's form, not an entry hidden in the gear menu
+             (owner: "I got lost before I found it"). -->
+        <field name="binding_model_id" eval="False"/>
+        <field name="group_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <!-- An empty list with Odoo's blank "New". Now: the transfer screen one button away, the
+         status cards on top like every other list, and who works in more than one branch said
+         in a word, with a button to end it. -->
+    <record id="view_employee_transfer_list" model="ir.ui.view">
+        <field name="name">retail.employee.transfer.list</field>
+        <field name="model">retail.employee.transfer</field>
+        <field name="arch" type="xml">
+            <list create="0" js_class="retail_quick_list"
+                  decoration-muted="kind == 'cover' and date_end and date_end &lt; current_date">
+                <header>
+                    <button name="action_retail_new" type="object" string="Record a transfer"
+                            icon="fa-exchange" class="btn-primary" display="always"/>
+                </header>
+                <field name="date"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="kind" column_invisible="1"/>
+                <field name="situation" widget="badge"
+                       decoration-info="situation == 'transfer'"
+                       decoration-warning="situation == 'cover'"
+                       decoration-success="situation == 'both'"/>
+                <field name="from_department_id" context="{'hierarchical_naming': False}"/>
+                <field name="to_department_id" context="{'hierarchical_naming': False}"/>
+                <field name="date_end" optional="show"/>
+                <field name="reason" optional="show"/>
+                <field name="applied" widget="boolean_toggle" readonly="1" optional="hide"/>
+                <field name="recorded_by_id" widget="many2one_avatar_user" optional="show"/>
+                <button name="action_retail_end" type="object" string="End"
+                        icon="fa-stop-circle-o" class="btn-link"
+                        invisible="kind != 'cover' or date_end"
+                        confirm="From today they no longer work at this branch. Go on?"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- One transfer opened from the list. With no form of its own Odoo drew a default one,
+         every technical field on it, the followers and the messages as raw tables. What was
+         decided, and the messages beside it. -->
+    <record id="view_employee_transfer_form" model="ir.ui.view">
+        <field name="name">retail.employee.transfer.form</field>
+        <field name="model">retail.employee.transfer</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_retail_end" type="object" string="End"
+                            icon="fa-stop-circle-o" class="btn-secondary"
+                            invisible="kind != 'cover' or date_end"
+                            confirm="From today they no longer work at this branch. Go on?"/>
+                    <field name="situation" widget="badge" readonly="1"
+                           decoration-info="situation == 'transfer'"
+                           decoration-warning="situation == 'cover'"
+                           decoration-success="situation == 'both'"/>
+                </header>
+                <sheet>
+                    <field name="kind" invisible="1"/>
+                    <div class="oe_title">
+                        <h2><field name="employee_id" widget="many2one_avatar_employee" readonly="1"
+                                   options="{'no_open': True}"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="from_department_id" readonly="1"
+                                   context="{'hierarchical_naming': False}"
+                                   options="{'no_open': True}"/>
+                            <field name="to_department_id" readonly="1"
+                                   context="{'hierarchical_naming': False}"
+                                   options="{'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="filed_from" invisible="kind != 'transfer' or not filed_from"/>
+                            <field name="date_end" invisible="kind != 'cover'"/>
+                            <field name="applied" widget="boolean_toggle" readonly="1"/>
+                            <field name="recorded_by_id" widget="many2one_avatar_user" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_employee_transfer_search" model="ir.ui.view">
+        <field name="name">retail.employee.transfer.search</field>
+        <field name="model">retail.employee.transfer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="from_department_id"/>
+                <field name="to_department_id"/>
+                <filter name="transfers" string="Moved" domain="[('kind', '=', 'transfer')]"/>
+                <filter name="covers" string="Covering"
+                        domain="[('kind', '=', 'cover'), ('date_end', '!=', False)]"/>
+                <filter name="both" string="Works in both branches"
+                        domain="[('kind', '=', 'cover'), ('date_end', '=', False)]"/>
+                <filter name="waiting" string="Waiting for its day"
+                        domain="[('kind', '=', 'transfer'), ('applied', '=', False)]"/>
+                <group>
+                    <filter name="by_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_to" string="To" context="{'group_by': 'to_department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_employee_transfer" model="ir.actions.act_window">
+        <field name="name">Branch Transfers</field>
+        <field name="res_model">retail.employee.transfer</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_employee_transfer_search"/>
+        <field name="context">{'retail_quick_filters': ['transfers', 'covers', 'both', 'waiting'],
+                               'retail_quick_tones': {'transfers': ['fa-exchange', 'info'], 'covers': ['fa-clock-o', 'warn'], 'both': ['fa-sitemap', 'ok'], 'waiting': ['fa-hourglass-half', 'manual']}}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No transfer recorded yet</p>
+            <p>Press Record a transfer: somebody moved to another branch, covers one for a while, or works in more than one branch. Their attendance before the day stays where it was worked.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_employee_transfer" name="Branch Transfers"
+              parent="ar_hr.menu_hr_employment" action="action_employee_transfer"
+              groups="hr.group_hr_user" sequence="40"/>
+
+    <record id="view_employee_form_retail_transfers" model="ir.ui.view">
+        <field name="name">hr.employee.form.retail.transfers</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(action_employee_transfer_wizard)d" type="action"
+                        string="Transfer / Cover a Branch" icon="fa-exchange"
+                        groups="hr.group_hr_user" context="{'default_employee_id': id}"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="retail_transfers" string="Branch Transfers"
+                      groups="hr.group_hr_user" invisible="not retail_transfer_ids">
+                    <field name="retail_transfer_ids" readonly="1">
+                        <list>
+                            <field name="date"/>
+                            <field name="kind"/>
+                            <field name="date_end" optional="hide"/>
+                            <field name="from_department_id"/>
+                            <field name="to_department_id"/>
+                            <field name="reason"/>
+                            <field name="applied"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Applies transfers dated in the future once their day comes. -->
+    <record id="ir_cron_apply_due_transfers" model="ir.cron">
+        <field name="name">Retail Chain: Apply Branch Transfers</field>
+        <field name="model_id" ref="model_retail_employee_transfer"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_apply_due_transfers()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+
+</odoo>

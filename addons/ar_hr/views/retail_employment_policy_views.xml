@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Clauses 3 and 9 of the work regulation, beside the hire date they are counted from. -->
+    <record id="view_employee_form_retail_employment_policy" model="ir.ui.view">
+        <field name="name">hr.employee.form.retail.employment.policy</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="ar_hr.view_employee_form_retail"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='retail_employee_info']/field[@name='hire_date']"
+                   position="after">
+                <field name="retail_probation_end" invisible="not hire_date"/>
+                <field name="retail_documents_due" invisible="not hire_date"/>
+                <field name="retail_documents_complete"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_filter_retail_employment_policy" model="ir.ui.view">
+        <field name="name">hr.employee.search.retail.employment.policy</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="retail_documents_overdue" string="Hiring documents overdue"
+                        domain="[('retail_documents_complete', '=', False), ('retail_documents_due', '&lt;', context_today().strftime('%Y-%m-%d'))]"
+                        groups="hr.group_hr_user"/>
+                <filter name="retail_in_probation" string="In probation"
+                        domain="[('retail_probation_end', '&gt;=', context_today().strftime('%Y-%m-%d'))]"
+                        groups="hr.group_hr_user"/>
+                <filter name="retail_no_hire_date" string="No hire date"
+                        domain="[('hire_date', '=', False)]" groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_resignation_list" model="ir.ui.view">
+        <field name="name">retail.resignation.list</field>
+        <field name="model">retail.resignation</field>
+        <field name="arch" type="xml">
+            <list decoration-bf="state == 'submitted'" decoration-muted="state == 'cancelled'">
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="submitted_on"/>
+                <field name="last_working_day"/>
+                <field name="settlement_date"/>
+                <field name="custody_cleared" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state in ('submitted', 'accepted')"
+                       decoration-success="state == 'cleared'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_resignation_form" model="ir.ui.view">
+        <field name="name">retail.resignation.form</field>
+        <field name="model">retail.resignation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_accept" type="object" string="Accept"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_clear" type="object" string="Clear custody and close"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="state != 'accepted'"/>
+                    <button name="action_cancel" type="object" string="Withdraw"
+                            class="btn-secondary" groups="hr.group_hr_user"
+                            invisible="state in ('cleared', 'cancelled')"/>
+                    <button name="action_cancel" type="object" string="Withdraw"
+                            class="btn-secondary" groups="!hr.group_hr_user"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,accepted,cleared"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}" placeholder="Employee"/></h1>
+                    </div>
+                    <group>
+                        <group string="Notice">
+                            <field name="submitted_on" readonly="state != 'draft'"/>
+                            <field name="last_working_day" readonly="state not in ('draft', 'submitted')"/>
+                            <field name="settlement_date"/>
+                        </group>
+                        <group string="Decided by">
+                            <field name="accepted_by"/>
+                            <field name="cleared_by"/>
+                        </group>
+                    </group>
+                    <group string="Reason">
+                        <field name="reason" nolabel="1" readonly="state != 'draft'"
+                               placeholder="Clause 25: a resignation states its reason."/>
+                    </group>
+                    <group string="Custody to hand back (clause 27)">
+                        <field name="custody_ids" nolabel="1" readonly="state == 'cleared'">
+                            <list editable="bottom">
+                                <field name="name"/>
+                                <field name="returned" groups="hr.group_hr_user"/>
+                                <field name="returned" groups="!hr.group_hr_user" readonly="1"/>
+                                <field name="note"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Leaving checklist">
+                        <field name="exit_open" invisible="1"/>
+                        <field name="exit_html" nolabel="1" readonly="1"/>
+                    </group>
+                    <div class="alert alert-info" role="status">
+                        Work regulation: notice of 15 to 30 days with the reason (clause 25);
+                        the final settlement is on the 10th of the month; every document and item
+                        in the employee's custody is handed back and cleared with the HR manager
+                        (clause 27).
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_resignation" model="ir.actions.act_window">
+        <field name="name">Resignations</field>
+        <field name="res_model">retail.resignation</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No resignation recorded</p>
+            <p>A resignation an employee hands in is recorded here with its date; the last
+               day and the settlement follow from it.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_resignation" name="Resignations" parent="menu_hr_employment"
+              action="action_resignation"
+              groups="hr.group_hr_user" sequence="60"/>
+
+    <record id="ir_cron_retail_employment_alerts" model="ir.cron">
+        <field name="name">Work regulation: hiring documents and probation reminders</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_retail_employment_alerts()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

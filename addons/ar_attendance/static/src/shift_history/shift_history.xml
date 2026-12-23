@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_attendance.ShiftHistory">
+        <div class="o_rc_sh">
+            <t t-set="data" t-value="state.data"/>
+            <div t-if="data" class="o_rc_sh_body">
+                <div class="o_rc_sh_cal">
+                    <div class="o_rc_sh_head">
+                        <div class="flex-grow-1">
+                            <h3 class="o_rc_sh_name" t-esc="data.name"/>
+                            <div class="text-muted"><t t-esc="data.job"/><t t-if="data.job and data.branch"> · </t><t t-esc="data.branch"/></div>
+                        </div>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-light" t-att-disabled="!data.has_before" t-on-click="() => this.load(data.year - 1)" title="The year before">
+                                <i class="fa fa-chevron-right" aria-hidden="true"/>
+                            </button>
+                            <span class="btn btn-light o_rc_sh_year" t-esc="data.year"/>
+                            <button class="btn btn-light" t-att-disabled="data.year >= data.this_year" t-on-click="() => this.load(data.year + 1)" title="The year after">
+                                <i class="fa fa-chevron-left" aria-hidden="true"/>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="o_rc_sh_months">
+                        <div t-foreach="months" t-as="month" t-key="month.key" class="o_rc_sh_month">
+                            <b t-esc="month.name"/>
+                            <div class="o_rc_sh_days">
+                                <span t-foreach="month.cells" t-as="cell" t-key="cell.key" t-att-class="cellClass(cell)"
+                                      t-att-title="cell.label" t-on-click="() => this.pick(cell)"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_rc_sh_picked">
+                        <t t-if="state.picked">
+                            <b t-esc="pickedDate()"/>: <t t-if="state.picked.label" t-esc="state.picked.label"/><t t-else="">No roster</t>
+                            <span t-if="state.picked.copied" class="text-muted"> (copied forward, not confirmed)</span>
+                            <span t-if="state.picked.edited" class="text-muted"> (changed after it was entered: see below)</span>
+                        </t>
+                        <span t-else="" class="text-muted">Press a day to see its shift.</span>
+                    </div>
+                    <div class="o_rc_sh_legend">
+                        <span><i class="o_rc_sh_morning"/>Morning</span>
+                        <span><i class="o_rc_sh_evening"/>Evening</span>
+                        <span><i class="o_rc_sh_split"/>Split</span>
+                        <span><i class="o_rc_sh_night"/>Night</span>
+                        <span t-if="data.totals.some((total) => total.key === 'fixed')"><i class="o_rc_sh_fixed"/>Fixed (office)</span>
+                        <span><i class="o_rc_sh_rest"/>Day off</span>
+                        <span><i class="o_rc_sh_absent"/>Absent</span>
+                        <span><i class="o_rc_sh_leave"/>On leave</span>
+                        <span><i class="o_rc_sh_none"/>No roster</span>
+                        <span><i class="o_rc_sh_d o_rc_sh_edited"/>Changed after it was entered</span>
+                    </div>
+                </div>
+                <div class="o_rc_sh_side">
+                    <b>The year so far</b>
+                    <div t-foreach="data.totals" t-as="total" t-key="total.key" t-attf-class="o_rc_sh_stat o_rc_sh_stat_{{ total.key }}">
+                        <span t-esc="total.label"/><b t-esc="daysText(total.count)"/>
+                    </div>
+                    <div t-if="data.usual_rest" class="o_rc_sh_stat">
+                        <span>Usual day off</span><b t-esc="data.usual_rest"/>
+                    </div>
+                    <b class="d-block mt-3">When it changed</b>
+                    <ul t-if="data.changes.length" class="o_rc_sh_changes">
+                        <li t-foreach="data.changes" t-as="change" t-key="change_index">
+                            <span class="text-muted" t-esc="changeWhen(change)"/>
+                            <span class="o_rc_sh_tag" t-esc="change.before"/> ← <span class="o_rc_sh_tag o_rc_sh_tag_new" t-esc="change.after"/>
+                            <span t-if="change.by" class="text-muted"> · <t t-esc="change.by"/></span>
+                        </li>
+                    </ul>
+                    <div t-else="" class="text-muted">The same shift and day off all year.</div>
+                    <b class="d-block mt-3">Every change made to a day</b>
+                    <ul t-if="data.edits.length" class="o_rc_sh_changes o_rc_sh_edits">
+                        <li t-foreach="data.edits" t-as="edit" t-key="edit_index">
+                            <b t-esc="editDate(edit)"/>:
+                            <span class="o_rc_sh_tag" t-esc="edit.before"/> ← <span class="o_rc_sh_tag o_rc_sh_tag_new" t-esc="edit.after"/>
+                            <div class="text-muted" t-esc="editWho(edit)"/>
+                        </li>
+                    </ul>
+                    <div t-else="" class="text-muted">No day was changed after it was entered.</div>
+                </div>
+            </div>
+            <div t-else="" class="o_rc_sh_loading text-muted"><i class="fa fa-spinner fa-spin"/></div>
+        </div>
+    </t>
+
+    <t t-name="ar_attendance.ShiftHistoryDialog">
+        <Dialog size="'xl'" title.translate="Shifts over the year" footer="false">
+            <ShiftHistory employeeId="props.employeeId"/>
+        </Dialog>
+    </t>
+
+    <t t-name="ar_attendance.ShiftHistoryAction">
+        <div class="o_action o_rc_sh_page h-100 overflow-auto">
+            <ShiftHistory t-if="employeeId" employeeId="employeeId"/>
+        </div>
+    </t>
+</templates>

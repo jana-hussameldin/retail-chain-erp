@@ -1,0 +1,47 @@
+// The copy button (copy_link.js): a pill that fills green with a tick when the link is copied.
+.o_rc_copy {
+    position: relative;
+    display: inline-flex; align-items: center; gap: .45rem;
+    padding: .45rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--rc-plum) 35%, transparent); border-radius: 22px;
+    font-weight: 700; color: var(--rc-plum-ink);
+    background-color: $o-view-background-color;
+    overflow: hidden;
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .12s ease;
+    &:hover { background-color: color-mix(in srgb, var(--rc-plum) 8%, transparent); transform: translateY(-1px); }
+    &:active { transform: scale(.96); }
+    &.o_rc_copy_sm { padding: .25rem .75rem; font-size: .85rem; }
+
+    .o_rc_copy_icon { position: relative; width: 1em; height: 1em; display: inline-block; }
+    .o_rc_copy_from, .o_rc_copy_to {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), opacity .2s ease;
+    }
+    .o_rc_copy_to { transform: scale(0) rotate(-90deg); opacity: 0; }
+
+    // The ripple that runs out from the button when it is pressed.
+    &::after {
+        content: ""; position: absolute; inset: 0; border-radius: inherit;
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); pointer-events: none;
+    }
+
+    &.o_rc_copied {
+        color: #fff; background-color: var(--rc-ok-fill); border-color: var(--rc-ok-fill);
+        .o_rc_copy_from { transform: scale(0) rotate(90deg); opacity: 0; }
+        .o_rc_copy_to { transform: scale(1) rotate(0); opacity: 1; }
+        &::after { animation: o_rc_copy_ripple .7s ease-out; }
+    }
+}
+.o_rc_copy_wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.o_rc_copy_manual { margin-top: .35rem; min-width: 16rem; }
+
+
+@keyframes o_rc_copy_ripple {
+    from { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
+    to { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_rc_copy, .o_rc_copy .o_rc_copy_from, .o_rc_copy .o_rc_copy_to { transition: none; }
+    .o_rc_copy.o_rc_copied::after { animation: none; }
+}

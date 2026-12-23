@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Competitor products linked to ours by name: a link counts on the competitors' prices
+         page only once approved here. Barcode links never come here; they count at once. -->
+    <record id="view_retail_sales_market_link_list" model="ir.ui.view">
+        <field name="name">retail.sales.market.link.list</field>
+        <field name="model">retail.sales.market.link</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-muted="not still_found" class="o_gss_zaki_screen" js_class="gss_review_list">
+                <header>
+                    <button name="action_upload" type="object" string="Drop a price file" class="btn-primary"
+                            icon="fa-upload" display="always"/>
+                    <button name="action_refresh_links" type="object" string="Refresh from the newest prices"
+                            display="always"/>
+                    <button name="action_approve" type="object" string="Approve"/>
+                    <button name="action_reject" type="object" string="Reject"/>
+                </header>
+                <field name="competitor_name"/>
+                <field name="their_name"/>
+                <field name="our_name"/>
+                <field name="size"/>
+                <field name="their_price"/>
+                <field name="our_price"/>
+                <field name="gap_pct" widget="percentage" decoration-danger="gap_pct &gt; 0" decoration-success="gap_pct &lt; 0"/>
+                <field name="score" widget="percentage"/>
+                <field name="sales" optional="hide" sum="Total"/>
+                <field name="their_size" optional="hide"/>
+                <field name="unit_name" optional="hide"/>
+                <field name="their_date" optional="hide"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                <field name="still_found" column_invisible="True"/>
+                <field name="decided_by" optional="hide"/>
+                <button name="action_approve" type="object" string="Approve" class="btn-sm o_gss_btn_ok"
+                        invisible="state == 'approved'"/>
+                <button name="action_reject" type="object" string="Reject" class="btn-sm o_gss_btn_no"
+                        invisible="state == 'rejected'"/>
+                <button name="action_reset" type="object" string="Back to waiting" class="btn-sm"
+                        invisible="state == 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_market_link_form" model="ir.ui.view">
+        <field name="name">retail.sales.market.link.form</field>
+        <field name="model">retail.sales.market.link</field>
+        <field name="arch" type="xml">
+            <form create="false" class="o_gss_zaki_screen">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state == 'approved'"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state == 'rejected'"/>
+                    <button name="action_reset" type="object" string="Back to waiting" invisible="state == 'pending'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h2><field name="their_name"/></h2>
+                    </div>
+                    <group>
+                        <group string="Theirs">
+                            <field name="competitor_name"/>
+                            <field name="their_size"/>
+                            <field name="their_price"/>
+                            <field name="gap_pct" widget="percentage"/>
+                            <field name="their_date"/>
+                            <field name="product_key"/>
+                        </group>
+                        <group string="Ours">
+                            <field name="our_name"/>
+                            <field name="unit_name"/>
+                            <field name="our_price"/>
+                            <field name="sales"/>
+                            <field name="item_id"/>
+                        </group>
+                        <group>
+                            <field name="size"/>
+                            <field name="score"/>
+                            <field name="common_words"/>
+                        </group>
+                        <group>
+                            <field name="still_found"/>
+                            <field name="last_seen"/>
+                            <field name="decided_by"/>
+                            <field name="decided_on"/>
+                        </group>
+                    </group>
+                    <p class="o_gss_zaki_note">
+                        Approve only when the two are the same product in the same pack: their price is then set
+                        against ours on the competitors' prices page, and a wrong link prints a false gap there.
+                    </p>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_market_link_search" model="ir.ui.view">
+        <field name="name">retail.sales.market.link.search</field>
+        <field name="model">retail.sales.market.link</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="their_name"/>
+                <field name="our_name"/>
+                <field name="competitor_name"/>
+                <filter name="pending" string="Waiting" domain="[('state', '=', 'pending')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="gone" string="No longer suggested" domain="[('still_found', '=', False)]"/>
+                <group>
+                    <filter name="group_competitor" string="Competitor" context="{'group_by': 'competitor_name'}"/>
+                    <filter name="group_state" string="Decision" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- A competitor's price file, read (review/prices.py): drop it, then check only the columns it was
+         unsure of. -->
+    <record id="view_retail_sales_market_import_form" model="ir.ui.view">
+        <field name="name">retail.sales.market.import.form</field>
+        <field name="model">retail.sales.market.import</field>
+        <field name="arch" type="xml">
+            <form class="o_gss_zaki_screen o_gss_import">
+                <field name="step" invisible="1"/>
+                <field name="needs_competitor" invisible="1"/>
+                <field name="needs_day" invisible="1"/>
+                <field name="unsure" invisible="1"/>
+                <div class="o_gss_drop" invisible="step != 'drop'">
+                    <field name="file" filename="file_name" required="step == 'drop'"/>
+                    <field name="file_name" invisible="1"/>
+                    <p class="text-muted mb-0">Any xlsx, xls, csv or pdf, the columns in any order, in Arabic or English.</p>
+                </div>
+                <div class="o_gss_drop" invisible="step != 'check'">
+                    <div>
+                        <b><field name="file_name" readonly="1" class="d-inline"/></b>
+                        <div class="text-muted"><field name="rows" class="d-inline"/> rows</div>
+                    </div>
+                </div>
+                <group>
+                    <group>
+                        <field name="competitor_id" options="{'no_open': True}"
+                               required="step == 'check' and needs_competitor"
+                               placeholder="From the file's competitor column, or type a new name"/>
+                        <field name="area" placeholder="e.g. Nasr City - Cairo"/>
+                    </group>
+                    <group>
+                        <field name="observed_on" invisible="step == 'check' and not needs_day"/>
+                    </group>
+                </group>
+                <div invisible="step != 'check'">
+                    <p class="o_gss_zaki_note" invisible="unsure == 0">
+                        Check the columns marked in yellow: the rest were read from their headers.
+                    </p>
+                    <field name="column_ids">
+                        <list editable="bottom" create="false" delete="false" decoration-warning="not sure">
+                            <field name="header"/>
+                            <field name="sample"/>
+                            <field name="role"/>
+                            <field name="sure" column_invisible="True"/>
+                            <field name="why" widget="badge" decoration-warning="why"/>
+                        </list>
+                    </field>
+                    <p class="text-muted">A price carrying one of our barcodes is compared at once; the rest are
+                        suggested against our items by name and size, for you to approve.</p>
+                </div>
+                <footer>
+                    <button name="action_read" type="object" string="Read the file" class="btn-primary"
+                            invisible="step != 'drop'"/>
+                    <button name="action_download_template" type="object" string="Download the template"
+                            icon="fa-download" invisible="step != 'drop'"/>
+                    <button name="action_save" type="object" string="Save the prices" class="btn-primary"
+                            invisible="step != 'check'"/>
+                    <button name="action_back" type="object" string="Another file" invisible="step != 'check'"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_retail_sales_market_link" model="ir.actions.act_window">
+        <field name="name">Competitor Links</field>
+        <field name="res_model">retail.sales.market.link</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_retail_sales_market_link_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No competitor link yet</p>
+            <p>Press «Refresh from the newest prices»: a competitor's product matched to one
+               of ours by name and size waits here for your approval.</p>
+        </field>
+    </record>
+
+    <!-- «+ Add a competitor», the last card of the comparison page: the same file reader, its
+         competitor typed by hand. -->
+    <record id="action_retail_sales_market_upload" model="ir.actions.act_window">
+        <field name="name">Add a competitor's prices</field>
+        <field name="res_model">retail.sales.market.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- «أسعار المنافسين» on the top bar, where «روابط المنافسين» was: the links are a tab of
+         the page now. -->
+    <menuitem id="menu_smart_sales_market" name="Competitor Prices" parent="menu_smart_sales_root"
+              action="action_smart_sales_market" sequence="87" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+
+</odoo>

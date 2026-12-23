@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_device_enrolment_list" model="ir.ui.view">
+        <field name="name">retail.device.enrolment.list</field>
+        <field name="model">retail.device.enrolment</field>
+        <field name="arch" type="xml">
+            <list string="Terminal Enrolments" editable="bottom">
+                <field name="device_id"/>
+                <field name="device_user_id"/>
+                <field name="employee_id"/>
+                <field name="fingerprint_label" optional="show"/>
+                <field name="department_id" optional="show"/>
+                <field name="note" optional="hide"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_device_enrolment_form" model="ir.ui.view">
+        <field name="name">retail.device.enrolment.form</field>
+        <field name="model">retail.device.enrolment</field>
+        <field name="arch" type="xml">
+            <form string="Terminal Enrolment">
+                <!-- Re-pointing the number fixes the scans to come, never the ones already on
+                     somebody: those move with this, from a date HR gives. -->
+                <header>
+                    <button name="action_open_owner_correction" type="object"
+                            string="Correct Who These Scans Belong To"
+                            groups="hr.group_hr_user" invisible="not id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="alert alert-info" role="status">
+                        A number identifies somebody only together with the terminal that read it.
+                        Every terminal numbers its own staff from 1, so the same number on another
+                        terminal is very often a different person.
+                    </div>
+                    <group>
+                        <group string="On the Terminal">
+                            <field name="device_id"/>
+                            <field name="device_user_id"/>
+                            <field name="department_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Is">
+                            <field name="employee_id"/>
+                            <field name="fingerprint_label"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="note" nolabel="1" placeholder="Why this pairing was recorded."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_device_enrolment_search" model="ir.ui.view">
+        <field name="name">retail.device.enrolment.search</field>
+        <field name="model">retail.device.enrolment</field>
+        <field name="arch" type="xml">
+            <search string="Terminal Enrolments">
+                <field name="device_user_id"
+                       filter_domain="['|', '|', ('device_user_id', 'ilike', self), ('employee_id', 'ilike', self), ('device_id', 'ilike', self)]"/>
+                <field name="employee_id"/>
+                <field name="device_id"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_device" string="Device" context="{'group_by': 'device_id'}"/>
+                    <filter name="group_department" string="Branch" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_device_enrolment" model="ir.actions.act_window">
+        <field name="name">Terminal Enrolments</field>
+        <field name="res_model">retail.device.enrolment</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_device': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record who is who on each terminal</p>
+            <p>A punch is matched by the pair of terminal and number, never by the number alone,
+               because every terminal numbers its own staff from 1. Rows here are created for you
+               whenever an unknown punch is linked to somebody.</p>
+        </field>
+    </record>
+
+    <record id="view_biometric_device_form_enrolments" model="ir.ui.view">
+        <field name="name">retail.biometric.device.form.enrolments</field>
+        <field name="model">retail.biometric.device</field>
+        <field name="inherit_id" ref="view_biometric_device_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='notes']" position="before">
+                <page string="Enrolled Staff" name="enrolments">
+                    <field name="enrolment_ids">
+                        <list editable="bottom">
+                            <field name="device_user_id"/>
+                            <field name="employee_id"/>
+                            <field name="note" optional="hide"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

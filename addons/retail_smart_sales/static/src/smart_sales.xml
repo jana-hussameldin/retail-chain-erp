@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_smart_sales.SmartSales">
+        <div class="o_action gss" t-att-class="{ gss_drilling: state.drillBusy }">
+            <div class="gss_scroll">
+
+                <!-- The band: where you are, which days the figures read, and what can be done
+                     with them. One line under the title instead of three small ones. -->
+                <header class="gss_band">
+                    <div class="gss_band_top">
+                        <div class="gss_band_title">
+                            <div class="gss_group" t-esc="groupTitle"/>
+                            <h1><i class="fa" t-att-class="page.icon"/> <span t-esc="page.title"/></h1>
+                            <p class="gss_band_line" t-att-class="{ gss_stale: state.loading }">
+                                <span t-if="state.data and state.data.scope_note" class="gss_scope"
+                                      t-att-class="{ gss_partial: state.data.partial and readsPeriod }">
+                                    <i class="fa" t-att-class="state.data.partial and readsPeriod ? 'fa-hourglass-half' : 'fa-calendar'"/> <t t-foreach="scopeParts(state.data.scope_note)" t-as="part" t-key="part_index"><bdi t-if="part.date" class="gss_date" t-esc="part.text"/><t t-else="" t-esc="part.text"/></t>
+                                </span>
+                            </p>
+                        </div>
+                        <!-- How long ago True5 was read; what else the backup says waits
+                             behind it. -->
+                        <div t-if="updated" class="gss_updated">
+                            <button type="button" class="gss_updated_btn" t-att-class="{ gss_updated_late: updated.late }"
+                                    t-att-aria-expanded="state.updatedOpen ? 'true' : 'false'" t-on-click="() => this.toggleUpdated()">
+                                <span class="gss_updated_dot"/> <t t-esc="updated.text"/>
+                            </button>
+                            <div t-if="state.updatedOpen" class="gss_updated_pop" role="dialog">
+                                <div t-foreach="updated.rows" t-as="row" t-key="row_index" class="gss_updated_row">
+                                    <span t-esc="row.label"/>
+                                    <b t-esc="row.value"/>
+                                </div>
+                                <p t-foreach="updated.notes" t-as="note" t-key="note_index" class="gss_updated_note" t-esc="note"/>
+                                <button t-if="!state.pages or state.pages.includes('match')" type="button"
+                                        class="btn btn-link btn-sm gss_updated_more" t-on-click="() => this.setPage('match')">
+                                    The match with True5 <i class="fa fa-angle-left"/>
+                                </button>
+                            </div>
+                        </div>
+                        <button t-if="state.page === 'owner' and meetingSlides.length" type="button"
+                                class="gss_btn gss_btn_ghost gss_meeting_btn" t-on-click="() => this.openMeeting()">
+                            <i class="fa fa-desktop"/> <span>Meeting mode</span>
+                        </button>
+                        <button t-if="mayExplain and state.page !== 'glossary'" type="button" class="gss_btn gss_btn_ghost gss_explain"
+                                title="What every figure means" aria-label="What every figure means"
+                                t-on-click="() => this.setPage('glossary')">
+                            <i class="fa fa-question-circle"/>
+                        </button>
+                        <div t-if="state.printing and (readsData or state.page === 'owner')" class="gss_print">
+                            <t t-if="state.page === 'owner'">
+                                <button type="button" class="gss_btn gss_btn_solid" t-on-click="() => this.print()">
+                                    <i class="fa fa-print"/> <span>Print</span>
+                                </button>
+                                <button type="button" class="o_ar_changes gss_btn gss_btn_ghost gss_send" t-att-disabled="state.sending"
+                                        t-on-click="() => this.sendNow()">
+                                    <i class="fa" t-att-class="state.sending ? 'fa-spinner fa-spin' : 'fa-paper-plane'"/> <span>Send now</span>
+                                </button>
+                                <button t-if="state.printing.week_method" type="button" class="o_ar_changes gss_btn gss_btn_ghost gss_send_week"
+                                        t-att-disabled="state.sending" t-on-click="() => this.sendNow(true)">
+                                    <i class="fa" t-att-class="state.sending ? 'fa-spinner fa-spin' : 'fa-calendar'"/> <span>Send the week</span>
+                                </button>
+                            </t>
+                            <button t-if="state.printing.excel_method and readsData" type="button" class="o_ar_changes gss_btn gss_btn_ghost gss_excel"
+                                    t-att-disabled="state.exporting or !state.data" t-on-click="() => this.excel()">
+                                <i class="fa" t-att-class="state.exporting ? 'fa-spinner fa-spin' : 'fa-file-excel-o'"/> <span>Excel</span>
+                            </button>
+                        </div>
+                    </div>
+                    <nav t-if="siblings.length > 1" class="gss_tabs">
+                        <button t-foreach="siblings" t-as="p" t-key="p.id" type="button"
+                                t-att-class="{ gss_on: hostPage === p.id }" t-on-click="() => this.setPage(p.id)">
+                            <i class="fa" t-att-class="p.icon"/> <t t-esc="p.title"/>
+                        </button>
+                    </nav>
+                    <!-- The pages shown under this one, each a tab of its own. -->
+                    <nav t-if="subPages.length" class="gss_segmented gss_subpages">
+                        <button t-foreach="subPages" t-as="p" t-key="p.id" type="button"
+                                t-att-class="{ gss_on: state.page === p.id }" t-on-click="() => this.setPage(p.id)">
+                            <i class="fa" t-att-class="p.icon"/> <t t-esc="p.tab or p.title"/>
+                        </button>
+                    </nav>
+                </header>
+
+                <!-- Zaki first: his most urgent notes on this page, a click from the figure
+                     they are about; the whole list stays in his section below. -->
+                <section t-if="headline.length and !state.loading" class="gss_headline">
+                    <button t-foreach="headline" t-as="note" t-key="note_index" type="button" class="gss_headline_note"
+                            t-att-class="noteClass(note)" t-on-click="() => this.open(note)">
+                        <i class="fa" t-att-class="noteIcon(note)"/> <t t-esc="note.text"/>
+                    </button>
+                    <button type="button" class="gss_headline_more" t-on-click="() => this.toAdvice()">
+                        <i class="fa fa-magic"/> <span>All of Zaki's notes</span>
+                    </button>
+                </section>
+
+                <!-- The competitor page has choices of its own instead, under its tabs: no
+                     search of the whole app, no period, no branches over it. -->
+                <section t-if="state.page !== 'market'" class="gss_toolbar">
+                    <!-- The search on a row of its own, wide and moving, and it looks as one
+                         types. -->
+                    <div class="gss_search" t-att-class="{ gss_search_on: state.searchTerm }">
+                        <i class="fa fa-search gss_search_icon"/>
+                        <input type="search" class="form-control" placeholder="Look up an item by name or code, or an invoice number"
+                               t-model="state.searchTerm" t-on-input="() => this.searchSoon()"
+                               t-on-keydown="(ev) => ev.key === 'Enter' and this.searchItems()"/>
+                        <button t-if="state.searchTerm" type="button" class="gss_search_clear" t-on-click="() => this.clearSearch()">
+                            <i class="fa fa-times"/>
+                        </button>
+                    </div>
+                    <div class="gss_row">
+                        <div t-if="readsPeriod" class="gss_segmented">
+                            <button t-foreach="periods" t-as="choice" t-key="choice.id" type="button"
+                                    t-att-class="{ gss_on: state.filters.period === choice.id }"
+                                    t-on-click="() => this.setPeriod(choice.id)">
+                                <t t-esc="choice.label"/>
+                                <!-- Whether the day's figures are whole yet. -->
+                                <t t-set="chip" t-value="periodChip(choice)"/>
+                                <small t-if="chip" class="gss_day_chip" t-att-class="{ gss_day_whole: chip.whole }" t-esc="chip.text"/>
+                            </button>
+                        </div>
+                        <!-- The custom range in the system's one look. -->
+                        <div t-if="readsPeriod and state.filters.period === 'custom'" class="gss_dates">
+                            <label>من <input type="date" class="o_input" t-att-value="state.filters.date_from"
+                                   t-on-change="(ev) => this.setDate('date_from', ev.target.value)"/></label>
+                            <span class="gss_dates_arrow">←</span>
+                            <label>لـ <input type="date" class="o_input" t-att-value="state.filters.date_to"
+                                   t-on-change="(ev) => this.setDate('date_to', ev.target.value)"/></label>
+                        </div>
+                        <button type="button" class="gss_btn gss_btn_icon" t-att-aria-label="refreshLabel" t-att-title="refreshLabel"
+                                t-on-click="() => this.load()">
+                            <i class="fa fa-refresh" t-att-class="{ 'fa-spin': state.loading }"/>
+                        </button>
+                    </div>
+                    <div t-if="state.branches.length" class="gss_row gss_chips">
+                        <button type="button" class="gss_chip" t-att-class="{ gss_on: !state.filters.branch_ids.length }"
+                                t-on-click="() => this.clearBranches()">All branches</button>
+                        <button t-foreach="state.branches" t-as="branch" t-key="branch.id" type="button" class="gss_chip"
+                                t-att-class="{ gss_on: state.filters.branch_ids.includes(branch.id) }"
+                                t-on-click="() => this.toggleBranch(branch.id)" t-esc="branch.name"/>
+                    </div>
+                    <div t-if="state.unlinked" class="gss_notice">
+                        <i class="fa fa-chain-broken"/>
+                        <span>Some True5 stores are not linked to a branch yet. They are counted in every total under their True5 name; link them in Settings.</span>
+                    </div>
+                </section>
+
+                <div t-if="state.searchResults" class="gss_search_results">
+                    <div class="gss_search_header">
+                        <b t-esc="state.searchResults.title"/>
+                        <button type="button" class="gss_btn gss_btn_icon" t-on-click="() => this.clearSearch()"><i class="fa fa-times"/></button>
+                    </div>
+                    <div t-foreach="state.searchResults.groups" t-as="group" t-key="group.kind" class="gss_search_group">
+                        <h6 t-esc="group.label"/>
+                        <div class="gss_hits">
+                            <button t-foreach="group.rows" t-as="hit" t-key="hit_index" type="button" class="gss_search_hit"
+                                    t-on-click="() => this.openDrill(hit.drill)">
+                                <span class="gss_hit_top">
+                                    <span class="gss_hit_name" t-esc="hit.name"/>
+                                    <span t-if="hit.merged" class="gss_badge" t-esc="mergedLabel(hit)"/>
+                                    <span t-if="hit.price_low !== undefined and hit.price_low !== null" class="gss_two_prices"
+                                          t-att-title="format(hit.price_low, 'money') + ' – ' + format(hit.price_high, 'money')">Two prices</span>
+                                </span>
+                                <small t-if="hit.code or hit.dept" class="gss_hit_extra">
+                                    <span t-if="hit.code" class="gss_code" t-esc="hit.code"/> <t t-esc="hit.dept"/>
+                                </small>
+                                <small t-if="hit.extra" class="gss_hit_extra" t-esc="hit.extra"/>
+                                <span t-if="hit.item_id" class="gss_hit_figures">
+                                    <span><small>Price today</small><b t-esc="format(hit.price, 'money')"/><small t-esc="hit.unit"/></span>
+                                    <span><small>Sales in the period</small><b t-esc="format(hit.sales, 'amount')"/></span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <div t-if="!state.searchResults.groups.length" class="gss_empty">No results</div>
+                </div>
+                <!-- The sales data is not coming through: what happened and what to do, over
+                     the figures still shown, if they are this page's. -->
+                <div t-if="state.down" class="gss_unreachable" role="alert">
+                    <span class="gss_unreachable_icon"><i class="fa fa-exclamation-triangle"/></span>
+                    <div class="gss_unreachable_text">
+                        <b>The sales figures are not coming through right now</b>
+                        <p>
+                            <t t-if="state.data and state.data.freshness and state.data.freshness.synced_at">The figures in front of you are as of <bdi t-esc="state.data.freshness.synced_at"/>. </t>
+                            We try again on our own every 5 minutes.
+                        </p>
+                        <div class="gss_unreachable_actions">
+                            <button type="button" class="btn btn-primary" t-att-disabled="state.loading" t-on-click="() => this.load()">Try now</button>
+                            <button t-if="!state.downTold" type="button" class="o_ar_changes btn btn-secondary" t-on-click="() => this.tellAdmin()">Tell the administrator</button>
+                            <span t-elif="state.downTold === 'now'" class="gss_unreachable_told"><i class="fa fa-check"/> The administrators have been told.</span>
+                            <span t-else="" class="gss_unreachable_told"><i class="fa fa-check"/> The administrators were told a little while ago.</span>
+                        </div>
+                    </div>
+                </div>
+                <div t-if="state.error" class="gss_error"><i class="fa fa-exclamation-triangle"/> <t t-esc="state.error"/></div>
+                <!-- The page's shape while its first figures load: the cards, then the table. -->
+                <div t-elif="!state.data and !state.down" class="o_rc_skel" role="status" aria-busy="true">
+                    <div class="o_rc_skel_cards">
+                        <div t-foreach="[1, 2, 3, 4]" t-as="n" t-key="n" class="o_rc_skel_card">
+                            <div class="o_rc_skel_line"/>
+                            <div class="o_rc_skel_figure"/>
+                        </div>
+                    </div>
+                    <div t-foreach="[1, 2, 3, 4, 5, 6]" t-as="n" t-key="n" class="o_rc_skel_row"/>
+                </div>
+                <!-- While another period or branch loads, the figures on screen are the old ones: dimmed
+                     and closed to clicks, so nobody reads them under the newly lit chip. -->
+                <div t-elif="state.data" class="gss_body" t-att-class="{ gss_busy: state.loading }">
+                    <!-- When each competitor's prices were pulled. -->
+                    <div t-if="state.data.market_pulled and state.data.market_pulled.length" class="gss_pulled">
+                        <span class="gss_pulled_label">Prices last pulled</span>
+                        <span t-foreach="state.data.market_pulled" t-as="pull" t-key="pull.competitor" class="gss_pulled_pill">
+                            <t t-esc="pull.name"/> <b t-if="pull.at" t-esc="format(pull.at, 'date')"/>
+                        </span>
+                    </div>
+                    <nav t-if="tabs.length > 1" class="gss_segmented gss_page_tabs">
+                        <button t-foreach="tabs" t-as="tab" t-key="tab.id" type="button"
+                                t-att-class="{ gss_on: state.tab === tab.id }" t-on-click="() => this.setTab(tab.id)">
+                            <t t-esc="tab.label"/>
+                            <b t-if="tabBadge(tab)" class="gss_tab_badge" t-att-class="'gss_tab_badge_' + tab.id" t-esc="tabBadge(tab)"/>
+                        </button>
+                    </nav>
+                    <!-- Zaki says what the page is when it opens, with the steps it stands on;
+                         a step that has a list opens it. -->
+                    <section t-if="state.data.intro" class="gss_intro">
+                        <span class="gss_intro_avatar"><i class="fa fa-magic"/></span>
+                        <div>
+                            <h3 t-esc="state.data.intro.title"/>
+                            <p t-esc="state.data.intro.text"/>
+                            <ol t-if="state.data.intro.steps" class="gss_intro_steps">
+                                <li t-foreach="state.data.intro.steps" t-as="step" t-key="step_index"
+                                    t-att-class="'gss_step_' + step.state" t-att-role="step.action ? 'button' : null"
+                                    t-on-click="() => step.tab ? this.setTab(step.tab) : step.action and this.action.doAction(step.action)">
+                                    <span class="gss_step_num"><t t-if="step.state === 'done'">✓</t><t t-else="" t-esc="step_index + 1"/></span>
+                                    <span><b t-esc="step.label"/><small t-esc="step.sub"/></span>
+                                </li>
+                            </ol>
+                            <span t-if="state.data.intro.progress" class="gss_intro_progress" t-esc="state.data.intro.progress.label"/>
+                        </div>
+                    </section>
+                    <!-- Few prices compare until the links are approved: the step that matters, said first. -->
+                    <div t-if="marketCallout and state.tab !== 'links'" class="gss_callout">
+                        <i class="fa fa-link"/>
+                        <span><b t-esc="marketCallout.title"/> <t t-esc="marketCallout.text"/></span>
+                        <button type="button" class="gss_btn gss_btn_primary" t-on-click="() => this.setTab('links')">Review the links</button>
+                    </div>
+                    <!-- The competitor page narrowed to a department of ours and a competitor, or to an
+                         item looked up. -->
+                    <div t-if="marketFilters and state.tab === 'compare'" class="gss_row gss_market_filters">
+                        <label class="gss_pick">
+                            <span>Department</span>
+                            <select class="o_input" t-on-change="(ev) => this.setMarketFilter('market_dept', ev.target.value)">
+                                <option value="" t-att-selected="!state.filters.market_dept">Every department</option>
+                                <option t-foreach="marketFilters.depts" t-as="dept" t-key="dept.id" t-att-value="dept.id"
+                                        t-att-selected="state.filters.market_dept == dept.id" t-esc="dept.name"/>
+                            </select>
+                        </label>
+                        <label class="gss_pick">
+                            <span>Compare with</span>
+                            <select class="o_input" t-on-change="(ev) => this.setMarketFilter('market_rival', ev.target.value)">
+                                <option value="" t-att-selected="!state.filters.market_rival">Every competitor</option>
+                                <option t-foreach="marketFilters.rivals" t-as="rival" t-key="rival.id" t-att-value="rival.id"
+                                        t-att-selected="state.filters.market_rival === rival.id" t-esc="rival.name"/>
+                            </select>
+                        </label>
+                        <div class="gss_search gss_search_small gss_market_search">
+                            <i class="fa fa-search gss_search_icon"/>
+                            <input type="search" class="form-control" placeholder="Look up an item by name or barcode"
+                                   t-att-value="state.filters.market_search or ''" t-on-input="(ev) => this.marketSearchSoon(ev.target.value)"/>
+                        </div>
+                        <button type="button" class="gss_btn gss_btn_icon" t-att-aria-label="refreshLabel" t-att-title="refreshLabel"
+                                t-on-click="() => this.load()">
+                            <i class="fa fa-refresh" t-att-class="{ 'fa-spin': state.loading }"/>
+                        </button>
+                    </div>
+                    <div t-if="state.data.kpis.length" class="gss_kpis">
+                        <t t-foreach="state.data.kpis" t-as="kpi" t-key="kpi.key">
+                        <!-- A row of cards of its own on the owner's page: the best, and what to look at in True5. -->
+                        <div t-if="kpi.band and inTab(kpi) and (kpi_first or state.data.kpis[kpi_index - 1].band !== kpi.band)"
+                             class="gss_kpi_band" t-esc="kpi.band"/>
+                        <button t-if="inTab(kpi)" type="button" class="gss_kpi"
+                                t-att-class="kpiClass(kpi)" t-att-title="kpi.hint" t-on-click="() => this.openKpi(kpi)"
+                                t-on-mouseenter="() => this.zakiRest(kpi)" t-on-mouseleave="() => this.zakiLeave(kpi)"
+                                t-on-focus="() => this.zakiRest(kpi)" t-on-blur="() => this.zakiLeave(kpi)">
+                            <!-- The hint is how the figure is worked out. A tooltip never shows on a phone,
+                                 where a tap opens the card, so the icon opens it under the figure. -->
+                            <span class="gss_kpi_label"><t t-esc="kpi.label"/> <i t-if="kpi.hint" class="fa fa-info-circle gss_hint" role="button"
+                                t-att-aria-label="kpi.hint" t-on-click.stop="() => this.toggleHint(kpi)"/>
+                                <!-- «ليه الرقم ده كده»: the card taken apart in Zaki's bubble. -->
+                                <span t-if="kpi.steps" class="gss_why_btn" role="button" title="Why this figure"
+                                      t-on-click.stop="() => this.zakiWhy(kpi)">Why?</span></span>
+                            <span class="gss_kpi_value" t-esc="kpiValue(kpi)"/>
+                            <span class="gss_kpi_sub">
+                                <span t-if="kpi.delta !== null and kpi.delta !== undefined" class="gss_delta"
+                                      t-att-class="deltaClass(kpi)" t-esc="format(kpi.delta, 'delta')"/>
+                                <t t-foreach="scopeParts(kpi.sub)" t-as="part" t-key="part_index"><bdi t-if="part.date" t-esc="part.text"/><t t-else="" t-esc="part.text"/></t>
+                            </span>
+                            <span t-if="kpi.hint and state.hints[kpi.key]" class="gss_kpi_hint" t-esc="kpi.hint"/>
+                        </button>
+                        </t>
+                    </div>
+                    <div class="gss_grid">
+                        <t t-foreach="state.data.sections" t-as="section" t-key="section.key">
+                            <div t-if="inTab(section)" class="gss_card" t-att-class="sectionClass(section)">
+                                <div class="gss_card_head" t-att-class="{ gss_card_head_figure: section.headline }">
+                                    <div t-if="section.headline" class="gss_headline_figure">
+                                        <b><t t-esc="section.headline.value"/> <small t-esc="section.headline.unit"/></b>
+                                        <span t-if="section.headline.chip" class="gss_pace_chip" t-att-class="'gss_pace_' + (section.headline.tone or 'none')" t-esc="section.headline.chip"/>
+                                    </div>
+                                    <h3><i t-if="section.key === 'advice'" class="fa fa-magic gss_zaki_icon"/><t t-esc="section.title"/></h3>
+                                    <p t-if="section.sub" class="gss_card_sub"><t t-foreach="scopeParts(section.sub)" t-as="part" t-key="part_index"><bdi t-if="part.date" t-esc="format(part.text, 'date')"/><t t-else="" t-esc="part.text"/></t></p>
+                                </div>
+                                <!-- A table that splits by one of its columns (our brands) shows each on its own. -->
+                                <div t-if="section.filter_by and section.filter_values" class="gss_row gss_chips gss_filter_chips">
+                                    <button t-foreach="section.filter_values" t-as="choice" t-key="choice.value" type="button" class="gss_chip"
+                                            t-att-class="{ gss_on: rowFilterOf(section) === choice.value }"
+                                            t-on-click="() => this.setRowFilter(section, choice.value)">
+                                        <t t-esc="choice.value"/> <b t-esc="choice.count"/>
+                                    </button>
+                                    <button type="button" class="gss_chip" t-att-class="{ gss_on: !rowFilterOf(section) }"
+                                            t-on-click="() => this.setRowFilter(section, null)">All <b t-esc="section.rows.length"/></button>
+                                </div>
+                                <div t-elif="section.filter_by" class="gss_row gss_chips gss_filter_chips">
+                                    <button type="button" class="gss_chip" t-att-class="{ gss_on: !state.rowFilter[section.key] }"
+                                            t-on-click="() => this.setRowFilter(section, null)">All</button>
+                                    <button t-foreach="filterValues(section)" t-as="value" t-key="value" type="button" class="gss_chip"
+                                            t-att-class="{ gss_on: state.rowFilter[section.key] === value }"
+                                            t-on-click="() => this.setRowFilter(section, value)" t-esc="value"/>
+                                </div>
+                                <t t-if="section.kind === 'table' and section.cards" t-call="retail_smart_sales.Cards"/>
+                                <t t-elif="section.kind === 'curve'" t-call="retail_smart_sales.Curve"/>
+                                <t t-elif="section.kind === 'hbars' and section.podium" t-call="retail_smart_sales.Podium"/>
+                                <t t-elif="section.kind === 'hbars'" t-call="retail_smart_sales.HBars"/>
+                                <t t-elif="section.kind === 'treemap'" t-call="retail_smart_sales.Tiles"/>
+                                <t t-elif="section.kind === 'league'" t-call="retail_smart_sales.League"/>
+                                <t t-elif="section.kind === 'rings'" t-call="retail_smart_sales.Rings"/>
+                                <t t-elif="section.kind === 'steps'" t-call="retail_smart_sales.Steps"/>
+                                <t t-elif="section.kind === 'split'" t-call="retail_smart_sales.Split"/>
+                                <t t-elif="section.kind === 'notes' and section.lanes" t-call="retail_smart_sales.Lanes"/>
+                                <t t-elif="section.kind === 'rivals'" t-call="retail_smart_sales.Rivals"/>
+                                <t t-elif="section.kind === 'links'" t-call="retail_smart_sales.MarketLinks"/>
+                                <t t-elif="section.kind === 'table'" t-call="retail_smart_sales.Table"/>
+                                <t t-elif="section.kind === 'matrix'" t-call="retail_smart_sales.Matrix"/>
+                                <t t-elif="section.kind === 'bars'" t-call="retail_smart_sales.Bars"/>
+                                <t t-elif="section.kind === 'notes'" t-call="retail_smart_sales.Notes"/>
+                                <t t-elif="section.kind === 'invoice_check'" t-call="retail_smart_sales.InvoiceCheck"/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <t t-call="retail_smart_sales.Meeting"/>
+
+            <t t-call="retail_smart_sales.Zaki"/>
+
+            <t t-call="retail_smart_sales.Drill"/>
+        </div>
+    </t>
+
+    <!-- A table section or a drill: columns are [key, label, kind]. -->
+    <t t-name="retail_smart_sales.Table">
+        <table class="gss_table">
+            <thead><tr><th t-foreach="section.columns" t-as="col" t-key="col[0]" t-att-class="'gss_' + col[2] + printClass(section, col)" t-esc="col[1]"/></tr></thead>
+            <tbody>
+                <tr t-foreach="rowsOf(section)" t-as="row" t-key="row_index" t-att-class="rowClass(row)">
+                    <td t-foreach="section.columns" t-as="col" t-key="col[0]" t-att-class="cellClass(row, col) + printClass(section, col)"
+                        t-att-style="cellStyle(section, row, col, fillOnly)" t-att-title="cellTitle(row, col)" t-on-click="() => this.openCell(row, col)">
+                        <span t-if="col[2] === 'badge'" class="gss_badge" t-esc="cell(row, col)"/>
+                        <span t-elif="col[2] === 'tag' and row[col[0]]" class="gss_tagpill" t-esc="cell(row, col)"/>
+                        <t t-elif="itemCode(row, col)"><t t-esc="cell(row, col)"/><small class="gss_code" t-esc="itemCode(row, col)"/></t>
+                        <t t-else="" t-esc="cell(row, col)"/>
+                        <span t-if="row.pills and row.pills[col[0]]" class="gss_two_prices gss_flag" t-esc="row.pills[col[0]]"/>
+                        <small t-if="row.subs and row.subs[col[0]]" class="gss_cell_sub" t-esc="row.subs[col[0]]"/>
+                    </td>
+                </tr>
+                <tr t-if="!section.rows.length">
+                    <td t-att-colspan="section.columns.length" class="gss_empty" t-esc="section.empty or emptyText"/>
+                </tr>
+            </tbody>
+        </table>
+    </t>
+
+    <!-- A table drawn as cards (the discounts): the section's `cards` names the title, the tags, the
+         large figures and the line of facts under them; each opens what its cell opens. -->
+    <t t-name="retail_smart_sales.Cards">
+        <!-- The discounts three ways: a card each, a row each, or an item's discounts
+             together; and a search on the item's name. -->
+        <t t-set="view" t-value="cardView(section)"/>
+        <div t-if="section.cards.views or section.cards.search" class="gss_card_tools">
+            <div t-if="section.cards.views" class="gss_segmented">
+                <button type="button" t-att-class="{ gss_on: view === 'cards' }" t-on-click="() => this.setCardView(section, 'cards')"><i class="fa fa-th-large"/> Cards</button>
+                <button type="button" t-att-class="{ gss_on: view === 'rows' }" t-on-click="() => this.setCardView(section, 'rows')"><i class="fa fa-list"/> Rows</button>
+                <button type="button" t-att-class="{ gss_on: view === 'items' }" t-on-click="() => this.setCardView(section, 'items')"><i class="fa fa-object-group"/> By item</button>
+            </div>
+            <div t-if="section.cards.views" class="gss_search gss_search_small">
+                <i class="fa fa-search gss_search_icon"/>
+                <input type="search" class="form-control" placeholder="Search an item in these discounts"
+                       t-att-value="state.cardSearch[section.key] or ''" t-on-input="(ev) => this.setCardSearch(section, ev.target.value)"/>
+            </div>
+            <div t-else="" class="gss_search gss_search_small">
+                <i class="fa fa-search gss_search_icon"/>
+                <input type="search" class="form-control" placeholder="Look up an item here by name or barcode"
+                       t-att-value="state.cardSearch[section.key] or ''" t-on-input="(ev) => this.setCardSearch(section, ev.target.value)"/>
+            </div>
+        </div>
+        <t t-set="shown" t-value="rowsOf(section)"/>
+        <t t-set="paged" t-value="cardPageOf(section, shown)"/>
+        <t t-if="view === 'rows'" t-call="retail_smart_sales.Table">
+            <t t-set="section" t-value="compactSection(section)"/>
+        </t>
+        <div t-elif="view === 'items' and shown.length" class="gss_cards">
+            <article t-foreach="groupsOf(section)" t-as="group" t-key="group.name" class="gss_rcard gss_rgroup">
+                <header>
+                    <h4><t t-esc="group.name"/> <span class="gss_badge" t-esc="group.rows.length"/></h4>
+                </header>
+                <ul class="gss_offer_lines">
+                    <li t-foreach="group.rows" t-as="row" t-key="row_index" t-att-class="rowClass(row)"
+                        t-on-click="() => this.openDrill(row.drill)">
+                        <span class="gss_price_now" t-esc="format(row[section.cards.price.now], 'money')"/>
+                        <s class="gss_price_was" t-esc="format(row[section.cards.price.was], 'money')"/>
+                        <span t-foreach="section.cards.big" t-as="col" t-key="col[0]" t-att-class="cellClass(row, col)" t-esc="cell(row, col)"/>
+                        <span t-foreach="section.cards.tags" t-as="tag" t-key="tag" t-if="row[tag]" class="gss_tag" t-att-class="tagClass(row, tag)" t-esc="row[tag]"/>
+                    </li>
+                </ul>
+            </article>
+        </div>
+        <div t-elif="shown.length" class="gss_cards">
+            <article t-foreach="paged.rows" t-as="row" t-key="row_index" class="gss_rcard"
+                     t-att-class="cardClass(section, row)"
+                     t-on-click="() => this.clickCard(section, row)"
+                     t-on-mouseenter="() => section.cards.zaki and this.zakiOnCard(section, row)"
+                     t-on-mouseleave="() => section.cards.zaki and this.zakiOffCard(section, row)">
+                <header>
+                    <h4 t-esc="row[section.cards.title]"/>
+                    <div class="gss_tags">
+                        <span t-if="section.cards.badge" class="gss_tag gss_tag_offer" t-esc="section.cards.badge"/>
+                        <t t-foreach="section.cards.tags" t-as="tag" t-key="tag">
+                            <span t-if="row[tag]" class="gss_tag" t-att-class="tagClass(row, tag)">
+                                <i t-if="tag === 'running' and row.is_running" class="gss_live"/><t t-esc="row[tag]"/>
+                            </span>
+                        </t>
+                    </div>
+                </header>
+                <!-- The price after the discount large, the price before it struck through. -->
+                <div t-if="section.cards.price" class="gss_price">
+                    <span class="gss_price_now" t-esc="format(row[section.cards.price.now], 'money')"/>
+                    <s class="gss_price_was" t-esc="format(row[section.cards.price.was], 'money')"/>
+                </div>
+                <div class="gss_big" t-att-class="'gss_big_' + section.cards.big.length">
+                    <div t-foreach="section.cards.big" t-as="col" t-key="col[0]" t-att-class="cellClass(row, col)"
+                         t-on-click.stop="() => this.openCell(row, col)">
+                        <span class="gss_big_label" t-esc="col[1]"/>
+                        <span class="gss_big_value" t-esc="cell(row, col)"/>
+                    </div>
+                </div>
+                <dl class="gss_facts">
+                    <div t-foreach="section.cards.facts" t-as="col" t-key="col[0]" t-att-class="cellClass(row, col)"
+                         t-on-click.stop="() => this.openCell(row, col)">
+                        <dt t-esc="col[1]"/><dd t-esc="cell(row, col)"/>
+                    </div>
+                </dl>
+                <!-- Who is cheapest, in a sentence at the card's foot (a department's every item). -->
+                <p t-if="section.cards.note and row[section.cards.note]" class="gss_card_note"
+                   t-att-class="row.tone ? 'gss_card_note_' + row.tone : ''" t-esc="row[section.cards.note]"/>
+                <!-- Opened: what the item sold. -->
+                <div t-if="section.cards.more and isCardOpen(section, row)" class="gss_card_more">
+                    <h5 t-esc="section.cards.more_title"/>
+                    <dl class="gss_facts">
+                        <div t-foreach="section.cards.more" t-as="col" t-key="col[0]" t-att-class="cellClass(row, col)">
+                            <dt t-esc="col[1]"/><dd t-esc="cell(row, col)"/>
+                        </div>
+                    </dl>
+                    <button type="button" class="gss_btn" t-on-click.stop="() => this.openDrill(row.drill)">
+                        <i class="fa fa-list"/> Open the item
+                    </button>
+                </div>
+                <span t-elif="section.cards.more" class="gss_card_open_hint">Click for its sales</span>
+            </article>
+        </div>
+        <div t-elif="view !== 'rows'" class="gss_empty" t-esc="section.empty or emptyText"/>
+        <div t-if="view === 'cards' and paged.paged" class="gss_card_pager">
+            <button type="button" class="gss_btn gss_btn_ghost" t-att-disabled="paged.first"
+                    t-on-click="() => this.stepCardPage(section, -1)">Previous</button>
+            <span><bdi t-esc="(paged.from + 1) + '–' + paged.to"/> <t>of</t> <bdi t-esc="paged.total"/></span>
+            <button type="button" class="gss_btn" t-att-disabled="paged.last"
+                    t-on-click="() => this.stepCardPage(section, 1)">Next</button>
+        </div>
+    </t>
+
+    <t t-name="retail_smart_sales.Matrix">
+        <t t-set="max" t-value="matrixMax(section)"/>
+        <table class="gss_table gss_matrix">
+            <thead>
+                <tr>
+                    <th t-esc="section.row_label"/>
+                    <th t-foreach="section.cols" t-as="c" t-key="c.key" t-esc="c.label"/>
+                    <th t-foreach="section.extra" t-as="col" t-key="col[0]" t-att-class="'gss_' + col[2]" t-esc="col[1]"/>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="section.rows" t-as="row" t-key="row_index">
+                    <td class="gss_click gss_row_label" t-on-click="() => this.openDrill(row.drill)"><b t-esc="row.label"/></td>
+                    <td t-foreach="row.cells" t-as="value" t-key="value_index" class="gss_heat gss_click"
+                        t-att-style="heat(value, max, section.bands)" t-on-click="() => this.openDrill(row.cell_drills[value_index])"
+                        t-esc="format(value, section.value_kind)"/>
+                    <td t-foreach="section.extra" t-as="col" t-key="col[0]" t-att-class="cellClass(row, col)"
+                        t-esc="cell(row, col)"/>
+                </tr>
+                <tr t-if="!section.rows.length">
+                    <td t-att-colspan="section.cols.length + section.extra.length + 1" class="gss_empty" t-esc="emptyText"/>
+                </tr>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="retail_smart_sales.Bars">
+        <t t-set="max" t-value="barsMax(section)"/>
+        <div class="gss_legend">
+            <span><i class="gss_sw gss_sw_now"/><t t-esc="section.legend[0]"/></span>
+            <span t-if="section.legend[1]"><i class="gss_sw gss_sw_prev"/><t t-esc="section.legend[1]"/></span>
+        </div>
+        <div class="gss_bars">
+            <div t-foreach="section.rows" t-as="row" t-key="row_index" class="gss_bars_row"
+                 t-att-class="{ gss_click: row.drill, gss_projected: row.projected, gss_mark_peak: row.mark === 'peak', gss_mark_quiet: row.mark === 'quiet' }"
+                 t-att-title="barTitle(row, section)"
+                 t-on-click="() => this.openDrill(row.drill)">
+                <span class="gss_bars_val" t-esc="format(row.now, section.value_kind)"/>
+                <span class="gss_bars_pair">
+                    <i class="gss_bar gss_bar_now" t-att-style="bar(row.now, max)"/>
+                    <i t-if="section.legend[1]" class="gss_bar gss_bar_prev" t-att-style="bar(row.prev, max)"/>
+                </span>
+                <span class="gss_bars_label" t-esc="row.label"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="retail_smart_sales.Notes">
+        <ul class="gss_notes">
+            <li t-foreach="section.items" t-as="note" t-key="note_index" t-att-class="noteClass(note)"
+                t-on-click="() => this.open(note)">
+                <i class="fa" t-att-class="noteIcon(note)"/>
+                <span t-if="note.area" class="gss_badge" t-esc="note.area"/>
+                <span t-esc="note.text"/>
+            </li>
+        </ul>
+    </t>
+
+</templates>

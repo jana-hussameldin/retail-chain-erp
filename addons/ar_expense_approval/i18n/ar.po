@@ -1,0 +1,733 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06 19:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "%(count)s of these have already been decided."
+msgstr "تم البتّ في %(count)s منها بالفعل."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "%(fields)s change only through the request's own buttons."
+msgstr "%(fields)s لا تتغير إلا من أزرار الطلب نفسه."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "%(what)s was approved by the accounts manager and the General Manager."
+msgstr "تم اعتماد %(what)s من مدير الحسابات والمدير العام."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"%(what)s was refused by %(who)s. Speak to them about what needs to change."
+msgstr "تم رفض %(what)s من %(who)s. تواصل معه بخصوص ما يلزم تغييره."
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"<b>Needs two approvals: the accounts manager and the General Manager.</b>\n"
+"                           Still waiting for:"
+msgstr ""
+"<b>يحتاج اعتمادين: مدير الحسابات والمدير العام.</b>\n"
+"                           بانتظار:"
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"<b>This records agreement, not payment.</b> The transfer or the cash is\n"
+"                           handled outside this system."
+msgstr "<b>هذا يسجّل موافقة لا صرفًا.</b> التحويل أو النقد يتم خارج هذا النظام."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__line_ids
+msgid ""
+"A few rows saying roughly how the total splits. Enough to read the request "
+"without leaving it; not a substitute for the detail behind Full Detail."
+msgstr ""
+"صفوف قليلة تقول تقريبًا كيف ينقسم الإجمالي. تكفي لقراءة الطلب دون مغادرته؛ "
+"وليست بديلًا عن التفصيل خلف «التفاصيل الكاملة»."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__approved_finance_by
+msgid "Accounts Manager"
+msgstr "مدير الحسابات"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__approved_finance_on
+msgid "Accounts Manager Approved On"
+msgstr "تاريخ اعتماد مدير الحسابات"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب إجراء"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval_line__note
+msgid "Anything the caller wants read alongside the row."
+msgstr "أي شيء يريد المصدر أن يُقرأ بجانب الصف."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__approval_id
+msgid "Approval"
+msgstr "الاعتماد"
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Approvals"
+msgstr "الاعتمادات"
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields.selection,name:ar_expense_approval.selection__retail_expense_approval__state__approved
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Approved"
+msgstr "معتمَد"
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "Approved by %(who)s. Still waiting for: %(waiting)s."
+msgstr "اعتمده %(who)s. ما زال بانتظار: %(waiting)s."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"Approved by the accounts manager and the General Manager: %(total).2f. The "
+"payment itself is made outside this system."
+msgstr ""
+"اعتمده مدير الحسابات والمدير العام: %(total).2f. الصرف نفسه يتم خارج النظام."
+
+#. module: ar_expense_approval
+#: model:res.groups,comment:ar_expense_approval.group_expense_approver
+msgid ""
+"Approves or refuses company spending on the total alone. Grants no\n"
+"            access to payroll, to attendance, or to any individual employee record."
+msgstr ""
+"يعتمد أو يرفض إنفاق الشركة على أساس الإجمالي وحده. لا يمنح أي وصول إلى "
+"الرواتب ولا الحضور ولا أي سجل موظف فردي."
+
+#. module: ar_expense_approval
+#: model_terms:ir.actions.act_window,help:ar_expense_approval.action_expense_approval
+msgid ""
+"Approving records agreement and nothing more. The payment itself is made outside\n"
+"               this system."
+msgstr ""
+"الاعتماد يسجّل الموافقة ولا شيء أكثر. والصرف نفسه يتم خارج هذا النظام."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"Approving spending is the accounts manager's and the General Manager's "
+"decision, and you hold neither role."
+msgstr ""
+"اعتماد المصروفات من صلاحية مدير الحسابات والمدير العام، وأنت لا تملك أيًا من"
+" الدورين."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields.selection,name:ar_expense_approval.selection__retail_expense_approval__state__to_approve
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Awaiting Approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__create_uid
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__create_date
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__currency_id
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__decided_by
+msgid "Decided By"
+msgstr "قرّره"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__decided_on
+msgid "Decided On"
+msgstr "تاريخ القرار"
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Decision"
+msgstr "القرار"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__detail_available
+msgid "Detail Available"
+msgstr "التفصيل متاح"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__display_name
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: ar_expense_approval
+#: model:ir.model,name:ar_expense_approval.model_retail_expense_approval
+#: model:ir.ui.menu,name:ar_expense_approval.menu_expense_approval_root
+msgid "Expense Approval"
+msgstr "اعتماد المصاريف"
+
+#. module: ar_expense_approval
+#: model:ir.model,name:ar_expense_approval.model_retail_expense_approval_line
+msgid "Expense Approval Headline Row"
+msgstr "صف رئيسي في اعتماد المصاريف"
+
+#. module: ar_expense_approval
+#: model:ir.actions.act_window,name:ar_expense_approval.action_expense_approval
+#: model:ir.ui.menu,name:ar_expense_approval.menu_expense_approval
+msgid "Expense Approvals"
+msgstr "اعتمادات المصاريف"
+
+#. module: ar_expense_approval
+#: model:res.groups,name:ar_expense_approval.group_expense_approver
+msgid "Expense Approver"
+msgstr "معتمِد المصاريف"
+
+#. module: ar_expense_approval
+#: model:res.groups,name:ar_expense_approval.group_expense_approver_gm
+msgid "Expense Approver (General Manager)"
+msgstr "معتمد المصروفات (المدير العام)"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__expense_type
+msgid "Expense Type"
+msgstr "نوع المصروف"
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "Expense request approved"
+msgstr "طلب مصروف معتمَد"
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "Expense request refused"
+msgstr "طلب مصروف مرفوض"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Full Detail"
+msgstr "التفاصيل الكاملة"
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__approved_gm_by
+msgid "General Manager"
+msgstr "المدير العام"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__approved_gm_on
+msgid "General Manager Approved On"
+msgstr "تاريخ اعتماد المدير العام"
+
+#. module: ar_expense_approval
+#: model:res.groups,comment:ar_expense_approval.group_expense_approver_gm
+msgid ""
+"Gives the General Manager's signature on company spending, on the\n"
+"            total alone. Grants no access to payroll or to any individual employee record."
+msgstr ""
+"يمنح توقيع المدير العام على مصروفات الشركة بالإجمالي فقط، دون أي وصول "
+"للرواتب أو لبيانات أي موظف."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__has_message
+msgid "Has Message"
+msgstr "به رسالة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__id
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تدل على نشاط استثنائي."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج لاهتمامك."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Kind"
+msgstr "النوع"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__write_uid
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__write_date
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"Nobody has been given an Expense Approver role yet, so nothing here can be decided by anybody.\n"
+"\n"
+"The request stays where it is. Once somebody holds the role they can decide it; nothing is lost in the meantime."
+msgstr ""
+"لم يُمنح أحد دور معتمد المصروفات بعد، لذلك لا يمكن لأحد البت في أي طلب هنا.\n"
+"\n"
+"الطلب يبقى مكانه، وبمجرد تعيين أحد في الدور يمكنه البت فيه، ولا يضيع شيء في الأثناء."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__note
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__note
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: ar_expense_approval
+#: model_terms:ir.actions.act_window,help:ar_expense_approval.action_expense_approval
+msgid "Nothing waiting for approval"
+msgstr "لا شيء بانتظار الاعتماد"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__note
+msgid "Optional. Anything Finance wants on the record alongside the decision."
+msgstr "اختياري. أي شيء تريد المالية تسجيله مع القرار."
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Optional. Anything you want on the record alongside the decision."
+msgstr "اختياري. أي شيء تريد تسجيله مع القرار."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields.selection,name:ar_expense_approval.selection__retail_expense_approval__expense_type__payroll
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Payroll"
+msgstr "رواتب"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__period_from
+msgid "Period From"
+msgstr "من تاريخ"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__period_to
+msgid "Period To"
+msgstr "إلى تاريخ"
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Refuse"
+msgstr "رفض"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields.selection,name:ar_expense_approval.selection__retail_expense_approval__state__refused
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Refused by"
+msgstr "رفضه"
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "Refused by %(who)s."
+msgstr "رفضه %(who)s."
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Refused on"
+msgstr "تاريخ الرفض"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__requested_by
+msgid "Requested By"
+msgstr "قدّمه"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__requested_on
+msgid "Requested On"
+msgstr "تاريخ التقديم"
+
+#. module: ar_expense_approval
+#: model_terms:ir.actions.act_window,help:ar_expense_approval.action_expense_approval
+msgid ""
+"Requests arrive here from wherever the company commits money. Each one is a\n"
+"               description, a period and a total; the accounts manager and the General Manager\n"
+"               both approve it, and either may refuse it."
+msgstr ""
+"تصل الطلبات هنا من أي مكان تلتزم فيه الشركة بصرف أموال. كل طلب له وصف وفترة "
+"وإجمالي، ويعتمده مدير الحسابات والمدير العام معًا، ولأي منهما رفضه."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__source_id
+msgid "Source"
+msgstr "المصدر"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__source_model
+msgid "Source Model"
+msgstr "الموديل المصدر"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة حسب الأنشطة\n"
+"متأخر: فات موعده\n"
+"اليوم: موعد النشاط اليوم\n"
+"مخطط: أنشطة قادمة."
+
+#. module: ar_expense_approval
+#: model:ir.model.constraint,message:ar_expense_approval.constraint_retail_expense_approval_source_unique
+msgid "That period already has an approval request of this kind."
+msgstr "هذه الفترة لها بالفعل طلب اعتماد من هذا النوع."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__total_amount
+msgid ""
+"The figure being approved. The headline rows below say roughly where it "
+"goes; Full Detail opens the whole thing."
+msgstr ""
+"الرقم الذي يُعتمد. الصفوف الرئيسية بالأسفل تقول تقريبًا أين يذهب؛ و«التفاصيل"
+" الكاملة» تفتح التفصيل كاملًا."
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"The rows below are the headline\n"
+"                           split. <b>Full Detail</b> at the top opens the whole breakdown behind\n"
+"                           the figure."
+msgstr ""
+"الصفوف بالأسفل هي التقسيم الرئيسي. و<b>التفاصيل الكاملة</b> بالأعلى تفتح "
+"التفصيل الكامل خلف الرقم."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"The total moved to %(total).2f, so the signatures given on the earlier "
+"figure (%(who)s) were taken off. It needs both again."
+msgstr ""
+"الإجمالي تغيّر إلى %(total).2f، فأُلغيت التوقيعات التي أُعطيت على الرقم "
+"السابق (%(who)s). يحتاج التوقيعين من جديد."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"There is no detailed view for this request.\n"
+"\n"
+"Either it was raised without one, or the module that produced it is no longer installed. The figure and the period on this screen are still what was asked for."
+msgstr ""
+"لا يوجد عرض مفصّل لهذا الطلب.\n"
+"\n"
+"إما أنه رُفع بدون تفصيل، أو أن الموديول الذي أنتجه لم يعد مثبَّتًا. الرقم والفترة على هذه الشاشة لا يزالان هما المطلوب."
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"Refuse this request? The person who raised it is told at once, and it "
+"cannot be undone."
+msgstr "هل ترفض هذا الطلب؟ سيُبلَّغ من رفعه فورًا، ولا يمكن التراجع عنه."
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"This records your agreement to the amount. It does not pay anything: the "
+"transfer or the cash is handled outside this system."
+msgstr ""
+"هذا يسجّل موافقتك على المبلغ ولا يصرف شيئًا: التحويل أو النقدية يتمان خارج "
+"النظام."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"This request has already been decided, so its figures are fixed. A signature"
+" belongs to the number it was given."
+msgstr ""
+"تم البتّ في هذا الطلب بالفعل، فأرقامه ثابتة. التوقيع يخصّ الرقم الذي أُعطي "
+"له."
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__total_amount
+msgid "Total Amount"
+msgstr "الإجمالي"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Waiting"
+msgstr "بانتظار"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__waiting_on
+msgid "Waiting On"
+msgstr "بانتظار"
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "What is being approved"
+msgstr "ما الذي يُعتمد"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__description
+msgid ""
+"What is being approved, in one line. This and the total are what Finance "
+"reads."
+msgstr "ما الذي يُعتمد، في سطر واحد. هذا والإجمالي هما ما تقرأه المالية."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__expense_type
+msgid ""
+"What kind of spending this is. New kinds are added here as the company "
+"starts putting them through approval."
+msgstr ""
+"نوع الإنفاق. تُضاف الأنواع الجديدة هنا كلما بدأت الشركة تمرّرها على "
+"الاعتماد."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__name
+msgid "Where"
+msgstr "الجهة"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__line_ids
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Where It Goes"
+msgstr "أين يذهب"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__detail_available
+msgid ""
+"Whether the module that raised this request offers a detailed view of it. "
+"Computed rather than stored: it depends on which modules are installed, and "
+"a stored answer would go stale the day one of them is."
+msgstr ""
+"هل الموديول الذي رفع هذا الطلب يوفّر عرضًا مفصّلًا له. محسوب لا مخزَّن: "
+"يعتمد على الموديولات المثبَّتة، والجواب المخزَّن يصبح قديمًا يوم يتغيّر "
+"أحدها."
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Who"
+msgstr "من"
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__requested_by
+msgid ""
+"Who raised it. Finance may need to go back to somebody, and this is who."
+msgstr "من رفعه. قد تحتاج المالية أن تعود إلى شخص، وهذا هو."
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__waiting_on
+msgid "Whose signature this request still needs."
+msgstr "من ما زال توقيعه مطلوبًا على هذا الطلب."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "You have already approved %(what)s."
+msgstr "لقد اعتمدت %(what)s بالفعل."
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"You have already signed %(what)s. The second signature is somebody else's."
+msgstr "لقد وقّعت على %(what)s من قبل. التوقيع الثاني يجب أن يكون من شخص آخر."
+
+#. module: ar_expense_approval
+#: model:ir.model.constraint,message:ar_expense_approval.constraint_retail_expense_approval_source_open_unique
+msgid ""
+"That period already has an approval request of this kind waiting for a "
+"decision."
+msgstr "هذه الفترة لها بالفعل طلب اعتماد من هذا النوع بانتظار القرار."

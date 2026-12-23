@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        The shift patterns HR runs, as data.
+
+        noupdate="1" on purpose: these are HR's records once they exist. An upgrade must not
+        rewrite hours somebody adjusted from the interface. Ramadan does not change these rows
+        either; it arrives as new rows sharing the same code with a later effective_date, and the
+        engine picks whichever version has already started.
+
+        effective_date is set well before any punch we hold, so every historical record is measured
+        against the shift that was actually in force.
+    -->
+    <data noupdate="1">
+
+        <!-- Administration. One fixed shift, 09:00 to 17:00, confirmed against 1139 real records:
+             check-outs peak at 17:00 and only 0.4% of days run past eleven hours. -->
+        <record id="shift_admin_9_5" model="retail.shift.type">
+            <field name="name">Administration 09:00-17:00</field>
+            <field name="code">ADMIN_DAY</field>
+            <field name="shift_family">fixed</field>
+            <field name="hour_from">9.0</field>
+            <field name="hour_to">17.0</field>
+            <field name="effective_date">2024-01-01</field>
+            <field name="note">Head office hours. Saturday to Thursday, Friday off.</field>
+        </record>
+
+        <!-- Branch morning -->
+        <record id="shift_morning_8_5" model="retail.shift.type">
+            <field name="name">Morning 08:00-17:00</field>
+            <field name="code">MORNING_A</field>
+            <field name="shift_family">morning</field>
+            <field name="hour_from">8.0</field>
+            <field name="hour_to">17.0</field>
+            <field name="effective_date">2024-01-01</field>
+        </record>
+        <record id="shift_morning_9_6" model="retail.shift.type">
+            <field name="name">Morning 09:00-18:00</field>
+            <field name="code">MORNING_B</field>
+            <field name="shift_family">morning</field>
+            <field name="hour_from">9.0</field>
+            <field name="hour_to">18.0</field>
+            <field name="effective_date">2024-01-01</field>
+        </record>
+
+        <!-- Branch evening. Both cross midnight, and both start before 18:00, which is exactly
+             what the previous pairing rule could not express. -->
+        <record id="shift_evening_4_1" model="retail.shift.type">
+            <field name="name">Evening 16:00-01:00</field>
+            <field name="code">EVENING_A</field>
+            <field name="shift_family">evening</field>
+            <field name="hour_from">16.0</field>
+            <field name="hour_to">1.0</field>
+            <field name="effective_date">2024-01-01</field>
+        </record>
+        <record id="shift_evening_5_2" model="retail.shift.type">
+            <field name="name">Evening 17:00-02:00</field>
+            <field name="code">EVENING_B</field>
+            <field name="shift_family">evening</field>
+            <field name="hour_from">17.0</field>
+            <field name="hour_to">2.0</field>
+            <field name="effective_date">2024-01-01</field>
+        </record>
+
+        <!-- Branch split -->
+        <record id="shift_split_12_9" model="retail.shift.type">
+            <field name="name">Split 12:00-21:00</field>
+            <field name="code">SPLIT_A</field>
+            <field name="shift_family">split</field>
+            <field name="hour_from">12.0</field>
+            <field name="hour_to">21.0</field>
+            <field name="effective_date">2024-01-01</field>
+        </record>
+        <record id="shift_split_1_10" model="retail.shift.type">
+            <field name="name">Split 13:00-22:00</field>
+            <field name="code">SPLIT_B</field>
+            <field name="shift_family">split</field>
+            <field name="hour_from">13.0</field>
+            <field name="hour_to">22.0</field>
+            <field name="effective_date">2024-01-01</field>
+        </record>
+        <record id="shift_split_3_12" model="retail.shift.type">
+            <field name="name">Split 15:00-00:00</field>
+            <field name="code">SPLIT_C</field>
+            <field name="shift_family">split</field>
+            <field name="hour_from">15.0</field>
+            <field name="hour_to">0.0</field>
+            <field name="effective_date">2024-01-01</field>
+        </record>
+
+        <!-- Branch night -->
+        <record id="shift_night_12_9" model="retail.shift.type">
+            <field name="name">Night 00:00-09:00</field>
+            <field name="code">NIGHT</field>
+            <field name="shift_family">night</field>
+            <field name="hour_from">0.0</field>
+            <field name="hour_to">9.0</field>
+            <field name="effective_date">2024-01-01</field>
+        </record>
+
+    </data>
+
+    <!--
+        Seeding the Administration policy sits OUTSIDE noupdate, as a function, for the reason
+        recorded in the project notes: a record inside noupdate is written once and never
+        revisited, so an installed database would never receive it. The function is guarded to
+        create only what is missing, so it is safe on every upgrade and never overwrites a value
+        HR has since changed.
+    -->
+    <function model="retail.branch.policy" name="_seed_default_policies"/>
+
+    <!-- Check-outs that reached the server a day late, parked away from their check-in. -->
+    <function model="retail.attendance.punch" name="_retail_rejoin_late_check_outs"/>
+
+    <!-- Days judged before "late past the grace" was a field of its own. Once, by marker. -->
+    <function model="retail.attendance.day" name="_retail_backfill_late_arrival"/>
+
+    <!-- Administration's days judged on roster rows that overrode its 9 to 5. Once, by marker. -->
+    <function model="retail.shift.roster" name="_retail_rejudge_fixed_shift_days"/>
+</odoo>

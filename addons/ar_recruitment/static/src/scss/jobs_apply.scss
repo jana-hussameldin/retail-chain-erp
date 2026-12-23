@@ -1,0 +1,452 @@
+// Retail Chain's employment application wizard. Colors approximated from the brand logo (lime
+// green + dark gray) -- swap $rc-green/$rc-gray for the exact hex once the asset file is in the
+// repo; every other rule below reads through these two variables, so that is the only edit
+// a correction would need.
+$rc-green: #7CB342;
+// Text, dots and buttons with white on them take the deeper green (5.6:1 on white); the logo's lime
+// stays for lines, rings and the hero's glow, where it carries no words (it reads 2.5:1).
+$rc-green-dark: #4A7323;
+$rc-gray: #4A4A4A;
+$rc-quiet: #666C5F;  // a step still to come, a remove button: 4.7:1 on its tint, was 2.4:1
+$rc-bg: #FAFAF7;
+
+.rc-apply-wrap {
+    background-color: $rc-bg;
+    font-family: $o-font-family-sans-serif;  // the system face (ar_hr fonts.scss), same as inside
+}
+
+.rc-apply-title {
+    color: $rc-gray;
+    font-weight: 700;
+}
+
+// ---------------------------------------------------------------- head and stepper
+
+.rc-apply-hero {
+    margin: -1.5rem -12px 0;
+    padding: 1.4rem 1.25rem 3.2rem;
+    color: #fff;
+    background: linear-gradient(135deg, $rc-green-dark, $rc-green);
+    border-radius: 0 0 28px 28px;
+    @media (min-width: 768px) { margin: 0 0 0; border-radius: 24px; }
+    .rc-apply-back {
+        color: rgba(255, 255, 255, .85); font-size: .9rem; text-decoration: none;
+        &:hover { color: #fff; }
+    }
+    .rc-apply-job { color: #fff; font-size: 2rem; font-weight: 800; margin: .5rem 0 .25rem; }
+    .rc-apply-where { color: rgba(255, 255, 255, .9); }
+}
+
+.rc-stepper {
+    list-style: none;
+    display: flex; justify-content: space-around;
+    margin: -2.2rem .5rem 1.5rem; padding: 1rem .5rem;
+    background: #fff; border: 1px solid #E6E8E1; border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(60, 80, 30, .10);
+    position: relative;
+}
+.rc-stepper-item {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    color: $rc-quiet; font-weight: 700; font-size: .9rem;
+    .rc-stepper-dot {
+        width: 46px; height: 46px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+        background: #EEF0EA; color: $rc-quiet;
+        transition: background-color .25s ease, color .25s ease, box-shadow .25s ease;
+        .fa-check { display: none; }
+    }
+    &.rc-current {
+        color: $rc-green-dark;
+        .rc-stepper-dot { background: $rc-green-dark; color: #fff; box-shadow: 0 0 0 6px rgba(124, 179, 66, .22); }
+    }
+    &.rc-done {
+        color: $rc-green-dark;
+        .rc-stepper-dot { background: $rc-green-dark; color: #fff;
+            .fa-check { display: inline-block; } .fa:not(.fa-check) { display: none; } }
+    }
+}
+
+// ---------------------------------------------------------------- photo, ID, past jobs
+
+.rc-photo-pick {
+    display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer;
+    .rc-photo-add { color: $rc-green-dark; font-weight: 700; }
+    &:hover .rc-photo-preview { border-color: $rc-green; }
+}
+.rc-id-hint {
+    color: $rc-green-dark; font-weight: 600; font-size: .9rem;
+    margin-top: -.4rem !important;
+}
+.rc-exp-list { display: flex; flex-direction: column; gap: 12px; }
+.rc-exp-card {
+    position: relative;
+    padding: 14px 14px 10px; border: 1px solid #E0E2DA; border-radius: 16px; background: #fff;
+    animation: rc-exp-in .25s ease;
+}
+.rc-exp-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    label { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+    label span { font-size: .82rem; color: #6B7066; font-weight: 600; }
+    .rc-exp-wide { grid-column: 1 / -1; }
+    @media (min-width: 768px) { grid-template-columns: repeat(4, 1fr); .rc-exp-wide { grid-column: span 2; } }
+}
+.rc-exp-remove {
+    position: absolute; top: 8px; inset-inline-end: 8px;
+    width: 40px; height: 40px; border: 0; border-radius: 50%;  // a finger's width: 28px was missed
+    background: #F3F3EF; color: $rc-quiet;
+    &:hover { background: rgba($o-danger, .12); color: $o-danger; }
+}
+.rc-exp-add {
+    width: 100%; margin-top: 12px; padding: 14px;
+    border: 2px dashed #D5D8CF; border-radius: 16px; background: transparent;
+    color: $rc-green-dark; font-weight: 700;
+    &:hover { border-color: $rc-green; background: rgba(124, 179, 66, .06); }
+}
+@keyframes rc-exp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+// ---------------------------------------------------------------- steps
+
+.rc-step-title {
+    color: $rc-gray;
+    border-bottom: 2px solid $rc-green;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    font-size: 1.25rem;
+}
+
+.rc-substep-title {
+    color: $rc-gray;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.rc-step {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.rc-step-enter {
+    animation: rc-step-in 250ms ease forwards;
+}
+
+@keyframes rc-step-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+// ---------------------------------------------------------------- inputs
+
+.rc-apply-wrap {
+    .form-control, .form-select {
+        min-height: 46px;
+        border-radius: 8px;
+        border-color: #D8D8D3;
+
+        &:focus {
+            border-color: $rc-green;
+            box-shadow: 0 0 0 0.2rem rgba($rc-green, 0.2);
+        }
+
+        &.is-invalid {
+            border-color: $o-danger;
+        }
+    }
+
+    .form-check-input:checked {
+        background-color: $rc-green;
+        border-color: $rc-green;
+    }
+
+    textarea.form-control {
+        min-height: 100px;
+    }
+}
+
+// ---------------------------------------------------------------- photo
+
+.rc-photo-preview {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 2px dashed #C8C8C2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.rc-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+// ---------------------------------------------------------------- dynamic tables
+
+.rc-table-wrap {
+    margin-top: 8px;
+}
+
+.rc-table {
+    th {
+        color: $rc-gray;
+        font-size: 0.85rem;
+        font-weight: 600;
+        background-color: #F1F1EC;
+    }
+
+    td {
+        vertical-align: middle;
+        padding: 6px;
+    }
+
+    input, select {
+        min-height: 38px;
+    }
+}
+
+// ---------------------------------------------------------------- declaration & signature
+
+.rc-declaration-box {
+    background-color: #F1F1EC;
+    border-inline-start: 4px solid $rc-green;
+    padding: 16px;
+    border-radius: 8px;
+    line-height: 1.9;
+}
+
+.rc-signature-pad {
+    width: 100%;
+    max-width: 600px;
+    height: 180px;
+    border: 1px solid #D8D8D3;
+    border-radius: 8px;
+    background-color: #fff;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+// ---------------------------------------------------------------- navigation & buttons
+
+.rc-btn-primary {
+    background-color: $rc-green-dark;
+    border-color: $rc-green-dark;
+    color: #fff;
+    font-weight: 700;
+    min-width: 140px;
+    border-radius: 14px;
+    padding: .7rem 1.5rem;
+
+    &:hover, &:focus {
+        background-color: $rc-green-dark;
+        border-color: $rc-green-dark;
+        color: #fff;
+    }
+}
+
+.rc-nav .btn-outline-secondary {
+    min-width: 100px;
+}
+
+// ---------------------------------------------------------------- thank-you page
+
+.rc-thank-you {
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+// ---------------------------------------------------------------- mobile-first
+
+@media (max-width: 767.98px) {
+    .rc-apply-title {
+        font-size: 1.5rem;
+    }
+
+    .rc-step-title {
+        font-size: 1.1rem;
+    }
+
+    .rc-table {
+        font-size: 0.85rem;
+    }
+
+    .rc-nav {
+        position: sticky;
+        bottom: 0;
+        background-color: $rc-bg;
+        padding: 12px 0;
+        border-top: 1px solid #E0E0DC;
+        gap: 10px;
+        #rc_btn_next, #rc_btn_submit { flex: 1 1 auto; }
+    }
+}
+
+// ---------------------------------------------------------------- consent
+
+.rc-consent-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 18px;
+    border: 2px solid #D5D8CF;
+    border-radius: 14px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+    &:hover { border-color: $rc-green; }
+}
+.rc-consent-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rc-consent-box {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #9EA39A;
+    border-radius: 8px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    transition: all 150ms ease;
+    &::after {
+        content: "";
+        width: 9px;
+        height: 16px;
+        border: solid #fff;
+        border-width: 0 3px 3px 0;
+        transform: rotate(45deg) scale(0);
+        margin-top: -3px;
+        transition: transform 150ms ease;
+    }
+}
+.rc-consent-text {
+    display: flex;
+    flex-direction: column;
+    strong { font-size: 1.1rem; color: $rc-gray; }
+    small { color: #7A7F75; }
+}
+.rc-consent-required { margin-inline-start: auto; font-size: 1.2rem; }
+.rc-consent-input:checked + .rc-consent-box {
+    background: $rc-green;
+    border-color: $rc-green;
+    &::after { transform: rotate(45deg) scale(1); }
+}
+.rc-consent-card:has(.rc-consent-input:checked) {
+    border-color: $rc-green;
+    background: #F4F9EE;
+    box-shadow: 0 4px 14px rgba(124, 179, 66, 0.18);
+}
+.rc-consent-input:focus-visible + .rc-consent-box { outline: 3px solid rgba(124, 179, 66, 0.4); }
+
+// ---------------------------------------------------------------- job page
+
+.rc-apply-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 34px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, $rc-green-dark, #3d5f1d);
+    color: #fff !important;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    box-shadow: 0 8px 22px rgba(92, 138, 46, 0.30);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+    &:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(92, 138, 46, 0.38); }
+    i { font-size: 1rem; }
+}
+.rc-apply-cta-note { margin-top: 8px; color: #7A7F75; font-size: 0.9rem; }
+.rc-apply-closing {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 28px 32px;
+    border-radius: 18px;
+    background: #F4F9EE;
+    border: 1px solid #DDEBCD;
+}
+.rc-apply-closing-title { color: $rc-gray; font-weight: 800; margin: 0 0 6px; }
+.rc-apply-closing-text { color: #6B7066; margin: 0; }
+
+// ---------------------------------------------------------------- the jobs site
+
+// Odoo's copyright line and "Powered by Odoo": the footer above says who we are.
+.o_footer_copyright { display: none !important; }
+
+.rc-hero {
+    padding: 56px 0 44px;
+    text-align: center;
+    background: linear-gradient(180deg, #F4F9EE 0%, #ffffff 100%);
+    border-bottom: 1px solid #E3EDD6;
+}
+.rc-hero-logo { max-height: 96px; max-width: 80%; margin-bottom: 18px; }
+.rc-hero-title { font-weight: 800; color: $rc-gray; font-size: 2.2rem; margin-bottom: 12px; }
+.rc-hero-text { font-size: 1.15rem; color: #5b6056; max-width: 640px; margin: 0 auto 20px; line-height: 1.8; }
+.rc-hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 26px;
+    span {
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid #DDEBCD;
+        color: $rc-gray;
+        font-weight: 600;
+        i { color: $rc-green; margin-inline-end: 6px; }
+    }
+}
+.rc-hero-cta { font-size: 1.05rem; }
+.rc-site-footer { padding: 28px 0; text-align: center; background: #F4F9EE; border-top: 1px solid #E3EDD6; }
+.rc-site-footer-logo { max-height: 48px; margin-bottom: 8px; }
+.rc-site-footer-text { font-weight: 700; color: $rc-gray; margin: 0 0 4px; }
+.rc-site-footer-copy { color: #7A7F75; margin: 0; font-size: 0.9rem; }
+.rc-site-footer-phone { margin: 0 0 6px; font-size: 1.05rem; color: $rc-gray; }
+.rc-site-footer-phone a { font-weight: 700; color: inherit; text-decoration: none; margin-inline-start: 4px; }
+.rc-site-footer-phone a:hover { text-decoration: underline; }
+.rc-site-footer-phone .fa { margin-inline-end: 6px; }
+.rc-site-topbar { padding: 8px 0; text-align: center; background: $rc-green-dark; color: #fff; font-size: 1rem; }
+.rc-site-topbar a { font-weight: 700; color: inherit; text-decoration: none; margin-inline-start: 4px; }
+.rc-site-topbar a:hover { text-decoration: underline; }
+.rc-site-topbar .fa { margin-inline-end: 6px; }
+.rc-job-website-description { width: 100%; max-width: 1140px; margin-inline: auto; padding-inline: 16px; }
+.rc-job-branches { h3 { font-weight: 800; color: $rc-gray; } .fa { color: $rc-green-dark; } }
+.rc-thank-you-next { max-width: 560px; margin-top: 16px; padding: 16px; text-align: start; background: #F4F9EE; border: 1px solid #E3EDD6; border-radius: 12px; }
+// The thank-you page: the reference in a box of its own, and what comes next as three numbered
+// steps, the one in hand amber.
+.rc-thank-you-ref { max-width: 560px; padding: 12px 14px; background: #fff; border: 1px solid #E3EDD6; border-radius: 14px; }
+.rc-thank-you-ref-number { font-size: 1.5rem; font-weight: 800; color: $rc-green-dark; letter-spacing: 1px; }
+.rc-next-steps { list-style: none; padding: 0; margin: 4px 0 12px; }
+.rc-next-steps li { display: flex; gap: 8px; align-items: center; padding: 6px 0; }
+.rc-next-dot { width: 22px; height: 22px; border-radius: 50%; flex: none; display: inline-flex; align-items: center;
+  justify-content: center; font-size: .75rem; color: #fff; background: #C9CCC0; }
+.rc-next-dot.rc-next-done { background: $rc-green-dark; }
+.rc-next-dot.rc-next-now { background: #B7791F; }
+// Where an application stands, beside its job on «تابع طلبك».
+.rc-pill { display: inline-block; flex: none; border-radius: 20px; padding: 3px 12px; font-size: .85rem; font-weight: 700; }
+.rc-pill-wait { background: #FDF3E1; color: #B7791F; }
+.rc-pill-ok { background: #E8F3DF; color: #4A7225; }
+.rc-site-topbar-sep { margin: 0 10px; opacity: .6; }
+.rc-status { max-width: 720px; }
+.rc-status-card { padding: 20px; background: #fff; border: 1px solid #E3EDD6; border-radius: 14px; }
+.rc-status-steps { list-style: none; display: flex; gap: 8px; padding: 0; margin: 16px 0; flex-wrap: wrap; }
+.rc-status-steps li { flex: 1 1 120px; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border-radius: 10px; background: #F4F6F2; color: $rc-quiet; font-size: .95rem; }
+.rc-status-steps .rc-step-dot { width: 10px; height: 10px; border-radius: 50%; background: #C9CFC3; flex: none; }
+.rc-status-steps .rc-step-done { color: $rc-green-dark; }
+.rc-status-steps .rc-step-done .rc-step-dot { background: $rc-green; }
+.rc-status-steps .rc-step-current { background: $rc-green-dark; color: #fff; font-weight: 700; }
+.rc-status-steps .rc-step-current .rc-step-dot { background: #fff; }
+.rc-status-message { font-size: 1.05rem; margin: 0 0 12px; }
+.rc-job-about { padding: 12px 0; h3 { font-weight: 800; color: $rc-gray; } li { margin-bottom: 6px; } }
+@media (max-width: 575.98px) {
+    .rc-hero { padding: 36px 0 30px; }
+    .rc-hero-title { font-size: 1.6rem; }
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ar_hr.GhSearch">
+        <Dialog header="false" footer="false" size="'md'" contentClass="'o_rc_search'" withBodyPadding="false">
+            <div class="o_rc_search_box">
+                <i class="fa fa-search o_rc_search_lens" aria-hidden="true"/>
+                <input t-ref="autofocus" type="text" class="o_rc_search_input" t-att-value="state.term"
+                       t-on-input="onInput" t-on-keydown="onKeydown" aria-label="Search"
+                       placeholder="A name, a staff number or a screen"/>
+                <i t-if="state.loading" class="fa fa-circle-o-notch fa-spin o_rc_search_spin" aria-hidden="true"/>
+                <kbd class="o_rc_search_kbd">Ctrl K</kbd>
+            </div>
+            <div class="o_rc_search_results" role="listbox">
+                <div t-if="!state.term.trim()" class="o_rc_search_hint">The people and the screens, in one place.</div>
+                <div t-elif="state.searched and !state.loading and !rows.length" class="o_rc_search_hint">
+                    Nothing found for «<t t-esc="state.searched"/>».
+                </div>
+                <t t-foreach="state.groups" t-as="group" t-key="group.key">
+                    <div class="o_rc_search_group"><t t-esc="group.label"/> · <t t-esc="group.rows.length"/></div>
+                    <t t-foreach="group.rows" t-as="row" t-key="group.key + '_' + row_index">
+                        <t t-set="index" t-value="rows.indexOf(row)"/>
+                        <div role="option" class="o_rc_search_row" t-att-class="{ o_rc_search_active: index === state.active }"
+                             t-att-aria-selected="index === state.active ? 'true' : 'false'"
+                             t-on-click="() => this.open(row)" t-on-mouseenter="() => (this.state.active = index)">
+                            <span class="o_rc_search_icon" t-att-class="{ o_rc_search_avatar: row.initial }">
+                                <t t-if="row.initial" t-esc="row.initial"/>
+                                <i t-else="" class="fa" t-att-class="row.icon" aria-hidden="true"/>
+                            </span>
+                            <span class="o_rc_search_text">
+                                <b t-esc="row.title"/>
+                                <small t-if="row.sub" t-esc="row.sub"/>
+                            </span>
+                            <kbd t-if="index === state.active" class="o_rc_search_enter">Enter</kbd>
+                        </div>
+                    </t>
+                </t>
+            </div>
+            <div class="o_rc_search_foot">
+                <span>↑ ↓ to move · Enter to open · Esc to close</span>
+                <button type="button" class="btn btn-link o_rc_search_odoo" t-on-click="openOdooCommands">Odoo commands</button>
+                <span class="o_rc_search_scope">Only what you may see</span>
+            </div>
+        </Dialog>
+    </t>
+
+    <t t-name="ar_hr.GhSearchButton">
+        <div class="o_nav_entry o_rc_search_button" role="button" tabindex="0" title="Search (Ctrl K)"
+             aria-label="Search" t-on-click="() => this.ghSearch.open()">
+            <i class="fa fa-search" aria-hidden="true"/>
+        </div>
+    </t>
+
+</templates>

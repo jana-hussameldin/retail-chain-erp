@@ -1,0 +1,9 @@
+# Only for a site with render = browser or name_css / price_css in config.ini (Kheir Zaman): Scrapling's
+# browser and its CSS parser. Kept apart from requirements.txt on purpose: it brings compiled
+# packages (lxml, curl_cffi) and a Chromium, and Windows Application Control refused psycopg2's
+# compiled DLL on the first branch machine (pos_sync_agent/requirements.txt). If this install is refused
+# too, every other site still runs; only those sites stop, with the reason on the run.
+#
+#   pip install -r requirements-scrapling.txt
+#   scrapling install
+scrapling[fetchers]==0.5

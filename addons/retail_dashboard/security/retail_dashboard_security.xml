@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The owner and the CCO: they follow the market rather than work a queue. They open on
+         the board, have no My Tasks screen unless they also hold a role that approvals wait
+         on, and get the market's snapshot instead of task reminders. What they may read comes
+         with it: ar_hr's senior management viewer: every branch's attendance, the board and
+         the analytics, no wages and no national IDs. Membership is set once by
+         retail.task.board._retail_assign_watch_only and never taken away by code. -->
+    <record id="group_watch_only" model="res.groups">
+        <field name="name">Watch Only (Senior Management)</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')),
+                                         (4, ref('ar_hr.group_executive_viewer'))]"/>
+        <field name="comment">Opens on the follow-up board, with the market's snapshot every morning and every hour instead of task reminders.</field>
+    </record>
+
+    <!-- "No screen of theirs says 'not available to you'". Two models were still narrowed for
+         them, and both for the same reason: their only matching group rule came from
+         base.group_user, which scopes hr.attendance to the reader's own punches and expense
+         approvals to the reader's own requests. Group rules OR together, so a rule of their
+         own opens both without loosening anything for anybody else. Not a regression from the
+         security batch: branch_company_rules.xml has not changed since f65f081, and its global
+         rule excludes nothing here (0 of 300 attendance rows). What was new is the test that
+         asked the question. Read only, deliberately: this role watches and never writes. -->
+    <record id="attendance_rule_watch_only" model="ir.rule">
+        <field name="name">Attendance: senior management reads every branch</field>
+        <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+        <field name="groups" eval="[(6, 0, [ref('group_watch_only')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Time off is the third: hr_holidays' rule for base.group_user is the reader's own
+         requests, and nothing else of theirs reached the rest. On an empty database there was
+         no leave to miss, so it showed only on a copy of production. -->
+    <record id="leave_rule_watch_only" model="ir.rule">
+        <field name="name">Time off: senior management reads everybody's</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="groups" eval="[(6, 0, [ref('group_watch_only')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="expense_approval_rule_watch_only" model="ir.rule">
+        <field name="name">Expense approvals: senior management reads them all</field>
+        <field name="model_id" ref="ar_expense_approval.model_retail_expense_approval"/>
+        <field name="groups" eval="[(6, 0, [ref('group_watch_only')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- The lines too, and not as an afterthought: base.group_user narrows them by the same
+         requested_by, so an approval opened without them is a screen of empty rows. Reading the
+         record and reaching what hangs off it are two permissions in Odoo. -->
+    <record id="expense_approval_line_rule_watch_only" model="ir.rule">
+        <field name="name">Expense approval lines: senior management reads them all</field>
+        <field name="model_id" ref="ar_expense_approval.model_retail_expense_approval_line"/>
+        <field name="groups" eval="[(6, 0, [ref('group_watch_only')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- One row per unknown number. Reached from the "Unknown" button and the yellow strip on
+         the punches screen; no menu of its own. The numbers whose scans are on more than one
+         person sit beside it as a second tab: both are the question "whose number is this". -->
+    <record id="view_unknown_number_list" model="ir.ui.view">
+        <field name="name">retail.unknown.number.list</field>
+        <field name="model">retail.unknown.number</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" js_class="retail_quick_list">
+                <field name="device_user_id" class="fw-bold"/>
+                <field name="device_id"/>
+                <field name="department_id" optional="hide"/>
+                <field name="punch_count"/>
+                <field name="first_seen" widget="date"/>
+                <field name="last_seen" widget="date"/>
+                <field name="suggestion"/>
+                <field name="suggestion_reason" class="text-muted small" optional="show"/>
+                <field name="ignored" column_invisible="1"/>
+                <button name="action_link" type="object" string="Link Number" class="btn-primary"
+                        invisible="ignored"/>
+                <button name="action_ignore" type="object" string="Not an employee"
+                        class="btn-secondary" invisible="ignored"
+                        confirm="Its scans leave the unknown list, and come back by themselves if somebody is enrolled under the number later."/>
+                <button name="action_unignore" type="object" string="Put it back"
+                        class="btn-secondary" invisible="not ignored"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_unknown_number_search" model="ir.ui.view">
+        <field name="name">retail.unknown.number.search</field>
+        <field name="model">retail.unknown.number</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="device_user_id"/>
+                <field name="device_id"/>
+                <field name="department_id"/>
+                <filter name="waiting" string="Waiting" domain="[('ignored', '=', False)]"/>
+                <filter name="ignored" string="Not an employee" domain="[('ignored', '=', True)]"/>
+                <separator/>
+                <!-- By the last scan, the financial month 21st to 20th. Both ticked by
+                     default; untick them to see every number ever scanned. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('last_seen', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('last_seen', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('last_seen', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_unknown_numbers" model="ir.actions.act_window">
+        <field name="name">Unknown Numbers</field>
+        <field name="res_model">retail.unknown.number</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_waiting': 1, 'search_default_this_month': 1,
+                               'search_default_this_month_previous': 1,
+                               'retail_quick_switch': ['ar_attendance.action_unknown_numbers', 'ar_attendance.action_split_numbers'],
+                               'retail_quick_switch_current': 'ar_attendance.action_unknown_numbers'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Every number has an owner</p>
+            <p>A number shows here when a terminal sends scans under it and nobody is enrolled
+               under it. Link it to the employee, or mark it as not an employee.</p>
+        </field>
+    </record>
+
+    <!-- : a row per number and person, beside who holds the number now. A mistake or a number
+         rightly passed on, HR tells which; «Correct» opens the wizard on the number. -->
+    <record id="view_split_number_list" model="ir.ui.view">
+        <field name="name">retail.split.number.list</field>
+        <field name="model">retail.split.number</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" js_class="retail_quick_list"
+                  decoration-muted="enrolled_now">
+                <field name="device_user_id" class="fw-bold"/>
+                <field name="device_id"/>
+                <field name="department_id" optional="hide"/>
+                <field name="employee_id"/>
+                <field name="first_seen" widget="date"/>
+                <field name="last_seen" widget="date"/>
+                <field name="punch_count"/>
+                <field name="enrolled_now" widget="boolean"/>
+                <field name="enrolled_employee_id" optional="show"/>
+                <button name="action_open_owner_correction" type="object" string="Correct"
+                        class="btn-primary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_split_number_search" model="ir.ui.view">
+        <field name="name">retail.split.number.search</field>
+        <field name="model">retail.split.number</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="device_user_id"/>
+                <field name="employee_id"/>
+                <field name="device_id"/>
+                <field name="department_id"/>
+                <filter name="not_enrolled" string="Not the holder now"
+                        domain="[('enrolled_now', '=', False)]"/>
+                <group>
+                    <filter name="group_number" string="Number"
+                            context="{'group_by': 'device_user_id'}"/>
+                    <filter name="group_device" string="Terminal"
+                            context="{'group_by': 'device_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_split_numbers" model="ir.actions.act_window">
+        <field name="name">Numbers on More Than One Employee</field>
+        <field name="res_model">retail.split.number</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'retail_quick_switch': ['ar_attendance.action_unknown_numbers', 'ar_attendance.action_split_numbers'],
+                               'retail_quick_switch_current': 'ar_attendance.action_split_numbers'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Every number's scans are on one person</p>
+            <p>A number shows here when its scans on a terminal sit on two people or more. It is
+               either a number passed to somebody new, whose old scans rightly stay with the one
+               who held it, or a number linked to the wrong person. Correct the second kind.</p>
+        </field>
+    </record>
+
+</odoo>

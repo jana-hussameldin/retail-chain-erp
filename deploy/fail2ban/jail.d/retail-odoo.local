@@ -1,0 +1,24 @@
+# Bans an address at the firewall after 20 failed sign-ins in 10 minutes, for an hour.
+#
+# 20 and not 10: one account locks after 10 (in Odoo), so a person who forgot their password locks
+# their own account long before their office's address is banned. 20 from one address means it is
+# trying more than one account. Ports 80 and 443 only; nginx runs on the host, so the ban reaches it.
+#
+# Reads the Odoo container's own log through a link that follows it when the container is
+# recreated (a small log-export script): a glob of /var/lib/docker/containers is
+# expanded once, at start, and kept watching a dead file after a recreation.
+#
+# Install: copy both files into /etc/fail2ban/, then
+#   <path to the log export script>
+#   fail2ban-regex /var/log/retail/odoo-container.log /etc/fail2ban/filter.d/retail-odoo.conf
+#   systemctl reload fail2ban && fail2ban-client status retail-odoo
+[retail-odoo]
+enabled     = true
+filter      = retail-odoo
+port        = http,https
+logpath     = /var/log/retail/odoo-container.log
+backend     = polling
+logtimezone = UTC
+maxretry    = 20
+findtime    = 10m
+bantime     = 1h

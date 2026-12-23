@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- What was changed by hand, shown again when the payroll is closed: every deduction HR
+         took off and every overtime day lowered, with who, when and why. The deduction taken
+         off in blue, the overtime changed in amber, a deduction put back in red. Shown, never
+         holding anything up. -->
+
+    <record id="view_payslip_form_manual_changes" model="ir.ui.view">
+        <field name="name">hr.payslip.form.manual.changes</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="ar_payroll.hr_payslip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <field name="retail_manual_waiver_count" invisible="1"/>
+                <field name="retail_manual_overtime_count" invisible="1"/>
+                <div class="alert alert-info d-flex gap-3 align-items-center" role="status"
+                     invisible="not retail_manual_changes_html">
+                    <i class="fa fa-eraser fa-lg" title="Changed by hand"/>
+                    <div>
+                        <div class="fw-bold">Changed by hand on this payslip</div>
+                        <div invisible="not retail_manual_waiver_count">
+                            <span>Deductions taken off:</span>
+                            <field name="retail_manual_waiver_count" class="d-inline fw-bold"/>
+                        </div>
+                        <div invisible="not retail_manual_overtime_count">
+                            <span>Overtime days changed:</span>
+                            <field name="retail_manual_overtime_count" class="d-inline fw-bold"/>
+                        </div>
+                        <div class="small">Who did it, when and why is under «Changed by Hand».</div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='retail_breakdown']" position="before">
+                <page name="retail_manual_changes" string="Changed by Hand"
+                      invisible="not retail_manual_changes_html">
+                    <field name="retail_manual_changes_html" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_payroll_run_form_manual_changes" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.manual.changes</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="ar_payroll.view_retail_payroll_run_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='slip_ids']" position="before">
+                <div class="alert alert-info d-flex gap-3 align-items-center mt-2" role="status"
+                     invisible="not retail_manual_summary">
+                    <i class="fa fa-eraser fa-lg" title="Changed by hand"/>
+                    <div>
+                        <div class="fw-bold">Changed by hand this month</div>
+                        <field name="retail_manual_summary" class="fw-bold"/>
+                        <div class="small">Each one below with who did it, when and why. Shown
+                            only: it does not hold the payslips.</div>
+                    </div>
+                </div>
+                <field name="retail_manual_changes_html" nolabel="1" readonly="1"
+                       invisible="not retail_manual_changes_html"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The waivers themselves: the branch, the kind and the value beside who and why, the
+         standing ones in blue. -->
+    <record id="view_deduction_waiver_list_shown" model="ir.ui.view">
+        <field name="name">retail.deduction.waiver.list.shown</field>
+        <field name="model">retail.deduction.waiver</field>
+        <field name="inherit_id" ref="ar_payroll.view_deduction_waiver_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-info">state == 'confirmed'</attribute>
+                <attribute name="decoration-danger">state == 'refused'</attribute>
+                <attribute name="decoration-muted"/>
+            </xpath>
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="department_id" options="{'no_open': True}"/>
+                <field name="kind"/>
+            </xpath>
+            <xpath expr="//field[@name='days_waived']" position="after">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Value"
+                       groups="hr.group_hr_manager,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_payroll.group_payroll_officer"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="decoration-success"/>
+                <attribute name="decoration-info">state == 'confirmed'</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

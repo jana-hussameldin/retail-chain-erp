@@ -1,0 +1,81 @@
+// The bar that says an update is about to start (update_soon.js). Amber, the colour of a notice,
+// in both schemes: it has to be told apart from the top bar under it, which is the brand's purple.
+.rc-update-soon {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 1040; // over the top bar, under a dialog
+    // Odoo's body has no direction of its own; each of its bars is written ltr and the Arabic
+    // bundle is built with every ltr turned into rtl. Without this line the bar read left to right
+    // in Arabic: the wrench on the left and the full stop at the wrong end of the sentence.
+    direction: ltr;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .35rem .75rem;
+    min-height: 3rem;
+    padding: .4rem 1rem;
+    background: #fde8a6;
+    color: #4a3300;
+    border-bottom: 1px solid #e9c865;
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    &__icon {
+        flex: none;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        background: #4a3300;
+        color: #fde8a6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__text {
+        flex: 0 1 auto;
+        text-align: center;
+    }
+
+    &__left {
+        flex: none;
+        padding: .1rem .75rem;
+        border-radius: 999px;
+        background: rgba(74, 51, 0, .12);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__ok {
+        flex: none;
+        min-height: 2rem;
+        padding: .15rem 1rem;
+        border: 0;
+        border-radius: 999px;
+        background: #4a3300;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+
+        &:focus-visible {
+            outline: 2px solid #4a3300;
+            outline-offset: 2px;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        font-size: .8125rem;
+        padding: .4rem .6rem;
+
+        &__icon {
+            display: none;
+        }
+    }
+}
+
+// The web client is the body and fills the window; while the bar is up it starts under it.
+body.rc-update-soon-on {
+    padding-top: var(--rc-update-soon-height, 0);
+}

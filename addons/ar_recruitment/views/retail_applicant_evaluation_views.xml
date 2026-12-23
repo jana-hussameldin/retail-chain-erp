@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_applicant_evaluation_list" model="ir.ui.view">
+        <field name="name">retail.applicant.evaluation.list</field>
+        <field name="model">retail.applicant.evaluation</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-warning="state == 'draft'"
+                  decoration-success="verdict == 'suitable' and state == 'done'"
+                  decoration-danger="verdict == 'not_suitable' and state == 'done'">
+                <field name="candidate_name"/>
+                <field name="job_name"/>
+                <field name="department_id"/>
+                <field name="total_score"/>
+                <field name="verdict"/>
+                <field name="result" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'draft'"
+                       decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_applicant_evaluation_form" model="ir.ui.view">
+        <field name="name">retail.applicant.evaluation.form</field>
+        <field name="model">retail.applicant.evaluation</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_submit" type="object" string="Submit the Evaluation"
+                            class="btn-primary" invisible="state != 'draft' or decision_id"/>
+                    <button name="action_reopen" type="object" string="Reopen"
+                            class="btn-secondary" groups="hr.group_hr_user"
+                            invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="candidate_name"/></h1>
+                        <div class="text-muted">
+                            <field name="job_name" class="oe_inline"/>
+                            <span class="mx-2">|</span>
+                            <field name="candidate_phone" class="oe_inline"/>
+                        </div>
+                    </div>
+                    <field name="show_period" invisible="1"/>
+                    <field name="show_attendance" invisible="1"/>
+                    <field name="decision_id" invisible="1"/>
+                    <group>
+                        <group string="The trial">
+                            <field name="department_id" readonly="1"/>
+                            <field name="template_id" readonly="1"/>
+                            <field name="date_start" invisible="not show_period"
+                                   readonly="state == 'done'"/>
+                            <field name="date_end" invisible="not show_period"
+                                   readonly="state == 'done'"/>
+                        </group>
+                        <group string="The verdict">
+                            <field name="verdict" widget="radio" readonly="state == 'done'"/>
+                            <field name="total_score"/>
+                            <field name="result" invisible="not result"/>
+                            <field name="evaluated_by" invisible="not evaluated_by"/>
+                        </group>
+                    </group>
+                    <separator string="Attendance during the trial" invisible="not show_attendance"/>
+                    <field name="attendance_ids" invisible="not show_attendance"
+                           readonly="state == 'done'">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="day"/>
+                            <field name="date"/>
+                            <field name="check_in" widget="float_time"/>
+                            <field name="check_out" widget="float_time"/>
+                        </list>
+                    </field>
+                    <separator string="Evaluation"/>
+                    <field name="line_ids" readonly="state == 'done'">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="name" readonly="1"/>
+                            <field name="score" widget="selection_badge"/>
+                        </list>
+                    </field>
+                    <group string="Feedback to the candidate">
+                        <field name="feedback" nolabel="1" readonly="state == 'done'"
+                               placeholder="What the candidate is told about the trial"/>
+                    </group>
+                    <div class="alert alert-info" role="status">
+                        Weak -2, Acceptable -1, Good 0, Very good +1, Excellent +2. Submitting moves
+                        the application: suitable with a total that is not negative goes to
+                        Qualification; not suitable is refused.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_applicant_evaluation_search" model="ir.ui.view">
+        <field name="name">retail.applicant.evaluation.search</field>
+        <field name="model">retail.applicant.evaluation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="candidate_name"/>
+                <field name="department_id"/>
+                <filter name="waiting" string="Waiting for the evaluation" domain="[('state', '=', 'draft')]"/>
+                <filter name="done" string="Submitted" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter name="by_branch" string="Branch" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_applicant_evaluation" model="ir.actions.act_window">
+        <field name="name">Candidate Evaluations</field>
+        <field name="res_model">retail.applicant.evaluation</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_applicant_evaluation_search"/>
+        <field name="context">{'search_default_waiting': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No candidate waiting</p>
+            <p>The trial a candidate does at the branch, and how it was scored.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_applicant_evaluation" name="Candidate Evaluations"
+              parent="ar_hr.menu_hr_hiring" action="action_applicant_evaluation"
+              groups="hr_recruitment.group_hr_recruitment_user"
+              sequence="70"/>
+
+    <!-- The templates, per kind of job -->
+    <record id="view_evaluation_template_form" model="ir.ui.view">
+        <field name="name">retail.evaluation.template.form</field>
+        <field name="model">retail.evaluation.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="job_ids" widget="many2many_tags"/>
+                            <field name="is_default"/>
+                        </group>
+                        <group>
+                            <field name="show_period"/>
+                            <field name="show_attendance"/>
+                        </group>
+                    </group>
+                    <field name="criteria_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_evaluation_template_list" model="ir.ui.view">
+        <field name="name">retail.evaluation.template.list</field>
+        <field name="model">retail.evaluation.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="job_ids" widget="many2many_tags"/>
+                <field name="show_period"/>
+                <field name="show_attendance"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_evaluation_template" model="ir.actions.act_window">
+        <field name="name">Evaluation Templates</field>
+        <field name="res_model">retail.evaluation.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add an evaluation template</p>
+            <p>The points a candidate's trial is scored on.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_evaluation_template" name="Evaluation Templates"
+              parent="hr_recruitment.menu_hr_recruitment_configuration"
+              action="action_evaluation_template" sequence="40"/>
+
+    <record id="hr_applicant_view_form_evaluation" model="ir.ui.view">
+        <field name="name">hr.applicant.form.evaluation</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_evaluations" type="object" class="oe_stat_button"
+                        icon="fa-clipboard" invisible="not evaluation_count">
+                    <field name="evaluation_count" widget="statinfo" string="Evaluations"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

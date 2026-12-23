@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_expense_approval_approver,expense approval approver,model_retail_expense_approval,group_expense_approver,1,1,0,0
+access_expense_approval_user,expense approval requester,model_retail_expense_approval,base.group_user,1,0,0,0
+access_expense_approval_line_approver,expense approval row approver,model_retail_expense_approval_line,group_expense_approver,1,0,0,0
+access_expense_approval_line_user,expense approval row requester,model_retail_expense_approval_line,base.group_user,1,0,0,0
+access_expense_approval_gm,expense approval general manager,model_retail_expense_approval,group_expense_approver_gm,1,1,0,0
+access_expense_approval_line_gm,expense approval row general manager,model_retail_expense_approval_line,group_expense_approver_gm,1,0,0,0

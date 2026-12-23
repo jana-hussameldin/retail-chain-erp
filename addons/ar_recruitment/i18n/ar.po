@@ -1,0 +1,4257 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06 19:10+0000\n"
+"PO-Revision-Date: 2026-09-25 11:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+msgid "%(count)s waiting more than %(days)s days"
+msgstr "%(count)s ينتظرون أكثر من %(days)s أيام"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid "%(hired)s of %(wanted)s hired"
+msgstr "عُيّن %(hired)s من %(wanted)s"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_history.py:0
+msgid "%(name)s already works here."
+msgstr "%(name)s يعمل لدينا بالفعل."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid ""
+"%(name)s cannot be hired yet: the HR interview and the second interview must"
+" both be passed first."
+msgstr ""
+"%(name)s لا يمكن تعيينه بعد: يجب أن يجتاز مقابلة الموارد البشرية والمقابلة "
+"الثانية أولًا."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_invitation.py:0
+msgid ""
+"%(name)s has no Egyptian mobile number on the application to send it to. "
+"Copy the invitation and send it another way."
+msgstr ""
+"%(name)s ليس له رقم هاتف محمول مصري في الطلب لإرسالها إليه. انسخ الدعوة "
+"وأرسلها بطريقة أخرى."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_history.py:0
+msgid ""
+"%(name)s has no Egyptian mobile number on the application: call them, or "
+"send the refusal another way."
+msgstr ""
+"%(name)s ليس له رقم هاتف محمول مصري في الطلب: اتصل به، أو أرسل الاعتذار "
+"بطريقة أخرى."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "%(name)s is not waiting for the HR interview."
+msgstr "%(name)s لا ينتظر مقابلة الموارد البشرية."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid "%(name)s is refused or archived: restore the application first."
+msgstr "%(name)s مرفوض أو مؤرشف: استعد الطلب أولًا."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "%(name)s was refused or withdrawn: there is nothing to decide."
+msgstr "%(name)s رُفض أو انسحب: لا يوجد ما يُقرَّر."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "%(name)s, for %(job)s."
+msgstr "%(name)s، لوظيفة %(job)s."
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/interview_slots/interview_slots.js:0
+msgid "%s minutes"
+msgstr "%s دقيقة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_card.py:0
+msgid "%s years"
+msgstr "السن %s"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "<i class=\"fa fa-arrow-left\" aria-hidden=\"true\"/> الوظائف"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid "<i class=\"fa fa-calendar\" aria-hidden=\"true\"/> Interview date"
+msgstr "<i class=\"fa fa-calendar\" aria-hidden=\"true\"/> موعد المقابلة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "<i class=\"fa fa-cog me-1\" aria-hidden=\"true\"/>Configuration"
+msgstr "<i class=\"fa fa-cog me-1\" aria-hidden=\"true\"/>التهيئة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid ""
+"<i class=\"fa fa-globe\" aria-hidden=\"true\"/> This is how it shows on the "
+"website"
+msgstr "<i class=\"fa fa-globe\" aria-hidden=\"true\"/> هكذا ستظهر على الموقع"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_kanban_retail_card
+msgid "<i class=\"fa fa-history\" aria-hidden=\"true\"/> Applied before"
+msgstr "<i class=\"fa fa-history\" aria-hidden=\"true\"/> تقدّم من قبل"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_kanban_retail_card
+msgid "<i class=\"fa fa-id-badge\" aria-hidden=\"true\"/> Worked here before"
+msgstr "<i class=\"fa fa-id-badge\" aria-hidden=\"true\"/> عمل لدينا سابقًا"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid ""
+"<i class=\"fa fa-map-marker fa-fw\" aria-hidden=\"true\"/>\n"
+"                                    مكان الشغل:"
+msgstr ""
+"<i class=\"fa fa-map-marker fa-fw\" aria-hidden=\"true\"/>\n"
+"                                    مكان العمل:"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_openings
+msgid ""
+"<i class=\"fa fa-map-marker fa-fw\" aria-hidden=\"true\"/>\n"
+"                    <span class=\"fw-light\">كل الفروع</span>"
+msgstr ""
+"<i class=\"fa fa-map-marker fa-fw\" aria-hidden=\"true\"/>\n"
+"                    <span class=\"fw-light\">كل الفروع</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "<i class=\"fa fa-plus\" aria-hidden=\"true\"/> ضيف شغل تاني"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid ""
+"<i class=\"fa fa-whatsapp o_rc_wa_icon\" aria-hidden=\"true\"/> The message "
+"that will be sent"
+msgstr ""
+"<i class=\"fa fa-whatsapp o_rc_wa_icon\" aria-hidden=\"true\"/> الرسالة التي"
+" ستُرسل"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "<option value=\"\">اختر الفرع</option>"
+msgstr "<option value=\"\">اختر الفرع</option>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "<option value=\"\">اختر المحافظة</option>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "<option value=\"\">اختر</option>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid ""
+"<select class=\"form-select\" data-field=\"military_status\">\n"
+"                                                <option value=\"\">اختر</option>\n"
+"                                                <option value=\"served\">أدى الخدمة</option>\n"
+"                                                <option value=\"exempted\">معاف نهائي</option>\n"
+"                                                <option value=\"postponed\">مؤجل</option>\n"
+"                                                <option value=\"underage\">صغار السن</option>\n"
+"                                                <option value=\"medical\">إعفاء طبي</option>\n"
+"                                            </select>"
+msgstr ""
+"<select class=\"form-select\" data-field=\"military_status\">\n"
+"                                                <option value=\"\">اختر</option>\n"
+"                                                <option value=\"served\">أدى الخدمة</option>\n"
+"                                                <option value=\"exempted\">معفى نهائيًا</option>\n"
+"                                                <option value=\"postponed\">مؤجل</option>\n"
+"                                                <option value=\"underage\">صغار السن</option>\n"
+"                                                <option value=\"medical\">إعفاء طبي</option>\n"
+"                                            </select>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid ""
+"<span class=\"rc-consent-box\" aria-hidden=\"true\"/>\n"
+"                                <span class=\"rc-consent-text\">\n"
+"                                    <strong>أوافق على الإقرار أعلاه</strong>\n"
+"                                    <small>وأقر بأن جميع البيانات التي كتبتها صحيحة</small>\n"
+"                                </span>\n"
+"                                <span class=\"text-danger rc-consent-required\">*</span>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid ""
+"<span class=\"rc-photo-preview\" id=\"rc_photo_preview\">\n"
+"                                            <i class=\"fa fa-user fa-3x text-muted\"/>\n"
+"                                        </span>\n"
+"                                        <span class=\"rc-photo-add\"><i class=\"fa fa-camera\" aria-hidden=\"true\"/> صورتك الشخصية</span>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid ""
+"<span class=\"rc-stepper-dot\"><i class=\"fa fa-briefcase\" aria-hidden=\"true\"/><i class=\"fa fa-check\" aria-hidden=\"true\"/></span>\n"
+"                            <span class=\"rc-stepper-label\">خبرتك</span>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid ""
+"<span class=\"rc-stepper-dot\"><i class=\"fa fa-pencil\" aria-hidden=\"true\"/><i class=\"fa fa-check\" aria-hidden=\"true\"/></span>\n"
+"                            <span class=\"rc-stepper-label\">الإقرار</span>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid ""
+"<span class=\"rc-stepper-dot\"><i class=\"fa fa-user\" aria-hidden=\"true\"/><i class=\"fa fa-check\" aria-hidden=\"true\"/></span>\n"
+"                            <span class=\"rc-stepper-label\">بياناتك</span>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_form
+msgid "<span class=\"mx-2\">|</span>"
+msgstr "<span class=\"mx-2\">|</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_hero
+msgid ""
+"<span><i class=\"fa fa-money\" aria-hidden=\"true\"/> مرتب ثابت ومواعيد واضحة</span>\n"
+"                        <span><i class=\"fa fa-line-chart\" aria-hidden=\"true\"/> فرص تطوّر وترقّي في فروعنا</span>\n"
+"                        <span><i class=\"fa fa-users\" aria-hidden=\"true\"/> فريق بيحترمك وبيدعمك</span>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "<span>Accepted</span>"
+msgstr "<span>مقبول</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "<span>HR interview</span>"
+msgstr "<span>مقابلة HR</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "<span>New</span>"
+msgstr "<span>جديد</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "<span>Second interview</span>"
+msgstr "<span>مقابلة ثانية</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+msgid "<span>to hire</span>"
+msgstr "<span>مطلوب تعيينهم</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "<span>to</span>"
+msgstr "<span>حتى</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_hero
+msgid ""
+"<span>شوف الوظائف المتاحة</span>\n"
+"                        <i class=\"fa fa-arrow-down\" aria-hidden=\"true\"/>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.job_detail_apply_buttons
+msgid ""
+"<span>قدّم الآن</span>\n"
+"                            <i class=\"fa fa-arrow-right\" aria-hidden=\"true\"/>"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.job_detail_apply_buttons
+msgid ""
+"<span>قدّم الآن</span>\n"
+"                <i class=\"fa fa-arrow-right\" aria-hidden=\"true\"/>"
+msgstr ""
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid ""
+"A candidate is waiting for your decision: %(name)s, for %(job)s. HR has "
+"interviewed and passed them."
+msgstr ""
+"متقدم ينتظر قرارك: %(name)s، على وظيفة %(job)s. قابلته الموارد البشرية ونجح."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "A row of an evaluation cannot be moved to another evaluation."
+msgstr "لا يمكن نقل سطر من تقييم إلى تقييم آخر."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "Accept"
+msgstr "قبول"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_evaluation_line__score__-1
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_probation_review_line__score__-1
+msgid "Acceptable"
+msgstr "مقبول"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_count_accepted
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_decision__state__accepted
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__retail_interview_stage__accepted
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__hr_decision__accepted
+msgid "Accepted"
+msgstr "مقبولة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Accepted in the second interview by %(who)s. %(note)s"
+msgstr "قُبل في المقابلة الثانية من %(who)s. %(note)s"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Accepted in the second interview."
+msgstr "قُبل في المقابلة الثانية."
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_res_groups
+msgid "Access Groups"
+msgstr "مجموعات الوصول"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_needaction
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_needaction
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_needaction
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب إجراء"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_exception_decoration
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_exception_decoration
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_state
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_state
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_type_icon
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_type_icon
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_evaluation_template
+msgid "Add an evaluation template"
+msgstr "أضف نموذج تقييم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__id_card_address
+msgid "Address on the National ID"
+msgstr "العنوان حسب بطاقة الرقم القومي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__age
+msgid "Age"
+msgstr "السن"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_card_facts
+msgid "Age and governorate"
+msgstr "السن والمحافظة"
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/jobs_board/jobs_board.xml:0
+msgid "All"
+msgstr "الكل"
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_applicant_decision
+msgid ""
+"An applicant HR has interviewed and passed comes here, to the person who "
+"decides the job."
+msgstr ""
+"المتقدم الذي قابلته الموارد البشرية ونجح يأتي هنا، إلى الشخص الذي يقرر في "
+"الوظيفة."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid ""
+"An application cannot start out hired: it goes through the HR interview and "
+"the second interview first."
+msgstr ""
+"لا يمكن أن يبدأ الطلب بحالة «معيَّن»: يجب أن يجتاز مقابلة الموارد البشرية "
+"والمقابلة الثانية أولًا."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_hr_applicant__retail_former_employee_id
+msgid "An employee, current or archived, with the same national ID."
+msgstr "موظف، حالي أو مؤرشف، بنفس الرقم القومي."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_slots.py:0
+msgid "An interview takes at least 5 minutes."
+msgstr "لا تقل المقابلة عن 5 دقائق."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid "Another applicant already holds %(when)s. Choose a free time."
+msgstr "%(when)s محجوز لمتقدم آخر. اختر موعدًا متاحًا."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__has_health_issue
+msgid "Any Illness, Disability, or Prior Surgery?"
+msgstr "هل تعاني من مرض أو إعاقة أو أجريت عملية جراحية سابقة؟"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_hr_applicant
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__applicant_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__applicant_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__applicant_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_reference__applicant_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__applicant_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__applicant_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_hr_interview_pass__applicant_id
+msgid "Applicant"
+msgstr "المتقدم"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_applicant_experience
+msgid "Applicant Previous Work Experience"
+msgstr "الخبرات السابقة للمتقدم"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_applicant_reference
+msgid "Applicant Reference Contact"
+msgstr "معرّف المتقدم"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_applicant_relative
+msgid "Applicant Relative at the Company"
+msgstr "قريب المتقدم بالشركة"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_applicant_training
+msgid "Applicant Training Courses"
+msgstr "الدورات التدريبية للمتقدم"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid ""
+"Applicants HR interviewed and passed on to you: the second interview is "
+"yours."
+msgstr "متقدمون قابلتهم الموارد البشرية وأحالتهم إليك: المقابلة الثانية لديك."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Applicants waiting for your decision"
+msgstr "متقدمون ينتظرون قرارك"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_hero_line
+msgid "Application"
+msgstr "الطلب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__application_date
+msgid "Application Date"
+msgstr "تاريخ التقديم"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_card.py:0
+msgid "Application GH-%s"
+msgstr "رقم الطلب GH-%s"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Application refused by HR."
+msgstr "رفضت الموارد البشرية الطلب."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Application refused or withdrawn by HR."
+msgstr "رفضت الموارد البشرية الطلب أو سحبته."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Applications that came in and nobody has looked at yet."
+msgstr "طلبات توظيف وصلت ولم يطّلع عليها أحد بعد."
+
+#. module: ar_recruitment
+#: model:ir.actions.act_window,name:ar_recruitment.action_applicant_review
+msgid "Applications to review"
+msgstr "طلبات توظيف للمراجعة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_history.py:0
+msgid "Applied %(count)s time(s) before with the same national ID."
+msgstr "تقدّم %(count)s مرة من قبل بالرقم القومي نفسه."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_card.py:0
+msgid "Applied %s days ago"
+msgstr "قدّم منذ %s أيام"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_applied_before
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_list_retail_history
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_search_retail_history
+msgid "Applied before"
+msgstr "تقدّم سابقًا"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_review_list
+msgid "Applied on"
+msgstr "قدّم في"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+msgid "Applied this week"
+msgstr "تقدموا هذا الأسبوع"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_card.py:0
+msgid "Applied today"
+msgstr "تقدّم اليوم"
+
+#. module: ar_recruitment
+#: model:ir.model,website_form_label:ar_recruitment.model_hr_applicant
+msgid "Apply for a Job"
+msgstr "التقديم على وظيفة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_form
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Approve and open the job"
+msgstr "وافق وافتح الوظيفة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Approve and publish"
+msgstr "موافق، انشرها"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_form_retail_approval
+msgid "Approve for the interview"
+msgstr "موافقة على المقابلة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid "Approve the application for the interview first."
+msgstr "وافق على الطلب للمقابلة أولًا."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_form_retail_approval
+msgid "Approved"
+msgstr "موافَق"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__gm_approver
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_interview_approved_by
+msgid "Approved by"
+msgstr "يوافق عليه"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_interview_approved
+msgid "Approved for the interview"
+msgstr "موافَق على المقابلة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid "Approved for the interview · Date %(when)s"
+msgstr "وافقت على المقابلة · الموعد %(when)s"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid "Approved for the interview · No free slot: set the date by hand."
+msgstr "وافقت على المقابلة · لا يوجد موعد متاح: حدد الموعد يدويًا."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_interview_approved_on
+msgid "Approved on"
+msgstr "موافَق يوم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__retail_approval_state__booked
+msgid "Approved, has a date"
+msgstr "موافَق، له موعد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_staffing_request__state__approved
+msgid "Approved, hiring"
+msgstr "موافَق عليه، جارٍ التعيين"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__retail_approval_state__approved
+msgid "Approved, no date yet"
+msgstr "موافَق، بلا موعد بعد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__gm_note
+msgid "Approver's note"
+msgstr "ملحوظة صاحب الموافقة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_kanban_retail_card
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: ar_recruitment
+#: model:ir.model.constraint,message:ar_recruitment.constraint_retail_staffing_request_positive_quantity
+msgid "Ask for at least one person."
+msgstr "اطلب شخصًا على الأقل."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__requested_branch_ids
+msgid "Asked for by"
+msgstr "يطلبونها"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "At the company before"
+msgstr "عمل لدينا سابقًا"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_attachment_count
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_attachment_count
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_attachment_count
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__attendance_html
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_form
+msgid "Attendance during probation"
+msgstr "الحضور خلال فترة الاختبار"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__trial_attendance_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__trial_show_attendance
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__attendance_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__show_attendance
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__show_attendance
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+msgid "Attendance during the trial"
+msgstr "الحضور خلال فترة التجربة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Availability and salary"
+msgstr "الاستعداد والراتب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__available_from
+msgid "Available from"
+msgstr "متاح من"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__availability_start_date
+msgid "Available to Start On"
+msgstr "متاح للاستلام من"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Back"
+msgstr "رجوع"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Back to draft"
+msgstr "رجّعه مسودة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__auto_interview
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_auto_interview
+msgid "Book the HR interview automatically"
+msgstr "احجز مقابلة الموارد البشرية تلقائيًا"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__department_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__department_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__branch_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__department_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__department_id
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_search
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_search
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "Branch Evaluations"
+msgstr "تقييمات الفروع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__branch_label
+msgid "Branch Label"
+msgstr "الفروع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__branch_evaluation
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "Branch evaluation"
+msgstr "تقييم الفرع"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "Branch evaluation by %(who)s: %(verdict)s, total %(total)s. %(result)s"
+msgstr ""
+"تقييم الفرع بواسطة %(who)s: %(verdict)s، المجموع %(total)s. %(result)s"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__evaluation_ids
+msgid "Branch evaluations"
+msgstr "تقييمات الفروع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_branch_label
+msgid "Branches"
+msgstr "الفروع"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Branches asking for people: the job, how many and why."
+msgstr "فروع تطلب موظفين: الوظيفة والعدد والسبب."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_job_publish__requested_branch_ids
+msgid ""
+"Branches with an approved request for this job: offered whatever is chosen "
+"above."
+msgstr ""
+"الفروع التي لديها طلب احتياج معتمد لهذه الوظيفة: متاحة فيها مهما اخترت "
+"أعلاه."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_staffing_request__reason__season
+msgid "Busy season"
+msgstr "موسم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_call_url
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_form_retail_hero
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_kanban_retail_card
+msgid "Call"
+msgstr "اتصال"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_hr_interview_pass_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__candidate_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__candidate_name
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_review_list
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_review_search
+msgid "Candidate"
+msgstr "المرشح"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_applicant_evaluation
+msgid "Candidate Evaluation"
+msgstr "تقييم مرشح"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_applicant_evaluation_line
+msgid "Candidate Evaluation Line"
+msgstr "بند تقييم المرشح"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_applicant_evaluation_row
+msgid "Candidate Evaluation Row"
+msgstr "سطر في تقييم المرشح"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_evaluation_template
+msgid "Candidate Evaluation Template"
+msgstr "نموذج تقييم المرشحين"
+
+#. module: ar_recruitment
+#: model:ir.actions.act_window,name:ar_recruitment.action_applicant_evaluation
+#: model:ir.ui.menu,name:ar_recruitment.menu_applicant_evaluation
+msgid "Candidate Evaluations"
+msgstr "تقييم المرشحين"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__applicant_count
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__applicant_ids
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Candidates"
+msgstr "المرشحين"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Candidates who passed the trial"
+msgstr "مرشحون نجحوا في فترة التجربة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid ""
+"Candidates whose trial in the branch came back suitable: the next word is "
+"HR's."
+msgstr ""
+"مرشحون جاءت نتيجة تجربتهم في الفرع «مناسب»: والقرار التالي للموارد البشرية."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__check_in
+msgid "Check in"
+msgstr "الحضور"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__check_out
+msgid "Check out"
+msgstr "الانصراف"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_job_publish.py:0
+msgid "Check the job before it goes up"
+msgstr "راجع الوظيفة قبل نشرها"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid "Choose one of the interview times still to come."
+msgstr "اختر موعدًا من مواعيد المقابلات القادمة."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__religion__christian
+msgid "Christian"
+msgstr "مسيحي"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_weekday__code
+msgid "Code"
+msgstr "الكود"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__company_name
+msgid "Company Name"
+msgstr "اسم الشركة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__military_status__served
+msgid "Completed the Service"
+msgstr "أدى الخدمة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Confidential: used for recruitment purposes only."
+msgstr "سري: يُستخدم لأغراض التوظيف فقط."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Contact"
+msgstr "التواصل"
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/copy_link/copy_link.xml:0
+msgid "Copied!"
+msgstr "نُسخ!"
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/copy_link/copy_link.js:0
+msgid "Copy link"
+msgstr "انسخ الرابط"
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/jobs_board/jobs_board.xml:0
+msgid "Copy the jobs website link"
+msgstr "انسخ رابط موقع الوظائف"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_form_retail_approval
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid "Copy the message"
+msgstr "انسخ الرسالة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Correct anything now: it goes up exactly as it is below."
+msgstr "صحّح أي شيء الآن: سينزل على الموقع كما هو أدناه تمامًا."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__course_name
+msgid "Course Name"
+msgstr "اسم الدورة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_reference__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template_criterion__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_hr_interview_pass__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__create_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_weekday__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_reference__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template_criterion__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_hr_interview_pass__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__create_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_weekday__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__criteria_ids
+msgid "Criteria"
+msgstr "البنود"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__name
+msgid "Criterion"
+msgstr "البند"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__current_address
+msgid "Current Address"
+msgstr "العنوان الحالي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__current_salary
+msgid "Current Salary"
+msgstr "الراتب الحالي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__course_date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__previous_leave_date
+msgid "Date Left"
+msgstr "تاريخ ترك العمل"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__birth_date
+msgid "Date of Birth"
+msgstr "تاريخ الميلاد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__day
+msgid "Day"
+msgstr "اليوم"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_weekday
+msgid "Day of the Week"
+msgstr "يوم في الأسبوع"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+msgid "Days from applying to hired"
+msgstr "متوسط أيام التعيين"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_probation_review__state__done
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_search
+msgid "Decided"
+msgstr "تقرّر"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__decided_by
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__decided_by
+msgid "Decided By"
+msgstr "قرّره"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__decided_on
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__decided_on
+msgid "Decided On"
+msgstr "تاريخ القرار"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__decided_by
+msgid "Decided by"
+msgstr "قرّره"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__decided_on
+msgid "Decided on"
+msgstr "تاريخ القرار"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__decider_id
+msgid "Decides"
+msgstr "يقرر"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__decision_id
+msgid "Decision"
+msgstr "القرار"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__declarant_name
+msgid "Declarant Name"
+msgstr "اسم المقر"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__declaration_signature
+msgid "Declarant Signature"
+msgstr "توقيع المقر"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Declaration"
+msgstr "الإقرار"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__declaration_date
+msgid "Declaration Date"
+msgstr "تاريخ الإقرار"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__is_default
+msgid "Default template"
+msgstr "النموذج الافتراضي"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_hr_department
+msgid "Department"
+msgstr "القسم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__department_head_name
+msgid "Department Head Name"
+msgstr "اسم رئيس القسم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__department_recommendation
+msgid "Department Head Recommendation"
+msgstr "توصية رئيس القسم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__department_head_signature
+msgid "Department Head Signature"
+msgstr "توقيع رئيس القسم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__note
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_row__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_reference__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template_criterion__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_hr_interview_pass__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_task_board__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_weekday__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_department__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_recruitment_stage__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_ir_http__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_res_groups__display_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_website__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__marital_status__divorced
+msgid "Divorced"
+msgstr "مطلق"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__has_relatives_at_company
+msgid "Do You Have Relatives at the Company?"
+msgstr "هل لديك أقارب يعملون بالشركة؟"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_kanban_retail_card
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_job_publish__description
+msgid "Duties, requirements, hours, who it reports to."
+msgstr "المهام، والشروط، والمواعيد، ولمن يتبع."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Duties, requirements, working hours, who it reports to..."
+msgstr "المهام، والشروط، ومواعيد العمل، ولمن يتبع..."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid ""
+"Each applicant is given the next free time from the next day on, and finds it on\n"
+"                        «تابع طلبك». HR can move any of them."
+msgstr ""
+"يأخذ كل متقدم أقرب موعد متاح بدءًا من الغد، ويجده في «تابع طلبك». ويمكن "
+"للموارد البشرية تغيير أي موعد."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_job_publish__mode__edit
+msgid "Edit"
+msgstr "تعديل"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Edit the wording"
+msgstr "عدّل النص"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+msgid "Edit what candidates read"
+msgstr "تعديل ما يقرؤه المتقدم"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Education"
+msgstr "التعليم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__qualification
+msgid "Educational Qualification"
+msgstr "المؤهل الدراسي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__employee_id
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Employment Application"
+msgstr "طلب التوظيف"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_probation_review
+msgid "End of Probation Review"
+msgstr "مراجعة نهاية فترة الاختبار"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_probation_review_line
+msgid "End of Probation Review Line"
+msgstr "بند مراجعة نهاية فترة الاختبار"
+
+#. module: ar_recruitment
+#: model:ir.actions.act_window,name:ar_recruitment.action_probation_review
+#: model:ir.ui.menu,name:ar_recruitment.menu_probation_review
+msgid "End of Probation Reviews"
+msgstr "مراجعات نهاية فترة الاختبار"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "End of probation reviews"
+msgstr "مراجعات نهاية فترة الاختبار"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_probation_review__verdict__end
+msgid "End the service"
+msgstr "إنهاء الخدمة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_probation_review.py:0
+msgid "End the service of %(name)s before probation ends"
+msgstr "إنهاء خدمة %(name)s قبل نهاية فترة الاختبار"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Enter the trial's start and end dates before accepting."
+msgstr "اكتب تاريخ بداية ونهاية التجربة قبل القبول."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "Enter the trial's start and end dates."
+msgstr "أدخل تاريخ بداية ونهاية فترة التجربة."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__evaluated_by
+msgid "Evaluated By"
+msgstr "قيّمه"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__evaluated_on
+msgid "Evaluated On"
+msgstr "تاريخ التقييم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__evaluation_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__evaluation_line_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__line_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__evaluation_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__evaluation_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__line_ids
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_form
+msgid "Evaluation"
+msgstr "التقييم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__evaluation_count
+msgid "Evaluation Count"
+msgstr "عدد التقييمات"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_evaluation_template_criterion
+msgid "Evaluation Criterion"
+msgstr "بند التقييم"
+
+#. module: ar_recruitment
+#: model:ir.actions.act_window,name:ar_recruitment.action_evaluation_template
+#: model:ir.ui.menu,name:ar_recruitment.menu_evaluation_template
+msgid "Evaluation Templates"
+msgstr "نماذج التقييم"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_evaluation
+msgid "Evaluations"
+msgstr "التقييمات"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_job_publish__auto_interview
+#: model:ir.model.fields,help:ar_recruitment.field_hr_job__retail_auto_interview
+msgid ""
+"Every applicant HR approves for the interview is given the next free "
+"interview slot in the hours below. Off: HR sets each interview by hand."
+msgstr ""
+"كل متقدم توافق عليه الموارد البشرية للمقابلة يأخذ أقرب موعد متاح في هذه "
+"المواعيد. إذا كان معطَّلًا: تحدد الموارد البشرية كل مقابلة يدويًا."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_job_publish.py:0
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Every branch"
+msgstr "كل الفروع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_evaluation_line__score__2
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_probation_review_line__score__2
+msgid "Excellent"
+msgstr "ممتاز"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__military_exemption_reason
+msgid "Exemption Reason"
+msgstr "سبب الإعفاء"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__expected_degree
+msgid "Expected Degree"
+msgstr "المؤهل المطلوب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_department__expected_employee
+msgid "Expected Employee"
+msgstr "الموظف المتوقع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__expected_salary
+msgid "Expected Salary"
+msgstr "الراتب المتوقع"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Family and insurance"
+msgstr "الأسرة والتأمينات"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__feedback
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+msgid "Feedback to the candidate"
+msgstr "ملاحظات للمرشح"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_staffing_request__state__done
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_search
+msgid "Filled"
+msgstr "مُلئت"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Filled in from the job. Change it to what this branch needs."
+msgstr "مُلئ من الوظيفة. غيّره إلى ما يحتاجه هذا الفرع."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid "Filled: %(progress)s."
+msgstr "مُلئ: %(progress)s."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_follower_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_follower_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_follower_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_partner_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_partner_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_partner_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__activity_type_icon
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__activity_type_icon
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: ar_recruitment
+#: model:retail.weekday,name:ar_recruitment.weekday_fri
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_weekday__code__4
+msgid "Friday"
+msgstr "الجمعة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__date_from
+msgid "From"
+msgstr "من"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__general_manager_date
+msgid "General Manager Approval Date"
+msgstr "المدير العام"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__general_manager_name
+msgid "General Manager Name"
+msgstr "المدير العام"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__general_manager_signature
+msgid "General Manager Signature"
+msgstr "المدير العام"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_evaluation_line__score__0
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_probation_review_line__score__0
+msgid "Good"
+msgstr "جيد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__current_governorate
+msgid "Governorate (Current Address)"
+msgstr "المحافظة (العنوان الحالي)"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__id_card_governorate
+msgid "Governorate (National ID)"
+msgstr "المحافظة (بطاقة الرقم القومي)"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__graduation_year
+msgid "Graduation Year"
+msgstr "سنة التخرج"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__graduation_year
+msgid "Graduation year"
+msgstr "سنة التخرج"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Retail Chain · A candidate is waiting for your decision"
+msgstr "نخيل ماركت · متقدم ينتظر قرارك"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_followup.py:0
+msgid "Retail Chain · An interview within the hour"
+msgstr "نخيل ماركت · مقابلة خلال ساعة"
+
+#. module: ar_recruitment
+#: model:ir.actions.server,name:ar_recruitment.cron_probation_reviews_ir_actions_server
+msgid "Retail Chain: end of probation reviews"
+msgstr "نخيل ماركت: مراجعات نهاية فترة الاختبار"
+
+#. module: ar_recruitment
+#: model:ir.actions.server,name:ar_recruitment.cron_interview_reminders_ir_actions_server
+msgid "Retail Chain: remind HR of the interviews within the hour"
+msgstr "نخيل ماركت: تذكير الموارد البشرية بالمقابلات خلال ساعة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_history_note
+msgid "Retail History Note"
+msgstr "سجل المتقدم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_interview_reminded
+msgid "Retail Interview Reminded"
+msgstr "أُرسل تذكير المقابلة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__hr_decision
+msgid "HR Decision"
+msgstr "قرار الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__hr_decision_date
+msgid "HR Decision Date"
+msgstr "تاريخ قرار الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__hr_officer_name
+msgid "HR Officer Name"
+msgstr "اسم مسؤول الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__hr_officer_signature
+msgid "HR Officer Signature"
+msgstr "توقيع مسؤول الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_approval_state
+msgid "HR approval"
+msgstr "موافقة الـHR"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_probation_review.py:0
+msgid "HR approves the end of probation review."
+msgstr "الموارد البشرية هي التي تعتمد مراجعة نهاية فترة الاختبار."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__hr_interview_notes
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_hr_interview_notes
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_count_hr
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__retail_interview_stage__hr
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "HR interview"
+msgstr "مقابلة الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_interview_at
+msgid "HR interview on"
+msgstr "موعد مقابلة الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_hr_interview_on
+msgid "HR interview passed on"
+msgstr "تاريخ النجاح في مقابلة الموارد البشرية"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "HR interviews"
+msgstr "مقابلات الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_hr_applicant__retail_interview_approved
+msgid "HR reviewed the application and approved it for the HR interview."
+msgstr "الموارد البشرية راجعت الطلب ووافقت عليه لمقابلة الموارد البشرية."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_decision__level__gm
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_interview_level__gm
+msgid "HR, then the general manager"
+msgstr "الموارد البشرية، وبعدها المدير العام"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_ir_http
+msgid "HTTP Routing"
+msgstr "توجيه HTTP"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__has_message
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__has_message
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__has_message
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__has_message
+msgid "Has Message"
+msgstr "به رسالة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__worked_before
+msgid "Have You Worked at the Company Before?"
+msgstr "هل عملت بالشركة من قبل؟"
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/interview_slots/interview_slots.xml:0
+msgid "Head office (Administration)"
+msgstr "مقر الشركة الرئيسي (الإدارة)"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Health"
+msgstr "الحالة الصحية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__health_details
+msgid "Health Details"
+msgstr "التفاصيل الصحية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__hire_date
+msgid "Hire Date"
+msgstr "تاريخ التعيين"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_hired_label
+msgid "Hire progress"
+msgstr "التعيين"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__hired_count
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_hired
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_kanban_retail_card
+msgid "Hired"
+msgstr "عُيّن"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_hired_percent
+msgid "Hired (%)"
+msgstr "نسبة التعيين (%)"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+msgid "Hired in the last three months"
+msgstr "عُيّنوا في آخر 3 أشهر"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+msgid "Hired this month"
+msgstr "عُيّنوا هذا الشهر"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_listing__hiring
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_search_retail_listing
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_search
+msgid "Hiring"
+msgstr "جاري التعيين"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Hours"
+msgstr "المواعيد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__quantity
+msgid "How many"
+msgstr "العدد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_hr_interview_pass__notes
+msgid "How the interview went"
+msgstr "كيف سارت المقابلة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_hr_interview_pass_form
+msgid ""
+"How the interview went: appearance, experience, how they spoke, anything to "
+"watch for..."
+msgstr ""
+"كيف سارت المقابلة: المظهر، الخبرة، طريقة الكلام، أي أمر يجب الانتباه إليه..."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid "How the interview went: the person who decides reads this."
+msgstr "كيف سارت المقابلة: يقرأ هذا صاحب القرار."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__declaration_agreed
+msgid "I Confirm the Declaration Above"
+msgstr "أوافق على الإقرار أعلاه"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_row__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_reference__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template_criterion__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_hr_interview_pass__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_task_board__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_weekday__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_department__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_recruitment_stage__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_ir_http__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_res_groups__id
+#: model:ir.model.fields,field_description:ar_recruitment.field_website__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__id_issue_date
+msgid "ID Issue Date"
+msgstr "تاريخ إصدار البطاقة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__id_issue_place
+msgid "ID Issue Place"
+msgstr "جهة إصدار البطاقة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_exception_icon
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_exception_icon
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__activity_exception_icon
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__activity_exception_icon
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تدل على نشاط استثنائي."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_decision__message_needaction
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__message_needaction
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__message_needaction
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج لاهتمامك."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_decision__message_has_error
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_decision__message_has_sms_error
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__message_has_error
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__message_has_sms_error
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__message_has_error
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__message_has_sms_error
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__message_has_error
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_initial
+msgid "Initial"
+msgstr "أول حرف"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__institute
+msgid "Institute"
+msgstr "المعهد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__insurance_on_hire__insured
+msgid "Insured"
+msgstr "مؤمَّن عليه"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_followup.py:0
+msgid "Interview at %(hour)s: %(name)s, for %(job)s."
+msgstr "مقابلة الساعة %(hour)s: %(name)s، على وظيفة %(job)s."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_list_retail_approval
+msgid "Interview date"
+msgstr "موعد المقابلة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__interview_day_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_interview_day_ids
+msgid "Interview days"
+msgstr "أيام المقابلات"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+msgid "Interview hours"
+msgstr "مواعيد المقابلات"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_interview_slots
+msgid "Interview slots"
+msgstr "مواعيد المقابلات"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__hr_interview_by
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_hr_interview_by
+msgid "Interviewed by (HR)"
+msgstr "قابله (الموارد البشرية)"
+
+#. module: ar_recruitment
+#: model:ir.actions.act_window,name:ar_recruitment.action_interview_calendar
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_interview_stage
+#: model:ir.ui.menu,name:ar_recruitment.menu_interview_calendar
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_interview_calendar
+msgid "Interviews"
+msgstr "المقابلات"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__interview_from
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__interview_from_time
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_interview_from
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_interview_from_time
+msgid "Interviews from"
+msgstr "المقابلات من"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+msgid "Interviews today"
+msgstr "مقابلات اليوم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__interview_to
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__interview_to_time
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_interview_to
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_interview_to_time
+msgid "Interviews until"
+msgstr "المقابلات حتى"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_invitation
+msgid "Invitation"
+msgstr "الدعوة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_invitation.py:0
+msgid "Invitation to the HR interview sent on WhatsApp."
+msgstr "أُرسلت دعوة مقابلة الموارد البشرية عبر واتساب."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_is_follower
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_is_follower
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_is_follower
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "It leaves this list once each one is accepted or rejected."
+msgstr "تختفي من هنا فور قبول كل واحد أو رفضه."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "It leaves this list once it is passed on or refused."
+msgstr "تختفي من هنا فور إحالته أو رفضه."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid ""
+"It leaves this list once the interview is set or the application is refused."
+msgstr "تختفي من هنا فور تحديد موعد المقابلة أو رفض الطلب."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__job_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__job_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__job_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__job_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__job_name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__job_id
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_search
+msgid "Job"
+msgstr "الوظيفة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "Job Page"
+msgstr "صفحة الوظيفة"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_hr_job
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_review_search
+msgid "Job Position"
+msgstr "المسمى الوظيفي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__job_title
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__job_title
+msgid "Job Title"
+msgstr "المسمى الوظيفي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__description
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Job description"
+msgstr "الوصف الوظيفي"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_job_publish
+msgid "Job publish preview"
+msgstr "معاينة نشر الوظيفة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__job_ids
+msgid "Jobs"
+msgstr "الوظائف"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+msgid "Jobs hiring"
+msgstr "وظائف شاغرة"
+
+#. module: ar_recruitment
+#: model:ir.actions.act_url,name:ar_recruitment.action_website_jobs_page
+#: model:ir.ui.menu,name:ar_recruitment.menu_website_jobs_page
+msgid "Jobs on the website"
+msgstr "الوظائف على الموقع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_probation_review__verdict__confirm
+msgid "Keep on"
+msgstr "يستمر معنا"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_form
+msgid ""
+"Keeping the employee on needs nothing more: the contract becomes annual by\n"
+"                        itself when probation ends. Ending the service must be done before the last\n"
+"                        day of probation, so HR gets a task for it when approving."
+msgstr ""
+"استمرار الموظف لا يحتاج إلى أي إجراء آخر: يصبح العقد سنويًا تلقائيًا عند "
+"انتهاء فترة الاختبار. أما إنهاء الخدمة فيجب أن يتم قبل آخر يوم في فترة "
+"الاختبار، لذا تُنشأ مهمة للموارد البشرية عند الاعتماد."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_reference__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template_criterion__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_hr_interview_pass__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__write_uid
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_weekday__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_attendance__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_reference__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_training__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template_criterion__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_hr_interview_pass__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__write_date
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_weekday__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_recent_initials
+msgid "Latest applicants"
+msgstr "آخر المتقدمين"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__job_url
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_list_retail_copy_link
+msgid "Link for candidates"
+msgstr "رابط للمتقدمين"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__gm_state
+msgid "Management approval"
+msgstr "موافقة الإدارة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__marital_status
+msgid "Marital Status"
+msgstr "الحالة الاجتماعية"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Mark as filled"
+msgstr "مُلئت"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__marital_status__married
+msgid "Married"
+msgstr "متزوج"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__marital_status__married_with_dependents
+msgid "Married, With Dependents"
+msgstr "متزوج ويعول"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__military_medical_reason
+msgid "Medical Exemption Reason"
+msgstr "سبب الإعفاء الطبي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__military_status__medical
+msgid "Medically Exempted"
+msgstr "معفى طبيًا"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Meet them. For a branch job, rate the trial on the same screen."
+msgstr "قابله. وإن كانت وظيفة فرع، فقيّم التجربة في الشاشة نفسها."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_has_error
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_has_error
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_has_error
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Military Service"
+msgstr "الخدمة العسكرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__military_service_date_from
+msgid "Military Service From"
+msgstr "التجنيد من"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__military_status
+msgid "Military Service Status"
+msgstr "الموقف من التجنيد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__military_service_date_to
+msgid "Military Service To"
+msgstr "التجنيد إلى"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/hr_applicant.py:0
+msgid "Military service end date cannot come before its start date."
+msgstr "تاريخ انتهاء التجنيد لا يمكن أن يكون قبل تاريخ بدايته."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_search
+msgid "Mine"
+msgstr "الخاصة بي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__interview_minutes
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_interview_minutes
+msgid "Minutes per interview"
+msgstr "دقائق كل مقابلة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_reference__mobile
+msgid "Mobile Number"
+msgstr "رقم الموبايل"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__mobile_1
+msgid "Mobile Number 1"
+msgstr "رقم الموبايل 1"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__mobile_2
+msgid "Mobile Number 2"
+msgstr "رقم الموبايل 2"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__mode
+msgid "Mode"
+msgstr "الوضع"
+
+#. module: ar_recruitment
+#: model:retail.weekday,name:ar_recruitment.weekday_mon
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_weekday__code__0
+msgid "Monday"
+msgstr "الاثنين"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_recent_more
+msgid "More applicants"
+msgstr "متقدمون آخرون"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_staffing_request__reason__expansion
+msgid "More work / expansion"
+msgstr "ضغط عمل / توسع"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "Moved to Qualification."
+msgstr "انتقل الطلب إلى التأهيل."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__religion__muslim
+msgid "Muslim"
+msgstr "مسلم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_reference__name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template_criterion__name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__name
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_weekday__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__id_card_number
+msgid "National ID Number"
+msgstr "الرقم القومي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__nationality_id
+msgid "Nationality"
+msgstr "الجنسية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__needed_by
+msgid "Needed by"
+msgstr "مطلوب قبل"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_count_new
+msgid "New"
+msgstr "جديد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_department__new_hired_employee
+msgid "New Hired Employee"
+msgstr "موظف حديث التعيين"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__retail_review_queue__new
+msgid "New application"
+msgstr "طلب جديد"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_review_search
+msgid "New applications"
+msgstr "طلبات جديدة"
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_applicant_review
+msgid ""
+"New applications and the candidates who passed a branch's trial wait here "
+"for HR."
+msgstr ""
+"الطلبات الجديدة والمرشحون الذين نجحوا في فترة التجربة في الفرع ينتظرون "
+"الموارد البشرية هنا."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "New applications to review"
+msgstr "طلبات توظيف جديدة للمراجعة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_staffing_request__reason__new_branch
+msgid "New branch or section"
+msgstr "فرع أو قسم جديد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_calendar_event_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_calendar_event_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "فعالية التقويم للنشاط التالي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_date_deadline
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_date_deadline
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_summary
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_summary
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_type_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_type_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_applicant_decision
+msgid "No applicant waiting for you"
+msgstr "لا متقدم ينتظرك"
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_applicant_review
+msgid "No application waiting"
+msgstr "لا طلبات منتظرة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "No applications"
+msgstr "لا متقدمين"
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_applicant_evaluation
+msgid "No candidate waiting"
+msgstr "لا يوجد مرشحون في الانتظار"
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/interview_slots/interview_slots.xml:0
+msgid "No date yet. Choose a free time below, or set it by hand."
+msgstr "لا يوجد موعد بعد. اختر موعدًا متاحًا أدناه، أو حدده يدويًا."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid "No interview date yet"
+msgstr "لا موعد مقابلة بعد"
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_interview_calendar
+msgid "No interview set yet"
+msgstr "لا مقابلات محددة بعد"
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_probation_review
+msgid "No probation ending soon"
+msgstr "لا فترة اختبار تنتهي قريبا"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Nobody can decide on %(name)s: no one holds the CEO role."
+msgstr "لا أحد يستطيع البت في %(name)s: لا يوجد مَن يشغل دور المدير العام."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__insurance_on_hire__uninsured
+msgid "Not insured"
+msgstr "غير مؤمَّن عليه"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_website_state__closed
+msgid "Not on the website"
+msgstr "خارج الموقع"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "Not published"
+msgstr "لم تُنشر"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_job_publish.py:0
+msgid "Not published: %s"
+msgstr "لم تُنشر على الموقع: %s"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_evaluation__verdict__not_suitable
+msgid "Not suitable"
+msgstr "لا يصلح"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Not suitable: refuse it, and “Send the refusal on WhatsApp”."
+msgstr "غير مناسب: ارفضه، واضغط «أرسل الاعتذار عبر واتساب»."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__note
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__feedback
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_form
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_needaction_counter
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_needaction_counter
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_needaction_counter
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__children_count
+msgid "Number of Children"
+msgstr "عدد الأبناء"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_has_error_counter
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_has_error_counter
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_has_error_counter
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_decision__message_needaction_counter
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__message_needaction_counter
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__message_needaction_counter
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_decision__message_has_error_counter
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__message_has_error_counter
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__message_has_error_counter
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_listing__closed
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_search_retail_listing
+msgid "Off the website"
+msgstr "خارج الموقع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__branch_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_website_branch_ids
+msgid "Offered at"
+msgstr "متاحة في"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "On hiring"
+msgstr "عند التعيين"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_listing__published
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_website_state__live
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_search_retail_listing
+msgid "On the website"
+msgstr "على الموقع"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid ""
+"One branch: the candidate is not asked which one, and sees its address. Several:\n"
+"                        they choose among them."
+msgstr ""
+"فرع واحد: لا يُسأل المتقدم عن الفرع، ويرى عنوانه. عدة فروع: يختار منها."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_job_publish__branch_ids
+msgid ""
+"One branch: the candidate is not asked, and sees its address. Several: they "
+"pick one of them. None: every branch."
+msgstr ""
+"فرع واحد: لا يُسأل المتقدم، ويرى عنوانه. عدة فروع: يختار واحدًا منها. ولا "
+"فرع: كل الفروع."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Only %(who)s decides on this applicant."
+msgstr "%(who)s وحده يقرر في هذا المتقدم."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid "Only HR approves an applicant for the interview and sets its date."
+msgstr "الموارد البشرية وحدها توافق على المقابلة وتحدد موعدها."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid "Only HR approves or refuses a staffing request."
+msgstr "الموارد البشرية وحدها توافق على طلب الاحتياج أو ترفضه."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_probation_review.py:0
+msgid "Only HR can reopen a review."
+msgstr "إعادة فتح المراجعة للموارد البشرية فقط."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "Only HR can reopen an evaluation."
+msgstr "إعادة فتح التقييم للموارد البشرية فقط."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid "Only HR publishes a job or takes it off the website."
+msgstr "الموارد البشرية وحدها تنشر الوظيفة أو تزيلها من الموقع."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Only HR records the HR interview."
+msgstr "الموارد البشرية وحدها تسجّل مقابلة الموارد البشرية."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid "Only an open request can be refused."
+msgstr "الطلب المفتوح وحده يمكن رفضه."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid ""
+"Only the notes and the trial's evaluation of a decision can be changed by "
+"hand."
+msgstr "لا يمكن تعديل شيء في القرار إلا الملاحظات وتقييم التجربة."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_opening_ids
+msgid "Open at"
+msgstr "مفتوحة في"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Open each one and read the branch's evaluation."
+msgstr "افتح كل واحد واقرأ تقييم الفرع."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Open each one, read it and call the applicant."
+msgstr "افتح كل طلب، واقرأه، واتصل بالمتقدم."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Open each one: HR's interview notes, the job and the experience."
+msgstr "افتح كل واحد: ملاحظات مقابلة الموارد البشرية، والوظيفة، والخبرة."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Open each one: the branch, the job, how many and why."
+msgstr "افتح كل طلب: الفرع والوظيفة والعدد والسبب."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Open each request and check the branch really is short."
+msgstr "افتح كل طلب وتأكد من أن الفرع ينقصه فعلًا."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_list_retail_approval
+msgid "Open the applicant's file"
+msgstr "افتح ملف المتقدم"
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/jobs_board/jobs_board.xml:0
+msgid "Open the jobs website"
+msgstr "افتح موقع الوظائف"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_staffing_request__reason__other
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__religion__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_hr_applicant__retail_applied_before
+msgid "Other applications with the same national ID, refused ones included."
+msgstr "طلبات أخرى بالرقم القومي نفسه، ومنها المرفوضة."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Parent"
+msgstr "الوالد"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__parent_job
+msgid "Parent's Job"
+msgstr "وظيفة ولي الأمر"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__parent_mobile
+msgid "Parent's Mobile Number"
+msgstr "رقم موبايل ولي الأمر"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__parent_name
+msgid "Parent's Name"
+msgstr "اسم ولي الأمر"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_hr_interview_pass_form
+msgid "Pass on"
+msgstr "تجاوز"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_hr_interview_pass
+msgid "Pass the HR interview"
+msgstr "نجح في مقابلة الموارد البشرية"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid "Passed the HR interview"
+msgstr "نجح في مقابلة الموارد البشرية"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Passed the HR interview. Sent to %(who)s to decide."
+msgstr "نجح في مقابلة الموارد البشرية. أُرسل إلى %(who)s ليقرر."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__retail_review_queue__passed
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_review_search
+msgid "Passed the trial"
+msgstr "نجح في فترة التجربة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__military_status__exempted
+msgid "Permanently Exempted"
+msgstr "معفى نهائيًا"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Personal"
+msgstr "البيانات الشخصية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__photo
+msgid "Personal Photo"
+msgstr "الصورة الشخصية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__candidate_phone
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__candidate_phone
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__photo
+msgid "Photo"
+msgstr "الصورة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__birth_place
+msgid "Place of Birth"
+msgstr "محل الميلاد"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Positions to approve"
+msgstr "وظائف للموافقة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__military_status__postponed
+msgid "Postponed"
+msgstr "مؤجل"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__military_postponement_reason
+msgid "Postponement Reason"
+msgstr "سبب التأجيل"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Press “Accept”, or “Reject” with the reason."
+msgstr "اضغط «قبول»، أو «رفض» بالسبب."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Press “Approve and open the job” to start hiring, or “Refuse”."
+msgstr "اضغط «وافق وافتح الوظيفة» ليبدأ التوظيف، أو «رفض»."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__previous_branch_id
+msgid "Previous Branch"
+msgstr "الفرع السابق"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__previous_job_title
+msgid "Previous Job Title"
+msgstr "المسمى الوظيفي السابق"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__experience_ids
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Previous Work Experience"
+msgstr "الخبرات السابقة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_search
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_search
+msgid "Previous financial month"
+msgstr "الشهر المالي السابق"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__experience
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "Previous work"
+msgstr "الخبرات السابقة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__has_social_insurance
+msgid "Previously Enrolled in Social Insurance?"
+msgstr "هل سبق التأمين عليك؟"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__probation_end
+msgid "Probation ends"
+msgstr "نهاية فترة الاختبار"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__progress
+msgid "Progress"
+msgstr "التقدم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__proposed_salary
+msgid "Proposed Salary"
+msgstr "الراتب المقترح"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "Publish"
+msgstr "نشر على الموقع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_published_by_hand
+msgid "Put on the website by HR"
+msgstr "نشرتها الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__qualification
+msgid "Qualification"
+msgstr "المؤهل"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__leave_reason
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__previous_leave_reason
+msgid "Reason for Leaving"
+msgstr "سبب ترك العمل"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__recommended_job_id
+msgid "Recommended For Job"
+msgstr "مرشح لوظيفة"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_hr_recruitment_stage
+msgid "Recruitment Stages"
+msgstr "مراحل التوظيف"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__reference_ids
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "References"
+msgstr "المعرّفون"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_rejection_whatsapp
+msgid "Refusal on WhatsApp"
+msgstr "الاعتذار على الواتساب"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_history.py:0
+msgid "Refusal sent on WhatsApp."
+msgstr "أُرسل الاعتذار عبر واتساب."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_job_publish__mode__refuse
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Refuse"
+msgstr "رفض"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Refuse it"
+msgstr "ارفضها"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_staffing_request__state__refused
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_kanban_retail_card
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_search
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "Refused: not suitable in the branch evaluation."
+msgstr "مرفوض: لا يصلح حسب تقييم الفرع."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "Reject this applicant? The reason you wrote goes to HR."
+msgstr "هل ترفض هذا المتقدم؟ السبب الذي كتبته يُرسل إلى الموارد البشرية."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_decision__state__rejected
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__retail_interview_stage__rejected
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__hr_decision__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Rejected in the second interview by %(who)s: %(note)s"
+msgstr "رُفض في المقابلة الثانية من %(who)s: %(note)s"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Rejected in the second interview."
+msgstr "رُفض في المقابلة الثانية."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_relative__relation
+msgid "Relationship"
+msgstr "صلة القرابة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__relative_ids
+msgid "Relatives at the Company"
+msgstr "الأقارب بالشركة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__religion
+msgid "Religion"
+msgstr "الديانة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__requested_by
+msgid "Requested by"
+msgstr "طلبه"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__request_date
+msgid "Requested on"
+msgstr "تاريخ الطلب"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid ""
+"Requests to open a position, waiting for your approval before hiring starts."
+msgstr "طلبات فتح وظيفة، تنتظر موافقتك قبل أن يبدأ التوظيف."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+msgid "Required qualification"
+msgstr "المؤهل المطلوب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__activity_user_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__activity_user_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__result
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__review_id
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_job_publish__mode__review
+msgid "Review"
+msgstr "المراجعة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__message_has_sms_error
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__message_has_sms_error
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__message_has_sms_error
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__salary
+msgid "Salary"
+msgstr "الراتب"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/hr_job.py:0
+msgid ""
+"Sample data cannot be loaded on this system: it would put invented job "
+"positions and applicants among the real ones. Create a job position instead."
+msgstr ""
+"لا يمكن تحميل بيانات تجريبية على هذا النظام، لأنها ستضع وظائف ومتقدمين "
+"وهميين وسط البيانات الحقيقية. أنشئ وظيفة جديدة بدلًا من ذلك."
+
+#. module: ar_recruitment
+#: model:retail.weekday,name:ar_recruitment.weekday_sat
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_weekday__code__5
+msgid "Saturday"
+msgstr "السبت"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "Say whether the candidate is suitable."
+msgstr "حدد هل المرشح يصلح أم لا."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_probation_review.py:0
+msgid "Say whether to keep the employee on or end the service."
+msgstr "حدّد هل يستمر الموظف معنا أم تنتهي خدمته."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__school_university
+msgid "School / University"
+msgstr "المدرسة / الجامعة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__school_university
+msgid "School / University Name"
+msgstr "اسم المدرسة / الجامعة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__score
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__score
+msgid "Score"
+msgstr "الدرجة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "Score every criterion before submitting."
+msgstr "قيّم كل البنود قبل الإرسال."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Score every criterion of the trial before accepting."
+msgstr "قيّم كل معايير التجربة قبل القبول."
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_applicant_decision
+msgid "Second Interview Decision"
+msgstr "قرار المقابلة الثانية"
+
+#. module: ar_recruitment
+#: model:ir.actions.act_window,name:ar_recruitment.action_applicant_decision
+#: model:ir.ui.menu,name:ar_recruitment.menu_applicant_decision
+msgid "Second Interviews"
+msgstr "المقابلات الثانية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__level
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_count_second
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_interview_level
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__retail_interview_stage__decider
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid "Second interview"
+msgstr "المقابلة الثانية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_decision_ids
+msgid "Second interview decisions"
+msgstr "قرارات المقابلة الثانية"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "See it as the website shows it"
+msgstr "اعرضها كالموقع"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid "Send on WhatsApp"
+msgstr "أرسل عبر واتساب"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_form_retail_approval
+msgid "Send the date on WhatsApp"
+msgstr "أرسل الموعد عبر واتساب"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_retail_history
+msgid "Send the refusal on WhatsApp"
+msgstr "أرسل الاعتذار عبر واتساب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__gm_requested_by_id
+msgid "Sent for approval by"
+msgstr "أرسله للموافقة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_list
+msgid "Sent on"
+msgstr "تاريخ الإرسال"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_invitation_to
+msgid "Sent to"
+msgstr "تُرسل إلى"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation_line__sequence
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__sequence
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template_criterion__sequence
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review_line__sequence
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_weekday__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Set the HR interview: the application moves on by itself."
+msgstr "حدد موعد مقابلة الموارد البشرية: ينتقل الطلب تلقائيًا."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid "Set the date by hand"
+msgstr "حدد الموعد يدويًا"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_invitation.py:0
+msgid "Set the day and hour of the interview first."
+msgstr "حدد يوم وساعة المقابلة أولًا."
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_interview_calendar
+msgid ""
+"Set the day and hour on an application, in its Interviews tab: it shows here, and\n"
+"               HR is reminded an hour before."
+msgstr ""
+"حدد اليوم والساعة في الطلب نفسه من تبويب المقابلات: سيظهر هنا، وسيصل إلى "
+"الموارد البشرية تذكير قبله بساعة."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__marital_status__single
+msgid "Single"
+msgstr "أعزب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__insurance_number
+msgid "Social Insurance Number"
+msgstr "الرقم التأميني"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__insurance_on_hire
+msgid "Social insurance on hiring"
+msgstr "التأمينات عند التعيين"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/controllers/main.py:0
+msgid "Some of the answers could not be saved. Check them and try again."
+msgstr "تعذّر حفظ بعض الإجابات. راجعها وحاول مرة أخرى."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_job_publish.py:0
+msgid ""
+"Some of the draft is still blank: fill in or remove every \"...\" before the"
+" job goes up."
+msgstr ""
+"ما زالت في المسودة أجزاء فارغة: أكمل كل «...» أو احذفه قبل نشر الوظيفة."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_staffing_request__reason__resignation
+msgid "Someone left"
+msgstr "أحدهم غادر"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__specialization
+msgid "Specialization"
+msgstr "التخصص"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_staffing_request
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__staffing_request_id
+msgid "Staffing Request"
+msgstr "طلب احتياج"
+
+#. module: ar_recruitment
+#: model:ir.actions.act_window,name:ar_recruitment.action_staffing_request
+#: model:ir.ui.menu,name:ar_recruitment.menu_staffing_request
+msgid "Staffing Requests"
+msgstr "طلبات الاحتياج"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Staffing requests from the branches"
+msgstr "طلبات احتياج من الفروع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__state
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__state
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__state
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__state_sequence
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__state_sequence
+msgid "State Sequence"
+msgstr "ترتيب الحالة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_list_retail_approval
+msgid "Status"
+msgstr "الحالة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__activity_state
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__activity_state
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة حسب الأنشطة\n"
+"متأخر: فات موعده\n"
+"اليوم: موعد النشاط اليوم\n"
+"مخطط: أنشطة قادمة."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+msgid "Submit the Evaluation"
+msgstr "إرسال التقييم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_evaluation__state__done
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_search
+msgid "Submitted"
+msgstr "مقدَّمة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_evaluation__verdict__suitable
+msgid "Suitable"
+msgstr "يصلح"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid ""
+"Suitable, but with a negative total (%(total)s): left for HR to decide."
+msgstr "يصلح، لكن المجموع بالسالب (%(total)s): القرار للموارد البشرية."
+
+#. module: ar_recruitment
+#: model:retail.weekday,name:ar_recruitment.weekday_sun
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_weekday__code__6
+msgid "Sunday"
+msgstr "الأحد"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+msgid "Take off the website"
+msgstr "احذف من الموقع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_website_state__paused
+msgid "Taken off by HR"
+msgstr "حذفتها الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_unpublished_by_hand
+msgid "Taken off the website by HR"
+msgstr "حذفتها الموارد البشرية من الموقع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__template_id
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template_criterion__template_id
+msgid "Template"
+msgstr "النموذج"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid "That time is not one of the job's interview hours."
+msgstr "هذا الموعد ليس من مواعيد المقابلات على الوظيفة."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/hr_applicant.py:0
+msgid "The National ID number must be exactly 14 digits."
+msgstr "يجب أن يكون الرقم القومي 14 رقمًا بالضبط."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_hr_interview_pass_form
+msgid ""
+"The applicant goes to the person who decides the job, who reads this first."
+msgstr "سيذهب المتقدم إلى صاحب قرار الوظيفة، وهذا أول ما سيقرؤه."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_hr_applicant__staffing_request_id
+msgid ""
+"The branch's request this candidate answers. Filled in by itself for an "
+"application to a job with an open request."
+msgstr ""
+"طلب الفرع الذي جاء عليه هذا المرشح. يُملأ تلقائيًا لأي طلب توظيف على وظيفة "
+"لها طلب مفتوح."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_hr_job__retail_website_branch_ids
+msgid ""
+"The branches HR offers this job at on the website, on top of the branches "
+"with an approved request. Empty: every branch."
+msgstr ""
+"الفروع التي تعرض فيها الموارد البشرية الوظيفة على الموقع، إضافةً إلى الفروع "
+"التي لديها طلب معتمد. فارغة: كل الفروع."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_hr_applicant__retail_interview_at
+msgid ""
+"The day and hour HR set with the applicant. The invitation below is written "
+"from it."
+msgstr ""
+"اليوم والساعة اللذان اتفقت عليهما الموارد البشرية مع المتقدم. الدعوة أدناه "
+"تُكتب منهما."
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/interview_slots/interview_slots.xml:0
+msgid ""
+"The first free time of the job's interview hours. Struck out: held by "
+"another applicant."
+msgstr ""
+"أول موعد متاح من مواعيد المقابلات على الوظيفة. المشطوب محجوز لمتقدم آخر."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_hr_job__retail_recent_initials
+msgid ""
+"The first letter of the latest applicants' names, newest first, separated by"
+" |."
+msgstr "أول حرف من أسماء آخر المتقدمين، الأحدث أولًا، مفصولة بـ |."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_slots.py:0
+msgid "The interviews must end after they start, within the day."
+msgstr "يجب أن يكون موعد نهاية المقابلات بعد بدايتها، وفي اليوم نفسه."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__description
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "The job"
+msgstr "الوظيفة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid ""
+"The job has no interview hours, or none free in the next %(days)s days. Set "
+"the date of the interview by hand in the Interviews tab."
+msgstr ""
+"الوظيفة ليس لها مواعيد مقابلات، أو لا يوجد موعد متاح في الـ%(days)s يوم "
+"القادمة. حدد موعد المقابلة يدويًا في تبويب المقابلات."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid ""
+"The job stays off the website. The reason is written on the job for whoever "
+"opens it next."
+msgstr ""
+"ستبقى الوظيفة خارج الموقع، وسيُكتب السبب على الوظيفة لكل مَن يفتحها بعدك."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_gm_gaps.py:0
+msgid ""
+"The job, branch and number asked for cannot change while management is asked"
+" to approve them."
+msgstr ""
+"الوظيفة والفرع والعدد المطلوب لا تتغير بينما الطلب معروض على الإدارة "
+"للاعتماد."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid ""
+"The job, branch and number asked for change only while the request is a "
+"draft."
+msgstr "الوظيفة والفرع والعدد المطلوب لا تتغير إلا والطلب مسودة."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_evaluation_template__job_ids
+msgid "The jobs this template is used for."
+msgstr "الوظائف التي يُستخدم لها هذا النموذج."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid "The message is written once the interview has a date."
+msgstr "تُكتب الرسالة فور تحديد موعد للمقابلة."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_hr_interview_pass__notes
+msgid "The person who decides reads this before the second interview."
+msgstr "يقرأ صاحب القرار هذا قبل المقابلة الثانية."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/controllers/main.py:0
+msgid "The photo must be a JPEG, PNG or WEBP image of at most %(size)s MB."
+msgstr ""
+"يجب أن تكون الصورة JPEG أو PNG أو WEBP وحجمها %(size)s ميجابايت بحد أقصى."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_decision__note
+msgid "The practical test, the interview, and why -- needed to reject."
+msgstr "الاختبار العملي، والمقابلة، والسبب -- مطلوب للرفض."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "The practical test, the interview. Needed to reject: HR reads it."
+msgstr "الاختبار العملي، والمقابلة. مطلوب للرفض: تقرؤه الموارد البشرية."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_approval.py:0
+msgid ""
+"The same national ID already holds an interview for this job, on application"
+" GH-%(number)s."
+msgstr ""
+"الرقم القومي نفسه له موعد مقابلة على هذه الوظيفة، في الطلب GH-%(number)s."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+msgid "The trial"
+msgstr "فترة التجربة"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "The trial ends before it starts."
+msgstr "تاريخ نهاية التجربة قبل بدايتها."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "The trial in the branch"
+msgstr "التجربة في الفرع"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+msgid "The verdict"
+msgstr "الرأي النهائي"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "There is no evaluation template yet. Add one in the configuration."
+msgstr "لا يوجد نموذج تقييم بعد. أضف نموذجًا من الإعدادات."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "This applicant has already been decided on."
+msgstr "اتُّخذ قرار في هذا المتقدم بالفعل."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid ""
+"This application is waiting for HR approval. Press Approve for the "
+"interview: the first free slot of the job's interview hours is booked by "
+"itself."
+msgstr ""
+"هذا الطلب ينتظر موافقة الـHR. اضغط «موافقة على المقابلة»: يُحجز تلقائيًا أول"
+" موعد متاح من مواعيد المقابلات على الوظيفة."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "This evaluation has already been submitted."
+msgstr "تم إرسال هذا التقييم من قبل."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_search
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_search
+msgid "This financial month"
+msgstr "الشهر المالي الحالي"
+
+#. module: ar_recruitment
+#: model:ir.model.constraint,message:ar_recruitment.constraint_retail_probation_review_one_per_probation
+msgid "This probation already has a review."
+msgstr "فترة الاختبار هذه لها مراجعة بالفعل."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid ""
+"This trial is part of a second interview: accept or reject the applicant "
+"there."
+msgstr ""
+"هذه الفترة التجريبية جزء من المقابلة الثانية: اقبل المتقدم أو ارفضه من هناك."
+
+#. module: ar_recruitment
+#: model:retail.weekday,name:ar_recruitment.weekday_thu
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_weekday__code__3
+msgid "Thursday"
+msgstr "الخميس"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_experience__date_to
+msgid "To"
+msgstr "إلى"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_jobs_board.py:0
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__no_of_recruitment
+msgid "To hire"
+msgstr "مطلوب توظيفهم"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__trial_total_score
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__total_score
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__total_score
+msgid "Total"
+msgstr "المجموع"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "Total:"
+msgstr "الإجمالي:"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__training_ids
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_job_application
+msgid "Training Courses"
+msgstr "الدورات التدريبية"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_applicant_evaluation_attendance
+msgid "Trial Attendance"
+msgstr "حضور فترة التجربة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__trial_date_end
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__date_end
+msgid "Trial ends"
+msgstr "نهاية التجربة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__trial_show_period
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__show_period
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_evaluation_template__show_period
+msgid "Trial start and end dates"
+msgstr "تاريخ بداية ونهاية التجربة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__trial_date_start
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__date_start
+msgid "Trial starts"
+msgstr "بداية التجربة"
+
+#. module: ar_recruitment
+#: model:retail.weekday,name:ar_recruitment.weekday_tue
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_weekday__code__1
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__activity_exception_decoration
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__activity_exception_decoration
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__hr_decision__under_review
+msgid "Under Review"
+msgstr "قيد المراجعة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__military_status__underage
+msgid "Underage"
+msgstr "أقل من السن"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_evaluation_template__is_default
+msgid "Used for any job no other template names."
+msgstr "يُستخدم لأي وظيفة ليس لها نموذج آخر."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__verdict
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__verdict
+msgid "Verdict"
+msgstr "الرأي"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_evaluation_line__score__1
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_probation_review_line__score__1
+msgid "Very good"
+msgstr "جيد جدًا"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_waiting_label
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_count_waiting
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_waiting_label
+msgid "Waiting"
+msgstr "منتظرون"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_card.py:0
+msgid "Waiting %s days"
+msgstr "ينتظر %s أيام"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__retail_approval_state__waiting
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_form_retail_approval
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_search_retail_approval
+msgid "Waiting for HR approval"
+msgstr "ينتظر موافقة الـHR"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_kanban_retail_copy_link
+msgid "Waiting for management"
+msgstr "تنتظر الإدارة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_website_state__waiting
+msgid "Waiting for management approval"
+msgstr "تنتظر موافقة الإدارة"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_decision__state__waiting
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_search
+msgid "Waiting for the decision"
+msgstr "ينتظر القرار"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_review_queue
+msgid "Waiting on HR"
+msgstr "ينتظر الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_wanted
+msgid "Wanted"
+msgstr "المطلوب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_evaluation_line__score__-2
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_probation_review_line__score__-2
+msgid "Weak"
+msgstr "ضعيف"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+msgid ""
+"Weak -2, Acceptable -1, Good 0, Very good +1, Excellent +2. Submitting moves\n"
+"                        the application: suitable with a total that is not negative goes to\n"
+"                        Qualification; not suitable is refused."
+msgstr ""
+"ضعيف -2، مقبول -1، جيد 0، جيد جدًا +1، ممتاز +2. عند الإرسال: يصلح بمجموع "
+"غير سالب ينتقل الطلب إلى التأهيل، ولا يصلح يُرفض."
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_website
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_website_state
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+msgid "Website"
+msgstr "الموقع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_decision__website_message_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_applicant_evaluation__website_message_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_probation_review__website_message_ids
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_decision__website_message_ids
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__website_message_ids
+#: model:ir.model.fields,help:ar_recruitment.field_retail_probation_review__website_message_ids
+#: model:ir.model.fields,help:ar_recruitment.field_retail_staffing_request__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__website_description
+msgid "Website description"
+msgstr "وصف الموقع"
+
+#. module: ar_recruitment
+#: model:retail.weekday,name:ar_recruitment.weekday_wed
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_weekday__code__2
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_retail_applicant_evaluation__result
+msgid "What submitting the evaluation did to the application."
+msgstr "ما تم على الطلب بعد إرسال التقييم."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_hr_applicant__retail_invitation
+msgid ""
+"What the applicant receives: the day and hour, the head office's address and"
+" HR's number."
+msgstr ""
+"ما يصل إلى المتقدم: اليوم والساعة، وعنوان المقر الرئيسي، ورقم الموارد "
+"البشرية."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_form
+msgid "What the candidate is told about the trial"
+msgstr "ما يُقال للمرشح عن فترة التجربة"
+
+#. module: ar_recruitment
+#: model:ir.model,name:ar_recruitment.model_retail_task_board
+msgid "What waits on the current user"
+msgstr "المهام المنتظرة للمستخدم"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_form
+msgid "What went well, what did not"
+msgstr "ما كان جيدًا وما لم يكن"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_chat_url
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_form_retail_hero
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_kanban_retail_card
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__whatsapp_number
+msgid "WhatsApp Number"
+msgstr "رقم الواتساب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_invitation_whatsapp
+msgid "WhatsApp link"
+msgstr "رابط الواتساب"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid ""
+"WhatsApp opens on their number with the message ready, and you press send. "
+"The date also shows to them on the Follow your application page."
+msgstr ""
+"يُفتح واتساب على رقمه والرسالة جاهزة، وتضغط أنت إرسال. ويظهر له الموعد أيضًا"
+" في «تابع طلبك»."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_job__retail_listing
+msgid "Where it stands"
+msgstr "حالتها"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_job_form_retail_publish
+msgid "Who we are looking for"
+msgstr "المطلوب في المرشح"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__reason
+msgid "Why"
+msgstr "السبب"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__refuse_reason
+msgid "Why it does not go up"
+msgstr "لمَ لا تُنشر"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_staffing_request__refusal_reason
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Why it was refused"
+msgstr "سبب الرفض"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_retail_job_publish__website_description
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "Why work with us"
+msgstr "لماذا تعمل معنا"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_applicant__marital_status__widowed
+msgid "Widowed"
+msgstr "أرمل"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_probation_review__state__draft
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_staffing_request__state__draft
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_probation_review_search
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_search
+msgid "With HR"
+msgstr "عند الموارد البشرية"
+
+#. module: ar_recruitment
+#: model:ir.model.fields,field_description:ar_recruitment.field_hr_applicant__retail_former_employee_id
+msgid "Worked here before"
+msgstr "عمل لدينا سابقًا"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_history.py:0
+msgid "Worked here before as %(name)s, left on %(date)s."
+msgstr "عمل لدينا سابقًا باسم %(name)s، وترك العمل يوم %(date)s."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid ""
+"Write how the HR interview went before passing it on: the person who decides"
+" reads it."
+msgstr "اكتب كيف سارت مقابلة الموارد البشرية قبل إحالته: صاحب القرار يقرؤها."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid ""
+"Write how the HR interview went, then press “Passed the HR interview”: it "
+"goes to whoever decides."
+msgstr ""
+"اكتب كيف سارت مقابلة الموارد البشرية، ثم اضغط «نجح في مقابلة الموارد "
+"البشرية»: يُحال إلى صاحب القرار."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_job_publish.py:0
+msgid "Write what the job is before it goes up: a candidate reads that first."
+msgstr "اكتب وصف الوظيفة قبل نشرها: المتقدم يقرؤه أولًا."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_job_publish.py:0
+msgid "Write why it does not go up, so the next person knows."
+msgstr "اكتب سبب عدم النشر، ليعرفه مَن يأتي بعدك."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Write why the applicant is rejected: HR reads it."
+msgstr "اكتب سبب رفض المتقدم: تقرؤه الموارد البشرية."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid "You can see the jobs, but publishing them is up to HR."
+msgstr "يمكنك رؤية الوظائف، لكن نشرها على الموقع من عمل الموارد البشرية."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_decision_form
+msgid "Your notes"
+msgstr "ملاحظاتك"
+
+#. module: ar_recruitment
+#. odoo-javascript
+#: code:addons/ar_recruitment/static/src/interview_slots/interview_slots.js:0
+msgid "a quarter of an hour"
+msgstr "ربع ساعة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "e.g. the duties are not final yet, the branch withdrew the request..."
+msgstr "مثلًا: المهام ليست نهائية بعد، الفرع سحب الطلب..."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_gm_gaps.py:0
+msgid "opening %(name)s"
+msgstr "فتح %(name)s"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_retail_job_publish_form
+msgid "to hire"
+msgstr "مطلوب"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "آخر شغلانات اشتغلتها"
+msgstr "آخر وظائف عملت بها"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid ""
+"أقر أنا الموقع أدناه بأن جميع البيانات المذكورة السابقة صحيحة\n"
+"                                وكاملة من جميع الجوانب، وإذا تبين أي إخلال بمراعاة الدقة أو وجود\n"
+"                                بيانات غير صحيحة يلغي أي التزام من الشركة ولا حق مترتب على هذا\n"
+"                                الطلب."
+msgstr ""
+"أقر أنا الموقع أدناه بأن جميع البيانات المذكورة السابقة صحيحة\n"
+"                                وكاملة من جميع الجوانب، وإذا تبين أي إخلال بمراعاة الدقة أو وجود\n"
+"                                بيانات غير صحيحة يلغي أي التزام من الشركة ولا حق مترتب على هذا\n"
+"                                الطلب."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_hero
+msgid ""
+"إحنا مش بس هايبر ماركت.. إحنا فريق بيكبر كل يوم.\n"
+"                        لو عندك طاقة وحماس ونفسك تتعلم وتكبر، مكانك معانا."
+msgstr ""
+"نحن لسنا مجرد هايبر ماركت.. نحن فريق يكبر كل يوم.\n"
+"                        إذا كانت لديك طاقة وحماس ورغبة في التعلم والتطور، فمكانك معنا."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "إرسال الطلب"
+msgstr "إرسال الطلب"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_hero
+msgid "ابدأ مشوارك مع نخيل ماركت"
+msgstr "ابدأ مشوارك مع نخيل ماركت"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "اتحسب من الرقم القومي"
+msgstr "محسوب من الرقم القومي"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "الإقرار والإرسال"
+msgstr "الإقرار والإرسال"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "الاسم <span class=\"text-danger\">*</span>"
+msgstr "الاسم <span class=\"text-danger\">*</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "الاسم بالكامل <span class=\"text-danger\">*</span>"
+msgstr "الاسم بالكامل <span class=\"text-danger\">*</span>"
+
+#. module: ar_recruitment
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_butcher_1
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_general_1
+msgid "الالتزام بمواعيد الحضور والانصراف"
+msgstr "الالتزام بمواعيد الحضور والانصراف"
+
+#. module: ar_recruitment
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_butcher_2
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_general_2
+msgid "الانطباع المباشر والمظهر العام"
+msgstr "الانطباع المباشر والمظهر العام"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "التالي"
+msgstr "التالي"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "التخصص"
+msgstr "التخصص"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.job_detail_apply_buttons
+msgid "التقديم يستغرق دقائق"
+msgstr "التقديم يستغرق دقائق"
+
+#. module: ar_recruitment
+#: model:retail.evaluation.template,name:ar_recruitment.evaluation_template_general
+msgid "التقييم العام"
+msgstr "التقييم العام"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "الخدمة العسكرية"
+msgstr "الخدمة العسكرية"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "الرقم القومي (14 رقم)"
+msgstr "الرقم القومي (14 خانة)"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "السابق"
+msgstr "السابق"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "العنوان الحالي"
+msgstr "العنوان الحالي"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "الفرع"
+msgstr "الفرع"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "الفرع المتقدَّم له <span class=\"text-danger\">*</span>"
+msgstr "الفرع المتقدَّم له <span class=\"text-danger\">*</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_job_description
+msgid "الفروع المتاحة"
+msgstr "الفروع المتاحة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "المؤهل العلمي"
+msgstr "المؤهل العلمي"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "المحافظة"
+msgstr "المحافظة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "المرتب المتوقع"
+msgstr "الراتب المتوقع"
+
+#. module: ar_recruitment
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_butcher_4
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_general_4
+msgid "المعلومات الأساسية للوظيفة والخبرات السابقة"
+msgstr "المعلومات الأساسية للوظيفة والخبرات السابقة"
+
+#. module: ar_recruitment
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_butcher_5
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_general_5
+msgid "النشاط والقدرة الذهنية والنفسية على تحمل ضغوط العمل"
+msgstr "النشاط والقدرة الذهنية والنفسية على تحمل ضغوط العمل"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_hero
+msgid "الوظائف المتاحة"
+msgstr "الوظائف المتاحة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "الوظيفة"
+msgstr "الوظيفة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.job_detail_apply_buttons
+msgid "املأ طلب التوظيف وهنتواصل معاك في أقرب وقت."
+msgstr "املأ طلب التوظيف وسنتواصل معك في أقرب وقت."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "بياناتك"
+msgstr "بياناتك"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_status
+msgid "تابع طلبك"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "تاريخ الانتهاء"
+msgstr "تاريخ الانتهاء"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "تاريخ الميلاد"
+msgstr "تاريخ الميلاد"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_default_description
+msgid "تدريب من أول يوم، وفرص ترقّي حقيقية في فروعنا."
+msgstr "تدريب من أول يوم، وفرص ترقّي حقيقية في فروعنا."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_job_description
+msgid "تفاصيل الوظيفة"
+msgstr "تفاصيل الوظيفة"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "تقدر تبدأ امتى؟"
+msgstr "متى يمكنك البدء؟"
+
+#. module: ar_recruitment
+#: model:retail.evaluation.template,name:ar_recruitment.evaluation_template_butcher
+msgid "تقييم الجزارين"
+msgstr "تقييم الجزارين"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_thank_you
+msgid "تم إرسال الطلب"
+msgstr "تم إرسال الطلب"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.job_detail_apply_buttons
+msgid "جاهز تنضم لفريق نخيل ماركت؟"
+msgstr "هل تنضم لفريق نخيل ماركت؟"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_footer
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_hero
+msgid "نخيل ماركت"
+msgstr "نخيل ماركت"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_footer
+msgid "نخيل ماركت.. بنكبر بيكم ومعاكم."
+msgstr "نخيل ماركت.. نكبر بكم ومعكم."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "خطوات التقديم"
+msgstr ""
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "رقم الموبايل <span class=\"text-danger\">*</span>"
+msgstr "رقم الموبايل <span class=\"text-danger\">*</span>"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "رقم واتساب (لو مختلف)"
+msgstr "رقم واتساب (إن اختلف)"
+
+#. module: ar_recruitment
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_butcher_3
+#: model:retail.evaluation.template.criterion,name:ar_recruitment.criterion_general_3
+msgid "روح المبادرة والعمل الجماعي"
+msgstr "روح المبادرة والعمل الجماعي"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "سبب ترك العمل"
+msgstr "سبب ترك العمل"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "طلب التوظيف"
+msgstr "طلب التوظيف"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "عرفت الوظيفة منين؟"
+msgstr "كيف عرفت بالوظيفة؟"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_default_description
+msgid "فريق محترم وبيئة شغل نضيفة ومنظمة."
+msgstr "فريق محترم وبيئة عمل نظيفة ومنظمة."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_default_description
+msgid "قدّم دلوقتي، والفرع هيتواصل معاك في أقرب وقت."
+msgstr "قدّم الآن، وسيتواصل معك الفرع في أقرب وقت."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_default_description
+msgid "ليه تشتغل معانا؟"
+msgstr "لماذا تعمل معنا؟"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "مؤهلك وخبرتك"
+msgstr "مؤهلك وخبرتك"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "مثال: فيسبوك، معرفة شخصية، إلخ"
+msgstr "مثال: فيسبوك، معرفة شخصية، إلخ"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_default_description
+msgid "مرتب ثابت بيوصلك في معاده، ومواعيد شغل واضحة."
+msgstr "راتب ثابت يصلك في موعده، ومواعيد عمل واضحة."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_hero
+msgid "مفيش وظائف متاحة دلوقتي، بس فرصتك جاية قريب. تابعنا."
+msgstr "لا توجد وظائف متاحة الآن، لكن فرصتك قادمة قريبًا. تابعنا."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_site_job_description
+msgid "مكان الشغل"
+msgstr "مكان العمل"
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.jobs_apply_form
+msgid "هل سبق لك العمل بالشركة؟"
+msgstr "هل سبق لك العمل بالشركة؟"
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_decision__level__operations
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_interview_level__operations
+msgid "HR, then a second HR officer"
+msgstr "الـHR، ثم موظف HR آخر"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid ""
+"Nobody can decide on %(name)s: no other HR officer can take the second "
+"interview."
+msgstr ""
+"لا أحد يستطيع البت في %(name)s: لا يوجد موظف HR آخر يتولى المقابلة الثانية."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Anything to know: the shift, the section, experience needed..."
+msgstr "أي أمر مهم: الوردية، القسم، الخبرة المطلوبة..."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Choose to keep them on or end the service, then press “Approve”."
+msgstr "اختر استمراره معنا أو إنهاء خدمته، ثم اضغط «اعتماد»."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.hr_applicant_view_form_interviews
+msgid ""
+"Every applicant is interviewed by HR first. Press Passed the HR interview\n"
+"                        and write how it went: the applicant goes to another HR officer or\n"
+"                        the general manager, as the job says. To turn the\n"
+"                        applicant down, use Refuse."
+msgstr ""
+"تقابل الموارد البشرية كل متقدم أولًا. اضغط «نجح في مقابلة الموارد البشرية»\n"
+"                        واكتب كيف سارت المقابلة: ينتقل المتقدم إلى موظف موارد بشرية آخر أو\n"
+"                        إلى المدير العام، حسب الوظيفة. ولرفض\n"
+"                        المتقدم استخدم «رفض»."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_decision__level__hr_branch
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__hr_job__retail_interview_level__hr_branch
+msgid "HR, then a second HR officer after a trial in the branch"
+msgstr "الموارد البشرية، ثم موظف موارد بشرية آخر بعد تجربة في الفرع"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "It leaves this list once it is approved."
+msgstr "يخرج من القائمة بعد اعتماده."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid "Needed to refuse."
+msgstr "مطلوب للرفض."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "New people at the end of their probation: whether they stay."
+msgstr "موظفون جدد تنتهي فترة اختبارهم: هل يستمرون أم لا."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid "Only a request waiting for HR can be approved."
+msgstr "لا يُعتمد إلا الطلب الذي ينتظر الموارد البشرية."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "Open each review, ask the branch about the person and rate them."
+msgstr "افتح كل مراجعة، اسأل الفرع عن الشخص وقيّمه."
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_staffing_request
+msgid "Record the people a branch needs"
+msgstr "سجّل من يحتاجهم الفرع"
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_probation_review.py:0
+msgid "Score every criterion before approving."
+msgstr "قيّم كل المعايير قبل الاعتماد."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_interview_routing.py:0
+msgid "Set the branch on the application first: the trial is there."
+msgstr "حدد الفرع على الطلب أولًا: ستكون التجربة فيه."
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_probation_review
+msgid ""
+"Ten days before an employee's probation ends, HR decides here, with the branch,\n"
+"               whether to keep them on."
+msgstr ""
+"قبل انتهاء فترة اختبار الموظف بعشرة أيام، تقرر الموارد البشرية هنا، مع الفرع،\n"
+"               هل يستمر أم لا."
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_evaluation_template
+msgid "The points a candidate's trial is scored on."
+msgstr "البنود التي تُقيَّم عليها تجربة المتقدم."
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_applicant_evaluation
+msgid "The trial a candidate does at the branch, and how it was scored."
+msgstr "التجربة التي يؤديها المتقدم في الفرع، ونتيجة تقييمها."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_probation_review.py:0
+msgid "This review has already been decided."
+msgstr "حُسمت هذه المراجعة بالفعل."
+
+#. module: ar_recruitment
+#: model:ir.model.fields.selection,name:ar_recruitment.selection__retail_applicant_evaluation__state__draft
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_applicant_evaluation_search
+msgid "Waiting for the evaluation"
+msgstr "ينتظر التقييم"
+
+#. module: ar_recruitment
+#: model_terms:ir.actions.act_window,help:ar_recruitment.action_staffing_request
+msgid ""
+"Which job, how many and why; once approved, the job opens on the website."
+msgstr "أي وظيفة، وكم شخصًا، ولماذا؛ وبعد الاعتماد تُنشر الوظيفة على الموقع."
+
+#. module: ar_recruitment
+#: model:ir.model.fields,help:ar_recruitment.field_hr_job__retail_interview_level
+msgid ""
+"Who decides an applicant HR has passed: another HR officer, after a "
+"practical test in the branch for an ordinary job, or the general manager."
+msgstr ""
+"من يقرر في المتقدم الذي نجح مع الموارد البشرية: موظف موارد بشرية آخر، بعد "
+"تجربة عملية في الفرع لوظائف الفرع العادية، أو المدير العام."
+
+#. module: ar_recruitment
+#: model_terms:ir.ui.view,arch_db:ar_recruitment.view_staffing_request_form
+msgid ""
+"Write what the branch needs, then press Approve and open the job. It\n"
+"                        opens on the website and every candidate for it appears here."
+msgstr ""
+"اكتب احتياج الفرع، ثم اضغط «اعتماد وفتح الوظيفة».\n"
+"                        تُنشر على الموقع ويظهر هنا كل متقدم لها."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid "Write why the request is refused."
+msgstr "اكتب سبب رفض الطلب."
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_applicant_evaluation.py:0
+msgid "applicant_id"
+msgstr ""
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "candidates_decide"
+msgstr ""
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "decider_id"
+msgstr ""
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "gm_approver"
+msgstr ""
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "gm_state"
+msgstr ""
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_staffing_request.py:0
+msgid "staffing_request_id"
+msgstr ""
+
+#. module: ar_recruitment
+#. odoo-python
+#: code:addons/ar_recruitment/models/retail_tasks.py:0
+msgid "state"
+msgstr ""

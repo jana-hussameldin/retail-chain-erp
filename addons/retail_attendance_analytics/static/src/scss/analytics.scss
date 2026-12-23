@@ -1,0 +1,752 @@
+// Same base as the main dashboard: a quiet navy that sits behind the figures and leaves green,
+// amber and red free to mean only what they say. The Odoo variables make the dark theme follow
+// the user's own setting instead of a second switch on this page.
+.ga_analytics {
+    --ga-bg: #{$o-webclient-background-color};
+    --ga-panel: #{$o-view-background-color};
+    --ga-ink: #{$o-main-text-color};
+    --ga-muted: #{$o-gray-600};
+    --ga-line: #{$o-gray-200};
+    --ga-soft: #{$o-gray-100};
+    // The brand colour follows Odoo's, so the page is one screen with the rest of the system in
+    // either scheme. Green, amber and red stay fixed: on these pages they are what a figure means,
+    // and each holds its contrast on a light and a dark background.
+    --ga-brand: #{$o-brand-primary};
+    --ga-good: var(--rc-ok-fill);
+    --ga-warn: var(--rc-warn-fill);
+    --ga-bad: var(--rc-bad-fill);
+
+    height: 100%;
+    background: var(--ga-bg);
+    color: var(--ga-ink);
+
+    // A heading does not inherit the page's ink: it takes Odoo's $headings-color, which the dark
+    // palette leaves at its near-black $o-black -- black titles on the dark page.
+    h1, h2, h3, h4, h5, h6 { color: var(--ga-ink); }
+}
+
+// The action container does not scroll on its own.
+.ga_scroll {
+    height: 100%;
+    overflow: auto;
+    padding: 20px 24px 32px;
+
+    @include media-breakpoint-down(md) {
+        padding: 12px;
+    }
+}
+
+// ---------------------------------------------------------------- header
+
+.ga_header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 14px;
+    // A light card, as the header of every screen of ours (ar_hr's rc_ui).
+    padding: 18px 22px;
+    background: var(--ga-panel);
+    border: 1px solid var(--ga-line);
+    border-radius: var(--rc-radius-lg);
+    box-shadow: var(--rc-shadow);
+
+    h1 {
+        font-family: var(--rc-kufi);
+        font-size: 1.9rem;
+        font-weight: 700;
+        margin: 0 0 4px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .fa {
+            color: var(--ga-brand);
+        }
+    }
+
+    p {
+        margin: 0;
+        color: var(--ga-muted);
+        font-size: 0.95rem;
+    }
+}
+
+// ---------------------------------------------------------------- filters
+
+.ga_filters {
+    background: var(--ga-panel);
+    border: 1px solid var(--ga-line);
+    border-radius: var(--rc-radius);
+    box-shadow: var(--rc-shadow);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: sticky;
+    top: -20px;
+    z-index: 5;
+}
+
+.ga_filter_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+}
+
+.ga_segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--ga-soft);
+    border-radius: 8px;
+    padding: 3px;
+
+    button {
+        border: 0;
+        background: transparent;
+        color: var(--ga-muted);
+        padding: 4px 12px;
+        border-radius: 6px;
+        white-space: nowrap;
+
+        &.ga_on {
+            background: var(--rc-night);
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 1px 4px rgba(43, 29, 56, 0.3);
+        }
+    }
+}
+
+// .ga_dates is drawn by the month card's panel (ar_theme: .o_rc_mc_custom); only its place here.
+.ga_dates {
+    flex-basis: auto;
+}
+
+.ga_period {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+
+    .ga_period_range {
+        font-weight: 600;
+    }
+
+    .ga_period_compared {
+        font-size: 0.8rem;
+        color: var(--ga-muted);
+    }
+}
+
+.ga_refresh {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ga_updated {
+    font-size: 0.8rem;
+    color: var(--ga-muted);
+}
+
+.ga_chips {
+    gap: 6px;
+}
+
+.ga_chip {
+    border: 1px solid var(--ga-line);
+    background: var(--ga-panel);
+    color: var(--ga-ink);
+    border-radius: 999px;
+    padding: 3px 12px;
+    white-space: nowrap;
+
+    &:hover {
+        border-color: var(--ga-brand);
+    }
+
+    &.ga_on {
+        background: var(--ga-brand);
+        border-color: var(--ga-brand);
+        color: #fff;
+    }
+}
+
+.ga_notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -6px 0 14px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(183, 121, 31, 0.1);
+    color: var(--ga-warn);
+    font-size: 0.85rem;
+}
+
+// ---------------------------------------------------------------- what a ranking rests on
+
+.ga_coverage {
+    height: auto;
+
+    .ga_panel_title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .fa {
+            color: var(--ga-muted);
+        }
+    }
+}
+
+.ga_coverage_items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ga_coverage_item {
+    border: 1px solid var(--ga-line);
+    border-inline-start: 4px solid var(--ga-brand);
+    background: var(--ga-panel);
+    color: var(--ga-ink);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 600;
+    text-align: start;
+
+    &:hover {
+        background: var(--ga-soft);
+    }
+
+    &.ga_tone_positive { border-inline-start-color: var(--ga-good); }
+    &.ga_tone_warning { border-inline-start-color: var(--ga-warn); }
+    &.ga_tone_neutral { border-inline-start-color: var(--ga-muted); }
+}
+
+.ga_coverage_note {
+    margin: 10px 0 0;
+    font-size: 0.8rem;
+    color: var(--ga-muted);
+}
+
+// ---------------------------------------------------------------- KPI cards
+
+.ga_kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ga_kpi {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: start;
+    gap: 4px;
+    min-height: 104px;
+    padding: 12px 14px;
+    background: var(--ga-panel);
+    color: var(--ga-ink);
+    border: 1px solid var(--ga-line);
+    border-inline-start: 4px solid var(--ga-brand);
+    border-radius: var(--rc-radius);
+    box-shadow: var(--rc-shadow);
+    transition: box-shadow 120ms ease, transform 120ms ease;
+
+    &:hover {
+        box-shadow: var(--rc-shadow-hover);
+        transform: translateY(-2px);
+    }
+
+    &.ga_tone_positive { border-inline-start-color: var(--ga-good); }
+    &.ga_tone_warning { border-inline-start-color: var(--ga-warn); }
+    &.ga_tone_alert { border-inline-start-color: var(--ga-bad); }
+}
+
+// The page's first figure is its headline: the one block of colour.
+.ga_kpis > .ga_kpi:first-child:not(.ga_skeleton) {
+    grid-column: span 2;
+    border: 0;
+    color: #fff;
+    background: var(--rc-lead);
+    box-shadow: var(--rc-lead-shadow);
+
+    .ga_kpi_label, .ga_kpi_previous, .ga_kpi_caption { color: rgba(255, 255, 255, 0.8); }
+    .ga_kpi_value { font-size: 2.5rem; }
+    .ga_trend { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+    @include media-breakpoint-down(md) { grid-column: span 1; }
+}
+
+.ga_kpi_label {
+    font-size: 0.92rem;
+    color: var(--ga-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ga_kpi_hint {
+    opacity: 0.6;
+}
+
+.ga_kpi_value {
+    font-family: var(--rc-kufi);
+    font-size: 1.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+// Whose figure it is -- the branch or the person a share belongs to.
+.ga_kpi_caption {
+    font-weight: 600;
+    font-size: 0.86rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ga_kpi_foot {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    font-size: 0.84rem;
+}
+
+.ga_kpi_previous {
+    color: var(--ga-muted);
+}
+
+.ga_trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 600;
+    padding: 0 6px;
+    border-radius: 999px;
+
+    &.ga_trend_good { color: var(--ga-good); background: rgba(31, 138, 84, 0.1); }
+    &.ga_trend_bad { color: var(--ga-bad); background: rgba(180, 35, 24, 0.1); }
+    &.ga_trend_neutral { color: var(--ga-muted); background: var(--ga-soft); }
+}
+
+// ---------------------------------------------------------------- the grid of panels
+
+.ga_grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@for $span from 1 through 12 {
+    .ga_span_#{$span} {
+        grid-column: span #{$span};
+        min-width: 0;
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .ga_grid > [class^="ga_span_"] {
+        grid-column: span 12;
+    }
+}
+
+.ga_panel {
+    height: 100%;
+    background: var(--ga-panel);
+    border: 1px solid var(--ga-line);
+    border-radius: var(--rc-radius-lg);
+    box-shadow: var(--rc-shadow);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.ga_panel_head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.ga_panel_title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    // A short plum bar before every panel's title, as on every screen of ours.
+    &::before {
+        content: "";
+        width: 4px;
+        height: 16px;
+        border-radius: 3px;
+        background: var(--rc-plum);
+        flex: 0 0 auto;
+    }
+}
+
+.ga_panel_subtitle {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--ga-muted);
+}
+
+.ga_chart_body {
+    position: relative;
+    height: 290px;
+}
+
+.ga_empty {
+    height: 100%;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--ga-muted);
+
+    .fa {
+        font-size: 1.6rem;
+        opacity: 0.5;
+    }
+}
+
+// ---------------------------------------------------------------- rankings
+
+.ga_ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ga_rank_row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--ga-ink);
+    text-align: start;
+    padding: 5px 6px;
+    border-radius: 8px;
+
+    &:hover {
+        background: var(--ga-soft);
+
+        .ga_rank_name {
+            color: var(--ga-brand);
+        }
+    }
+}
+
+.ga_rank_position {
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--ga-soft);
+    color: var(--ga-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ga_rank_main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ga_rank_head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.ga_rank_name {
+    flex: 0 1 auto;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ga_rank_value {
+    margin-inline-start: auto;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ga_rank_bar {
+    display: block;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--ga-soft);
+    overflow: hidden;
+}
+
+.ga_rank_fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--ga-brand);
+    transition: width 400ms ease;
+}
+
+.ga_rank_secondary {
+    font-size: 0.76rem;
+    color: var(--ga-muted);
+    white-space: nowrap;
+}
+
+// A line under the bar: what the row holds beyond its own share, e.g. a branch's best person.
+.ga_rank_note {
+    font-size: 0.78rem;
+    color: var(--ga-muted);
+}
+
+// The row a ranking crowns -- the best branch -- reads as the winner, not as row one.
+.ga_rank_top {
+    // --ga-good at a tenth: the green is fixed in both themes, so the tint is too.
+    background: rgba(47, 158, 99, 0.1);
+
+    .ga_rank_position {
+        background: var(--ga-good);
+        color: #fff;
+    }
+
+    .ga_rank_fill {
+        background: var(--ga-good);
+    }
+}
+
+// ---------------------------------------------------------------- spotlight
+
+.ga_spotlight {
+    border-inline-start: 4px solid var(--ga-good);
+}
+
+.ga_spotlight_icon {
+    color: var(--ga-good);
+    margin-inline-end: 6px;
+}
+
+.ga_spotlight_body {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    align-items: center;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ga-ink);
+    text-align: start;
+    padding: 4px 6px;
+
+    &:hover {
+        background: var(--ga-soft);
+
+        .ga_spotlight_name {
+            color: var(--ga-brand);
+        }
+    }
+}
+
+.ga_spotlight_who {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ga_spotlight_name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ga_spotlight_branch {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    color: var(--ga-muted);
+    font-weight: 600;
+}
+
+.ga_spotlight_value {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--ga-good);
+    font-variant-numeric: tabular-nums;
+}
+
+.ga_spotlight_facts {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ga_spotlight_fact {
+    background: var(--ga-soft);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+// ---------------------------------------------------------------- branch report
+
+.ga_table_wrap {
+    overflow-x: auto;
+}
+
+.ga_table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+
+    th,
+    td {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--ga-line);
+        text-align: end;
+        white-space: nowrap;
+    }
+
+    thead th {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--ga-muted);
+        background: var(--ga-soft);
+        position: sticky;
+        top: 0;
+    }
+
+    .ga_table_name {
+        text-align: start;
+        font-weight: 600;
+        position: sticky;
+        inset-inline-start: 0;
+        background: var(--ga-panel);
+    }
+
+    thead .ga_table_name {
+        background: var(--ga-soft);
+    }
+
+    tbody tr:hover {
+        td,
+        .ga_table_name {
+            background: var(--ga-soft);
+        }
+    }
+
+    tfoot {
+        th,
+        td {
+            font-weight: 700;
+            border-top: 2px solid var(--ga-line);
+            border-bottom: 0;
+        }
+    }
+
+    .ga_cell_link {
+        cursor: pointer;
+
+        &:hover {
+            color: var(--ga-brand);
+            text-decoration: underline;
+        }
+    }
+
+    .ga_cell_zero {
+        color: var(--ga-muted);
+        opacity: 0.6;
+    }
+
+    .ga_cell_peak {
+        font-weight: 700;
+        color: var(--ga-bad);
+    }
+}
+
+// ---------------------------------------------------------------- states
+
+.ga_body {
+    transition: opacity 150ms ease;
+
+    &.ga_reloading {
+        opacity: 0.55;
+        pointer-events: none;
+    }
+}
+
+.ga_no_access {
+    align-items: center;
+    gap: 10px;
+    padding: 40px;
+    color: var(--ga-muted);
+
+    .fa {
+        font-size: 1.8rem;
+    }
+}
+
+.ga_footnote {
+    margin: 14px 0 0;
+    font-size: 0.8rem;
+    color: var(--ga-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ga_skeleton {
+    border-inline-start-color: var(--ga-line);
+    background: linear-gradient(90deg, var(--ga-soft) 25%, var(--ga-panel) 50%, var(--ga-soft) 75%);
+    background-size: 300% 100%;
+    animation: ga_shimmer 1.3s ease infinite;
+}
+
+.ga_skeleton_chart {
+    height: 340px;
+}
+
+@keyframes ga_shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+}
+
+// The figures did not come in: the same note in the meaning's tint, with a way to try again.
+.ga_notice.ga_notice_warn {
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+    background: var(--rc-warn-soft);
+    color: $o-main-text-color;
+    > .fa { color: var(--rc-warn); }
+    > span { flex: 1 1 16rem; }
+}

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ar_theme.QuickListView" t-inherit="web.ListView" t-inherit-mode="primary">
+        <xpath expr="//t[@t-component='props.Renderer']" position="before">
+            <RetailQuickBar context="props.context"/>
+        </xpath>
+    </t>
+
+    <t t-name="ar_theme.QuickKanbanView" t-inherit="web.KanbanView" t-inherit-mode="primary">
+        <xpath expr="//t[@t-component='props.Renderer']" position="before">
+            <RetailQuickBar context="props.context"/>
+        </xpath>
+    </t>
+
+    <t t-name="ar_theme.QuickBar">
+        <div class="o_rc_notice" t-if="state.notice and state.notice.text">
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"/>
+            <span t-esc="state.notice.text"/>
+            <button type="button" class="btn btn-link" t-if="state.notice.action"
+                    t-on-click="() => this.openNotice()">
+                <t t-esc="state.notice.button"/> <i class="fa fa-arrow-right" aria-hidden="true"/>
+            </button>
+        </div>
+        <div class="o_rc_quickbar" t-if="showMonths or statusButtons.length or scopeFacets.length or state.switches.length">
+            <div class="o_rc_quickbar_row" t-if="state.switches.length">
+                <div class="o_rc_tabs" role="tablist">
+                    <t t-foreach="state.switches" t-as="item" t-key="item.xmlid">
+                        <button type="button" role="tab" t-att-class="{'active': item.active}"
+                                t-att-aria-selected="item.active ? 'true' : 'false'"
+                                t-on-click="() => this.openSwitch(item)" t-esc="item.label"/>
+                    </t>
+                </div>
+            </div>
+            <div class="o_rc_quickbar_row" t-if="showMonths">
+                <RetailMonthCard name="monthName" period="period ? periodLabel : ''"
+                                     current="activeMonth === 0"
+                                     onStep="(delta) => this.stepMonth(delta)"
+                                     onCurrent="() => this.selectMonth(0)"
+                                     onAll="() => this.selectMonth(null)"
+                                     allActive="activeMonth === null and !customRange"
+                                     onCustom="(from, to) => this.selectCustom(from, to)"
+                                     custom="!!customRange"
+                                     customFrom="customRange ? customRange.start.toISODate() : ''"
+                                     customTo="customRange ? customRange.end.toISODate() : ''"/>
+            </div>
+            <!-- The status filters as figure cards: what each holds is on the card before it
+                 is pressed, coloured by what it means. -->
+            <div class="o_rc_tiles" t-if="statusButtons.length" role="group">
+                <t t-foreach="statusButtons" t-as="button" t-key="button.id">
+                    <button type="button" t-attf-class="o_rc_tile o_rc_tile_{{ button.tone }}"
+                            t-att-class="{'active': button.active}" t-att-title="button.label"
+                            t-att-aria-pressed="button.active ? 'true' : 'false'"
+                            t-on-click="() => this.selectStatus(button.id)">
+                        <span class="o_rc_tile_icon" t-if="button.icon">
+                            <i t-attf-class="fa {{ button.icon }}" aria-hidden="true"/>
+                        </span>
+                        <span class="o_rc_tile_text">
+                            <small t-esc="button.label"/>
+                            <b t-if="button.badge" t-esc="button.badge"/>
+                            <b t-elif="state.counts[button.name] !== undefined" t-esc="state.counts[button.name]"/>
+                            <b t-else="">—</b>
+                        </span>
+                    </button>
+                </t>
+                <button type="button" class="o_rc_tile o_rc_tile_all" t-att-class="{'active': noStatus}"
+                        t-att-aria-pressed="noStatus ? 'true' : 'false'"
+                        t-on-click="() => this.selectStatus(null)">
+                    <span class="o_rc_tile_icon"><i class="fa fa-th-list" aria-hidden="true"/></span>
+                    <span class="o_rc_tile_text">
+                        <small>الكل</small>
+                        <b t-esc="state.counts.__all !== undefined ? state.counts.__all : '—'"/>
+                    </span>
+                </button>
+            </div>
+            <div class="o_rc_scope" t-if="scopeFacets.length">
+                <t t-foreach="scopeFacets" t-as="facet" t-key="facet_index">
+                    <span class="o_rc_scope_chip">
+                        <b t-esc="facet.title"/>: <t t-esc="facet.values"/>
+                    </span>
+                </t>
+            </div>
+            <div class="o_rc_summary" t-if="state.summary">
+                <div class="o_rc_summary_name">
+                    <i class="fa fa-user-circle-o" aria-hidden="true"/>
+                    <span t-esc="state.summaryName"/>
+                </div>
+                <div class="o_rc_summary_items">
+                    <t t-foreach="state.summary" t-as="line" t-key="line.key">
+                        <div t-attf-class="o_rc_summary_item o_rc_tone_{{ line.tone or 'neutral' }}">
+                            <span class="o_rc_summary_value" t-esc="line.value"/>
+                            <span class="o_rc_summary_label" t-esc="line.label"/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

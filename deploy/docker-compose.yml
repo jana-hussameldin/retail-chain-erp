@@ -1,0 +1,126 @@
+# Retail Chain - HR stack (Odoo 19)
+#
+# This server also hosts unrelated systems, so everything here is deliberately namespaced and
+# bound to localhost: nginx is the only thing that reaches Odoo, and the database is not
+# published beyond the host's localhost. See deploy/README.md before changing any of it.
+#
+# The database password comes from a .env file sitting next to this one, which is not committed.
+# A missing .env stops the stack instead of defaulting -- `:?` below, not `:-`. The default was
+# `odoo`, and it is what the server actually ran on until it was rotated on 2026-10-12: a
+# password that travels with the file is one nobody ever rotates.
+#
+# That same .env is handed to the Odoo container wholesale via env_file, which is how the biometric
+# terminals' comm keys reach the code without ever being written down in this repository or stored
+# in the database. env_file rather than a list of `environment:` entries on purpose: branches keep
+# being added, and a per-device line here would be one more place to forget.
+
+# Docker keeps a container's log in one file that only grows: json-file, the default, never rotates
+# unless it is told to. Five files of 50 MB per container, then the oldest goes.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "5"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: postgres
+    # Sized for the 4-core, 8 GB server (2026-10-11). The image's defaults are for a laptop:
+    # 128 MB of shared buffers, so the dashboard and the reports read from disk what would have
+    # fitted in memory several times over. 1.5 GB leaves room for five Odoo workers at their soft
+    # limit; effective_cache_size only tells the planner what the OS cache holds, it reserves
+    # nothing. random_page_cost 1.1 because the disk is an SSD. shm_size for the shared memory a
+    # parallel query uses, which Docker otherwise caps at 64 MB.
+    command: >
+      postgres
+      -c shared_buffers=1536MB
+      -c effective_cache_size=4GB
+      -c work_mem=16MB
+      -c maintenance_work_mem=256MB
+      -c random_page_cost=1.1
+    shm_size: 256mb
+    volumes:
+      - retail_db_data:/var/lib/postgresql/data
+    # Host localhost only, for the True5 agent on the branch server. It arrives through an SSH tunnel
+    # whose key may forward to this port and nothing else (deploy/README.md, "True5 tunnel"); the
+    # database stays unreachable from the internet.
+    ports:
+      - "127.0.0.1:5433:5432"
+    logging: *logging
+    restart: unless-stopped
+
+  odoo:
+    # Built rather than pulled, because a correct Arabic PDF needs LibreOffice and the Noto fonts
+    # and neither is in the stock image. They used to be installed by hand inside the running
+    # container and were gone the next time it was recreated -- see deploy/Dockerfile.
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: retail-odoo:19
+    depends_on:
+      - db
+    # libpq's own variables, not HOST/USER/PASSWORD: the image's entrypoint turns those into
+    # --db_password <value> on Odoo's command line, readable by every user of the host in the
+    # process list. With PG* set it passes nothing, and Odoo connects through libpq's environment.
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: odoo
+      PGPASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    # Optional: the stack still starts without it, and every terminal simply reads as awaiting a
+    # comm key. See .env.example for the variable names.
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:8069:8069"
+      # gevent/websocket port: Odoo serves /websocket here, and nginx proxies it so live
+      # notifications work. Bound to localhost only, same as the web port.
+      - "127.0.0.1:8072:8072"
+    volumes:
+      - retail_odoo_data:/var/lib/odoo
+      # Every module of ours lives under addons/ since the ar_* rename. This replaced two
+      # mounts -- retail_hr at the repo root and retail_addons beside it -- and the second
+      # of those is why addons_path lists the nested directory FIRST in odoo.conf: Odoo names a
+      # module by matching its file path against those entries in order and taking the next
+      # segment, so a parent listed first attributes every python string under a nested folder to
+      # a module that does not exist, and they vanish from the .pot without a word.
+      - ../addons:/mnt/extra-addons/addons
+      # OCA payroll, pinned to a commit and BIND-MOUNTED from the host.
+      #
+      # Not copied into the container, and the distinction is load-bearing: the odoo image
+      # declares VOLUME /mnt/extra-addons, so that path is an ANONYMOUS volume. Anything put
+      # there with `docker cp` lives only as long as that volume does, is invisible to this
+      # file, and cannot be rebuilt on a new host. It was installed that way first and the
+      # module vanished the moment the volume was replaced -- verified by removing the volume
+      # and bringing the stack back up, which is the only way to actually know.
+      #
+      #   git clone https://github.com/OCA/payroll.git /root/retail/oca-addons/payroll
+      #   git -C /root/retail/oca-addons/payroll checkout fc8e1983f50887897bc29df730c093c597411be6
+      #
+      # Pinned rather than tracking 19.0: this is the exact tree the payslip arithmetic and the
+      # empty-payslip guard were tested against. Read-only, because nothing we run should ever
+      # write into somebody else's module.
+      - ./oca/payroll/payroll:/mnt/extra-addons/payroll:ro
+      # OCA web_responsive, the full-screen apps grid ar_theme depends on: pinned and read-only for
+      # the same reasons, at the commit CI tests (OCA_WEB_COMMIT in .github/workflows/ci.yml).
+      # Clone it BEFORE bringing the container up: docker makes an empty folder of a missing path.
+      #
+      #   git clone https://github.com/OCA/web.git /root/retail/oca-addons/web
+      #   git -C /root/retail/oca-addons/web checkout 67f675f05737dbba60329b1b82e0d4851f199cf8
+      #
+      # No change in odoo.conf: /mnt/extra-addons is already on its addons_path.
+      - ./oca/web/web_responsive:/mnt/extra-addons/web_responsive:ro
+      # Without this the container silently falls back to the image default config, which
+      # leaves the master password at its default, the database manager listed, and proxy_mode off.
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+    logging: *logging
+    restart: unless-stopped
+
+volumes:
+  retail_db_data:
+  retail_odoo_data:

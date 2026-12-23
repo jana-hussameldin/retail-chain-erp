@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_expense_approval_list" model="ir.ui.view">
+        <field name="name">retail.expense.approval.list</field>
+        <field name="model">retail.expense.approval</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false"
+                  decoration-danger="state == 'refused'"
+                  decoration-success="state == 'approved'"
+                  decoration-bf="state == 'to_approve'">
+                <!-- On the rows ticked: one click for a day's queue, not open, approve, back for each. -->
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            groups="ar_expense_approval.group_expense_approver,ar_expense_approval.group_expense_approver_gm"
+                            confirm="This records your agreement to the amount. It does not pay anything: the transfer or the cash is handled outside this system."/>
+                </header>
+                <field name="description"/>
+                <field name="expense_type"/>
+                <field name="period_from"/>
+                <field name="period_to"/>
+                <field name="total_amount" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'to_approve'"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'refused'"/>
+                <field name="waiting_on" optional="show"/>
+                <field name="requested_by" optional="show"/>
+                <field name="approved_finance_by" optional="show"/>
+                <field name="approved_gm_by" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_expense_approval_form" model="ir.ui.view">
+        <field name="name">retail.expense.approval.form</field>
+        <field name="model">retail.expense.approval</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false">
+                <header>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" invisible="state != 'to_approve'"
+                            groups="ar_expense_approval.group_expense_approver,ar_expense_approval.group_expense_approver_gm"
+                            confirm="This records your agreement to the amount. It does not pay anything: the transfer or the cash is handled outside this system."/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            class="btn-secondary" invisible="state != 'to_approve'"
+                            groups="ar_expense_approval.group_expense_approver,ar_expense_approval.group_expense_approver_gm"
+                            confirm="Refuse this request? The person who raised it is told at once, and it cannot be undone."/>
+                    <button name="action_view_detail" type="object" string="Full Detail"
+                            class="btn-secondary" icon="fa-search-plus"
+                            invisible="not detail_available"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="to_approve,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="description" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="What is being approved">
+                            <field name="expense_type"/>
+                            <field name="period_from"/>
+                            <field name="period_to"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total_amount"/>
+                        </group>
+                        <group string="Who">
+                            <field name="requested_by"/>
+                            <field name="requested_on"/>
+                        </group>
+                    </group>
+
+                    <group string="Approvals" name="approvals">
+                        <group>
+                            <field name="approved_finance_by" placeholder="Waiting"/>
+                            <field name="approved_finance_on" invisible="not approved_finance_by"/>
+                        </group>
+                        <group>
+                            <field name="approved_gm_by" placeholder="Waiting"/>
+                            <field name="approved_gm_on" invisible="not approved_gm_by"/>
+                        </group>
+                        <group invisible="state != 'refused'">
+                            <field name="decided_by" string="Refused by"/>
+                            <field name="decided_on" string="Refused on"/>
+                        </group>
+                    </group>
+
+                    <field name="detail_available" invisible="1"/>
+
+                    <div class="alert alert-info" role="alert" invisible="state != 'to_approve'">
+                        <p><b>Needs two approvals: the accounts manager and the General Manager.</b>
+                           Still waiting for: <field name="waiting_on" class="fw-bold"/>.</p>
+                        <p><b>This records agreement, not payment.</b> The transfer or the cash is
+                           handled outside this system.</p>
+                        <p invisible="not detail_available">The rows below are the headline
+                           split. <b>Full Detail</b> at the top opens the whole breakdown behind
+                           the figure.</p>
+                    </div>
+
+                    <notebook>
+                        <page string="Where It Goes" name="lines">
+                            <field name="line_ids" readonly="1">
+                                <list create="false" delete="false">
+                                    <field name="name"/>
+                                    <field name="note" optional="show"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                    <group string="Note">
+                        <field name="note" nolabel="1"
+                               readonly="state != 'to_approve'"
+                               placeholder="Optional. Anything you want on the record alongside the decision."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_expense_approval_search" model="ir.ui.view">
+        <field name="name">retail.expense.approval.search</field>
+        <field name="model">retail.expense.approval</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="description"/>
+                <field name="requested_by"/>
+                <filter name="to_approve" string="Awaiting Approval"
+                        domain="[('state','=','to_approve')]"/>
+                <filter name="approved" string="Approved" domain="[('state','=','approved')]"/>
+                <filter name="refused" string="Refused" domain="[('state','=','refused')]"/>
+                <separator/>
+                <filter name="payroll" string="Payroll"
+                        domain="[('expense_type','=','payroll')]"/>
+                <group>
+                    <filter name="by_type" string="Kind"
+                            context="{'group_by': 'expense_type'}"/>
+                    <filter name="by_state" string="Decision"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_expense_approval" model="ir.actions.act_window">
+        <field name="name">Expense Approvals</field>
+        <field name="res_model">retail.expense.approval</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_expense_approval_search"/>
+        <field name="context">{'search_default_to_approve': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing waiting for approval</p>
+            <p>Requests arrive here from wherever the company commits money. Each one is a
+               description, a period and a total; the accounts manager and the General Manager
+               both approve it, and either may refuse it.</p>
+            <p>Approving records agreement and nothing more. The payment itself is made outside
+               this system.</p>
+        </field>
+    </record>
+
+    <!-- The app opens its list directly: its only child said the same thing a second time, one
+         click further in. And only the two who sign see it: for anybody else it only ever
+         opened an empty list; whoever raised a request opens it from their notice. -->
+    <menuitem id="menu_expense_approval_root"
+              name="Expense Approval"
+              web_icon="ar_expense_approval,static/description/icon.png"
+              action="action_expense_approval"
+              groups="group_expense_approver,group_expense_approver_gm"
+              sequence="86"/>
+
+    <menuitem id="menu_expense_approval"
+              name="Expense Approvals"
+              parent="menu_expense_approval_root"
+              action="action_expense_approval"
+              active="0"
+              sequence="10"/>
+
+</odoo>

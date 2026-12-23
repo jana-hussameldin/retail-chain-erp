@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_users_form_zaki_name" model="ir.ui.view">
+        <field name="name">res.users.form.zaki.name</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tz']" position="after">
+                <field name="retail_zaki_name" groups="base.group_system" placeholder="Mr. Amr"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

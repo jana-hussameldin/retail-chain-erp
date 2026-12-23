@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- A print button on the screens each report belongs to, beside the Reports app rather
+         than instead of it: the same wizard either way, so the same people may open it and it
+         narrows a branch role to his own branch. Added from here, by inheritance, so the
+         modules that own the screens keep not depending on this one. -->
+
+    <record id="view_overtime_list_print_button" model="ir.ui.view">
+        <field name="name">hr.attendance.overtime.list.print.button</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_overtime_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/header" position="inside">
+                <button name="%(retail_reports.action_overtime_report)d" type="action"
+                        string="Print Overtime" icon="fa-print" class="btn-secondary"
+                        display="always"
+                        groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_salary_charge_list_print_button" model="ir.ui.view">
+        <field name="name">retail.salary.charge.list.print.button</field>
+        <field name="model">retail.salary.charge</field>
+        <field name="inherit_id" ref="ar_payroll.view_salary_charge_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="%(retail_reports.action_charge_report)d" type="action"
+                            string="Print Deductions and Advances" icon="fa-print"
+                            class="btn-secondary" display="always"
+                            groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_payroll.group_branch_accountant"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_violation_list_print_button" model="ir.ui.view">
+        <field name="name">retail.violation.list.print.button</field>
+        <field name="model">retail.violation</field>
+        <field name="inherit_id" ref="ar_payroll.view_violation_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="%(retail_reports.action_violation_report)d" type="action"
+                            string="Print Violations" icon="fa-print" class="btn-secondary"
+                            display="always"
+                            groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_payroll.group_branch_accountant"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_payslip_list_print_button" model="ir.ui.view">
+        <field name="name">hr.payslip.list.print.button</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="%(retail_reports.action_payslip_report)d" type="action"
+                            string="Print Payslips" icon="fa-print" class="btn-secondary"
+                            display="always"
+                            groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+                    <!-- The payroll sheet left the payroll bar for here. Whoever may read pay
+                         (_may_read_pay), never a branch. -->
+                    <button name="%(ar_payroll.action_salary_sheet)d" type="action"
+                            string="Print the Payroll Sheet" icon="fa-print" class="btn-secondary"
+                            display="always"
+                            groups="payroll.group_payroll_user,ar_payroll.group_payroll_officer,hr.group_hr_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_payslip_run_list_print_button" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list.print.button</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_run_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="%(retail_reports.action_payslip_report)d" type="action"
+                            string="Print Payslips" icon="fa-print" class="btn-secondary"
+                            display="always"
+                            groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_leave_list_print_button" model="ir.ui.view">
+        <field name="name">hr.leave.list.print.button</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/header" position="inside">
+                <button name="%(retail_reports.action_leave_report)d" type="action"
+                        string="Print Leave" icon="fa-print" class="btn-secondary"
+                        display="always"
+                        groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_list_print_button" model="ir.ui.view">
+        <field name="name">hr.employee.list.print.button</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/header" position="inside">
+                <button name="%(retail_reports.action_employee_report)d" type="action"
+                        string="Print Employee Register" icon="fa-print" class="btn-secondary"
+                        display="always"
+                        groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_travel_request_list_print_button" model="ir.ui.view">
+        <field name="name">retail.travel.allowance.request.list.print.button</field>
+        <field name="model">retail.travel.allowance.request</field>
+        <field name="inherit_id" ref="ar_travel.view_travel_request_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="%(retail_reports.action_travel_report)d" type="action"
+                            string="Print Travel Allowances" icon="fa-print"
+                            class="btn-secondary" display="always"
+                            groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The employee's statement, from the payslip itself: each deduction with where it came
+         from and the article behind it. -->
+    <record id="view_payslip_form_statement_button" model="ir.ui.view">
+        <field name="name">hr.payslip.form.statement.button</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_retail_print_statement" type="object"
+                        string="Print Statement" icon="fa-print" invisible="state != 'done'"
+                        groups="hr.group_hr_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_employee_statement" model="ir.actions.act_window">
+        <field name="name">Employee Statement</field>
+        <field name="res_model">retail.salary.charge.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_report_scope': 'statements'}</field>
+    </record>
+
+</odoo>

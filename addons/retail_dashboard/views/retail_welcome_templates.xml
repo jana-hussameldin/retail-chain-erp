@@ -1,0 +1,1101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The page the QR code on a printed sign-in sheet opens. A document of its own rather
+         than the website layout: the jobs site's header, menu and footer would put a
+         candidate's page around a senior manager's welcome. Everything it needs is inline, so
+         it opens on a phone on the first try. It shows the login, never a password: the
+         password is typed once on the sign-in page and the phone keeps it. Every section folds
+         with <details>: it opens and closes without a script and is read aloud as a button, so
+         the only JavaScript left is the copy button. Each person reads his own role: rc_role
+         is decided in the controller, and the permissions and the cards below follow it. -->
+    <template id="welcome_page" name="Retail Chain Welcome Page">&lt;!DOCTYPE html&gt;
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta name="robots" content="noindex, nofollow"/>
+    <meta name="referrer" content="no-referrer"/>
+    <meta name="color-scheme" content="light dark"/>
+    <meta name="theme-color" content="#f6f4f1" media="(prefers-color-scheme: light)"/>
+    <meta name="theme-color" content="#17141a" media="(prefers-color-scheme: dark)"/>
+    <title>أهلاً بك في نخيل ماركت</title>
+    <link rel="icon" href="/ar_theme/static/img/icon-192.png"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap"/>
+    <style>
+        /* The system's own font, served by ar_hr: a phone that cannot reach Google still reads the
+           page in it (owner, 2026-10-21: the page in the system's new look). */
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap;
+            src: url("/ar_hr/static/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 400; font-display: swap;
+            src: url("/ar_hr/static/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-latin-400-normal.woff2") format("woff2"); }
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 500; font-display: swap;
+            src: url("/ar_hr/static/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 500; font-display: swap;
+            src: url("/ar_hr/static/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-latin-500-normal.woff2") format("woff2"); }
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 600; font-display: swap;
+            src: url("/ar_hr/static/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 600; font-display: swap;
+            src: url("/ar_hr/static/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-latin-600-normal.woff2") format("woff2"); }
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; font-display: swap;
+            src: url("/ar_hr/static/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+        @font-face { font-family: "IBM Plex Sans Arabic"; font-weight: 700; font-display: swap;
+            src: url("/ar_hr/static/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-latin-700-normal.woff2") format("woff2"); }
+        :root {
+            --bg: #f6f4f1;
+            --card: #fffdfb;
+            --raised: #faf8f6;
+            --ink: #2a2530;
+            --muted: #6b6470;
+            --line: #ebe6e1;
+            --plum: #5b3f58;
+            --plum-soft: #efe9ee;
+            --on-plum: #ffffff;
+            --sage: #8fb36a;
+            --sage-ink: #4f6b35;
+            --sage-soft: #eef3e7;
+            --shadow: 0 1px 2px rgba(42, 37, 48, 0.04), 0 8px 24px rgba(42, 37, 48, 0.06);
+            --ring: 0 0 0 3px rgba(91, 63, 88, 0.28);
+            --gold: #b8955a;
+            --gold-soft: #f6efe3;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #17141a;
+                --card: #211d24;
+                --raised: #29242d;
+                --ink: #ece8ee;
+                --muted: #a9a1ad;
+                --line: #332d37;
+                --plum: #c4a6c0;
+                --plum-soft: #342a35;
+                --on-plum: #1c171e;
+                --sage: #9cbf78;
+                --sage-ink: #b5d396;
+                --sage-soft: #2a3324;
+                --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px rgba(0, 0, 0, 0.22);
+                --ring: 0 0 0 3px rgba(196, 166, 192, 0.35);
+                --gold: #d2b07a;
+                --gold-soft: #332b20;
+            }
+        }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        a { color: inherit; }
+        b { font-weight: 600; }
+        .rc-wrap {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+        }
+
+        /* Entrance: one soft rise, each block a beat after the one above. */
+        .rc-in { animation: rc-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        .rc-in:nth-child(2) { animation-delay: 0.06s; }
+        .rc-in:nth-child(3) { animation-delay: 0.12s; }
+        .rc-in:nth-child(4) { animation-delay: 0.18s; }
+        .rc-in:nth-child(5) { animation-delay: 0.24s; }
+        @keyframes rc-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+        .rc-hero {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 20px 20px 22px;
+            position: relative;
+            overflow: hidden;
+        }
+        /* The system's purple band behind the logos (owner, 2026-10-21). */
+        .rc-hero::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 92px;
+            background: linear-gradient(135deg, #5f5390, #71639e);
+            pointer-events: none;
+        }
+        .rc-logos { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; }
+        .rc-logo {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 6px 12px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+        .rc-logo img { max-height: 38px; max-width: 140px; display: block; }
+        .rc-app-icon { width: 48px; height: 48px; border-radius: 13px; display: block; box-shadow: var(--shadow); }
+        .rc-hero h1 {
+            font-size: 25px;
+            line-height: 1.45;
+            margin: 22px 0 8px;
+            font-weight: 700;
+            letter-spacing: 0;
+            position: relative;
+        }
+        .rc-role {
+            display: inline-block;
+            background: var(--sage-soft);
+            color: var(--sage-ink);
+            border: 1px solid rgba(143, 179, 106, 0.35);
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 1.6;
+            border-radius: 999px;
+            padding: 3px 14px;
+            margin-bottom: 12px;
+        }
+        .rc-hero-owner { border-top: 3px solid var(--gold); }
+        .rc-hero-owner::before { background: linear-gradient(135deg, #5f5390, #71639e); }
+        .rc-role.rc-gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(184, 149, 90, 0.4); }
+        .rc-lead { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.9; }
+        .rc-enter { margin-top: 20px; }
+        .rc-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 54px;
+            text-decoration: none;
+            background: var(--plum);
+            color: var(--on-plum);
+            font-weight: 700;
+            font-size: 18px;
+            border-radius: 16px;
+            padding: 12px 18px;
+            box-shadow: 0 6px 18px rgba(91, 63, 88, 0.22);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .rc-btn:active { transform: scale(0.985); }
+        .rc-btn svg { width: 20px; height: 20px; }
+        .rc-account {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            background: var(--raised);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 6px 6px 6px 6px;
+            padding-inline-start: 14px;
+        }
+        .rc-login {
+            flex: 1 1 auto;
+            min-width: 0;
+            direction: ltr;
+            text-align: left;
+            font-size: 14px;
+            color: var(--ink);
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+        .rc-copy {
+            flex: 0 0 auto;
+            min-height: 44px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--plum);
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 11px;
+            padding: 0 14px;
+            cursor: pointer;
+        }
+        .rc-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+        .rc-section-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--muted);
+            margin: 28px 4px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .rc-section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+        .rc-head b .rc-new {
+            display: inline-block; font-style: normal; vertical-align: middle; margin-inline-start: 6px;
+            background: #2b8c53; color: #fff; border-radius: 8px; padding: 0 8px;
+            font-size: 11.5px; font-weight: 700; line-height: 1.7;
+        }
+        /* Today at a glance, for the owner signed in: never on the page the sheet's link opens
+           unsigned, which anybody holding the link could read. */
+        .rc-today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+        .rc-today div {
+            background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+            box-shadow: var(--shadow); padding: 10px 6px; text-align: center; line-height: 1.4;
+        }
+        .rc-today b { display: block; font-size: 23px; font-weight: 700; }
+        .rc-today span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+        .rc-today .rc-ok b { color: #2b8c53; }
+        .rc-today .rc-warn b { color: #c97f14; }
+        .rc-today .rc-info b { color: #4176c8; }
+
+        /* The folding cards. */
+        .rc-fold {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            margin-top: 12px;
+            overflow: hidden;
+        }
+        .rc-fold > summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 64px;
+            padding: 14px 16px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .rc-fold > summary::-webkit-details-marker { display: none; }
+        .rc-ico {
+            flex: 0 0 auto;
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: var(--plum-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            line-height: 1;
+        }
+        .rc-ico.rc-sage { background: var(--sage-soft); }
+        .rc-head { flex: 1 1 auto; min-width: 0; }
+        .rc-head b { display: block; font-size: 16px; font-weight: 600; line-height: 1.5; }
+        .rc-head span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+        .rc-chev {
+            flex: 0 0 auto;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--raised);
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.2s ease;
+        }
+        .rc-chev svg { width: 16px; height: 16px; }
+        details[open] > summary .rc-chev { transform: rotate(180deg); background: var(--plum-soft); color: var(--plum); }
+        .rc-body { padding: 0 16px 18px; }
+        details[open] > .rc-body { animation: rc-open 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+        @keyframes rc-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        /* Where the browser can animate to an automatic height, the card also grows smoothly
+           instead of jumping open; elsewhere the fade above is enough. */
+        @supports (interpolate-size: allow-keywords) {
+            :root { interpolate-size: allow-keywords; }
+            .rc-fold::details-content {
+                height: 0;
+                overflow: clip;
+                transition: height 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), content-visibility 0.32s allow-discrete;
+            }
+            .rc-fold[open]::details-content { height: auto; }
+        }
+        .rc-body .rc-rule { height: 1px; background: var(--line); margin: 0 0 14px; }
+
+        .rc-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+        .rc-steps li {
+            counter-increment: step;
+            position: relative;
+            padding-inline-start: 42px;
+            margin-bottom: 12px;
+            min-height: 30px;
+        }
+        .rc-steps li::before {
+            content: counter(step);
+            position: absolute;
+            inset-inline-start: 0;
+            top: 1px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--plum-soft);
+            color: var(--plum);
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 28px;
+            text-align: center;
+        }
+        .rc-key {
+            display: inline-block;
+            background: var(--raised);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0 8px;
+            font-weight: 600;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+        .rc-tip {
+            background: var(--sage-soft);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 14px;
+            color: var(--ink);
+            margin-top: 4px;
+        }
+
+        .rc-bullets { margin: 0 0 16px; padding: 0; list-style: none; }
+        .rc-bullets li { position: relative; padding-inline-start: 22px; margin-bottom: 6px; font-size: 15px; }
+        .rc-bullets li::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 4px;
+            top: 0.75em;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--sage);
+        }
+        .rc-open {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 46px;
+            text-decoration: none;
+            border: 1.5px solid var(--plum);
+            color: var(--plum);
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 13px;
+            padding: 8px 16px;
+        }
+        .rc-open:active { background: var(--plum-soft); }
+        .rc-open svg { width: 16px; height: 16px; }
+
+        /* The permissions: a row each, opening onto its one-line explanation. */
+        .rc-perms { margin: 0; padding: 0; list-style: none; }
+        .rc-perm { border-top: 1px solid var(--line); }
+        .rc-perm:first-child { border-top: 0; }
+        .rc-perm > summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 50px;
+            padding: 6px 0;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .rc-perm > summary::-webkit-details-marker { display: none; }
+        .rc-perm > summary > span:nth-child(2) { flex: 1 1 auto; min-width: 0; }
+        .rc-perm .rc-mark {
+            flex: 0 0 auto;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: var(--sage-soft);
+            color: var(--sage-ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .rc-perm.rc-no .rc-mark { background: var(--raised); color: var(--muted); }
+        .rc-perm.rc-no > summary { color: var(--muted); }
+        .rc-perm .rc-chev { width: 24px; height: 24px; background: transparent; }
+        .rc-perm p {
+            margin: 0 0 12px;
+            padding-inline-start: 42px;
+            font-size: 14px;
+            color: var(--muted);
+            animation: rc-open 0.28s ease;
+        }
+
+        summary:focus { outline: none; }
+        summary:focus-visible, .rc-btn:focus-visible, .rc-open:focus-visible, .rc-copy:focus-visible {
+            outline: none;
+            box-shadow: var(--ring);
+            border-radius: 14px;
+        }
+        @media (hover: hover) {
+            .rc-fold > summary:hover .rc-chev { background: var(--plum-soft); }
+            .rc-btn:hover { box-shadow: 0 8px 22px rgba(91, 63, 88, 0.3); }
+            .rc-open:hover { background: var(--plum-soft); }
+        }
+        /* Motion that greets rather than decorates (owner, 2026-10-05): the hand waves twice, the
+           owner's crown breathes a soft gold glow, the icons arrive one after another and give a
+           small bounce when their card opens. All of it stops for reduced motion, below. */
+        .rc-emoji { display: inline-block; }
+        .rc-wave { transform-origin: 72% 78%; animation: rc-wave 1.9s ease-in-out 0.7s 2 both; }
+        @keyframes rc-wave {
+            0%, 60%, 100% { transform: rotate(0deg); }
+            10%, 30% { transform: rotate(16deg); }
+            20%, 40% { transform: rotate(-8deg); }
+        }
+        .rc-crown { animation: rc-crown 3.2s ease-in-out 0.5s infinite; }
+        @keyframes rc-crown {
+            0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(184, 149, 90, 0)); }
+            50% { transform: translateY(-3px) scale(1.06); filter: drop-shadow(0 3px 8px rgba(184, 149, 90, 0.55)); }
+        }
+        .rc-ico { animation: rc-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+        .rc-fold:nth-of-type(2) .rc-ico { animation-delay: 0.08s; }
+        .rc-fold:nth-of-type(3) .rc-ico { animation-delay: 0.16s; }
+        .rc-fold:nth-of-type(4) .rc-ico { animation-delay: 0.24s; }
+        .rc-fold:nth-of-type(5) .rc-ico { animation-delay: 0.32s; }
+        .rc-fold:nth-of-type(6) .rc-ico { animation-delay: 0.40s; }
+        .rc-fold:nth-of-type(7) .rc-ico { animation-delay: 0.48s; }
+        .rc-fold:nth-of-type(n+8) .rc-ico { animation-delay: 0.56s; }
+        @keyframes rc-pop { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } to { opacity: 1; transform: none; } }
+        .rc-fold[open] > summary .rc-ico { animation: rc-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes rc-bounce { 0% { transform: scale(1); } 40% { transform: scale(1.18) rotate(6deg); } 100% { transform: scale(1); } }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+
+        footer { text-align: center; margin-top: 30px; font-size: 13px; color: var(--muted); line-height: 1.9; }
+        footer strong { color: var(--plum); display: block; font-weight: 600; }
+    </style>
+</head>
+<body>
+<main class="rc-wrap">
+
+    <section t-attf-class="rc-hero rc-in #{'rc-hero-owner' if rc_role == 'owner' else ''}">
+        <div class="rc-logos">
+            <span class="rc-logo"><img t-att-src="rc_logo_url" alt="نخيل ماركت"/></span>
+            <img class="rc-app-icon" src="/ar_theme/static/img/icon-192.png" alt="Retail"/>
+        </div>
+        <t t-if="rc_role == 'owner'">
+            <h1>مرحبًا مستر <t t-out="rc_name"/> <span class="rc-emoji rc-crown">👑</span></h1>
+            <div class="rc-role rc-gold">صاحب الشركة · نخيل ماركت</div>
+            <p class="rc-lead">
+                نخيل ماركت التي بنيتها، كلها بين يديك: كل فرع، وكل موظف، وكل رقم — لحظة بلحظة ومن
+                هاتفك. اطّلع على تفاصيل شركتك متى شئت.
+            </p>
+        </t>
+        <t t-else="">
+            <h1>مرحبًا مستر <t t-out="rc_name"/> <span class="rc-emoji rc-wave">👋</span></h1>
+            <div t-if="rc_title" class="rc-role" t-out="rc_title"/>
+        </t>
+        <p t-if="rc_role == 'senior'" class="rc-lead">
+            نحن فخورون جدًا بوجودك معنا في نخيل ماركت. صُمّم هذا النظام ليضع المتجر كله بين
+            يديك: كل فرع، وكل موظف، وكل رقم — لحظة بلحظة ومن هاتفك. أهلًا بك، ونتمنى لك بداية
+            موفقة.
+        </p>
+        <p t-elif="rc_role != 'owner'" class="rc-lead">
+            نحن فخورون جدًا بوجودك معنا في نخيل ماركت. هذه الصفحة دليلك الشخصي: ما ينتظرك في
+            النظام، وكيف تصل إليه بأسرع طريق <t t-if="rc_desktop_only">من جهاز العمل</t><t t-else="">من موبايلك</t>.
+        </p>
+        <!-- Opened from «دليلي» inside the system the person is already signed in: the sign-in
+             block would only send him through the login page again. -->
+        <div t-if="rc_signed_in" class="rc-enter">
+            <a class="rc-btn" href="/odoo">
+                افتح النظام
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </a>
+        </div>
+        <div t-else="" class="rc-enter">
+            <a class="rc-btn" t-att-href="rc_login_url">
+                ادخل النظام
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </a>
+            <div class="rc-account">
+                <div class="rc-login" t-out="rc_user.login"/>
+                <button type="button" class="rc-copy" t-att-data-copy="rc_user.login"
+                        onclick="var b=this, t=b.getAttribute('data-copy');
+                                 function done(){ b.textContent='نُسخ ✓'; setTimeout(function(){ b.textContent='نسخ الإيميل'; }, 2000); }
+                                 if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done); }
+                                 else { var i=document.createElement('input'); i.value=t; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove(); done(); }">نسخ البريد</button>
+            </div>
+            <div class="rc-note">اكتب كلمة السر أول مرة فقط، و<t t-if="rc_desktop_only">المتصفح</t><t t-else="">المحمول</t> سيحفظها.</div>
+        </div>
+    </section>
+
+    <div t-if="rc_today" class="rc-today rc-in">
+        <div class="rc-ok"><b t-out="rc_today['present']"/><span>حاضر اليوم</span></div>
+        <div class="rc-warn"><b t-out="rc_today['late']"/><span>متأخر</span></div>
+        <div class="rc-info"><b t-out="rc_today['branches']"/><span>فروع</span></div>
+    </div>
+
+    <div class="rc-in">
+        <div class="rc-section-title">ابدأ من هنا</div>
+
+        <!-- HR works from a desktop only. Its page says how to open the system from that
+             computer and nothing else: no installation steps, and no word of an app or a phone
+             either way, not even that it is barred. Telling somebody not to install it tells
+             them it exists. -->
+        <details t-if="rc_desktop_only" class="rc-fold" open="">
+            <summary>
+                <span class="rc-ico">🖥️</span>
+                <span class="rc-head"><b>افتح النظام من جهاز العمل</b><span>من متصفح حاسوبك في العمل.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ol class="rc-steps">
+                    <li>افتح <b>hr.example.com</b> من متصفح الكمبيوتر — Chrome أو Edge.</li>
+                    <li>سجّل دخولك، واحفظ الصفحة في المفضلة لتفتحها بضغطة.</li>
+                </ol>
+            </div>
+        </details>
+
+        <t t-if="not rc_desktop_only">
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico">📱</span>
+                <span class="rc-head"><b>ثبّت التطبيق على الآيفون</b><span>أيقونة على الشاشة الرئيسية، وإشعارات فورية.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ol class="rc-steps">
+                    <li>افتح هذه الصفحة من <b>Safari</b>.</li>
+                    <li>اضغط زر المشاركة <span class="rc-key">↑</span> تحت الشاشة.</li>
+                    <li>اختر <span class="rc-key">Add to Home Screen</span> «إضافة إلى الشاشة الرئيسية».</li>
+                    <li>اضغط <span class="rc-key">Add</span> «إضافة».</li>
+                    <li>افتح النظام بعد ذلك من الأيقونة <b>Retail</b> على الشاشة الرئيسية.</li>
+                    <li>وافق على الإشعارات عندما تُطلب منك.</li>
+                </ol>
+                <div class="rc-tip">تعمل الإشعارات على الآيفون من iOS 16.4 فأحدث، ومن التطبيق المثبّت فقط — لا من Safari.</div>
+            </div>
+        </details>
+
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico rc-sage">🤖</span>
+                <span class="rc-head"><b>على أندرويد</b><span>خطوتان من Chrome.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ol class="rc-steps">
+                    <li>افتح الصفحة من <b>Chrome</b>.</li>
+                    <li>اضغط <span class="rc-key">⋮</span> أعلاه، واختر <span class="rc-key">Install app</span> «تثبيت التطبيق».</li>
+                </ol>
+            </div>
+        </details>
+        </t>
+
+        <!-- id, so another module can put its own card after this one by xpath; the handbook
+             (retail_guide) does exactly that for the roles that may read it. -->
+        <details id="rc_perms" class="rc-fold">
+            <summary>
+                <span class="rc-ico rc-sage">🔑</span>
+                <span class="rc-head"><b>صلاحياتك</b><span>اضغط على أي سطر لتعرف معناه.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <!-- One list per role, kept in models/welcome_profile.py: the «i» card reads the
+                     same one, so the page and the card never disagree. -->
+                <div class="rc-perms">
+                    <t t-foreach="rc_permissions" t-as="perm">
+                        <details t-attf-class="rc-perm #{'' if perm[3] else 'rc-no'}">
+                            <summary><span class="rc-mark" t-out="perm[0]"/><span t-out="perm[1]"/><span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+                            <p t-out="perm[2]"/>
+                        </details>
+                    </t>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <!-- Smart sales for everybody whose apps include it: the «i» lands here, and the page
+         names what he can open. The owner and the CCO have it in the section below. -->
+    <div t-if="rc_smart_sales and rc_role not in ('owner', 'senior')" class="rc-in">
+        <div class="rc-section-title">من تطبيقاتك</div>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico rc-sage">🛒</span>
+                <span class="rc-head"><b>المبيعات الذكية</b><span>المبيعات بالفرع والقسم والصنف — حتى سطر الفاتورة.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>تفتح لك الصفحات التي ضمن صلاحياتك فقط.</li>
+                    <li>كل رقم يفتح صفوفه حتى الفاتورة.</li>
+                    <li>في كل صفحة «؟» تشرح معنى كل رقم.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['smart_sales']">افتح المبيعات الذكية <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+    </div>
+
+    <!-- The morning brief, smart sales and the reports, first for the owner and the CCO. Not
+         "new": each of them opens the system for the first time from this page, so nothing in
+         it is new to him. -->
+    <div t-if="rc_role in ('owner', 'senior')" class="rc-in">
+        <div class="rc-section-title">أهم ما ستجده</div>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico">☀️</span>
+                <span class="rc-head"><b>ملخص الصباح</b><span>كل صباح: ما حدث أمس، وما يحتاج إلى انتباهك.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>يصلك إشعارًا وفي المحادثات دون أن تفتح أي شاشة.</li>
+                    <li>الحضور والغياب في كل فرع، والمبيعات.</li>
+                    <li>أي أمر غريب رصده النظام.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['brief']">افتح ملخص اليوم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico rc-sage">🛒</span>
+                <span class="rc-head"><b>المبيعات الذكية</b><span>كل فرع وكل قسم وكل صنف — حتى سطر الفاتورة.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>لوحة المالك: المبيعات والربح والفروع متجاورة.</li>
+                    <li>أسعارنا مقابل المنافسين، والمخزون والرواكد.</li>
+                    <li>كل رقم يفتح صفوفه حتى الفاتورة.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['smart_sales']">افتح المبيعات الذكية <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico">🖨️</span>
+                <span class="rc-head"><b>التقارير</b><span>28 تقريرًا جاهزًا: PDF أو Excel أو Word، بالشهر أو بفترة.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>الحضور والرواتب والإجازات والموظفين.</li>
+                    <li>كل تقرير بشعار الشركة وتاريخ الطباعة.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['reports']">افتح التقارير <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+    </div>
+
+    <div t-if="rc_role == 'owner'" class="rc-in">
+        <div class="rc-section-title">شركتك</div>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico">🏬</span>
+                <span class="rc-head"><b>فروعك وحضور اليوم</b><span>من حضر ومن غاب ومن تأخر — في كل فرع.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>الفروع متجاورة بعدد موظفي كل فرع.</li>
+                    <li>يُحدَّث من البصمة فورًا.</li>
+                    <li>الطلبات المفتوحة في كل فرع.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['branch_today']">افتح حضور اليوم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico rc-sage">🌟</span>
+                <span class="rc-head"><b>موظفوك والتزامهم</b><span>نسبة الالتزام في كل فرع، وموظف الفترة، ودوران الموظفين.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>مقارنة الفروع ببعضها، وموظف الفترة في كل فرع.</li>
+                    <li>الحضور والتأخير على مدار الشهر.</li>
+                    <li>من انضم ومن ترك العمل، ونسبة الدوران في كل فرع.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['analytics']">افتح الالتزام <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico">🧾</span>
+                <span class="rc-head"><b>الرواتب والمصاريف — اطلاع</b><span>قسائم الرواتب، وكل مصروف وحالته.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>الأساسي والخصومات والصافي، لكل شهر ولكل فرع.</li>
+                    <li>كل مصروف: المبلغ والفرع والسبب، ومن اعتمده ومتى.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['payslips']">افتح الرواتب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico rc-sage">💬</span>
+                <span class="rc-head"><b>المحادثات والمهام</b><span>تواصل مع أي مدير، أو كلّف أحدًا بمهمة وتابع تقدّمها.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>رسالة مباشرة لأي شخص، وإشعار عند الرد.</li>
+                    <li>اكتب المهمة واختر من ينفّذها، وتابعها: جديدة، أو قيد التنفيذ، أو منتهية.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['tasks']">افتح المهام <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+    </div>
+    <div t-elif="rc_role == 'senior'" class="rc-in">
+        <div class="rc-section-title">ما يمكنك معرفته من النظام</div>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico">📊</span>
+                <span class="rc-head"><b>لوحة المتابعة</b><span>الحضور والغياب والفروع ودوران الموظفين — للسوبر ماركت كله.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>من حضر ومن غاب ومن تأخر اليوم.</li>
+                    <li>كل فرع بعدد موظفيه، والطلبات المفتوحة.</li>
+                    <li>من انضم ومن ترك العمل، ونسبة الدوران في كل فرع.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['board']">افتح لوحة المتابعة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico rc-sage">📈</span>
+                <span class="rc-head"><b>تحليل البيانات والالتزام</b><span>الالتزام في كل فرع، وموظف الفترة.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>نسبة الالتزام في كل فرع ومقارنة الفروع ببعضها.</li>
+                    <li>موظف الفترة في كل فرع.</li>
+                    <li>رسوم بيانية للحضور والتأخير على مدار الشهر.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['analytics']">افتح تحليل البيانات <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+        <details class="rc-fold">
+            <summary>
+                <span class="rc-ico">💬</span>
+                <span class="rc-head"><b>المحادثات والمهام</b><span>راسل الموارد البشرية أو الإدارة، أو اطلب مهمة وتابعها.</span></span>
+                <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+            </summary>
+            <div class="rc-body">
+                <div class="rc-rule"/>
+                <ul class="rc-bullets">
+                    <li>رسالة مباشرة لأي شخص له حساب، وإشعار عند الرد.</li>
+                    <li>اكتب المهمة واختر من ينفّذها، وتابع أين وصلت.</li>
+                </ul>
+                <a class="rc-open" t-att-href="rc_links['tasks']">افتح المهام <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+            </div>
+        </details>
+    </div>
+
+    <div t-else="" class="rc-in">
+        <div class="rc-section-title">عملك في النظام</div>
+        <t t-if="rc_role == 'gm'">
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">✅</span>
+                    <span class="rc-head"><b>مهامي</b><span>كل اعتماد ينتظرك في مكان واحد.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>قسائم رواتب وتغيير رواتب وجزاءات.</li>
+                        <li>بدل إجازات وتسويات ومصاريف.</li>
+                        <li>طلبات مديري الفروع.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['my_tasks']">افتح مهامي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico rc-sage">🧾</span>
+                    <span class="rc-head"><b>قسائم الرواتب</b><span>القسائم التي تنتظر موافقتك قبل الصرف.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>تفاصيل كل قسيمة: الأساسي والخصومات والصافي.</li>
+                        <li>اعتماد أو رجوع بملاحظة.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['payslips_gm']">افتح القسائم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">📝</span>
+                    <span class="rc-head"><b>تغيير الرواتب</b><span>زيادة أو تخفيض ينتظر رأيك.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>الراتب القديم والجديد وسبب التغيير.</li>
+                        <li>لا يُطبَّق أي تغيير دون موافقتك.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['wage_changes']">افتح تغيير الرواتب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico rc-sage">💳</span>
+                    <span class="rc-head"><b>المصاريف</b><span>المصروفات التي مرت على المالية وتنتظر توقيعك.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>المبلغ والفرع والسبب.</li>
+                        <li>المرفقات كما أُرسلت.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['expenses']">افتح المصاريف <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">📊</span>
+                    <span class="rc-head"><b>لوحة المتابعة</b><span>الحضور والأرقام المهمة للمتجر كله اليوم.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>من حضر ومن غاب في كل فرع.</li>
+                        <li>الطلبات المفتوحة وما زالت تنتظر ردًّا.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['board']">افتح لوحة المتابعة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+        </t>
+        <t t-elif="rc_role == 'operations'">
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">⏱️</span>
+                    <span class="rc-head"><b>الأجر الإضافي</b><span>الساعات الزائدة التي ظهرت في البصمة.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>الموظف والساعات والسبب.</li>
+                        <li>اعتماد أو رفض، وقرارك نهائي.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['overtime']">افتح الأجر الإضافي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico rc-sage">🗓️</span>
+                    <span class="rc-head"><b>جداول الأسبوع</b><span>جدول كل فرع للأسبوع القادم.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>من يعمل ومتى في كل فرع.</li>
+                        <li>تعديل الجدول بعد إقفاله.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['rosters']">افتح الجداول <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico rc-sage">⏰</span>
+                    <span class="rc-head"><b>الفروع المتأخرة في الجدول</b><span>من لم يسلّم جدول الأسبوع في موعده.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>كل فرع متأخر ومديره.</li>
+                        <li>زر تذكير يصل إلى الموارد البشرية إشعارًا.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['late_rosters']">افتح الفروع المتأخرة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">📡</span>
+                    <span class="rc-head"><b>أجهزة البصمة المتوقفة</b><span>أجهزة توقفت عن إرسال البصمات.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>الجهاز وفرعه وآخر مرة أرسل فيها.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['silent_terminals']">افتح الأجهزة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+        </t>
+        <t t-elif="rc_role == 'hr'">
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">🕘</span>
+                    <span class="rc-head"><b>البصمات المنسية</b><span>الأيام التي تنقصها بصمة دخول أو خروج.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>الموظف واليوم والبصمة الناقصة.</li>
+                        <li>تكملها أو تتركها لتُحسب.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['forgotten']">افتح البصمات المنسية <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico rc-sage">❓</span>
+                    <span class="rc-head"><b>الغياب</b><span>كل غياب ينتظر أن تحدد نوعه وتعتمده.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>بإذن، عارضة، أو دون إذن.</li>
+                        <li>موافقتك أو رفضك قبل احتسابه.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['absences']">افتح الغياب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">💵</span>
+                    <span class="rc-head"><b>الخصومات والسلف</b><span>كل خصم وسلفة هذا الشهر.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>تسجيل جديد أو مراجعة ما سُجّل.</li>
+                        <li>تُخصم من راتب الشهر تلقائيًا.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['charges']">افتح الخصومات والسلف <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico rc-sage">🧾</span>
+                    <span class="rc-head"><b>دفعات الرواتب</b><span>تجهيز رواتب الشهر.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>دفعة لكل شهر بقسائم كل الموظفين.</li>
+                        <li>بعد التجهيز تذهب إلى المدير العام ليعتمدها.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['payroll_runs']">افتح الرواتب <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">📄</span>
+                    <span class="rc-head"><b>تقرير الحضور الشهري</b><span>تقرير الشهر لكل فرع.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>الحضور والتأخير والغياب لكل موظف.</li>
+                        <li>جاهز للطباعة.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['attendance_report']">افتح التقرير <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+        </t>
+        <t t-else="">
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">✋</span>
+                    <span class="rc-head"><b>أذوناتي</b><span>إذن تأخير أو خروج مبكر.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>تختار اليوم والوقت والسبب.</li>
+                        <li>تتابع الطلب حتى يُعتمد.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['my_permissions']">طلب إذن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico rc-sage">🚗</span>
+                    <span class="rc-head"><b>مأمورياتي</b><span>عمل خارج الفرع وقت الدوام.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>المكان والوقت والسبب.</li>
+                        <li>المأمورية المعتمدة لا تُحسب تأخيرًا.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['my_errands']">اطلب مأمورية <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico">🏖️</span>
+                    <span class="rc-head"><b>الإجازات</b><span>اطلب إجازة من «الإجازات» (Time Off).</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>تختار النوع والأيام.</li>
+                        <li>يذهب الطلب إلى مديرك، ويصلك الرد.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['my_leaves']">اطلب إجازة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+            <details class="rc-fold">
+                <summary>
+                    <span class="rc-ico rc-sage">✅</span>
+                    <span class="rc-head"><b>مهامي</b><span>كل ما ينتظرك في مكان واحد.</span></span>
+                    <span class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+                </summary>
+                <div class="rc-body">
+                    <div class="rc-rule"/>
+                    <ul class="rc-bullets">
+                        <li>المهام المطلوبة منك.</li>
+                        <li>إشعار بكل جديد.</li>
+                    </ul>
+                    <a class="rc-open" t-att-href="rc_links['my_tasks']">افتح مهامي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+                </div>
+            </details>
+        </t>
+    </div>
+
+    <footer class="rc-in">
+        <strong>هذه الصفحة شخصية — لا تشاركها</strong>
+        نخيل ماركت · 2026
+    </footer>
+
+</main>
+</body>
+</html>
+    </template>
+
+</odoo>

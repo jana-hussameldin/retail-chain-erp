@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Once a day, mid-morning Cairo, when the agent has had the night to bring yesterday in whole.
+         As the superuser: the cards are the board's, not one administrator's. -->
+    <data noupdate="1">
+        <record id="cron_sync_reviews" model="ir.cron">
+            <field name="name">Smart Sales: the review board from the latest backup</field>
+            <field name="model_id" ref="model_retail_sales_review"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retail_sync_reviews()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 07:45:00')"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- The name families of the latest backup on the families list, after the board. -->
+        <record id="cron_sync_families" model="ir.cron">
+            <field name="name">Smart Sales: product families from the latest backup</field>
+            <field name="model_id" ref="model_retail_sales_family"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retail_sync_families()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 07:50:00')"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Every hour: the competitor products the newest prices suggest by name, on the links list,
+             and the 100% matches approved, once market_agent has finished a run the list was not
+             refreshed from (it collects from 02:40 and cannot call Odoo); nothing between runs. The
+             interval is set by _retail_set_links_interval below, the record is noupdate. -->
+        <record id="cron_sync_market_links" model="ir.cron">
+            <field name="name">Smart Sales: competitor links from the newest prices</field>
+            <field name="model_id" ref="model_retail_sales_market_link"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retail_sync_market_links()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- The items True5 holds twice under one name, on the merges list, after the links. -->
+        <record id="cron_sync_merges" model="ir.cron">
+            <field name="name">Smart Sales: items of one name from the latest backup</field>
+            <field name="model_id" ref="model_retail_sales_merge"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retail_sync_merges()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 08:00:00')"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Every 30 minutes: the alerts said at once on the last complete day (returns or a
+             cashier's discounts above normal, a branch's sales far under it, an item out and still
+             asked for), said to the administrators once (models/review/board.py). The agent brings
+             a backup in at no fixed hour, so a daily run would say them up to a day late. A database
+             that has this record from before keeps its old name and code: the old method still
+             runs the whole watch. -->
+        <record id="cron_watch_returns_rate" model="ir.cron">
+            <field name="name">Smart Sales: alerts said at once</field>
+            <field name="model_id" ref="model_retail_sales_review"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retail_watch()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">30</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+
+    <!-- Outside the noupdate block, so it runs on every upgrade, and after the cron record: on a
+         fresh install it does not exist before it. A database from before the links went hourly
+         keeps its daily 07:55 otherwise. -->
+    <function model="retail.sales.market.link" name="_retail_set_links_interval"/>
+
+</odoo>

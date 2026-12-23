@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- hr.hr_menu_hr_reports ("Reporting") holds nothing but the skills reports here, because
+        no other hr report is installed, and hr_skills put Certifications and Training
+        Attendances in a second dropdown, "Learning", beside it. Both are one subject:
+        Learning's entries move under it, Learning is archived, and the one dropdown says what
+        it holds. noupdate="1": once HR renames it again from the interface, an upgrade must
+        not put this name back. A later correction goes through a <function> outside this
+        block, guarded the same way every other seed correction in this project is. -->
+    <data noupdate="1">
+        <record id="hr.hr_menu_hr_reports" model="ir.ui.menu">
+            <field name="name">Skills and Training</field>
+        </record>
+    </data>
+
+    <!-- Before the renames, which then set their own Arabic over whatever the .po gave. -->
+    <function model="ir.ui.menu" name="_retail_fill_missing_arabic"/>
+    <function model="ir.ui.menu" name="_retail_apply_menu_renames"/>
+    <!-- Called here too for a database that already carries hr_skills, and again from
+         ar_recruitment: on a fresh install hr_skills arrives with recruitment, AFTER this module,
+         so the menus this folds do not exist yet at this point. -->
+    <function model="ir.ui.menu" name="_retail_fold_learning_into_reporting"/>
+</odoo>

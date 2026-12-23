@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_role_assign_wizard_form" model="ir.ui.view">
+        <field name="name">retail.role.assign.wizard.form</field>
+        <field name="model">retail.role.assign.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Roles">
+                <group string="Who holds what right now">
+                    <field name="overview" nolabel="1" readonly="1" widget="text"/>
+                </group>
+                <group string="Appoint somebody">
+                    <field name="role"/>
+                    <field name="role_description" readonly="1"
+                           invisible="not role"/>
+                    <field name="role_holders" readonly="1" invisible="not role"/>
+                    <field name="action" widget="radio"/>
+                    <field name="user_id"/>
+                </group>
+                <div class="alert alert-info" role="alert">
+                    <p>A role is held by a <b>Retail login</b>, not by an employee record. If the
+                       person has no login yet, create the user first.</p>
+                    <p>The system runs perfectly well with roles still empty. An approval that
+                       needs an unfilled role <b>stops and says which role it is waiting for</b> —
+                       it is never skipped, and the request is not lost.</p>
+                </div>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Hidden at the owner's request. The screen and the model stay: nothing else in the
+         codebase references retail.role.assign.wizard, so hiding it costs nothing to reverse,
+         and appointing a role by writing res.groups directly from Settings > Users still works
+         exactly as it always could — this screen was only ever a shortcut for it. Only the
+         menu is switched off: ir.actions.act_window has no active field of its own, and with
+         no menu pointing at it the action is unreachable regardless. -->
+    <record id="action_role_assign" model="ir.actions.act_window">
+        <field name="name">Roles and Who Holds Them</field>
+        <field name="res_model">retail.role.assign.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Under Settings > Users (approved merge 2): appointing a role is the administrator's
+         work, not an Employees entry. Still archived, as the owner left it. -->
+    <menuitem id="menu_retail_roles"
+              name="Roles and Who Holds Them"
+              parent="base.menu_users"
+              action="action_role_assign"
+              groups="base.group_system"
+              active="0"
+              sequence="95"/>
+</odoo>

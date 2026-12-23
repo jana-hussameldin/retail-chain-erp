@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- hr.attendance.date is required, stored, computed from check_in, and rendered nowhere.
+
+         The web client validates required fields before it will send anything to the server. A
+         required field the client has never been given a value for fails that check, and the
+         message it produces is "Missing required fields" with no field named and nothing in the
+         server log at all, because the request is never made.
+
+         Adding it invisibly puts the field in the record the client is holding, so the value the
+         compute produces comes back with the rest and the check passes. Invisible rather than
+         visible: it is derived from check_in and readonly, so showing it would only be a second,
+         non-editable copy of a date already on screen. -->
+
+    <record id="view_attendance_form_with_date" model="ir.ui.view">
+        <field name="name">hr.attendance.form.retail.date</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='check_in']" position="after">
+                <field name="date" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_attendance_list_with_date" model="ir.ui.view">
+        <field name="name">hr.attendance.list.retail.date</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='check_in']" position="after">
+                <field name="date" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

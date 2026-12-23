@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_retail_departure_form" model="ir.ui.view">
+        <field name="name">retail.departure.form</field>
+        <field name="model">retail.departure</field>
+        <field name="arch" type="xml">
+            <form string="Departures">
+                <sheet>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="employee_id" options="{'no_create': True}"/>
+                            <field name="departure_date"/>
+                            <field name="reason_id" options="{'no_create': True}"/>
+                            <field name="note"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" type="object" string="Record the departures"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_retail_departure" model="ir.actions.act_window">
+        <field name="name">Departures</field>
+        <field name="res_model">retail.departure</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- A button where the people are, not a menu of its own (owner's merge #4): on the
+         employee's file for that person, and on the list for the ones selected. -->
+    <record id="view_employee_form_retail_departure" model="ir.ui.view">
+        <field name="name">hr.employee.form.retail.departure</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_retail_departures" type="object" string="Record Departure"
+                        groups="hr.group_hr_user" invisible="not active or not id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_tree_retail_departure" model="ir.ui.view">
+        <field name="name">hr.employee.list.retail.departure</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_retail_departures" type="object" string="Departures"
+                        groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

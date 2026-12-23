@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Confirmations by hand waiting for approval: the General Manager's, HR's, when HR's own
+         stopped waiting at all. -->
+    <record id="view_manual_attendance_request_list" model="ir.ui.view">
+        <field name="name">retail.manual.attendance.request.list</field>
+        <field name="model">retail.manual.attendance.request</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="state == 'pending'" decoration-muted="state == 'refused'">
+                <field name="shift_day"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="note"/>
+                <field name="requested_by_id"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'"
+                       decoration-success="state == 'confirmed'" decoration-danger="state == 'refused'"/>
+                <button name="action_confirm" type="object" string="Confirm" icon="fa-check"
+                        invisible="state != 'pending'" groups="hr.group_hr_user,ar_hr.group_ceo"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_manual_attendance_request_form" model="ir.ui.view">
+        <field name="name">retail.manual.attendance.request.form</field>
+        <field name="model">retail.manual.attendance.request</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm"
+                            class="btn-primary" invisible="state != 'pending'"
+                            groups="hr.group_hr_user,ar_hr.group_ceo"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            invisible="state != 'pending'" groups="hr.group_hr_user,ar_hr.group_ceo"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="shift_day"/>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                            <field name="counts_as_forgotten"/>
+                        </group>
+                        <group>
+                            <field name="note"/>
+                            <field name="requested_by_id"/>
+                            <field name="refusal_reason" string="Refusal note" readonly="1"
+                                   invisible="state != 'refused'"/>
+                            <field name="decided_by_id" invisible="state == 'pending'"/>
+                            <field name="decided_on" invisible="state == 'pending'"/>
+                            <field name="attendance_id" invisible="not attendance_id"/>
+                        </group>
+                    </group>
+                    <field name="punch_ids" readonly="1">
+                        <list>
+                            <field name="punch_time"/>
+                            <field name="device_id"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_manual_attendance_request" model="ir.actions.act_window">
+        <field name="name">Attendance Changed by HR</field>
+        <field name="res_model">retail.manual.attendance.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing waiting</p>
+            <p>A forgotten punch is worked out by the rules. When HR says a scan was lost, HR
+               confirms the day by hand at once; one confirmed by anybody else waits here until
+               HR confirms it.</p>
+        </field>
+    </record>
+
+    <record id="view_manual_attendance_request_search" model="ir.ui.view">
+        <field name="name">retail.manual.attendance.request.search</field>
+        <field name="model">retail.manual.attendance.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <filter name="pending" string="Waiting for approval" domain="[('state', '=', 'pending')]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

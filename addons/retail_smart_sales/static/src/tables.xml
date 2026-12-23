@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- The tables' look (tables.js): the chips of a table's tones above it, and a change as a pill. -->
+    <t t-inherit="retail_smart_sales.Table" t-inherit-mode="extension">
+        <xpath expr="//table[hasclass('gss_table')]" position="before">
+            <div t-if="toneChips(section).length" class="gss_row gss_chips gss_tone_chips">
+                <button t-foreach="toneChips(section)" t-as="chip" t-key="chip.tone or 'all'" type="button" class="gss_chip"
+                        t-att-class="{ gss_on: toneOn(section) === chip.tone, ['gss_chip_' + chip.tone]: chip.tone }"
+                        t-on-click="() => this.setTone(section, chip.tone)">
+                    <t t-esc="chip.label"/><b class="gss_chip_count" t-esc="chip.count"/>
+                </button>
+            </div>
+        </xpath>
+        <xpath expr="//table[hasclass('gss_table')]" position="attributes">
+            <attribute name="class" add="gss_table_card" separator=" "/>
+        </xpath>
+        <xpath expr="//t[@t-else=''][@t-esc='cell(row, col)']" position="before">
+            <span t-elif="pillKind(row, col)" class="gss_pill" t-esc="cell(row, col)"/>
+        </xpath>
+    </t>
+
+</templates>

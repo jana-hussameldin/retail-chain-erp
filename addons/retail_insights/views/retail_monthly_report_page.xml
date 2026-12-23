@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The month against the month before, the chain first and then every branch. Bootstrap's
+         own colours only, like the morning brief, so the dark mode reads it too. -->
+    <template id="monthly_report_page">
+        <div class="o_retail_monthly" style="line-height: 1.7; max-width: 1200px;">
+            <p class="text-muted mb-3">
+                <span t-out="report.date_from"/> – <span t-out="report.date_to"/>,
+                against <span t-out="previous[0]"/> – <span t-out="previous[1]"/>
+            </p>
+
+            <div class="row g-3 mb-4">
+                <div t-foreach="chain" t-as="cell" class="col-6 col-lg-3">
+                    <div class="h-100 p-3 rounded-3 border bg-body-tertiary">
+                        <div class="text-muted small" t-out="labels[cell['metric']]"/>
+                        <div class="fs-3 fw-bold" t-out="cell['value']"/>
+                        <div class="small">
+                            <span t-if="cell['change'] &gt; 0" t-attf-class="text-#{cell['tone']}"><i class="fa fa-arrow-up"/></span>
+                            <span t-elif="cell['change'] &lt; 0" t-attf-class="text-#{cell['tone']}"><i class="fa fa-arrow-down"/></span>
+                            <span class="text-muted">the month before: <t t-out="cell['before']"/></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div t-if="not payroll_ready" class="alert alert-info small">
+                <i class="fa fa-info-circle"/> This month's payslips are not confirmed yet, so its payroll shows zero.
+            </div>
+
+            <h4 class="mb-3">Branches</h4>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Branch</th>
+                            <th t-foreach="chain" t-as="cell" class="text-center" t-out="labels[cell['metric']]"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="rows" t-as="row">
+                            <td class="fw-semibold" t-out="row['branch']"/>
+                            <td t-foreach="row['cells']" t-as="cell" class="text-center">
+                                <div class="fw-semibold" t-out="cell['value']"/>
+                                <div t-attf-class="small text-#{cell['tone']}">
+                                    <i t-if="cell['change'] &gt; 0" class="fa fa-caret-up"/>
+                                    <i t-elif="cell['change'] &lt; 0" class="fa fa-caret-down"/>
+                                    <t t-out="cell['before']"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2">Under each figure: the month before. Green is better, red is worse.</p>
+
+            <div t-if="report.sent_at" class="small text-muted mt-4">
+                Sent <span t-field="report.sent_at"/> to <t t-out="', '.join(report.recipient_ids.mapped('name'))"/>
+            </div>
+        </div>
+    </template>
+
+</odoo>

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The batch screen Retail Chain actually runs a month from. OCA's own form is kept and
+         extended rather than replaced: its header buttons, chatter and statusbar stay, and what
+         changes is the period (a whole 21-20 cycle), the branch picker, the one-click generate,
+         and the panel naming who was left out. -->
+    <record id="view_retail_payroll_run_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.retail</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_run_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- OCA ships it untranslated: the one English word in the header. -->
+            <xpath expr="//button[@name='close_payslip_run']" position="attributes">
+                <attribute name="string">Close the Run</attribute>
+            </xpath>
+
+            <!-- OCA's wizard button asks for every employee by hand. Ours takes the branch. -->
+            <xpath expr="//button[@name='%(payroll.action_hr_payslip_by_employees)d']"
+                   position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <!-- Whoever runs payroll: the General Manager and senior management only read a
+                     run, and pressed by them these ended in an access error. -->
+                <button name="action_retail_generate" type="object"
+                        string="Generate the Month's Payslips" class="oe_highlight"
+                        invisible="state != 'draft'"
+                        groups="ar_payroll.group_payroll_officer,payroll.group_payroll_manager"
+                        help="Creates a draft payslip for every employee of the chosen branches
+                              who can be paid, and lists anybody it had to leave out."/>
+                <button name="action_retail_confirm_all" type="object"
+                        string="Confirm All" invisible="state != 'draft'"
+                        groups="ar_payroll.group_payroll_officer,payroll.group_payroll_manager"
+                        confirm="Confirm every draft payslip in this run? Each one that cannot be confirmed will be listed with the reason, and the rest still go through."/>
+                <button name="action_retail_gm_approve" type="object"
+                        string="Approve the Payslips" class="oe_highlight"
+                        groups="hr.group_hr_user,ar_hr.group_ceo"
+                        invisible="retail_gm_pending_count == 0"/>
+                <button name="action_retail_gm_approve_with_note" type="object"
+                        string="Approve with a Note" groups="ar_hr.group_ceo"
+                        invisible="retail_gm_pending_count == 0"/>
+                <button name="action_retail_gm_refuse" type="object"
+                        string="Refuse" groups="hr.group_hr_user,ar_hr.group_ceo"
+                        invisible="retail_gm_pending_count == 0"/>
+                <button name="action_retail_previous_cycle" type="object"
+                        string="Previous Month" icon="fa-chevron-left"
+                        class="btn-secondary o_rc_month_nav o_rc_month_back"/>
+                <button name="action_retail_next_cycle" type="object"
+                        string="Next Month" icon="fa-chevron-right"
+                        class="btn-secondary o_rc_month_nav o_rc_month_next"/>
+            </xpath>
+
+            <!-- Branch by branch, before the payslips: a branch's payslips are made once its
+                 attendance month is closed and nothing of it waits for a decision, and each
+                 row opens that branch's month close. -->
+            <xpath expr="//field[@name='slip_ids']" position="before">
+                <field name="retail_branch_count" invisible="1"/>
+                <field name="retail_branch_ready_count" invisible="1"/>
+                <div class="alert alert-info mb-2" role="status" invisible="state != 'draft'">
+                    Payslips are made only for a branch whose attendance month is closed and has
+                    no deduction, advance or violation still waiting for approval. Close each
+                    branch's month from its row below, then generate: the branches still open are
+                    picked up by the next generate.
+                </div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h5 class="mb-0">Branches</h5>
+                    <button name="action_retail_refresh_branches" type="object"
+                            string="Check the branches again" icon="fa-refresh"
+                            class="btn btn-link p-0" invisible="state != 'draft'"
+                            groups="ar_payroll.group_payroll_officer,payroll.group_payroll_manager"/>
+                </div>
+                <field name="retail_branch_ids" nolabel="1" readonly="1"
+                       invisible="not retail_branch_count">
+                    <list create="0" delete="0"
+                          decoration-success="is_ready"
+                          decoration-danger="attendance_state != 'closed'"
+                          decoration-warning="attendance_state == 'closed' and not is_ready">
+                        <field name="department_id" context="{'hierarchical_naming': False}"
+                               options="{'no_open': True}"/>
+                        <field name="employee_count"/>
+                        <field name="payslip_count"/>
+                        <field name="attendance_state" widget="badge"
+                               decoration-success="attendance_state == 'closed'"
+                               decoration-warning="attendance_state in ('open', 'to_approve')"
+                               decoration-muted="attendance_state == 'none'"/>
+                        <field name="waiting"/>
+                        <field name="is_ready" widget="boolean"/>
+                        <field name="close_id" column_invisible="1"/>
+                        <button name="action_open_close" type="object"
+                                string="Open the month close" icon="fa-calendar-check-o"
+                                class="btn-link"/>
+                    </list>
+                </field>
+                <button name="action_retail_view_payslips" type="object"
+                        string="Open the payslips" class="btn-link"
+                        invisible="retail_payslip_count == 0 and retail_cancelled_count == 0"/>
+            </xpath>
+
+            <!-- The structure is the one the owner fixed, and a run here is never a refund. -->
+            <xpath expr="//field[@name='struct_id']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="force_save">1</attribute>
+                <attribute name="options">{'no_open': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='credit_note']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='other']" position="inside">
+                <field name="retail_department_ids" widget="many2many_tags"
+                       readonly="state != 'draft'"
+                       options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+
+            <xpath expr="//group[@name='period_group']" position="inside">
+                <field name="retail_payslip_count"/>
+                <field name="retail_confirmed_count"/>
+                <field name="retail_cancelled_count" invisible="retail_cancelled_count == 0"/>
+                <field name="retail_gm_pending_count" invisible="retail_gm_pending_count == 0"/>
+                <field name="retail_currency_id" invisible="1"/>
+                <field name="retail_net_total"/>
+            </xpath>
+
+            <xpath expr="//field[@name='slip_ids']" position="after">
+                <!-- Change 3: the month's cost is closed after its corrections and final
+                     settlements. -->
+                <separator string="The Month's Cost" invisible="retail_payslip_count == 0"/>
+                <div class="alert alert-warning mb-2" role="alert"
+                     invisible="not retail_close_blockers or state == 'close'">
+                    <strong>Before closing the run:</strong>
+                    <field name="retail_close_blockers" nolabel="1" readonly="1"/>
+                </div>
+                <group invisible="retail_payslip_count == 0">
+                    <group>
+                        <field name="retail_cost_payroll"/>
+                        <field name="retail_cost_settlements"/>
+                        <field name="retail_cost_total" class="fw-bold"/>
+                    </group>
+                    <group>
+                        <field name="retail_cost_corrections"/>
+                    </group>
+                </group>
+                <separator string="Left Out" invisible="not retail_skipped_html"/>
+                <field name="retail_skipped_html" nolabel="1"
+                       invisible="not retail_skipped_html"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_retail_payroll_run_list" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list.retail</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_run_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="credit_note" position="before">
+                <field name="retail_payslip_count"/>
+                <field name="retail_confirmed_count"/>
+                <field name="retail_currency_id" column_invisible="1"/>
+                <field name="retail_net_total" sum="Net Total"/>
+            </field>
+        </field>
+    </record>
+
+
+    <!-- The batches as cards: a month a card, how far it got, how many payslips are confirmed
+         of how many, and the net confirmed. -->
+    <record id="hr_payslip_run_view_kanban_retail" model="ir.ui.view">
+        <field name="name">hr.payslip.run.kanban.retail</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="priority">5</field>
+        <field name="arch" type="xml">
+            <kanban class="o_rc_run_kanban" sample="1">
+                <field name="state"/>
+                <field name="retail_payslip_count"/>
+                <field name="retail_confirmed_count"/>
+                <field name="retail_cancelled_count"/>
+                <field name="retail_gm_pending_count"/>
+                <field name="retail_currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <t t-set="made" t-value="record.retail_payslip_count.raw_value"/>
+                        <t t-set="confirmed" t-value="record.retail_confirmed_count.raw_value"/>
+                        <t t-set="cancelled" t-value="record.retail_cancelled_count.raw_value"/>
+                        <div class="o_rc_run_head">
+                            <field name="name" class="o_rc_run_name"/>
+                            <span t-if="record.state.raw_value == 'close'" class="badge rounded-pill text-bg-success">Closed</span>
+                            <span t-elif="record.retail_gm_pending_count.raw_value" class="badge rounded-pill text-bg-info">Waiting for approval</span>
+                            <span t-else="" class="badge rounded-pill text-bg-warning">Open</span>
+                        </div>
+                        <div class="text-muted small">
+                            <field name="date_start"/> ← <field name="date_end"/>
+                        </div>
+                        <div class="o_rc_run_steps">
+                            <span t-att-class="made ? 'o_rc_done' : 'o_rc_now'">Made</span>
+                            <span t-att-class="made and confirmed == made ? 'o_rc_done' : (made ? 'o_rc_now' : '')">Confirmed</span>
+                            <span t-att-class="record.state.raw_value == 'close' ? 'o_rc_done' : ''">Closed</span>
+                        </div>
+                        <div class="o_rc_run_row">
+                            <span>Payslips confirmed</span>
+                            <b><t t-esc="confirmed"/> of <t t-esc="made"/></b>
+                        </div>
+                        <div t-if="cancelled" class="text-muted small">
+                            <t t-esc="cancelled"/> cancelled, not paid in this run
+                        </div>
+                        <div class="o_rc_run_bar">
+                            <i t-attf-style="width: {{ made ? Math.round(confirmed * 100 / made) : 0 }}%"/>
+                        </div>
+                        <div class="o_rc_run_row">
+                            <span>Net confirmed</span>
+                            <field name="retail_net_total" widget="monetary" class="o_rc_run_net"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="payroll.hr_payslip_run_action" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_id" ref="hr_payslip_run_view_kanban_retail"/>
+    </record>
+
+</odoo>

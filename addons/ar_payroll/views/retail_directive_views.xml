@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Directives to a branch, with a deadline. -->
+    <record id="view_retail_directive_form" model="ir.ui.view">
+        <field name="name">retail.directive.form</field>
+        <field name="model">retail.directive</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" type="object" string="Done" class="btn-primary"
+                            invisible="state != 'open' or not id"
+                            groups="ar_hr.group_ceo,ar_hr.group_operations_manager,hr.group_hr_user"/>
+                    <button name="action_cancel" type="object" string="Withdraw"
+                            invisible="state != 'open' or not id"
+                            groups="ar_hr.group_ceo,ar_hr.group_operations_manager,hr.group_hr_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,done,missed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="What is required" readonly="id"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_id" options="{'no_create': True}" readonly="id"/>
+                            <field name="deadline" readonly="id"/>
+                            <field name="penalize" readonly="id"/>
+                        </group>
+                        <group>
+                            <field name="sender_id" widget="many2one_avatar_user"/>
+                            <field name="done_by" invisible="state != 'done'"/>
+                            <field name="done_on" invisible="state != 'done'"/>
+                            <field name="responsible_id" invisible="not violation_id"/>
+                            <field name="violation_id" invisible="not violation_id"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Details" readonly="id"/>
+                    <field name="done_note" placeholder="What was done" invisible="not id"
+                           readonly="state != 'open'"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retail_directive_list" model="ir.ui.view">
+        <field name="name">retail.directive.list</field>
+        <field name="model">retail.directive</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'missed'" decoration-success="state == 'done'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="deadline"/>
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="sender_id" widget="many2one_avatar_user"/>
+                <field name="responsible_id" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'"
+                       decoration-success="state == 'done'" decoration-danger="state == 'missed'"/>
+                <button name="action_done" type="object" string="Done" icon="fa-check"
+                        invisible="state != 'open'"
+                        groups="ar_hr.group_ceo,ar_hr.group_operations_manager,hr.group_hr_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_retail_directive_search" model="ir.ui.view">
+        <field name="name">retail.directive.search</field>
+        <field name="model">retail.directive</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="sender_id"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="missed" string="Missed" domain="[('state', '=', 'missed')]"/>
+                <group>
+                    <filter name="by_branch" string="Branch" context="{'group_by': 'department_id'}"/>
+                    <filter name="by_sender" string="Sent by" context="{'group_by': 'sender_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_retail_directive" model="ir.actions.act_window">
+        <field name="name">Directives</field>
+        <field name="res_model">retail.directive</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_retail_directive_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No open directive</p>
+            <p>Send a branch what it has to do and by when. HR is told at once and
+               passes it on; not done by the deadline, it is a violation on whoever was running the
+               branch, for HR to decide.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_retail_directive" name="Directives" parent="ar_hr.menu_hr_employment"
+              action="action_retail_directive" sequence="62"
+              groups="ar_hr.group_ceo,ar_hr.group_operations_manager,hr.group_hr_user,ar_hr.group_executive_viewer"/>
+
+    <!-- HR's view of what missed directives turned into, person by person. -->
+    <record id="view_violation_search_directive" model="ir.ui.view">
+        <field name="name">retail.violation.search.directive</field>
+        <field name="model">retail.violation</field>
+        <field name="inherit_id" ref="view_violation_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="from_directive" string="From a directive"
+                        domain="[('directive_ids', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="ir_cron_directive_deadlines" model="ir.cron">
+        <field name="name">Retail Chain: Directives Past Their Deadline</field>
+        <field name="model_id" ref="model_retail_directive"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_directive_deadlines()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

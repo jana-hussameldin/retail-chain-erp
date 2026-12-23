@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The phone's status bar in the brand's green, and the company icon when the system is
+         added to an iPhone's home screen. -->
+    <template id="webclient_bootstrap_app" inherit_id="web.webclient_bootstrap" name="Retail Chain app">
+        <xpath expr="//meta[@name='theme-color']" position="attributes">
+            <attribute name="content">#7cb342</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='apple-touch-icon']" position="attributes">
+            <attribute name="href">/ar_theme/static/img/apple-touch-icon.png</attribute>
+        </xpath>
+        <!-- Older iPhones name the home screen icon from this rather than the manifest. -->
+        <xpath expr="//link[@rel='apple-touch-icon']" position="after">
+            <meta name="apple-mobile-web-app-title" content="Retail"/>
+        </xpath>
+    </template>
+
+    <!-- The product's name where Odoo prints its own. web.layout is under every page Odoo
+         renders itself (the web client before an action names the tab, the offline page), and
+         only falls back to "Odoo" when the page sets no title, so a page that does keeps its
+         own. The two report layouts are the title the browser's PDF viewer shows on the tab of
+         a printed report. -->
+    <template id="layout_title" inherit_id="web.layout" name="Retail tab title">
+        <xpath expr="//title" position="attributes">
+            <attribute name="t-esc">title or 'Retail'</attribute>
+        </xpath>
+    </template>
+    <!-- What the installed app shows with no connection; the icon is ours, from
+         controllers/webmanifest.py. -->
+    <template id="webclient_offline_brand" inherit_id="web.webclient_offline" name="Retail offline">
+        <xpath expr="//div[hasclass('card')]/img" position="attributes">
+            <attribute name="alt">Retail</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('card')]/p" position="replace">
+            <p>Check your network connection and come back here. Retail will load as soon as you're back online.</p>
+        </xpath>
+    </template>
+    <template id="report_layout_title" inherit_id="web.report_layout" name="Retail report title">
+        <xpath expr="//title/t" position="attributes">
+            <attribute name="t-esc">title or 'Retail'</attribute>
+        </xpath>
+    </template>
+    <template id="report_preview_layout_title" inherit_id="web.report_preview_layout"
+              name="Retail report preview title">
+        <xpath expr="//title/t" position="attributes">
+            <attribute name="t-esc">title or 'Retail'</attribute>
+        </xpath>
+    </template>
+</odoo>

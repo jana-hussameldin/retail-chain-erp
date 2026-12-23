@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_dashboard.BranchHome">
+        <div class="rc_dash rc_home">
+            <main class="rc_main">
+                <header class="rc_home_head">
+                    <div class="rc_title_row">
+                        <img class="rc_logo" src="/web/binary/company_logo" alt="Logo"/>
+                        <div>
+                        <h2 class="rc_page_title">
+                            <i class="fa fa-home" aria-hidden="true"/>
+                            <span t-esc="state.title"/>
+                        </h2>
+                        <div class="rc_page_sub" t-if="state.user">
+                            <i class="fa fa-user" aria-hidden="true"/>
+                            <span t-esc="state.user"/>
+                        </div>
+                        </div>
+                    </div>
+                    <button class="rc_icon_btn" t-on-click="() => this.load()" title="Refresh">
+                        <i class="fa fa-refresh" t-att-class="{ 'fa-spin': state.loading }"/>
+                    </button>
+                </header>
+
+                <div t-if="state.notify === 'default'" class="alert alert-info d-flex align-items-center gap-2 mb-3">
+                    <i class="fa fa-bell" aria-hidden="true"/>
+                    <span class="flex-grow-1">Get your tasks and reminders as notifications.</span>
+                    <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.enableNotifications()">Turn on notifications</button>
+                </div>
+                <div t-elif="state.notify === 'denied'" class="alert alert-warning mb-3">
+                    <i class="fa fa-bell-slash me-2" aria-hidden="true"/>
+                    <span>Notifications are blocked for this site. Allow them in the browser's site settings to get your reminders.</span>
+                </div>
+
+                <section t-if="state.hr" class="rc_hr_find">
+                    <i class="fa fa-search" aria-hidden="true"/>
+                    <input type="search" class="form-control" t-att-value="state.term"
+                           t-on-input="onFind" placeholder="Find an employee: name, code, national ID or phone"/>
+                    <div t-if="state.searched" class="rc_hr_found">
+                        <t t-foreach="state.found" t-as="person" t-key="person.id">
+                            <button type="button" class="rc_hr_person" t-on-click="() => this.openRecord('hr.employee', person.id)">
+                                <span class="rc_hr_person_name" t-esc="person.name"/>
+                                <span class="rc_hr_person_meta">
+                                    <t t-esc="person.job"/><t t-if="person.job and person.branch"> · </t><t t-esc="person.branch"/>
+                                </span>
+                                <span t-if="person.code" class="rc_hr_person_code" t-esc="person.code"/>
+                            </button>
+                        </t>
+                        <div t-if="!state.found.length" class="rc_hr_none">Nobody matches.</div>
+                    </div>
+                </section>
+
+                <section t-if="state.hr and state.hr.today.length" class="rc_hr_today">
+                    <t t-foreach="state.hr.today" t-as="figure" t-key="figure.key">
+                        <button type="button" class="rc_hr_figure"
+                                t-att-class="{ ['rc_hr_' + figure.tone]: true, rc_scanning: zaki.state.scan === 'figure:' + figure.key }"
+                                t-on-click="() => this.action.doAction(figure.action)"
+                                t-on-pointerenter="(ev) => this.zakiRest('figure:' + figure.key, figure, () => this.action.doAction(figure.action), ev)"
+                                t-on-pointerleave="() => this.zakiLeave('figure:' + figure.key)">
+                            <i class="fa" t-att-class="figure.icon" aria-hidden="true"/>
+                            <span class="rc_hr_value" t-esc="figure.value"/>
+                            <span class="rc_hr_label" t-esc="figure.label"/>
+                            <span t-if="figure.sub" class="rc_hr_sub" t-esc="figure.sub"/>
+                        </button>
+                    </t>
+                </section>
+
+                <TasksBar t-if="!state.loading or state.tiles.length" tasks="state.tasks" big="true" zaki="zaki"/>
+                <!-- The tasks' shape while the first load is out, where the screen stood empty. -->
+                <div t-else="" class="o_rc_skel" role="status" aria-busy="true">
+                    <div class="o_rc_skel_cards">
+                        <div t-foreach="[1, 2, 3, 4]" t-as="n" t-key="n" class="o_rc_skel_card">
+                            <div class="o_rc_skel_line"/>
+                            <div class="o_rc_skel_figure"/>
+                        </div>
+                    </div>
+                </div>
+
+                <section t-if="state.hr and state.hr.interviews.length" class="rc_hr_interviews">
+                    <h3><i class="fa fa-calendar-check-o" aria-hidden="true"/> Interviews today and tomorrow</h3>
+                    <t t-foreach="state.hr.interviews" t-as="row" t-key="row.id">
+                        <button type="button" class="rc_hr_interview" t-on-click="() => this.openRecord('hr.applicant', row.id)">
+                            <span class="rc_hr_when"><b t-esc="row.hour"/> <t t-esc="row.day"/></span>
+                            <span class="rc_hr_person_name" t-esc="row.name"/>
+                            <span class="rc_hr_person_meta" t-esc="row.job"/>
+                        </button>
+                    </t>
+                </section>
+
+                <div class="rc_home_tiles">
+                    <t t-foreach="state.tiles" t-as="tile" t-key="tile.key">
+                        <button type="button" class="rc_home_tile"
+                                t-att-class="{ rc_scanning: zaki.state.scan === 'tile:' + tile.key }"
+                                t-on-click="() => this.open(tile)"
+                                t-on-pointerenter="(ev) => this.zakiRest('tile:' + tile.key, tile, () => this.open(tile), ev)"
+                                t-on-pointerleave="() => this.zakiLeave('tile:' + tile.key)">
+                            <span t-if="tile.count" class="rc_home_badge" t-esc="tile.count"/>
+                            <i class="fa" t-att-class="tile.icon" aria-hidden="true"/>
+                            <span class="rc_home_label" t-esc="tile.label"/>
+                        </button>
+                    </t>
+                </div>
+            </main>
+            <Zaki zaki="zaki"/>
+        </div>
+    </t>
+
+</templates>

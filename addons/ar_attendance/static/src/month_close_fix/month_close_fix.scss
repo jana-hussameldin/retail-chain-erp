@@ -1,0 +1,51 @@
+// «حلّ مشاكل قفل الشهر»: the chips read as the status tiles do -- a soft square of the step's
+// colour, its name, its figure. Red holds the close, amber the payslips, grey only warns, green is
+// done.
+.o_rc_close_fix {
+    .o_rc_fix_heading { color: $text-muted; font-size: .9rem; margin: -.25rem 0 .75rem; }
+    .o_rc_fix_chips {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6rem;
+        margin-bottom: .35rem;
+        > div[name] { display: contents; }
+    }
+    .o_rc_fix_chip {
+        display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+        padding: .6rem .8rem; border: 1px solid $border-color; border-radius: var(--rc-radius, 12px);
+        background: $o-view-background-color;
+    }
+    .o_rc_fix_title { font-size: .9rem; }
+    .o_rc_fix_tag {
+        display: inline-block; width: fit-content; margin-top: .2rem; padding: 1px 8px;
+        border-radius: 999px;
+        font-size: .72rem; font-weight: 600; background: $gray-200; color: $gray-700;
+    }
+    .o_rc_fix_figure, .o_rc_fix_figure span { font-size: 1.35rem; font-weight: 700; }
+    .o_rc_fix_block { background: var(--rc-bad-soft); border-color: transparent;
+        .o_rc_fix_tag { background: var(--rc-bad-soft); color: var(--rc-bad); } }
+    .o_rc_fix_pay { background: var(--rc-warn-soft); border-color: transparent;
+        .o_rc_fix_tag { background: var(--rc-warn-soft); color: var(--rc-warn); } }
+    .o_rc_fix_done { background: var(--rc-ok-soft); border-color: transparent;
+        .o_rc_fix_tag { background: var(--rc-ok-soft); color: var(--rc-ok); } }
+    .o_rc_fix_legend { color: $text-muted; font-size: .8rem; margin: 0 0 .75rem; }
+    .o_rc_fix_notice .o_field_widget { white-space: pre-line; }
+    .o_rc_fix_bar {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem 0;
+        .o_rc_fix_all { display: flex; align-items: center; gap: .35rem; margin-inline-end: auto; }
+        .o_rc_fix_reason { min-width: 240px; max-width: 360px; }
+    }
+    .o_rc_fix_ok { background: var(--rc-ok-soft); color: var(--rc-ok); border: 1px solid transparent; }
+    .o_rc_fix_no { background: $o-view-background-color; color: var(--rc-bad);
+        border: 1px solid var(--rc-bad-soft); }
+    .o_rc_fix_rules {
+        margin: .75rem 0 0; padding: .55rem .8rem; border-radius: 8px; font-size: .82rem;
+        background: color-mix(in srgb, var(--rc-plum, #{$o-brand-primary}) 7%, transparent);
+    }
+}
+// The footer sits outside the form's own element in a dialog.
+.modal-footer:has(.o_rc_fix_left) {
+    .o_rc_fix_left span {
+        padding: 3px 10px; border-radius: 999px; font-size: .85rem;
+        background: var(--rc-bad-soft); color: var(--rc-bad);
+    }
+    .o_rc_fix_spacer { flex: 1; }
+}

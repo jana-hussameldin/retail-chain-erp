@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Zaki in the corner of the HR board, drawn as on the Smart Sales pages. -->
+    <t t-name="retail_dashboard.Zaki">
+        <div class="rc_zaki" t-ref="root"
+             t-att-class="{ rc_zaki_spin: state.spin, rc_zaki_shy: state.shy, rc_zaki_wave: state.wave, rc_zaki_pinned: props.zaki.pinned, rc_zaki_thinking: state.thinking, rc_zaki_worried: state.mood === 'worried', rc_zaki_glad: state.mood === 'happy' }">
+            <div t-if="state.show" class="rc_zaki_bubble" role="status"
+                 t-att-class="state.mood ? 'rc_zaki_mood_' + state.mood : ''">
+                <button t-if="props.zaki.pinned" type="button" class="rc_zaki_close" aria-label="Close"
+                        t-on-click="() => props.zaki.hide()"><i class="fa fa-times"/></button>
+                <b t-esc="state.title"/>
+                <span t-if="state.thinking" class="rc_zaki_dots"><i/><i/><i/></span>
+                <span t-if="state.text" class="rc_zaki_text" t-esc="state.text"/>
+                <!-- A figure taken apart: the steps add up to it, and each opens its rows. -->
+                <table t-if="state.steps" class="rc_zaki_steps">
+                    <tr t-foreach="state.steps" t-as="step" t-key="step_index"
+                        t-att-class="{ rc_zaki_click: step.open, rc_zaki_total: step.total }"
+                        t-on-click="() => props.zaki.step(step)">
+                        <td class="rc_zaki_sign" t-esc="step.sign"/>
+                        <td t-esc="step.label"/>
+                        <td class="rc_zaki_num" t-esc="step.value"/>
+                    </tr>
+                </table>
+                <span t-if="state.footer" class="rc_zaki_question" t-esc="state.footer"/>
+                <span t-if="state.question" class="rc_zaki_question" t-esc="state.question"/>
+                <div t-if="state.actions.length" class="rc_zaki_actions">
+                    <button t-foreach="state.actions" t-as="act" t-key="act_index" type="button"
+                            class="btn btn-sm" t-att-class="act.open ? 'btn-primary' : 'btn-secondary'"
+                            t-on-click="() => props.zaki.answer(act)" t-esc="act.label"/>
+                </div>
+            </div>
+            <svg class="rc_zaki_bot" viewBox="0 0 48 52" role="img" aria-label="Zaki" t-on-click="() => props.zaki.chat()">
+                <circle class="rc_zaki_ant" cx="24" cy="6" r="3.2" fill="#C98A5A"/>
+                <path d="M24 9.2v5.3" stroke="#6E61A8" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="1.5" y="24" width="5" height="11" rx="2.5" fill="#6E61A8"/>
+                <rect class="rc_zaki_arm_r" x="41.5" y="24" width="5" height="11" rx="2.5" fill="#6E61A8"/>
+                <rect x="8" y="14.5" width="32" height="26" rx="10" fill="#6E61A8"/>
+                <rect x="12" y="19" width="24" height="16" rx="7" fill="#2A1F3D"/>
+                <g class="rc_zaki_eyes">
+                    <circle class="rc_zaki_eye" cx="19" cy="26" r="3.4" fill="#8FE3FF"/>
+                    <circle class="rc_zaki_eye" cx="29" cy="26" r="3.4" fill="#8FE3FF"/>
+                </g>
+                <g class="rc_zaki_happy"><path d="M16.5 27q2.5-3.5 5 0M26.5 27q2.5-3.5 5 0" stroke="#8FE3FF" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+                <circle class="rc_zaki_blush" cx="14.5" cy="31" r="1.6" fill="#FF8FB1"/>
+                <circle class="rc_zaki_blush" cx="33.5" cy="31" r="1.6" fill="#FF8FB1"/>
+                <path class="rc_zaki_smile" d="M20 31.5q4 2.6 8 0" stroke="#8FE3FF" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <path class="rc_zaki_frown" d="M20 33.2q4 -2.4 8 0" stroke="#8FE3FF" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <rect x="16" y="40.5" width="16" height="5" rx="2.5" fill="#5A4E92"/>
+            </svg>
+        </div>
+    </t>
+
+</templates>

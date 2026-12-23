@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- No sample records on the Time Off screens. With nothing to show, Odoo draws made-up
+         requests in English names ("Carrie Hills", "Wendi Baltz") faded behind the empty
+         message, which read as real people's leave. The empty message itself stays Odoo's. -->
+    <record id="no_sample_view_evaluation_report_graph" model="ir.ui.view">
+        <field name="name">view_evaluation_report_graph.no.sample</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_evaluation_report_graph"/>
+        <field name="arch" type="xml">
+            <xpath expr="/graph" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_hr_leave_view_kanban" model="ir.ui.view">
+        <field name="name">hr_leave_view_kanban.no.sample</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="/kanban" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_hr_leave_view_tree" model="ir.ui.view">
+        <field name="name">hr_leave_view_tree.no.sample</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="/list" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_view_holiday_pivot" model="ir.ui.view">
+        <field name="name">view_holiday_pivot.no.sample</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_holiday_pivot"/>
+        <field name="arch" type="xml">
+            <xpath expr="/pivot" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_view_holiday_graph" model="ir.ui.view">
+        <field name="name">view_holiday_graph.no.sample</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_holiday_graph"/>
+        <field name="arch" type="xml">
+            <xpath expr="/graph" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_view_holiday_list" model="ir.ui.view">
+        <field name="name">view_holiday_list.no.sample</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_holiday_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="/list" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_hr_leave_allocation_view_tree" model="ir.ui.view">
+        <field name="name">hr_leave_allocation_view_tree.no.sample</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="/list" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_hr_leave_allocation_view_kanban" model="ir.ui.view">
+        <field name="name">hr_leave_allocation_view_kanban.no.sample</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="/kanban" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_hr_accrual_plan_view_tree" model="ir.ui.view">
+        <field name="name">hr_accrual_plan_view_tree.no.sample</field>
+        <field name="model">hr.leave.accrual.plan</field>
+        <field name="inherit_id" ref="hr_holidays.hr_accrual_plan_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="/list" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_hr_leave_employee_type_report" model="ir.ui.view">
+        <field name="name">hr_leave_employee_type_report.no.sample</field>
+        <field name="model">hr.leave.employee.type.report</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_employee_type_report"/>
+        <field name="arch" type="xml">
+            <xpath expr="/pivot" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_hr_leave_report_graph" model="ir.ui.view">
+        <field name="name">hr_leave_report_graph.no.sample</field>
+        <field name="model">hr.leave.report</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_report_graph"/>
+        <field name="arch" type="xml">
+            <xpath expr="/graph" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="no_sample_hr_leave_report_pivot" model="ir.ui.view">
+        <field name="name">hr_leave_report_pivot.no.sample</field>
+        <field name="model">hr.leave.report</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_report_pivot"/>
+        <field name="arch" type="xml">
+            <xpath expr="/pivot" position="attributes">
+                <attribute name="sample">0</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

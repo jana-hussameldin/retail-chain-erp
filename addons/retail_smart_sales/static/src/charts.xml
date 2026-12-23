@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- ============================================================ the drawings (features/charts.py)
+         Every figure opens what its row's drill lists, as a cell does. -->
+
+    <!-- The day's line against its normal: SVG for the lines, a column an hour over it to click. -->
+    <t t-name="retail_smart_sales.Curve">
+        <t t-set="paths" t-value="curve(section)"/>
+        <div class="gss_legend">
+            <span><i class="gss_sw gss_sw_now"/><t t-esc="section.legend[0]"/></span>
+            <span><i class="gss_sw gss_sw_normal"/><t t-esc="section.legend[1]"/></span>
+        </div>
+        <div class="gss_curve">
+            <svg class="gss_curve_svg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+                <path class="gss_curve_area" t-att-d="paths.area"/>
+                <path class="gss_curve_normal" t-att-d="paths.normal"/>
+                <path class="gss_curve_line" t-att-d="paths.line"/>
+            </svg>
+            <div class="gss_curve_cols">
+                <div t-foreach="section.rows" t-as="row" t-key="row_index" class="gss_curve_col"
+                     t-att-class="{ gss_click: row.drill, gss_ahead: row.value === null, gss_now: row.now }"
+                     t-att-title="row.label + ' · ' + format(row.value, section.value_kind) + ' · ' + format(row.normal, section.value_kind)"
+                     t-on-click="() => this.openDrill(row.drill)">
+                    <span t-if="row.now" class="gss_now_badge">Now</span>
+                    <span class="gss_curve_val" t-esc="format(row.value, section.value_kind)"/>
+                    <span class="gss_bars_label" t-esc="row.label"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Bars side by side, ranked: the branches' race, an eye on the till. -->
+    <t t-name="retail_smart_sales.HBars">
+        <t t-set="max" t-value="chartMax(section)"/>
+        <ol class="gss_hbars" t-att-class="{ gss_hbars_paced: section.paced, gss_hbars_bare: section.bare }">
+            <li t-foreach="section.rows" t-as="row" t-key="row_index" class="gss_hbar"
+                t-att-class="{ gss_click: row.drill, gss_bad: row.tone === 'bad', gss_good: row.tone === 'good', gss_warn: row.tone === 'warn' }"
+                t-att-title="rowTitle(row, section)" t-on-click="() => this.openDrill(row.drill)">
+                <span t-if="row.rank" class="gss_rank" t-esc="row.rank"/>
+                <span class="gss_hbar_body">
+                    <span class="gss_hbar_head">
+                        <b class="gss_hbar_label" t-esc="row.label"/>
+                        <b class="gss_hbar_value" t-esc="format(row.value, section.value_kind)"/>
+                    </span>
+                    <span t-if="!section.bare" class="gss_hbar_track"><i class="gss_hbar_fill" t-att-style="section.paced ? 'width: ' + row.bar + '%' : barWidth(row.value, max)"/></span>
+                    <span t-if="row.note" class="gss_hbar_note" t-esc="row.note"/>
+                </span>
+            </li>
+            <li t-if="!section.rows.length" class="gss_empty" t-esc="section.empty or emptyText"/>
+        </ol>
+        <p t-if="section.scale" class="gss_scale" t-esc="section.scale"/>
+    </t>
+
+    <!-- The three best: the first in the middle and highest. -->
+    <t t-name="retail_smart_sales.Podium">
+        <div class="gss_podium">
+            <t t-foreach="[1, 0, 2]" t-as="at" t-key="at">
+                <t t-set="row" t-value="section.rows[at]"/>
+                <button t-if="row" type="button" class="gss_step" t-att-class="'gss_place_' + row.rank"
+                        t-att-title="rowTitle(row, section)" t-on-click="() => this.openDrill(row.drill)">
+                    <span class="gss_step_name" t-esc="row.label"/>
+                    <span class="gss_step_note" t-if="row.note" t-esc="row.note"/>
+                    <span class="gss_step_value" t-esc="format(row.value, section.value_kind)"/>
+                    <span class="gss_step_block"><t t-esc="row.rank"/></span>
+                </button>
+            </t>
+        </div>
+    </t>
+
+    <!-- Tiles sized by the figure and shaded by another (the departments: sales and margin). -->
+    <t t-name="retail_smart_sales.Tiles">
+        <div class="gss_tiles">
+            <button t-foreach="tiles(section)" t-as="tile" t-key="tile_index" type="button" class="gss_tile"
+                    t-att-class="{ gss_tile_small: tile.small, gss_tile_bad: (tile.row.shade or 0) &lt; 0 }"
+                    t-att-style="tile.style" t-att-title="rowTitle(tile.row, section) + (tile.row.shade !== null and tile.row.shade !== undefined ? ' · ' + section.shade_label + ' ' + format(tile.row.shade, 'pct') : '')"
+                    t-on-click="() => this.openDrill(tile.row.drill)">
+                <span class="gss_tile_label" t-esc="tile.row.label"/>
+                <span class="gss_tile_value" t-esc="format(tile.row.value, section.value_kind)"/>
+                <span t-if="tile.row.shade !== null and tile.row.shade !== undefined" class="gss_tile_sub"
+                      t-esc="section.shade_label + ' ' + format(tile.row.shade, 'pct')"/>
+            </button>
+        </div>
+        <div class="gss_legend gss_shade_legend">
+            <span t-esc="section.shade_label"/>
+            <i class="gss_shade_scale"/>
+        </div>
+    </t>
+
+    <!-- A card a branch: its rank, its sales and growth, and a line of its last days. -->
+    <t t-name="retail_smart_sales.League">
+        <div class="gss_league">
+            <article t-foreach="section.rows" t-as="row" t-key="row_index" class="gss_team gss_click"
+                     t-att-class="{ gss_bad: row.tone === 'bad', gss_warn: row.tone === 'warn', gss_good: row.tone === 'good', gss_first: row.rank === 1 }"
+                     t-on-click="() => this.openDrill(row.drill)">
+                <header>
+                    <span class="gss_rank" t-esc="row.rank"/>
+                    <b class="gss_team_name" t-esc="row.label"/>
+                </header>
+                <div class="gss_team_value">
+                    <t t-esc="format(row.value, 'amount')"/>
+                    <span t-if="row.growth !== null and row.growth !== undefined" class="gss_delta"
+                          t-att-class="row.growth >= 0 ? 'gss_up' : 'gss_down'" t-esc="format(row.growth, 'delta')"/>
+                    <span t-elif="row.badge" class="gss_badge" t-esc="row.badge"/>
+                </div>
+                <dl t-if="section.labels" class="gss_team_facts">
+                    <div><dt t-esc="section.labels.margin"/><dd t-esc="format(row.margin, 'pct')"/></div>
+                    <div class="gss_click" t-on-click.stop="() => this.openDrill(row.stagnant_drill)">
+                        <dt t-esc="section.labels.stagnant"/><dd t-esc="format(row.stagnant, 'int')"/>
+                    </div>
+                </dl>
+                <svg class="gss_spark" viewBox="0 0 100 30" preserveAspectRatio="none" role="button"
+                     t-on-click.stop="() => this.openDrill(row.series_drill)">
+                    <polyline t-att-points="spark(row.series)"/>
+                </svg>
+            </article>
+        </div>
+    </t>
+
+    <!-- A ring a row: its value out of its most (days left out of three, a margin out of 100%). -->
+    <t t-name="retail_smart_sales.Rings">
+        <div class="gss_rings">
+            <button t-foreach="section.rows" t-as="row" t-key="row_index" type="button" class="gss_ring"
+                    t-att-class="{ gss_bad: row.tone === 'bad', gss_warn: row.tone === 'warn' }"
+                    t-att-title="rowTitle(row, section)" t-on-click="() => this.openDrill(row.drill)">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle class="gss_ring_track" cx="32" cy="32" r="26"/>
+                    <circle t-if="row.value > 0" class="gss_ring_arc" cx="32" cy="32" r="26" t-att-stroke-dasharray="ringDash(row)"/>
+                </svg>
+                <span class="gss_ring_value"><t t-esc="format(row.value, section.value_kind)"/><small t-if="section.unit" t-esc="section.unit"/></span>
+                <b class="gss_ring_label" t-esc="row.label"/>
+                <span t-if="row.note" class="gss_ring_note" t-esc="row.note"/>
+                <span t-if="row.figure !== undefined" class="gss_ring_note" t-esc="format(row.figure, section.figure_kind)"/>
+            </button>
+        </div>
+    </t>
+
+    <!-- A waterfall: from a total, each step down, to what is left. -->
+    <t t-name="retail_smart_sales.Steps">
+        <div class="gss_steps">
+            <div t-foreach="steps(section)" t-as="step" t-key="step_index" class="gss_steps_col gss_click"
+                 t-att-class="'gss_step_' + (step.row.step or 'total') + (step.row.tone ? ' gss_' + step.row.tone : '')"
+                 t-att-title="rowTitle(step.row, section)" t-on-click="() => this.openDrill(step.row.drill)">
+                <span class="gss_steps_val" t-esc="step.row.step === 'down' ? format(-step.row.value, 'signed_amount') : format(step.row.value, section.value_kind)"/>
+                <span class="gss_steps_track"><i class="gss_steps_bar" t-att-style="step.style"/></span>
+                <span class="gss_bars_label" t-esc="step.row.label"/>
+            </div>
+        </div>
+    </t>
+
+    <!-- A whole cut in its parts: one bar, and each part under it. -->
+    <t t-name="retail_smart_sales.Split">
+        <div class="gss_split">
+            <div class="gss_split_bar">
+                <i t-foreach="section.rows" t-as="row" t-key="row_index" t-att-class="'gss_split_' + (row.part !== undefined ? row.part : row_index)"
+                   t-att-style="'width: ' + (row.share or 0) + '%;'" t-att-title="rowTitle(row, section)"
+                   t-on-click="() => this.openDrill(row.drill)"/>
+            </div>
+            <ul class="gss_split_parts">
+                <li t-foreach="section.rows" t-as="row" t-key="row_index" t-att-class="{ gss_click: row.drill }"
+                    t-on-click="() => this.openDrill(row.drill)">
+                    <i class="gss_sw" t-att-class="'gss_split_' + (row.part !== undefined ? row.part : row_index)"/>
+                    <b t-esc="row.label"/>
+                    <span class="gss_split_value" t-esc="format(row.value, section.value_kind)"/>
+                    <span class="gss_badge" t-esc="format(row.share, 'pct')"/>
+                </li>
+            </ul>
+            <p t-if="section.foot" class="gss_split_foot" t-esc="section.foot"/>
+        </div>
+    </t>
+
+    <!-- Zaki in three columns, and under each note why he says it. -->
+    <t t-name="retail_smart_sales.Lanes">
+        <div class="gss_lanes">
+            <section t-foreach="section.lanes" t-as="lane" t-key="lane.key" class="gss_lane" t-att-class="'gss_lane_' + lane.key">
+                <t t-set="notes" t-value="laneNotes(section, lane)"/>
+                <h4><t t-esc="lane.label"/> <span class="gss_badge" t-esc="notes.length"/></h4>
+                <ul class="gss_notes">
+                    <li t-foreach="notes" t-as="note" t-key="note_index" t-att-class="noteClass(note)"
+                        t-on-click="() => this.open(note)">
+                        <i class="fa" t-att-class="noteIcon(note)"/>
+                        <span class="gss_note_body">
+                            <span t-if="note.area" class="gss_badge" t-esc="note.area"/>
+                            <span t-esc="note.text"/>
+                            <button type="button" class="gss_why" t-on-click.stop="() => this.toggleWhy(note)">
+                                <i class="fa fa-question-circle-o"/> <span>Why I say this</span>
+                            </button>
+                            <span t-if="state.why[note.text]" class="gss_why_text" t-esc="why(note)"/>
+                        </span>
+                    </li>
+                    <li t-if="!notes.length" class="gss_empty" t-esc="emptyText"/>
+                </ul>
+            </section>
+        </div>
+    </t>
+
+</templates>

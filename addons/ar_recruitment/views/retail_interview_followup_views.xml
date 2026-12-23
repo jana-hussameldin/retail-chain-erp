@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The interviews HR has set, on a calendar: today and the days ahead at a glance, each
+         one opening its application. -->
+    <record id="view_applicant_interview_calendar" model="ir.ui.view">
+        <field name="name">hr.applicant.interview.calendar</field>
+        <field name="model">hr.applicant</field>
+        <field name="arch" type="xml">
+            <calendar string="Interviews" date_start="retail_interview_at" mode="week"
+                      color="job_id" quick_create="0" create="0" event_open_popup="0"
+                      scales="day,week,month">
+                <field name="partner_name"/>
+                <field name="job_id" filters="1"/>
+                <field name="department_id"/>
+                <field name="mobile_1" widget="phone"/>
+                <field name="retail_interview_stage"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_interview_calendar" model="ir.actions.act_window">
+        <field name="name">Interviews</field>
+        <field name="res_model">hr.applicant</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="view_id" ref="view_applicant_interview_calendar"/>
+        <field name="domain">[('retail_interview_at', '!=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No interview set yet</p>
+            <p>Set the day and hour on an application, in its Interviews tab: it shows here, and
+               HR is reminded an hour before.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_interview_calendar" name="Interviews"
+              parent="hr_recruitment.menu_crm_case_categ0_act_job" action="action_interview_calendar"
+              groups="hr_recruitment.group_hr_recruitment_user" sequence="1"/>
+
+    <record id="cron_interview_reminders" model="ir.cron">
+        <field name="name">Retail Chain: remind HR of the interviews within the hour</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_retail_interview_reminders()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

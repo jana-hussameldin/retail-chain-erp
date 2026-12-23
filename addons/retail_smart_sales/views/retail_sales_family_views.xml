@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Product families: every family of the newest backup, the waiting first and the most
+         sold first; a name family leaves a carton off the stagnant page only once approved
+         here, a barcode family comes approved. -->
+    <record id="view_retail_sales_family_list" model="ir.ui.view">
+        <field name="name">retail.sales.family.list</field>
+        <field name="model">retail.sales.family</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-muted="not still_found" class="o_gss_zaki_screen" js_class="gss_review_list">
+                <header>
+                    <button name="action_refresh_families" type="object" string="Refresh from the latest backup" class="btn-primary"
+                            display="always"/>
+                    <button name="action_approve" type="object" string="Approve"/>
+                    <button name="action_reject" type="object" string="Reject"/>
+                </header>
+                <field name="name"/>
+                <field name="dept"/>
+                <field name="packs"/>
+                <field name="pack_pieces" invisible="not pack_pieces"/>
+                <field name="sales" sum="Total"/>
+                <field name="match" widget="badge" decoration-info="match == 'barcode'"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                <field name="still_found" column_invisible="True"/>
+                <field name="uncounted" column_invisible="True"/>
+                <field name="decided_by" optional="hide"/>
+                <field name="last_seen" optional="hide"/>
+                <button name="action_approve" type="object" string="Approve" class="btn-sm o_gss_btn_ok"
+                        invisible="state == 'approved'"/>
+                <button name="action_reject" type="object" string="Reject" class="btn-sm o_gss_btn_no"
+                        invisible="state == 'rejected'"/>
+                <button name="action_reset" type="object" string="Back to waiting" class="btn-sm"
+                        invisible="state == 'pending'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_family_form" model="ir.ui.view">
+        <field name="name">retail.sales.family.form</field>
+        <field name="model">retail.sales.family</field>
+        <field name="arch" type="xml">
+            <form create="false" class="o_gss_zaki_screen">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state == 'approved'"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state == 'rejected'"/>
+                    <button name="action_reset" type="object" string="Back to waiting" invisible="state == 'pending'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h2><field name="name"/></h2>
+                    </div>
+                    <field name="summary" nolabel="1" class="o_gss_family_summary"/>
+                    <field name="by_hand" invisible="1"/>
+                    <p class="o_gss_zaki_note">
+                        Approve only when these are the same product in different pack sizes: the pack is then left off
+                        the stagnant page wherever the smaller unit sold in the last 30 days. Correct the pieces when
+                        the name says them wrong, and add a missing item by its code.
+                    </p>
+                    <notebook>
+                        <page string="Items and prices" name="items">
+                            <field name="member_ids" class="o_gss_family_items">
+                                <list editable="bottom" create="false" delete="true" decoration-bf="is_pack">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="pack_label"/>
+                                    <field name="factor" invisible="weighed"/>
+                                    <field name="price_shown" string="Price today"/>
+                                    <field name="piece_price" invisible="not piece_price"/>
+                                    <field name="vs_shown" string="Against the piece"/>
+                                    <field name="sales" sum="Total"/>
+                                    <field name="share_shown" string="Share"/>
+                                    <field name="qty"/>
+                                    <field name="how" widget="badge" optional="hide"/>
+                                    <field name="unit_factor" optional="hide"/>
+                                    <field name="is_pack" column_invisible="True"/>
+                                    <field name="weighed" column_invisible="True"/>
+                                </list>
+                            </field>
+                            <div class="o_gss_add_item">
+                                <field name="add_item" placeholder="An item's code or a part of its name"/>
+                                <button name="action_add_item" type="object" string="Add the item" class="btn-secondary"
+                                        icon="fa-plus"/>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_family_search" model="ir.ui.view">
+        <field name="name">retail.sales.family.search</field>
+        <field name="model">retail.sales.family</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="dept"/>
+                <field name="member_ids" string="Item or code" filter_domain="['|', ('member_ids.name', 'ilike', self), ('member_ids.code', 'ilike', self)]"/>
+                <filter name="pending" string="Waiting" domain="[('state', '=', 'pending')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="uncounted" string="Pieces to count" domain="[('uncounted', '=', True)]"/>
+                <filter name="by_hand" string="Changed by hand" domain="[('by_hand', '=', True)]"/>
+                <filter name="gone" string="No longer matched" domain="[('still_found', '=', False)]"/>
+                <group>
+                    <filter name="group_dept" string="Department" context="{'group_by': 'dept'}"/>
+                    <filter name="group_match" string="Matched by" context="{'group_by': 'match'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_retail_sales_family" model="ir.actions.act_window">
+        <field name="name">Product Families</field>
+        <field name="res_model">retail.sales.family</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_retail_sales_family_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No family found yet</p>
+            <p>Press «Refresh from the latest backup»: items of one name in two pack sizes
+               are listed here for you to approve.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_smart_sales_families" name="Product Families" parent="menu_smart_sales_root"
+              action="action_retail_sales_family" sequence="86" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+
+</odoo>

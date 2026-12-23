@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_dashboard.KpiCard">
+        <div class="rc_kpi" t-att-class="cardClass" t-att-data-key="props.card.key"
+             t-on-click="() => this.open()" role="button" tabindex="0"
+             t-on-mouseenter="() => this.rest()" t-on-mouseleave="() => this.leave()"
+             t-on-focus="() => this.rest()" t-on-blur="() => this.leave()">
+            <div class="rc_kpi_head">
+                <span class="rc_kpi_icon"><i class="fa" t-att-class="props.card.icon"/></span>
+                <span class="rc_kpi_label" t-esc="props.card.label"/>
+                <i t-if="props.card.hint" class="fa fa-info-circle rc_kpi_hint_icon"
+                   t-att-title="props.card.hint" t-on-click="(ev) => ev.stopPropagation()"/>
+            </div>
+            <div class="rc_kpi_value">
+                <span t-esc="display"/>
+                <small t-if="props.card.unit_label" class="rc_kpi_unit" t-esc="props.card.unit_label"/>
+            </div>
+            <div t-if="props.card.sub" class="rc_kpi_sub" t-esc="props.card.sub"/>
+            <div t-if="props.card.range" class="rc_kpi_range" t-esc="props.card.range"/>
+            <div class="rc_kpi_foot">
+                <t t-if="trend">
+                    <span class="rc_trend"
+                          t-att-class="trend.good === null ? 'rc_trend_flat' : (trend.good ? 'rc_trend_good' : 'rc_trend_bad')">
+                        <i class="fa"
+                           t-att-class="trend.flat ? 'fa-minus' : (trend.rising ? 'fa-arrow-up' : 'fa-arrow-down')"/>
+                        <span t-esc="trend.label"/>
+                    </span>
+                    <span class="rc_kpi_hint">vs previous period</span>
+                </t>
+                <span t-elif="props.card.no_compare" class="rc_kpi_hint"
+                      title="The rule behind this figure began after the previous period started; the comparison returns by itself once both periods are covered.">No comparison yet</span>
+                <span class="rc_kpi_open" title="Open the records"><i class="fa fa-angle-right"/></span>
+            </div>
+        </div>
+    </t>
+
+</templates>

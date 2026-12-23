@@ -1,0 +1,149 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_report_overtime_hr,overtime report HR,model_retail_report_overtime,hr.group_hr_user,1,1,1,0
+access_report_overtime_ops,overtime report operations,model_retail_report_overtime,ar_hr.group_operations_manager,1,1,1,0
+access_report_overtime_finance,overtime report finance,model_retail_report_overtime,ar_hr.group_finance_manager,1,1,1,0
+access_report_overtime_ceo,overtime report general manager,model_retail_report_overtime,ar_hr.group_ceo,1,1,1,0
+access_report_overtime_viewer,overtime report senior management,model_retail_report_overtime,ar_hr.group_executive_viewer,1,1,1,0
+access_report_leave_hr,leave report HR,model_retail_report_leave,hr.group_hr_user,1,1,1,0
+access_report_leave_ops,leave report operations,model_retail_report_leave,ar_hr.group_operations_manager,1,1,1,0
+access_report_leave_finance,leave report finance,model_retail_report_leave,ar_hr.group_finance_manager,1,1,1,0
+access_report_leave_ceo,leave report general manager,model_retail_report_leave,ar_hr.group_ceo,1,1,1,0
+access_report_leave_viewer,leave report senior management,model_retail_report_leave,ar_hr.group_executive_viewer,1,1,1,0
+access_report_violation_hr,violations report HR,model_retail_report_violation,hr.group_hr_user,1,1,1,0
+access_report_violation_ops,violations report operations,model_retail_report_violation,ar_hr.group_operations_manager,1,1,1,0
+access_report_violation_ceo,violations report general manager,model_retail_report_violation,ar_hr.group_ceo,1,1,1,0
+access_report_violation_viewer,violations report senior management,model_retail_report_violation,ar_hr.group_executive_viewer,1,1,1,0
+access_report_violation_accountant,violations report branch accountant,model_retail_report_violation,ar_payroll.group_branch_accountant,1,1,1,0
+access_report_employee_hr,employee register HR,model_retail_report_employee,hr.group_hr_user,1,1,1,0
+access_report_employee_ops,employee register operations,model_retail_report_employee,ar_hr.group_operations_manager,1,1,1,0
+access_report_employee_finance,employee register finance,model_retail_report_employee,ar_hr.group_finance_manager,1,1,1,0
+access_report_employee_ceo,employee register general manager,model_retail_report_employee,ar_hr.group_ceo,1,1,1,0
+access_report_employee_viewer,employee register senior management,model_retail_report_employee,ar_hr.group_executive_viewer,1,1,1,0
+access_report_departure_hr,departures report HR,model_retail_report_departure,hr.group_hr_user,1,1,1,0
+access_report_departure_ceo,departures report general manager,model_retail_report_departure,ar_hr.group_ceo,1,1,1,0
+access_report_departure_viewer,departures report senior management,model_retail_report_departure,ar_hr.group_executive_viewer,1,1,1,0
+access_report_travel_hr,travel report HR,model_retail_report_travel,hr.group_hr_user,1,1,1,0
+access_report_travel_ops,travel report operations,model_retail_report_travel,ar_hr.group_operations_manager,1,1,1,0
+access_report_travel_finance,travel report finance,model_retail_report_travel,ar_hr.group_finance_manager,1,1,1,0
+access_report_travel_ceo,travel report general manager,model_retail_report_travel,ar_hr.group_ceo,1,1,1,0
+access_report_travel_viewer,travel report senior management,model_retail_report_travel,ar_hr.group_executive_viewer,1,1,1,0
+access_report_applicant_recruitment,applicants report recruitment,model_retail_report_applicant,hr_recruitment.group_hr_recruitment_user,1,1,1,0
+access_report_applicant_ceo,applicants report general manager,model_retail_report_applicant,ar_hr.group_ceo,1,1,1,0
+access_report_applicant_viewer,applicants report senior management,model_retail_report_applicant,ar_hr.group_executive_viewer,1,1,1,0
+access_report_sales_admin,smart sales report administrator,model_retail_report_sales,base.group_system,1,1,1,0
+access_report_sales_ceo,smart sales report senior management,model_retail_report_sales,ar_hr.group_ceo,1,1,1,0
+access_report_sales_viewer,smart sales report senior management viewer,model_retail_report_sales,ar_hr.group_executive_viewer,1,1,1,0
+access_report_charge_hr_user,deductions report HR,model_retail_report_charge,hr.group_hr_user,1,1,1,0
+access_report_charge_operations_manager,deductions report operations,model_retail_report_charge,ar_hr.group_operations_manager,1,1,1,0
+access_report_charge_finance_manager,deductions report finance,model_retail_report_charge,ar_hr.group_finance_manager,1,1,1,0
+access_report_charge_ceo,deductions report general manager,model_retail_report_charge,ar_hr.group_ceo,1,1,1,0
+access_report_charge_executive_viewer,deductions report senior management,model_retail_report_charge,ar_hr.group_executive_viewer,1,1,1,0
+access_report_charge_branch_accountant,deductions report branch accountant,model_retail_report_charge,ar_payroll.group_branch_accountant,1,1,1,0
+access_report_payslip_hr_user,payslips report HR,model_retail_report_payslip,hr.group_hr_user,1,1,1,0
+access_report_payslip_finance_manager,payslips report finance,model_retail_report_payslip,ar_hr.group_finance_manager,1,1,1,0
+access_report_payslip_ceo,payslips report general manager,model_retail_report_payslip,ar_hr.group_ceo,1,1,1,0
+access_report_payslip_executive_viewer,payslips report senior management,model_retail_report_payslip,ar_hr.group_executive_viewer,1,1,1,0
+access_hr_letter_hr,hr letter HR,model_retail_hr_letter,hr.group_hr_user,1,1,1,0
+access_hr_letter_manager,hr letter HR manager,model_retail_hr_letter,hr.group_hr_manager,1,1,1,1
+access_report_records_user,print a list internal user,model_retail_report_records,base.group_user,1,1,1,0
+access_report_bank_letter_hr_user,bank letter HR,model_retail_report_bank_letter,hr.group_hr_user,1,1,1,0
+access_report_bank_letter_finance_manager,bank letter finance,model_retail_report_bank_letter,ar_hr.group_finance_manager,1,1,1,0
+access_report_bank_letter_ceo,bank letter general manager,model_retail_report_bank_letter,ar_hr.group_ceo,1,1,1,0
+access_report_bank_letter_executive_viewer,bank letter senior management,model_retail_report_bank_letter,ar_hr.group_executive_viewer,1,1,1,0
+access_report_permission_hr,permissions report HR,model_retail_report_permission,hr.group_hr_user,1,1,1,0
+access_report_permission_ops,permissions report operations,model_retail_report_permission,ar_hr.group_operations_manager,1,1,1,0
+access_report_permission_ceo,permissions report general manager,model_retail_report_permission,ar_hr.group_ceo,1,1,1,0
+access_report_permission_viewer,permissions report senior management,model_retail_report_permission,ar_hr.group_executive_viewer,1,1,1,0
+access_report_mission_hr,errands report HR,model_retail_report_mission,hr.group_hr_user,1,1,1,0
+access_report_mission_ops,errands report operations,model_retail_report_mission,ar_hr.group_operations_manager,1,1,1,0
+access_report_mission_ceo,errands report general manager,model_retail_report_mission,ar_hr.group_ceo,1,1,1,0
+access_report_mission_viewer,errands report senior management,model_retail_report_mission,ar_hr.group_executive_viewer,1,1,1,0
+access_report_absence_streak_hr,consecutive absence report HR,model_retail_report_absence_streak,hr.group_hr_user,1,1,1,0
+access_report_waiver_hr_user,deductions waived report HR,model_retail_report_waiver,hr.group_hr_user,1,1,1,0
+access_report_waiver_finance_manager,deductions waived report finance,model_retail_report_waiver,ar_hr.group_finance_manager,1,1,1,0
+access_report_waiver_ceo,deductions waived report general manager,model_retail_report_waiver,ar_hr.group_ceo,1,1,1,0
+access_report_waiver_executive_viewer,deductions waived report senior management,model_retail_report_waiver,ar_hr.group_executive_viewer,1,1,1,0
+access_report_wage_change_hr_user,wage changes report HR,model_retail_report_wage_change,hr.group_hr_user,1,1,1,0
+access_report_wage_change_ceo,wage changes report general manager,model_retail_report_wage_change,ar_hr.group_ceo,1,1,1,0
+access_report_wage_change_executive_viewer,wage changes report senior management,model_retail_report_wage_change,ar_hr.group_executive_viewer,1,1,1,0
+access_report_transfer_hr,transfers report HR,model_retail_report_transfer,hr.group_hr_user,1,1,1,0
+access_report_transfer_ops,transfers report operations,model_retail_report_transfer,ar_hr.group_operations_manager,1,1,1,0
+access_report_transfer_ceo,transfers report general manager,model_retail_report_transfer,ar_hr.group_ceo,1,1,1,0
+access_report_transfer_viewer,transfers report senior management,model_retail_report_transfer,ar_hr.group_executive_viewer,1,1,1,0
+access_report_resignation_hr,resignations report HR,model_retail_report_resignation,hr.group_hr_user,1,1,1,0
+access_report_resignation_ceo,resignations report general manager,model_retail_report_resignation,ar_hr.group_ceo,1,1,1,0
+access_report_resignation_viewer,resignations report senior management,model_retail_report_resignation,ar_hr.group_executive_viewer,1,1,1,0
+access_report_task_hr,tasks report HR,model_retail_report_task,hr.group_hr_user,1,1,1,0
+access_report_task_ops,tasks report operations,model_retail_report_task,ar_hr.group_operations_manager,1,1,1,0
+access_report_task_ceo,tasks report general manager,model_retail_report_task,ar_hr.group_ceo,1,1,1,0
+access_report_task_viewer,tasks report senior management,model_retail_report_task,ar_hr.group_executive_viewer,1,1,1,0
+access_report_roster_hr,roster report HR,model_retail_report_roster,hr.group_hr_user,1,1,1,0
+access_report_roster_ops,roster report operations,model_retail_report_roster,ar_hr.group_operations_manager,1,1,1,0
+access_report_roster_ceo,roster report general manager,model_retail_report_roster,ar_hr.group_ceo,1,1,1,0
+access_report_roster_viewer,roster report senior management,model_retail_report_roster,ar_hr.group_executive_viewer,1,1,1,0
+access_report_device_hr,terminals report HR,model_retail_report_device,hr.group_hr_user,1,1,1,0
+access_report_device_ops,terminals report operations,model_retail_report_device,ar_hr.group_operations_manager,1,1,1,0
+access_report_device_ceo,terminals report general manager,model_retail_report_device,ar_hr.group_ceo,1,1,1,0
+access_report_device_viewer,terminals report senior management,model_retail_report_device,ar_hr.group_executive_viewer,1,1,1,0
+access_report_month_close_hr,monthly close report HR,model_retail_report_month_close,hr.group_hr_user,1,1,1,0
+access_report_month_close_finance,monthly close report finance,model_retail_report_month_close,ar_hr.group_finance_manager,1,1,1,0
+access_report_month_close_ceo,monthly close report general manager,model_retail_report_month_close,ar_hr.group_ceo,1,1,1,0
+access_report_month_close_viewer,monthly close report senior management,model_retail_report_month_close,ar_hr.group_executive_viewer,1,1,1,0
+access_report_leave_balance_hr,leave balance report HR,model_retail_report_leave_balance,hr.group_hr_user,1,1,1,0
+access_report_leave_balance_ceo,leave balance report general manager,model_retail_report_leave_balance,ar_hr.group_ceo,1,1,1,0
+access_report_leave_balance_viewer,leave balance report senior management,model_retail_report_leave_balance,ar_hr.group_executive_viewer,1,1,1,0
+access_report_sick_leave_hr,sick leave report HR,model_retail_report_sick_leave,hr.group_hr_user,1,1,1,0
+access_report_sick_leave_finance,sick leave report finance,model_retail_report_sick_leave,ar_hr.group_finance_manager,1,1,1,0
+access_report_sick_leave_ceo,sick leave report general manager,model_retail_report_sick_leave,ar_hr.group_ceo,1,1,1,0
+access_report_sick_leave_viewer,sick leave report senior management,model_retail_report_sick_leave,ar_hr.group_executive_viewer,1,1,1,0
+access_report_holiday_cash_hr,holiday cash-out report HR,model_retail_report_holiday_cash,hr.group_hr_user,1,1,1,0
+access_report_holiday_cash_finance,holiday cash-out report finance,model_retail_report_holiday_cash,ar_hr.group_finance_manager,1,1,1,0
+access_report_holiday_cash_ceo,holiday cash-out report general manager,model_retail_report_holiday_cash,ar_hr.group_ceo,1,1,1,0
+access_report_absence_streak_granted,consecutive absence report given by the owner,model_retail_report_absence_streak,group_report_absence_streak,1,1,1,0
+access_report_holiday_cash_granted,holiday cash-out report given by the owner,model_retail_report_holiday_cash,group_report_holiday_cash,1,1,1,0
+access_report_wage_change_granted,wage changes report given by the owner,model_retail_report_wage_change,group_report_wage_change,1,1,1,0
+access_report_month_close_granted,monthly close report given by the owner,model_retail_report_month_close,group_report_month_close,1,1,1,0
+access_report_overtime_all,overtime report every report,model_retail_report_overtime,group_report_all,1,1,1,0
+access_report_leave_all,leave report every report,model_retail_report_leave,group_report_all,1,1,1,0
+access_report_violation_all,violation report every report,model_retail_report_violation,group_report_all,1,1,1,0
+access_report_employee_all,employee report every report,model_retail_report_employee,group_report_all,1,1,1,0
+access_report_departure_all,departure report every report,model_retail_report_departure,group_report_all,1,1,1,0
+access_report_travel_all,travel report every report,model_retail_report_travel,group_report_all,1,1,1,0
+access_report_applicant_all,applicant report every report,model_retail_report_applicant,group_report_all,1,1,1,0
+access_report_charge_all,charge report every report,model_retail_report_charge,group_report_all,1,1,1,0
+access_report_payslip_all,payslip report every report,model_retail_report_payslip,group_report_all,1,1,1,0
+access_report_bank_letter_all,bank letter report every report,model_retail_report_bank_letter,group_report_all,1,1,1,0
+access_report_permission_all,permission report every report,model_retail_report_permission,group_report_all,1,1,1,0
+access_report_mission_all,mission report every report,model_retail_report_mission,group_report_all,1,1,1,0
+access_report_absence_streak_all,absence streak report every report,model_retail_report_absence_streak,group_report_all,1,1,1,0
+access_report_waiver_all,waiver report every report,model_retail_report_waiver,group_report_all,1,1,1,0
+access_report_wage_change_all,wage change report every report,model_retail_report_wage_change,group_report_all,1,1,1,0
+access_report_transfer_all,transfer report every report,model_retail_report_transfer,group_report_all,1,1,1,0
+access_report_resignation_all,resignation report every report,model_retail_report_resignation,group_report_all,1,1,1,0
+access_report_task_all,task report every report,model_retail_report_task,group_report_all,1,1,1,0
+access_report_roster_all,roster report every report,model_retail_report_roster,group_report_all,1,1,1,0
+access_report_device_all,device report every report,model_retail_report_device,group_report_all,1,1,1,0
+access_report_month_close_all,month close report every report,model_retail_report_month_close,group_report_all,1,1,1,0
+access_report_leave_balance_all,leave balance report every report,model_retail_report_leave_balance,group_report_all,1,1,1,0
+access_report_sick_leave_all,sick leave report every report,model_retail_report_sick_leave,group_report_all,1,1,1,0
+access_report_holiday_cash_all,holiday cash report every report,model_retail_report_holiday_cash,group_report_all,1,1,1,0
+access_salary_charge_report_all,monthly payroll report every report,ar_payroll.model_retail_salary_charge_report,group_report_all,1,1,1,0
+access_report_payroll_correction_group_hr_user,payroll corrections report HR,model_retail_report_payroll_correction,hr.group_hr_user,1,1,1,0
+access_report_payroll_correction_group_ceo,payroll corrections report general manager,model_retail_report_payroll_correction,ar_hr.group_ceo,1,1,1,0
+access_report_payroll_correction_group_executive_viewer,payroll corrections report senior management,model_retail_report_payroll_correction,ar_hr.group_executive_viewer,1,1,1,0
+access_report_payroll_correction_group_finance_manager,payroll corrections report finance manager,model_retail_report_payroll_correction,ar_hr.group_finance_manager,1,1,1,0
+access_report_payroll_correction_group_report_all,payroll corrections report every report,model_retail_report_payroll_correction,group_report_all,1,1,1,0
+access_report_salary_receipt_hr_user,salary receipt sheet HR,model_retail_report_salary_receipt,hr.group_hr_user,1,1,1,0
+access_report_salary_receipt_finance_manager,salary receipt sheet finance,model_retail_report_salary_receipt,ar_hr.group_finance_manager,1,1,1,0
+access_report_salary_receipt_ceo,salary receipt sheet general manager,model_retail_report_salary_receipt,ar_hr.group_ceo,1,1,1,0
+access_report_salary_receipt_executive_viewer,salary receipt sheet senior management,model_retail_report_salary_receipt,ar_hr.group_executive_viewer,1,1,1,0
+access_report_salary_receipt_all,salary receipt sheet every report,model_retail_report_salary_receipt,group_report_all,1,1,1,0
+access_report_fingerprint_hr,fingerprint report HR,model_retail_report_fingerprint,hr.group_hr_user,1,1,1,0
+access_report_fingerprint_ops,fingerprint report operations,model_retail_report_fingerprint,ar_hr.group_operations_manager,1,1,1,0
+access_report_fingerprint_ceo,fingerprint report general manager,model_retail_report_fingerprint,ar_hr.group_ceo,1,1,1,0
+access_report_fingerprint_viewer,fingerprint report senior management,model_retail_report_fingerprint,ar_hr.group_executive_viewer,1,1,1,0
+access_report_fingerprint_all,fingerprint report every report,model_retail_report_fingerprint,group_report_all,1,1,1,0
+access_report_employee_salary_hr_user,employee salaries report HR,model_retail_report_employee_salary,hr.group_hr_user,1,1,1,0
+access_report_employee_salary_ceo,employee salaries report general manager,model_retail_report_employee_salary,ar_hr.group_ceo,1,1,1,0
+access_report_employee_salary_executive_viewer,employee salaries report senior management,model_retail_report_employee_salary,ar_hr.group_executive_viewer,1,1,1,0
+access_report_employee_salary_all,employee salaries report every report,model_retail_report_employee_salary,group_report_all,1,1,1,0

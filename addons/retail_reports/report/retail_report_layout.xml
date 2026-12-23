@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ONE layout for every printed report of the system: the stylesheet, the letterhead
+         (logo, company, department line, print date, page X / Y, a confidentiality footer with
+         who printed it), the page with its title and filter line, the generic table every report
+         wizard of this module fills, and the sign-off boxes.
+
+         Tables, not flexbox, everywhere: the PDF engine's WebKit predates flexbox. Inline styles
+         in the header and the footer: the PDF engine renders them as separate documents, which a
+         style block in the page does not reach. Odoo already puts dir="rtl" on every body it
+         renders in Arabic, header and footer included, so nothing here aligns left or right by
+         hand: the columns follow the reader's language. -->
+
+    <record id="paperformat_report_portrait" model="report.paperformat">
+        <field name="name">Retail Chain Report (portrait)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">34</field>
+        <field name="margin_bottom">18</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">28</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <template id="report_styles">
+        <!-- Printed in black and white: black text, white paper, light grey only where a row
+             has to stand out, and borders doing the rest. Every cell says white itself, so a
+             viewer in dark mode cannot paint the rows black under black text. -->
+        <style>
+            html, body, .page, .rc-report { background: #ffffff; }
+            .rc-report { font-size: 13px; color: #000000; }
+            .rc-table td { font-weight: 500; }
+            .rc-zaki { border: 2px solid #000000; padding: 8px 12px; margin: 10px 0; page-break-inside: avoid; background: #ffffff; }
+            .rc-zaki-title { font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+            .rc-zaki ol { margin: 0; padding-inline-start: 20px; }
+            .rc-zaki li { margin-bottom: 4px; font-size: 12.5px; }
+            .rc-title { font-size: 22px; font-weight: bold; color: #000000; margin: 0 0 2px 0; }
+            .rc-sub { color: #333333; font-size: 11.5px; margin-bottom: 8px; }
+            .rc-sub strong { color: #000000; }
+            .rc-titlebar { width: 100%; margin-bottom: 8px; border-bottom: 2px solid #000000;
+                           padding-bottom: 6px; background: #ffffff; }
+            .rc-cards { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 4px 0 12px 0; }
+            .rc-card { background: #ffffff; border: 1px solid #000000; border-top: 3px solid #000000;
+                       padding: 6px 8px; text-align: center; color: #000000; }
+            .rc-card .rc-label { color: #333333; font-size: 11px; }
+            .rc-card .rc-value { font-size: 17px; font-weight: bold; color: #000000; margin-top: 2px; }
+            .rc-card .rc-value.rc-bad { color: #91352d; }
+            .rc-card .rc-value.rc-warn { color: #915b0e; }
+            .rc-card .rc-value.rc-ok { color: #1f653c; }
+            .rc-card .rc-delta { font-size: 11.5px; padding: 0 3px; }
+            .rc-card .rc-card-sub { color: #333333; font-size: 10px; margin-top: 2px; }
+            .rc-section { font-size: 14px; font-weight: bold; color: #000000;
+                          border-bottom: 1px solid #000000; padding-bottom: 3px; margin: 10px 0 6px 0; }
+            .rc-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; background: #ffffff; }
+            .rc-table thead { display: table-header-group; }
+            .rc-table tr { page-break-inside: avoid; }
+            .rc-table th { background: #d9d9d9; color: #000000; padding: 5px 6px; border: 1px solid #000000;
+                           font-weight: bold; }
+            .rc-table td { padding: 5px 6px; border: 1px solid #7f7f7f; background: #ffffff; color: #000000; }
+            .rc-table tr.rc-branch td { background: #eeeeee; font-weight: bold; color: #000000;
+                                        border-top: 2px solid #000000; font-size: 13px; }
+            .rc-table tr.rc-subtotal td { background: #ffffff; font-weight: bold;
+                                          border-top: 1.5px solid #000000; }
+            .rc-table tr.rc-total td { background: #d9d9d9; color: #000000; font-weight: bold;
+                                       border-top: 2px solid #000000; border-bottom: 2px solid #000000; }
+            .rc-table tr.rc-zebra td { background: #f7f7f7; }
+            .rc-table tr.rc-row-bad td { color: #91352d; font-weight: bold; }
+            .rc-table tr.rc-row-warn td { color: #915b0e; }
+            .rc-table tr.rc-row-good td { color: #1f653c; }
+            .rc-num { text-align: center; white-space: nowrap; }
+            .rc-table.rc-dense th, .rc-table.rc-dense td { font-size: 10.5px; padding: 3px 4px; }
+            .rc-sign { width: 100%; border-collapse: collapse; margin-top: 18px; page-break-inside: avoid; }
+            .rc-sign td { border: 1px solid #000000; text-align: center; vertical-align: top; padding: 6px;
+                          background: #ffffff; color: #000000; }
+            .rc-sign .rc-role { background: #d9d9d9; color: #000000; font-weight: bold; }
+            .rc-sign .rc-box { height: 60px; vertical-align: bottom; }
+            .rc-bad { color: #000000; font-weight: bold; text-decoration: underline; }
+            .rc-warn { color: #000000; font-style: italic; }
+            .rc-ok { color: #000000; font-weight: bold; }
+            .rc-wait { color: #000000; font-style: italic; }
+            .rc-muted { color: #555555; }
+            .rc-notes { color: #333333; font-size: 11px; margin-top: 6px; }
+            /* The monthly payroll report's own parts, in the same black and white. */
+            .rc-stamp { color: #000000; border: 1.5px solid #000000; background: #ffffff; }
+            .rc-stamp-approved, .rc-stamp-to_approve, .rc-stamp-refused, .rc-stamp-not_raised {
+                color: #000000; border-color: #000000; background: #ffffff; }
+            .rc-card-green, .rc-card-red { border-top-color: #000000; }
+            .rc-table tr.rc-note td { color: #333333; }
+            .rc-person { background: #ffffff; color: #000000; border: 2px solid #000000; }
+            .rc-person .rc-meta { color: #333333; }
+            .rc-net td { background: #eeeeee; border: 2px solid #000000; color: #000000; }
+            .rc-alert { background: #ffffff; border: 1.5px dashed #000000; color: #000000; }
+        </style>
+        <!-- Colour, when asked for, over the black and white: Odoo's purple for the frame, as
+             on every screen, green, gold and red for a figure that has a meaning, and every
+             one of them still bold, underlined or framed as in black and white, so nothing is
+             told by its colour alone. -->
+        <style t-if="ink == 'colour'">
+            .rc-title { color: #4e3247; }
+            .rc-titlebar { border-bottom-color: #714b67; }
+            .rc-section { color: #4e3247; border-bottom-color: #714b67; }
+            .rc-card { border-color: #d3c3cf; border-top-color: #714b67; }
+            .rc-card .rc-value { color: #4e3247; }
+            .rc-card .rc-value.rc-bad, .rc-bad { color: #91352d; }
+            .rc-card .rc-value.rc-warn, .rc-warn { color: #4e3247; }
+            .rc-zaki { border-color: #714b67; }
+            .rc-zaki-title { color: #4e3247; }
+            .rc-card .rc-value.rc-ok, .rc-ok { color: #1f653c; }
+            .rc-card-red { border-top-color: #91352d; }
+            .rc-card-green { border-top-color: #1f653c; }
+            .rc-table th { background: #714b67; color: #ffffff; border-color: #714b67; }
+            .rc-table td { border-color: #d3c3cf; }
+            .rc-table tr.rc-branch td { background: #efe6ed; color: #4e3247; border-top-color: #714b67; }
+            .rc-table tr.rc-subtotal td { border-top-color: #714b67; }
+            .rc-table tr.rc-total td { background: #e6d8e3; color: #4e3247; border-top-color: #714b67;
+                                       border-bottom-color: #714b67; }
+            .rc-table tr.rc-zebra td { background: #f8f4f7; }
+            .rc-sign td { border-color: #714b67; }
+            .rc-sign .rc-role { background: #efe6ed; color: #4e3247; }
+            .rc-stamp-approved { color: #1f653c; border-color: #1f653c; background: #e8f3ec; }
+            .rc-stamp-to_approve { color: #7a5200; border-color: #915b0e; background: #fbf2de; }
+            .rc-stamp-refused { color: #91352d; border-color: #91352d; background: #fbeae8; }
+            .rc-person { border-color: #714b67; }
+            .rc-net td { background: #efe6ed; border-color: #714b67; color: #4e3247; }
+            .rc-alert { border-color: #915b0e; color: #7a5200; background: #fbf2de; }
+        </style>
+    </template>
+
+    <!-- The header and the footer, repeated on every page. Expects `company`, `printed_on` and
+         `department_line`; `confidential` replaces the default footer line; `external` (a letter that
+         leaves the company) drops it and the printer's name. -->
+    <template id="report_letterhead">
+        <div class="header">
+            <table style="width: 100%; border-bottom: 3px solid #000000; font-size: 10px; color: #333333; background: #ffffff">
+                <tr>
+                    <td style="width: 26%; vertical-align: middle; padding-bottom: 6px">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                             style="max-height: 60px; max-width: 190px;"/>
+                    </td>
+                    <td style="width: 48%; vertical-align: middle; text-align: center; padding-bottom: 6px">
+                        <div style="font-size: 15px; font-weight: bold; color: #000000" t-out="company.name"/>
+                        <div t-out="department_line"/>
+                    </td>
+                    <td style="width: 26%; vertical-align: middle; text-align: end; padding-bottom: 6px">
+                        <div><span>Printed</span> <span t-out="printed_on" t-options="{'widget': 'date'}"/></div>
+                        <div><span>Page</span> <span class="page"/> / <span class="topage"/></div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="footer">
+            <div style="border-top: 1px solid #000000; padding-top: 3px; text-align: center; font-size: 9px; color: #333333; background: #ffffff">
+                <span t-out="company.name"/>
+                <!-- A letter that leaves the company (the bank, carries the company's name
+                     only: no «internal use» stamp, no clerk's name. -->
+                <t t-if="not external">
+                    <span> - </span>
+                    <t t-if="confidential"><span t-out="confidential"/></t>
+                    <span t-else="">Confidential: for internal use.</span>
+                    <span> - </span>
+                    <span>Printed by</span> <span t-out="env.user.name"/>
+                </t>
+            </div>
+        </div>
+    </template>
+
+    <!-- Sign-off boxes. Only the people who act sign: the owner and the CCO watch and never
+         get a box. -->
+    <template id="report_signatures">
+        <table class="rc-sign">
+            <tr>
+                <td t-foreach="signatures" t-as="role" class="rc-role" t-out="role"/>
+            </tr>
+            <tr>
+                <td t-foreach="signatures" t-as="role" class="rc-box">
+                    <t t-if="role_first and prepared_by">
+                        <div t-out="prepared_by"/>
+                        <div class="rc-muted" t-out="printed_on" t-options="{'widget': 'date'}"/>
+                    </t>
+                    <div t-else="" class="rc-muted">Signature and date</div>
+                </td>
+            </tr>
+        </table>
+    </template>
+
+    <!-- The title and the filter line. A report of several sections in one document calls it per
+         section and gives report_page no title. -->
+    <template id="report_titlebar">
+        <table class="rc-titlebar">
+            <tr><td>
+                <p class="rc-title" t-out="report_title"/>
+                <div class="rc-sub" t-if="filters">
+                    <t t-foreach="filters" t-as="item">
+                        <span t-out="item[0]"/>: <strong t-out="item[1]"/>
+                        <span t-if="not item_last"> | </span>
+                    </t>
+                </div>
+            </td></tr>
+        </table>
+    </template>
+
+    <!-- The wrapper every report of this module calls: letterhead, title, filter line, the body
+         passed in (t-out="0"), notes and signatures. -->
+    <template id="report_page">
+        <t t-call="web.basic_layout">
+            <t t-set="company" t-value="company or env.company"/>
+            <t t-call="retail_reports.report_styles"/>
+            <t t-call="retail_reports.report_letterhead"/>
+            <div class="page rc-report">
+                <t t-if="report_title" t-call="retail_reports.report_titlebar"/>
+                <t t-out="0"/>
+                <!-- Zaki's recommendations, the most urgent first, in a box of their own. -->
+                <div class="rc-zaki" t-if="advice">
+                    <div class="rc-zaki-title">Zaki's recommendations</div>
+                    <ol><li t-foreach="advice" t-as="line" t-out="line"/></ol>
+                </div>
+                <div class="rc-notes" t-if="notes">
+                    <p t-foreach="notes" t-as="note" t-out="note" style="margin: 0 0 2px 0"/>
+                </div>
+                <t t-if="signatures" t-call="retail_reports.report_signatures"/>
+            </div>
+        </t>
+    </template>
+
+    <!-- One cell of the generic table: `column`, `value`, `currency`. -->
+    <template id="report_cell">
+        <t t-if="column['kind'] == 'money'">
+            <td class="rc-num"><span t-if="value or value == 0" t-out="value"
+                  t-options="{'widget': 'monetary', 'display_currency': currency}"/></td>
+        </t>
+        <!-- Every digit with its thousands, two decimals at most and none when whole, as the Word
+             copy's _figure prints it: '%g' kept six significant digits (1,250,000 read 1.25e+06). -->
+        <t t-elif="column['kind'] == 'number'">
+            <td t-att-class="'rc-num' if value else 'rc-num rc-muted'"
+                t-out="'{:,.2f}'.format(round(value, 2)).rstrip('0').rstrip('.') if value else '-'"/>
+        </t>
+        <t t-elif="column['kind'] == 'date'">
+            <td class="rc-num"><span t-if="value" t-out="value" t-options="{'widget': 'date'}"/></td>
+        </t>
+        <!-- Figures that may carry a sign or a percent: dir="ltr" keeps "+4.5%" from reading
+             "%4.5+" on an Arabic page. -->
+        <t t-elif="column['kind'] in ('amount', 'decimal') and isinstance(value, (int, float))">
+            <td class="rc-num"><span dir="ltr" t-out="value"
+                  t-options="{'widget': 'float', 'precision': 0 if column['kind'] == 'amount' else 2}"/></td>
+        </t>
+        <t t-elif="column['kind'] in ('percent', 'delta') and isinstance(value, (int, float))">
+            <td t-att-class="'rc-num' + (' rc-bad' if column['kind'] == 'delta' and value &lt; 0 else '')">
+                <span dir="ltr"><t t-if="column['kind'] == 'delta' and value &gt; 0">+</t><t t-out="value"
+                      t-options="{'widget': 'float', 'precision': 1}"/>%</span></td>
+        </t>
+        <!-- The cell is always there, its words inside it: a <td> carrying t-out of an empty
+             value is not printed at all, so a row with one blank cell lost it and everything
+             after slid one column left: the department quantities' net sales read under and
+             their own column stood empty. -->
+        <t t-else="">
+            <td><t t-out="value"/></td>
+        </t>
+    </template>
+
+    <!-- A summary row (a branch subtotal or the grand total): the figures it carries, its label
+         in the first column otherwise. -->
+    <template id="report_summary_row">
+        <t t-foreach="sheet['columns']" t-as="column">
+            <t t-if="column['key'] in row">
+                <t t-call="retail_reports.report_cell">
+                    <t t-set="value" t-value="row[column['key']]"/>
+                </t>
+            </t>
+            <td t-elif="column_first" t-out="label"/>
+            <td t-else=""/>
+        </t>
+    </template>
+
+    <!-- The generic sheet every wizard of this module fills (see retail.report.wizard). -->
+    <template id="report_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="sheet" t-value="sheets[doc.id]"/>
+                <t t-set="report_title" t-value="sheet['title']"/>
+                <t t-set="filters" t-value="sheet['filters']"/>
+                <t t-set="notes" t-value="sheet['notes']"/>
+                <t t-set="advice" t-value="sheet.get('advice')"/>
+                <t t-if="advice" t-set="notes" t-value="sheet['paper_notes']"/>
+                <t t-set="signatures" t-value="sheet['signatures']"/>
+                <t t-set="department_line" t-value="sheet['department_line']"/>
+                <t t-set="printed_on" t-value="sheet['printed_on']"/>
+                <t t-set="prepared_by" t-value="sheet['prepared_by']"/>
+                <t t-set="currency" t-value="sheet['currency']"/>
+                <t t-set="ink" t-value="sheet.get('ink')"/>
+                <t t-call="retail_reports.report_page">
+                    <!-- A card as the screen draws it: its tone, its growth beside the figure and
+                         the line under it; a long row of cards wraps rather than being cut. -->
+                    <table class="rc-cards" t-if="sheet['cards']">
+                        <tr t-foreach="sheet.get('card_rows') or [sheet['cards']]" t-as="cards">
+                            <td t-foreach="cards" t-as="card" class="rc-card">
+                                <div class="rc-label" t-out="card['label']"/>
+                                <div t-att-class="'rc-value' + {'bad': ' rc-bad', 'warn': ' rc-warn', 'good': ' rc-ok'}.get(card.get('tone'), '')">
+                                    <t t-if="card.get('kind') == 'money'">
+                                        <span t-out="card['value']"
+                                              t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                    </t>
+                                    <span t-else="" t-att-dir="'ltr' if card.get('ltr') else None" t-out="card['value']"/>
+                                    <span t-if="card.get('delta')" dir="ltr"
+                                          t-att-class="'rc-delta gh-' + (card.get('delta_tone') or 'muted')" t-out="card['delta']"/>
+                                </div>
+                                <div class="rc-card-sub" t-if="card.get('sub')" t-out="card['sub']"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <t t-if="sheet.get('caption')">
+                        <div class="rc-section" t-out="sheet['caption']"/>
+                        <div class="rc-sub" t-if="sheet.get('caption_sub')" t-out="sheet['caption_sub']"/>
+                    </t>
+                    <!-- Portrait A4 for every report: a wide sheet tightens its type rather
+                         than turning the page. -->
+                    <table t-att-class="'rc-table rc-dense' if len(sheet['columns']) &gt; 8 else 'rc-table'">
+                        <thead>
+                            <tr>
+                                <th style="width: 4%">#</th>
+                                <th t-foreach="sheet['columns']" t-as="column"
+                                    t-att-class="None if column['kind'] == 'text' else 'rc-num'"
+                                    t-out="column['label']"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-if="not any(group['rows'] for group in sheet['groups'])">
+                                <td t-att-colspan="len(sheet['columns']) + 1" class="rc-muted"
+                                    style="text-align: center" t-out="sheet['empty']"/>
+                            </tr>
+                            <t t-foreach="sheet['groups']" t-as="group">
+                                <tr class="rc-branch" t-if="group['name'] and group['rows']">
+                                    <td t-att-colspan="len(sheet['columns']) + 1" t-out="group['name']"/>
+                                </tr>
+                                <tr t-foreach="group['rows']" t-as="row"
+                                    t-att-class="' '.join(filter(None, ['rc-zebra' if row_index % 2 else None, row.get('_tone') and 'rc-row-' + row['_tone']])) or None">
+                                    <td class="rc-num" t-out="row_index + 1"/>
+                                    <t t-foreach="sheet['columns']" t-as="column">
+                                        <t t-call="retail_reports.report_cell">
+                                            <t t-set="value" t-value="row.get(column['key'])"/>
+                                        </t>
+                                    </t>
+                                </tr>
+                                <tr class="rc-subtotal" t-if="group['subtotal'] and group['rows']">
+                                    <td/>
+                                    <t t-call="retail_reports.report_summary_row">
+                                        <t t-set="row" t-value="group['subtotal']"/>
+                                        <t t-set="label">Branch total</t>
+                                    </t>
+                                </tr>
+                            </t>
+                            <tr class="rc-total" t-if="sheet['totals'] and any(group['rows'] for group in sheet['groups'])">
+                                <td/>
+                                <t t-call="retail_reports.report_summary_row">
+                                    <t t-set="row" t-value="sheet['totals']"/>
+                                    <t t-set="label">Total</t>
+                                </t>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- One template per report: the generic sheet under the report's own name, so each has a
+         values model of its own (report.retail_reports.<name>). -->
+    <template id="report_overtime"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_leave"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_violation"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_records"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_charge"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_payslip"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_employee"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_departure"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_travel"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_applicant"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_final_settlement"><t t-call="retail_reports.report_sheet"/></template>
+    <template id="report_sales"><t t-call="retail_reports.report_sheet"/></template>
+
+</odoo>

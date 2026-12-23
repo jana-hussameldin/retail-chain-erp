@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- The day in the user's own date format with Odoo's picker, not the browser's
+         mm/dd/yyyy, and the button the page's own. -->
+    <t t-name="retail_smart_sales.InvoiceCheck">
+        <div class="gss_check">
+            <select class="form-select form-select-sm" t-model="state.check.branch_id">
+                <option value="">All branches</option>
+                <option t-foreach="state.branches" t-as="branch" t-key="branch.id" t-att-value="branch.id" t-esc="branch.name"/>
+            </select>
+            <div class="gss_check_day">
+                <DateTimeInput type="'date'" value="checkDay" placeholder.translate="Day"
+                               onChange.bind="setCheckDay" onApply.bind="setCheckDay"/>
+            </div>
+            <input type="text" class="form-control form-control-sm" placeholder="Invoice no." t-model="state.check.doc_no"/>
+            <input type="number" step="0.01" class="form-control form-control-sm" placeholder="Amount" t-model="state.check.amount"/>
+            <button type="button" class="gss_btn gss_btn_solid gss_check_find" t-on-click="() => this.checkInvoice()">
+                <i class="fa fa-search"/> <span>Find</span>
+            </button>
+        </div>
+        <div t-if="state.check.error" class="gss_error" t-esc="state.check.error"/>
+        <t t-if="state.check.result">
+            <t t-set="section" t-value="state.check.result"/>
+            <t t-call="retail_smart_sales.Table"/>
+        </t>
+    </t>
+
+</templates>

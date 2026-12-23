@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- A user sees the branches they are allowed, and no others.
+             ========================================================== Read through
+             department_id rather than through a company_id column of each model's own. Those
+             thirteen models already carry department_id, every attendance rule already filters
+             on it, and it is stamped at capture on a punch precisely so it cannot move. Adding
+             a company column beside it would be a second place the branch is written down,
+             free to disagree with the first. Through branch_company_owner_id and not
+             branch_company_id. The raw field is set on a branch and on head office only; a
+             section inside a branch (التشغيل, الكاشير) has none on purpose, and every real
+             employee sits in a section. Asking the raw field therefore returned empty for
+             almost every record, the empty arm below showed it to everybody, and the branch
+             selector was inert on exactly the screens people read while looking correct on the
+             few records filed straight onto a branch department. The `company = False` arm is
+             not decoration: a record whose department has no company yet — a branch created
+             this morning, before somebody pressed the button — would otherwise vanish for
+             everybody at once, which is the failure mode that reads as data loss rather than
+             as configuration. The `department = False` arm beside it is the same case one step
+             earlier. A path through department_id matches no record whose department is empty,
+             so the company-wide month close (it has no department by design) and the days and
+             attendance of anybody filed without one were hidden from everybody, the
+             administrator included. The companies are the ones ticked in the switcher, for
+             everybody, HR included. res.users._retail_branch_rule_companies says which.
+             Security rules are written on every upgrade on purpose (noupdate="0"): a boundary
+             that only reaches freshly installed databases is not a boundary. Same reasoning as
+             ar_hr. -->
+
+        <record id="punch_rule_branch_company" model="ir.rule">
+            <field name="name">Punches: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_retail_attendance_punch"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <record id="attendance_day_rule_branch_company" model="ir.rule">
+            <field name="name">Attendance days: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_retail_attendance_day"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <record id="daily_attendance_rule_branch_company" model="ir.rule">
+            <field name="name">Daily check in/out: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_ar_daily_attendance"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <record id="month_close_rule_branch_company" model="ir.rule">
+            <field name="name">Monthly close: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_retail_attendance_month_close"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <record id="device_rule_branch_company" model="ir.rule">
+            <field name="name">Terminals: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_retail_biometric_device"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <record id="enrolment_rule_branch_company" model="ir.rule">
+            <field name="name">Terminal enrolments: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_retail_device_enrolment"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <record id="branch_policy_rule_branch_company" model="ir.rule">
+            <field name="name">Branch policies: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_retail_branch_policy"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <record id="shift_roster_rule_branch_company" model="ir.rule">
+            <field name="name">Shift rosters: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_retail_shift_roster"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <!-- The unknown-number list is a view over the scans, so the punch rule above does not
+             reach it: without its own, a branch chosen in the selector still listed every
+             branch's unknown numbers. -->
+        <record id="unknown_number_rule_branch_company" model="ir.rule">
+            <field name="name">Unknown numbers: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_retail_unknown_number"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <!-- The numbers whose scans sit on more than one employee (scan owner correction) are a
+             view over the scans as well, and listed every branch's to anybody until they had a
+             rule of their own, as the unknown numbers did. -->
+        <record id="split_number_rule_branch_company" model="ir.rule">
+            <field name="name">Numbers on more than one employee: only the branches this user is allowed</field>
+            <field name="model_id" ref="ar_attendance.model_retail_split_number"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+        <record id="hr_attendance_rule_branch_company" model="ir.rule">
+            <field name="name">Attendance: only the branches this user is allowed</field>
+            <field name="model_id" ref="hr_attendance.model_hr_attendance"/>
+            <field name="domain_force">['|', '|', ('department_id', '=', False), ('department_id.branch_company_owner_id', '=', False), ('department_id.branch_company_owner_id', 'in', user._retail_branch_rule_companies(company_ids))]</field>
+        </record>
+
+    </data>
+</odoo>

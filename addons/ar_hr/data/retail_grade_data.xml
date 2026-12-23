@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: HR maintains these records from the interface (the medical insurance tier in
+         particular is still to be filled in), so a module upgrade must not overwrite their edits.
+         The ten grades below are a starting point, not a fixed list. -->
+    <data noupdate="1">
+
+        <!-- G1 to G4 are appraised on KPIs. -->
+        <record id="grade_g1" model="retail.grade">
+            <field name="name">G1</field>
+            <field name="sequence">1</field>
+            <field name="evaluation_type">kpi</field>
+        </record>
+
+        <record id="grade_g2" model="retail.grade">
+            <field name="name">G2</field>
+            <field name="sequence">2</field>
+            <field name="evaluation_type">kpi</field>
+        </record>
+
+        <record id="grade_g3" model="retail.grade">
+            <field name="name">G3</field>
+            <field name="sequence">3</field>
+            <field name="evaluation_type">kpi</field>
+        </record>
+
+        <record id="grade_g4" model="retail.grade">
+            <field name="name">G4</field>
+            <field name="sequence">4</field>
+            <field name="evaluation_type">kpi</field>
+        </record>
+
+        <!-- G5 to G10 are appraised on the 100-point model. -->
+        <record id="grade_g5" model="retail.grade">
+            <field name="name">G5</field>
+            <field name="sequence">5</field>
+            <field name="evaluation_type">points_100</field>
+        </record>
+
+        <record id="grade_g6" model="retail.grade">
+            <field name="name">G6</field>
+            <field name="sequence">6</field>
+            <field name="evaluation_type">points_100</field>
+        </record>
+
+        <record id="grade_g7" model="retail.grade">
+            <field name="name">G7</field>
+            <field name="sequence">7</field>
+            <field name="evaluation_type">points_100</field>
+        </record>
+
+        <record id="grade_g8" model="retail.grade">
+            <field name="name">G8</field>
+            <field name="sequence">8</field>
+            <field name="evaluation_type">points_100</field>
+        </record>
+
+        <record id="grade_g9" model="retail.grade">
+            <field name="name">G9</field>
+            <field name="sequence">9</field>
+            <field name="evaluation_type">points_100</field>
+        </record>
+
+        <record id="grade_g10" model="retail.grade">
+            <field name="name">G10</field>
+            <field name="sequence">10</field>
+            <field name="evaluation_type">points_100</field>
+        </record>
+
+    </data>
+</odoo>

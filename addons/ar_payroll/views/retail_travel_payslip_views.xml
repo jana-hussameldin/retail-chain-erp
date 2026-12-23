@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The payslip-aware half of the travel request form. It lives here rather than in
+         ar_travel because payslip_id does: the travel module is deliberately kept
+         ignorant of payroll, so anything that names a payslip belongs on this side. -->
+    <record id="view_travel_request_form_payroll" model="ir.ui.view">
+        <field name="name">retail.travel.allowance.request.form.payroll</field>
+        <field name="model">retail.travel.allowance.request</field>
+        <field name="inherit_id" ref="ar_travel.view_travel_request_form"/>
+        <field name="arch" type="xml">
+            <sheet position="inside">
+                <field name="payslip_id" invisible="1"/>
+            </sheet>
+
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-success" role="alert" invisible="state != 'approved'"
+                     name="retail_will_be_paid_by_payroll">
+                    Approved. <b>Payroll will carry this on the employee's payslip</b> for the
+                    month the journey ended in, and mark it paid when that payslip is confirmed.
+                    Use <b>Mark as Paid</b> only if the money is being handed over directly
+                    instead, which takes it off the payslip.
+                </div>
+                <div class="alert alert-warning" role="alert"
+                     invisible="state != 'paid' or payslip_id"
+                     name="retail_paid_outside_payroll">
+                    Paid by hand, outside payroll, so <b>this does not appear on any payslip.</b>
+                    If that was not intended, use <b>Reverse Payment</b> to put it back where
+                    payroll can carry it.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizards are records like any other: without a rule anyone holding the model's access
+         reads or edits a colleague's wizard by id. Global, so it holds for every role. -->
+    <record id="rule_gm_refuse_wizard_own" model="ir.rule">
+        <field name="name">Approval refusal: own wizards only</field>
+        <field name="model_id" ref="model_retail_gm_refuse_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_departure_own" model="ir.rule">
+        <field name="name">Departure: own wizards only</field>
+        <field name="model_id" ref="model_retail_departure"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_departure_line_own" model="ir.rule">
+        <field name="name">Departure lines: own wizards only</field>
+        <field name="model_id" ref="model_retail_departure_line"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_leaving_date_correct_own" model="ir.rule">
+        <field name="name">Correct leaving date: own wizards only</field>
+        <field name="model_id" ref="model_retail_leaving_date_correct"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

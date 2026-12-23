@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Outside any noupdate block, so it runs on install and on every upgrade alike. A branch
+         added from the interface next month gets its company from this same line rather than
+         from somebody remembering to press a button, which is the pattern already used for the
+         branch work locations, the branch policies and the branch letters. Both calls only touch
+         what is still unset, so nothing decided afterwards is overwritten. -->
+    <function model="hr.department" name="_retail_setup_branch_companies"/>
+    <function model="hr.department" name="_retail_correct_branch_company_names"/>
+    <function model="retail.branch.alignment" name="_align_everything"/>
+    <!-- After the companies exist, so the branch company is renamed with its branch. -->
+    <function model="hr.department" name="_retail_rename_branch_everywhere"/>
+    <function model="hr.department" name="_retail_name_head_office_company"/>
+
+</odoo>

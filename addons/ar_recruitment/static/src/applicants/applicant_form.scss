@@ -1,0 +1,67 @@
+// The application as HR opens it: a head that says who it is, the stages as steps, and each section
+// of the employment form in a card of its own.
+.o_rc_applicant_form {
+    .o_rc_app_hero {
+        display: flex; align-items: center; gap: 1.1rem;
+        padding: 1rem 1.1rem; margin-bottom: 1rem;
+        border-radius: 16px;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--rc-plum) 10%, transparent), color-mix(in srgb, var(--rc-plum) 2%, transparent));
+        h1 { font-size: 1.75rem; font-weight: 800; }
+    }
+    .o_rc_app_photo {
+        flex: 0 0 auto;
+        img, .o_image_placeholder {
+            width: 92px !important; height: 92px !important; object-fit: cover;
+            border-radius: 20px; box-shadow: 0 6px 16px rgba(74, 44, 111, .18);
+        }
+    }
+    .o_rc_app_chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .55rem; }
+    .o_rc_chip {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: .82rem; font-weight: 700; padding: 3px 11px; border-radius: 20px;
+        color: var(--rc-plum-ink); background-color: color-mix(in srgb, var(--rc-plum) 12%, transparent);
+        .o_field_widget { display: inline; }
+        &.o_rc_chip_info { color: var(--rc-info); background-color: var(--rc-info-soft); }
+        &.o_rc_chip_warn { color: var(--rc-warn); background-color: var(--rc-warn-soft); }
+    }
+    .o_rc_app_contact {
+        flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px;
+        .btn { min-width: 9rem; border-radius: 12px; font-weight: 700; }
+        .o_rc_app_wa { color: #fff; background-color: #25d366; border-color: #25d366;
+            &:hover { background-color: #1ebe5a; } }
+    }
+
+    // The stages as steps: rounded, the current one filled.
+    .o_statusbar_status .o_arrow_button {
+        border-radius: 20px !important;
+        margin-inline-start: 4px;
+        &::before, &::after { display: none !important; }
+        &.o_arrow_button_current {
+            color: #fff !important; background-color: $o-brand-primary !important; opacity: 1 !important;
+            * { color: rgba(255, 255, 255, .85) !important; }
+        }
+    }
+
+    // Each section of the employment form a card, not a heading over a run of fields.
+    .o_notebook .o_inner_group:has(> .o_horizontal_separator, > .g-col-sm-2 > .o_horizontal_separator),
+    .o_notebook .o_group .o_inner_group:has(.o_horizontal_separator) {
+        padding: .8rem 1rem; border-radius: 14px;
+        border: 1px solid $border-color;
+        background-color: color-mix(in srgb, var(--rc-plum) 2%, transparent);
+    }
+    // Odoo lays the two halves out as 50% flex columns; the gap is taken out of their width.
+    .o_notebook .o_group.row {
+        column-gap: .8rem; row-gap: .8rem; margin-bottom: .8rem;
+        > .o_inner_group.col-lg-6 {
+            @include media-breakpoint-up(lg) { flex: 0 0 calc(50% - .4rem); max-width: calc(50% - .4rem); }
+        }
+    }
+    .o_notebook .o_horizontal_separator {
+        color: var(--rc-plum-ink); font-weight: 800; border-bottom: 0;
+    }
+
+    @include media-breakpoint-down(md) {
+        .o_rc_app_hero { flex-wrap: wrap; }
+        .o_rc_app_contact { flex-direction: row; width: 100%; .btn { flex: 1 1 0; } }
+    }
+}

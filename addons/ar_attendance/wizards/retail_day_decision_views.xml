@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- «قرار الـ HR (يدوي)»: opened from the box on the day form, on the choice pressed. The
+         system's own calculation at the top, the choice, how much for a manual deduction, what
+         the choice does, and the reason, which is always asked. -->
+    <record id="view_attendance_day_decision_form" model="ir.ui.view">
+        <field name="name">retail.attendance.day.decision.form</field>
+        <field name="model">retail.attendance.day.decision</field>
+        <field name="arch" type="xml">
+            <form string="HR decision">
+                <field name="day_id" invisible="1"/>
+                <group>
+                    <field name="employee_id" readonly="1" options="{'no_open': True}"/>
+                    <field name="date" readonly="1"/>
+                    <field name="system_result"/>
+                    <field name="choice" widget="radio"/>
+                    <field name="deduction_preset" widget="radio"
+                           invisible="choice != 'deduction'" required="choice == 'deduction'"/>
+                    <field name="deduction_other"
+                           invisible="choice != 'deduction' or deduction_preset != 'other'"/>
+                    <field name="balance_covered" invisible="1"/>
+                    <field name="not_for_lateness"
+                           invisible="choice != 'deduction' or not balance_covered"/>
+                    <field name="choice_note" invisible="not choice"/>
+                    <field name="reason" placeholder="Why HR decides the day this way"/>
+                </group>
+                <div class="alert alert-info mb-0" role="status">
+                    <p class="mb-1">The decision holds through every recalculation until HR presses “Back to the automatic calculation” on the day. The system's own calculation stays beside it.</p>
+                    <p class="mb-0">HR approves it alone, for any employee, on a day of a month still open. Nobody decides their own day.</p>
+                </div>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

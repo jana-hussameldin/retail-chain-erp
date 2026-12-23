@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_dashboard.UnlinkedFingerprints">
+        <div class="rc_dash rc_unlinked">
+            <div class="rc_main">
+                <div class="rc_kpi_row rc_unlinked_summary">
+                    <div class="rc_kpi rc_kpi_alert rc_unlinked_figure">
+                        <div class="rc_kpi_label">Employees with no fingerprint number</div>
+                        <div class="rc_kpi_value"><span t-esc="state.employees.length"/>
+                            <small class="rc_kpi_unit">employees</small></div>
+                    </div>
+                    <div t-if="state.canLink" class="rc_kpi rc_kpi_warning rc_unlinked_figure">
+                        <div class="rc_kpi_label">Numbers on the terminals linked to nobody</div>
+                        <div class="rc_kpi_value"><span t-esc="state.unknownCount"/>
+                            <small class="rc_kpi_unit">numbers</small></div>
+                    </div>
+                </div>
+
+                <div t-if="state.loading" class="o_rc_skel" role="status" aria-busy="true">
+                    <span class="visually-hidden">Loading…</span>
+                    <div t-foreach="[1, 2, 3, 4, 5]" t-as="n" t-key="n" class="o_rc_skel_row"/>
+                </div>
+                <t t-else="">
+                    <div t-if="!state.employees.length" class="rc_unlinked_empty">
+                        <i class="fa fa-check-circle"/> Everybody on staff has a fingerprint number.
+                    </div>
+                    <t t-else="">
+                        <div class="rc_filters">
+                            <div class="rc_chips">
+                                <button class="rc_chip" t-att-class="{rc_chip_on: state.branch === null}"
+                                        t-on-click="() => this.state.branch = null">All branches</button>
+                                <button t-foreach="branches" t-as="branch" t-key="branch.id"
+                                        class="rc_chip" t-att-class="{rc_chip_on: state.branch === branch.id}"
+                                        t-on-click="() => this.state.branch = branch.id">
+                                    <t t-esc="branch.name"/> (<t t-esc="branch.count"/>)
+                                </button>
+                            </div>
+                            <input class="rc_date rc_unlinked_search" type="search"
+                                   placeholder="Search by employee name…"
+                                   t-on-input="(ev) => this.state.term = ev.target.value"/>
+                        </div>
+
+                        <div class="rc_unlinked_grid">
+                            <div t-foreach="shown" t-as="employee" t-key="employee.id" class="rc_unlinked_card">
+                                <div class="rc_unlinked_head">
+                                    <span class="rc_unlinked_avatar" t-esc="initials(employee.name)"/>
+                                    <div class="rc_unlinked_who">
+                                        <div class="rc_unlinked_name" t-esc="employee.name"/>
+                                        <div class="rc_unlinked_meta">
+                                            <t t-if="employee.job"><t t-esc="employee.job"/> · </t>
+                                            <t t-esc="employee.place"/>
+                                        </div>
+                                    </div>
+                                    <div t-if="employee.hired" class="rc_unlinked_since">
+                                        <span>Working since</span>
+                                        <strong t-esc="employee.hired"/>
+                                        <span t-esc="employee.days"/>
+                                    </div>
+                                </div>
+
+                                <div class="rc_unlinked_section">
+                                    <h4>Fingerprint terminals at their branch</h4>
+                                    <div t-if="!employee.devices.length" class="rc_unlinked_note">
+                                        No terminal is registered at this branch.
+                                    </div>
+                                    <span t-foreach="employee.devices" t-as="device" t-key="device.id"
+                                          class="rc_unlinked_device">
+                                        <i class="rc_unlinked_dot" t-att-class="'rc_unlinked_dot_' + device.state"/>
+                                        <t t-esc="device.name"/> · <t t-esc="device.state_label"/>
+                                    </span>
+                                </div>
+
+                                <div t-if="state.canLink and employee.devices.length" class="rc_unlinked_section">
+                                    <h4>Numbers seen on their branch's terminals and linked to nobody</h4>
+                                    <div t-if="!employee.numbers.length" class="rc_unlinked_note">
+                                        No unknown numbers on these terminals: they are probably not registered on the
+                                        terminal yet. Register them there first, or type their number if you know it.
+                                    </div>
+                                    <div t-foreach="employee.numbers" t-as="number" t-key="number.id"
+                                         class="rc_unlinked_number" role="button"
+                                         t-att-class="{rc_unlinked_number_on: state.pick[employee.id].numberId === number.id}"
+                                         t-on-click="() => this.pickNumber(employee, number)">
+                                        <i class="rc_unlinked_radio"/>
+                                        <span class="rc_unlinked_code" t-esc="number.code"/>
+                                        <span class="rc_unlinked_seen" t-esc="number.seen"/>
+                                        <span t-if="number.probable" class="rc_unlinked_probable">
+                                            <i class="fa fa-check"/> Probably them
+                                        </span>
+                                    </div>
+                                    <div class="rc_unlinked_manual">
+                                        <span>Or type their number on the terminal:</span>
+                                        <input class="rc_date" type="text" inputmode="numeric" placeholder="Number…"
+                                               t-att-value="state.pick[employee.id].code"
+                                               t-on-input="(ev) => this.typeCode(employee, ev)"/>
+                                        <select class="rc_date" t-on-change="(ev) => this.pickDevice(employee, ev)">
+                                            <option t-foreach="employee.devices" t-as="device" t-key="device.id"
+                                                    t-att-value="device.id" t-esc="device.name"
+                                                    t-att-selected="state.pick[employee.id].deviceId === device.id"/>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="rc_unlinked_actions">
+                                    <button t-if="state.canLink and employee.devices.length" class="btn btn-primary"
+                                            t-att-disabled="!choice(employee) or state.busy"
+                                            t-on-click="() => this.link(employee)">
+                                        <i t-if="state.busy === employee.id" class="fa fa-spinner fa-spin"/>
+                                        <t t-esc="linkLabel(employee)"/>
+                                    </button>
+                                    <button class="btn btn-secondary" t-on-click="() => this.openEmployee(employee)">
+                                        Open the employee
+                                    </button>
+                                    <a t-if="state.canLink" href="#" class="rc_unlinked_skip"
+                                       title="For somebody whose work is not at one door: they are not meant to be on any terminal."
+                                       t-on-click.prevent="() => this.notExpected(employee)">Not expected to scan</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div t-if="!shown.length" class="rc_unlinked_empty">Nobody matches.</div>
+                    </t>
+                </t>
+            </div>
+        </div>
+    </t>
+
+</templates>

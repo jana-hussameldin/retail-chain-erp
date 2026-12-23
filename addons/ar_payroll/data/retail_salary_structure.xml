@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        The Retail Chain salary structure: one, for everybody.
+
+        OCA's payroll module ships NO salary rules and NO categories at all; it is an engine with
+        an empty rulebook. The categories and the structure record are seeded here; the rules
+        themselves are written from models/hr_payroll_structure.py (RULES) by the function below,
+        on every install and upgrade, because the structure is fixed by the owner's instruction
+        and a rule seeded under noupdate never receives a correction (see that file).
+    -->
+    <data noupdate="1">
+
+        <record id="category_basic" model="hr.salary.rule.category">
+            <field name="name">Basic</field>
+            <field name="code">BASIC</field>
+        </record>
+
+        <record id="category_allowance" model="hr.salary.rule.category">
+            <field name="name">Allowances</field>
+            <field name="code">ALW</field>
+        </record>
+
+        <record id="category_deduction" model="hr.salary.rule.category">
+            <field name="name">Deductions</field>
+            <field name="code">DED</field>
+        </record>
+
+        <record id="category_gross" model="hr.salary.rule.category">
+            <field name="name">Gross</field>
+            <field name="code">GROSS</field>
+        </record>
+
+        <record id="category_net" model="hr.salary.rule.category">
+            <field name="name">Net</field>
+            <field name="code">NET</field>
+        </record>
+
+        <!-- The employer's insurance share: a cost to the company, on the payslip for the record
+             and the monthly report, never in NET. -->
+        <record id="category_company" model="hr.salary.rule.category">
+            <field name="name">Company Contribution</field>
+            <field name="code">COMP</field>
+        </record>
+
+        <record id="structure_retail" model="hr.payroll.structure">
+            <field name="name">Retail Chain</field>
+            <field name="code">GH_BASE</field>
+        </record>
+
+    </data>
+
+    <!-- Outside noupdate, and in this order: the rules first; then overtime not yet paid onto
+         the current multiplier (here and not in ar_attendance because only this module knows
+         which overtime a confirmed payslip has already paid, and that override is loaded by now;
+         idempotent, an upgrade with nothing to change does nothing); then every contract onto the
+         structure and every open payslip recomputed against both. Re-stamped after the
+         recompute, an open payslip kept the old overtime line until something touched it. -->
+    <function model="hr.payroll.structure" name="_retail_sync_rules"/>
+    <function model="hr.attendance" name="_retail_restamp_overtime_multiplier"/>
+    <function model="hr.payroll.structure" name="_retail_attach_to_every_contract"/>
+
+    <!-- noupdate: the cap is the company's to tune, and every upgrade used to put it back to 20.
+         On an update Odoo skips a record of a noupdate block that already exists, so this reaches
+         installed databases too: their value is left as it is. -->
+    <data noupdate="1">
+        <record id="param_advance_max_percent" model="ir.config_parameter">
+            <field name="key">ar_payroll.advance_max_percent</field>
+            <field name="value">20</field>
+        </record>
+    </data>
+    <!-- Re-runs ar_hr's admin grant now that the payroll/recruitment groups exist: on a fresh
+         install ar_hr ran first and could not grant them (see ar_hr/data/retail_admin_groups.xml). -->
+    <function model="res.users" name="_retail_grant_admin_full_access"/>
+    <function model="res.users" name="_retail_drop_oca_payroll_user"/>
+
+    <function model="ir.ui.menu" name="_retail_hide_unused_apps"/>
+</odoo>

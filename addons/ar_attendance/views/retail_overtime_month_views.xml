@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The month's overtime, one row a person: the hours, what HR took off and the value, and
+         the month approved once. The days stay underneath, oldest first, each with its Edit
+         for whoever may change it. -->
+    <record id="view_overtime_month_list" model="ir.ui.view">
+        <field name="name">retail.overtime.month.list</field>
+        <field name="model">retail.overtime.month</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" edit="false"
+                  decoration-success="state == 'approved'"
+                  decoration-danger="state == 'refused'"
+                  decoration-bf="state == 'draft'">
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="department_id" options="{'no_open': True}"
+                       context="{'hierarchical_naming': False}"/>
+                <field name="date_to" string="Month to" optional="show"/>
+                <field name="day_count" sum="Days"/>
+                <field name="calculated_hours" widget="float_time" sum="Calculated"/>
+                <field name="reduced_hours" widget="float_time" sum="Taken off"
+                       decoration-warning="reduced_hours &gt; 0"/>
+                <field name="hours" widget="float_time" sum="Final" class="fw-bold"/>
+                <field name="amount" sum="Value" class="fw-bold"
+                       groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'draft'"
+                       decoration-info="state == 'proposed'"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_overtime_month_form" model="ir.ui.view">
+        <field name="name">retail.overtime.month.form</field>
+        <field name="model">retail.overtime.month</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <!-- «رقم واحد للشهر»: the General Manager lowers the month's hours in one
+                         figure, with the reason, before approving it. -->
+                    <button name="action_month_set_hours" type="object" class="btn-secondary"
+                            string="Set the Month's Hours"
+                            groups="ar_hr.group_ceo"
+                            invisible="state not in ('draft', 'proposed')"/>
+                    <button name="action_month_approve" type="object" class="btn-primary"
+                            string="Approve the Month"
+                            groups="ar_hr.group_ceo"
+                            invisible="state not in ('draft', 'proposed')"/>
+                    <button name="action_month_refuse" type="object" class="btn-secondary"
+                            string="Refuse the Month"
+                            groups="ar_hr.group_ceo"
+                            invisible="state not in ('draft', 'proposed')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="1" options="{'no_open': True}"/></h1>
+                        <!-- The branch and the month side by side, no separators: a span holding only
+                             "·" is exported as a term of its own. -->
+                        <div class="d-flex flex-wrap align-items-center gap-3 text-muted">
+                            <field name="department_id" readonly="1" options="{'no_open': True}"
+                                   context="{'hierarchical_naming': False}"/>
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to" readonly="1"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="calculated_hours" widget="float_time"/>
+                            <field name="reduced_hours" widget="float_time"
+                                   decoration-warning="reduced_hours &gt; 0"/>
+                        </group>
+                        <group>
+                            <field name="hours" widget="float_time" class="fw-bold"/>
+                            <field name="amount" class="fw-bold"
+                                   groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="status" invisible="not has_reduction">
+                        Hours were taken off this month: each changed day shows who changed it,
+                        when and why.
+                    </div>
+                    <field name="has_reduction" invisible="1"/>
+                    <field name="attendance_ids" readonly="1">
+                        <list create="false" delete="false" edit="false"
+                              decoration-warning="retail_overtime_adjusted"
+                              decoration-danger="retail_overtime_state == 'refused'">
+                            <field name="retail_shift_day" string="Day"/>
+                            <field name="retail_overtime_in_clock" string="Arrived"/>
+                            <field name="retail_overtime_out_clock" string="Left"/>
+                            <field name="retail_overtime_rest_day" string="Weekly rest" optional="show"
+                                   width="90px"/>
+                            <field name="retail_overtime_calculated_hours" string="Calculated"
+                                   widget="float_time"/>
+                            <field name="retail_overtime_hours" string="Final" widget="float_time"
+                                   class="fw-bold"/>
+                            <field name="retail_overtime_amount" string="Value"
+                                   groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_finance_manager,ar_hr.group_ceo"/>
+                            <field name="retail_overtime_currency_id" column_invisible="1"/>
+                            <field name="retail_overtime_state" string="Status" widget="badge"
+                                   width="160px"
+                                   decoration-warning="retail_overtime_state == 'draft'"
+                                   decoration-info="retail_overtime_state == 'proposed'"
+                                   decoration-success="retail_overtime_state == 'approved'"
+                                   decoration-danger="retail_overtime_state == 'refused'"/>
+                            <field name="retail_overtime_adjusted" column_invisible="1"/>
+                            <field name="retail_overtime_adjustment_reason" string="Why it was changed"/>
+                            <field name="retail_overtime_adjusted_by" string="Changed by" optional="show"/>
+                            <field name="retail_overtime_adjusted_on" string="Changed on" optional="show"/>
+                            <field name="retail_overtime_may_adjust" column_invisible="1"/>
+                            <button name="action_overtime_adjust" type="object" string="Edit"
+                                    icon="fa-pencil" class="btn-link"
+                                    invisible="not retail_overtime_may_adjust"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_overtime_month_search" model="ir.ui.view">
+        <field name="name">retail.overtime.month.search</field>
+        <field name="model">retail.overtime.month</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="current_month" string="This month" domain="[('is_current', '=', True)]"/>
+                <filter name="previous_month" string="Last month" domain="[('is_previous', '=', True)]"/>
+                <separator/>
+                <filter name="waiting" string="Waiting for the General Manager" domain="[('state', 'in', ('draft', 'proposed'))]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <filter name="reduced" string="Hours taken off" domain="[('has_reduction', '=', True)]"/>
+                <group>
+                    <filter name="group_branch" string="Branch" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date_to'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+                <searchpanel>
+                    <field name="department_id" string="Branches" icon="fa-building"
+                           enable_counters="1"/>
+                    <field name="state" string="Status" select="multi" icon="fa-flag"
+                           enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_overtime_month" model="ir.actions.act_window">
+        <field name="name">Monthly Overtime</field>
+        <field name="res_model">retail.overtime.month</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_overtime_month_search"/>
+        <field name="context">{'search_default_current_month': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No overtime this month yet</p>
+            <p>Each person's overtime for the month, added up from the days: the hours, what was
+               taken off and the value. The General Manager approves the month once.</p>
+        </field>
+    </record>
+
+    <record id="view_overtime_month_hours_wizard_form" model="ir.ui.view">
+        <field name="name">retail.overtime.month.hours.wizard.form</field>
+        <field name="model">retail.overtime.month.hours.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="employee_id" options="{'no_open': True}"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="hours" widget="float_time"/>
+                    <field name="reason" placeholder="Why the month's hours are lowered"/>
+                </group>
+                <p class="text-muted">
+                    The hours come off the month's latest days first, each with this reason. They
+                    can only be lowered: the fingerprint sets the most the month can be.
+                </p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_overtime_month"
+              name="Monthly Overtime"
+              parent="menu_overtime_group"
+              action="action_overtime_month"
+              groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo"
+              sequence="5"/>
+
+</odoo>

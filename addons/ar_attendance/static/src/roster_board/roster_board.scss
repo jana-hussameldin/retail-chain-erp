@@ -1,0 +1,86 @@
+// The week as a grid (roster_board.js).
+.o_rc_roster {
+    background-color: $o-webclient-background-color;
+    .o_rc_roster_inner { padding: 1.25rem 1.5rem; }
+    .o_rc_roster_head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1rem;
+        .btn { border-radius: 10px; font-weight: 700; }
+    }
+    .o_rc_roster_title { font-weight: 800; margin: 0; }
+    .o_rc_roster_branch { width: auto; min-width: 12rem; border-radius: 10px; font-weight: 700; }
+    .o_rc_roster_alert {
+        display: inline-flex; gap: 4px; align-items: center; margin-inline-start: .5rem;
+        padding: 1px 10px; border-radius: 20px; font-weight: 700; font-size: .85rem;
+        color: var(--rc-bad); background-color: var(--rc-bad-soft);
+    }
+    .o_rc_roster_locked {
+        margin-bottom: .8rem; padding: .55rem .9rem; border-radius: 12px; font-weight: 700;
+        color: var(--rc-warn); background-color: var(--rc-warn-soft);
+    }
+    .o_rc_roster_empty { padding: 3rem; text-align: center; color: $text-muted; }
+
+    .o_rc_roster_grid {
+        display: grid; grid-template-columns: minmax(11rem, 14rem) repeat(7, minmax(6.5rem, 1fr));
+        gap: 6px; padding: .9rem; border-radius: 16px;
+        border: 1px solid $border-color; background-color: $o-view-background-color;
+        transition: opacity .2s ease;
+        &.o_rc_roster_loading { opacity: .5; }
+    }
+    .o_rc_roster_day {
+        text-align: center; color: $text-muted; font-size: .85rem; padding: .3rem 0;
+        b { font-size: 1rem; color: $body-color; }
+        &.o_rc_today { color: var(--rc-plum-ink); b { color: var(--rc-plum-ink); } }
+    }
+    .o_rc_roster_person { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+    .o_rc_roster_avatar {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+        display: inline-flex; align-items: center; justify-content: center;
+        color: #fff; font-weight: 800;
+    }
+    .o_rc_tone_0 { background-color: var(--rc-tone-0); } .o_rc_tone_1 { background-color: var(--rc-tone-1); }
+    .o_rc_tone_2 { background-color: var(--rc-tone-2); } .o_rc_tone_3 { background-color: var(--rc-tone-3); }
+    .o_rc_tone_4 { background-color: var(--rc-tone-4); } .o_rc_tone_5 { background-color: var(--rc-tone-5); }
+
+    .o_rc_cell {
+        min-height: 3.1rem; border-radius: 10px; padding: .35rem .3rem;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        text-align: center; font-weight: 800; font-size: .9rem; line-height: 1.25;
+        transition: transform .12s ease;
+        &:hover { transform: translateY(-1px); }
+        &.o_rc_today { outline: 2px solid $o-brand-primary; outline-offset: 1px; }
+        .fa-star { color: var(--rc-warn-fill); }
+    }
+    .o_rc_cell_hours { font-size: .8rem; font-weight: 700; }
+    .o_rc_roster_legend {
+        display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .8rem;
+        color: $text-muted; font-size: .85rem;
+        span { display: inline-flex; align-items: center; gap: .35rem; }
+    }
+    .o_rc_key { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+
+    // The colours, shared by the cells and the legend: one green per shift family, light to dark so they
+    // tell apart at a glance, and leave in gold so it never reads as a shift.
+    .o_rc_fam_morning, .o_rc_fam_fixed { background-color: var(--rc-ok-soft); color: var(--rc-ok); }
+    .o_rc_fam_evening { background-color: rgba($o-success, .4); color: var(--rc-ok); }
+    .o_rc_fam_split { background-color: var(--rc-ok-fill); color: #fff; }
+    .o_rc_fam_night { background-color: color-mix(in srgb, var(--rc-ok-fill) 72%, #000); color: #fff; }
+    .o_rc_cell_leave { background-color: var(--rc-info-soft); color: var(--rc-info); }
+    .o_rc_cell_rest {
+        color: $text-muted;
+        background: repeating-linear-gradient(45deg, rgba(108, 117, 125, .10), rgba(108, 117, 125, .10) 6px,
+                    transparent 6px, transparent 12px);
+    }
+    .o_rc_cell_missing { color: var(--rc-bad); border: 1.5px dashed var(--rc-bad-fill); background-color: var(--rc-bad-soft); }
+    .o_rc_cell_temp { border: 1.5px dashed currentColor; }
+}
+
+// The system's one look (ar_hr's rc_ui): the head a light card, the title in Kufi.
+.o_rc_roster {
+    .o_rc_roster_head {
+        padding: 14px 18px; background-color: $o-view-background-color; border: 1px solid $border-color;
+        border-radius: var(--rc-radius-lg); box-shadow: var(--rc-shadow);
+    }
+    // The ink said outright: a heading takes Odoo's $headings-color, near-black in the dark palette.
+    .o_rc_roster_title { font-family: var(--rc-kufi); font-weight: 700; font-size: 1.7rem; color: $o-main-text-color; }
+    .o_rc_roster_grid { border-radius: var(--rc-radius-lg); box-shadow: var(--rc-shadow); }
+}

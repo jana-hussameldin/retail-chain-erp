@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The absences on «حلّ مشاكل قفل الشهر»: red, the close waits for every one. The type
+         and the reason are chosen on the row, then sent to HR or approved. -->
+    <record id="view_month_close_fix_form_leave" model="ir.ui.view">
+        <field name="name">retail.month.close.fix.form.leave</field>
+        <field name="model">retail.month.close.fix</field>
+        <field name="inherit_id" ref="ar_attendance.view_month_close_fix_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='chip_overtime']" position="after">
+                <div name="chip_absence">
+                    <div class="o_rc_fix_chip o_rc_fix_block" invisible="not absence_count">
+                        <div>
+                            <div class="o_rc_fix_title">Absences not yet decided</div>
+                            <div class="o_rc_fix_tag">Holds the close</div>
+                        </div>
+                        <field name="absence_count" class="o_rc_fix_figure"/>
+                    </div>
+                    <div class="o_rc_fix_chip o_rc_fix_done" invisible="absence_count">
+                        <div>
+                            <div class="o_rc_fix_title">Absences not yet decided</div>
+                            <div class="o_rc_fix_tag">Done ✓</div>
+                        </div>
+                        <span class="o_rc_fix_figure" t-translation="off">0</span>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='overtime']" position="after">
+                <page string="Absences" name="absence" invisible="not absence_count">
+                    <div class="o_rc_fix_bar">
+                        <div class="o_rc_fix_all">
+                            <field name="absence_select_all" nolabel="1"/>
+                            <label for="absence_select_all" string="Select all"/>
+                        </div>
+                        <field name="absence_reason" nolabel="1" class="o_rc_fix_reason"
+                               placeholder="Reason for refusing (needed to refuse)"/>
+                        <button name="action_fix_approve" type="object" string="Approve the ticked"
+                                class="btn btn-sm o_rc_fix_ok" context="{'retail_fix_kind': 'absence'}"/>
+                        <button name="action_fix_refuse" type="object" string="Refuse the ticked"
+                                class="btn btn-sm o_rc_fix_no" context="{'retail_fix_kind': 'absence'}"/>
+                        <button name="action_fix_remind" type="object" string="Remind the others"
+                                icon="fa-bell-o" class="btn btn-sm btn-link"
+                                context="{'retail_fix_kind': 'absence'}"/>
+                    </div>
+                    <field name="absence_line_ids" nolabel="1" class="o_rc_fix_rows">
+                        <list editable="bottom" create="0" delete="0" no_open="1"
+                              decoration-muted="not decide">
+                            <field name="review_id" column_invisible="1"/>
+                            <field name="decide" column_invisible="1"/>
+                            <field name="may_refuse" column_invisible="1"/>
+                            <field name="classify" column_invisible="1"/>
+                            <field name="remind" column_invisible="1"/>
+                            <field name="selected" nolabel="1" readonly="not decide" width="32px"/>
+                            <field name="employee_id" readonly="1" options="{'no_open': True}"/>
+                            <field name="day" readonly="1"/>
+                            <field name="classification" readonly="not classify"/>
+                            <field name="reason" readonly="not classify"/>
+                            <field name="holder" readonly="1" widget="badge"/>
+                            <field name="note" readonly="1"/>
+                            <button name="action_fix_line_approve" type="object" string="Approve"
+                                    class="btn-sm o_rc_fix_ok" invisible="not decide"/>
+                            <button name="action_fix_line_refuse" type="object" string="Refuse"
+                                    class="btn-sm o_rc_fix_no" invisible="not may_refuse"/>
+                            <button name="action_fix_line_remind" type="object" string="Remind"
+                                    icon="fa-bell-o" class="btn-sm btn-link" invisible="not remind"/>
+                        </list>
+                    </field>
+                    <p class="o_rc_fix_rules">HR says what each absence was and approves or refuses it, an official errand included. Nobody decides their own absence.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

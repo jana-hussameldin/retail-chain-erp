@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The jobs found on Google: models/website_jobs_seo.py. -->
+
+    <!-- The jobs list: its own title and description, the words a search for jobs reads. -->
+    <template id="jobs_seo_index" inherit_id="website_hr_recruitment.index" name="Retail Chain Jobs SEO: list">
+        <xpath expr="//t[@t-call='website.layout']" position="before">
+            <t t-set="rc_jobs_meta" t-value="request.env['hr.job']._retail_jobs_index_meta()"/>
+            <t t-set="additional_title" t-value="rc_jobs_meta['title']"/>
+            <t t-set="website_meta_description" t-value="rc_jobs_meta['description']"/>
+        </xpath>
+    </template>
+
+    <!-- A job: its title as a search reads it, and Google's JobPosting as JSON-LD, the one form of
+         it on the page (the stock template's partial microdata would be read as a second,
+         incomplete posting). -->
+    <template id="jobs_seo_detail" inherit_id="website_hr_recruitment.detail" name="Retail Chain Jobs SEO: job">
+        <xpath expr="//t[@t-call='website.layout']" position="before">
+            <t t-set="additional_title" t-value="job._retail_seo_title()"/>
+        </xpath>
+        <xpath expr="//div[@itemtype='https://schema.org/JobPosting']" position="attributes">
+            <attribute name="itemscope"/>
+            <attribute name="itemtype"/>
+        </xpath>
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <script type="application/ld+json" t-out="job._retail_job_posting()"/>
+        </xpath>
+    </template>
+</odoo>

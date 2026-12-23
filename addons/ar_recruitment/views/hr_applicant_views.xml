@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_applicant_view_form_job_application" model="ir.ui.view">
+        <field name="name">hr.applicant.form.job.application</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- What the candidate wrote on the website, first among the tabs and in plain
+                 sections: the coloured band over every section read as noise, the radio lists
+                 made it three screens long, and the paper form's signature boxes repeated what
+                 the interviews tab records with names and times. -->
+            <field name="linkedin_profile" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <xpath expr="//notebook/page[1]" position="before">
+                <page string="Employment Application" name="employment_application">
+                    <group name="rc_application_personal">
+                        <group string="Personal">
+                            <field name="id_card_number"/>
+                            <field name="birth_date"/>
+                            <field name="birth_place"/>
+                            <field name="nationality_id" options="{'no_create': True}"/>
+                            <field name="religion"/>
+                            <field name="application_date"/>
+                        </group>
+                        <group string="Contact">
+                            <field name="mobile_1" widget="phone"/>
+                            <field name="mobile_2" widget="phone"/>
+                            <field name="whatsapp_number" widget="phone"/>
+                            <field name="current_address"/>
+                            <field name="current_governorate"/>
+                            <field name="id_card_address"/>
+                            <field name="id_card_governorate"/>
+                            <field name="id_issue_place"/>
+                            <field name="id_issue_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Family and insurance">
+                            <field name="marital_status"/>
+                            <field name="children_count"
+                                   invisible="marital_status not in ('married_with_dependents', 'divorced', 'widowed')"/>
+                            <field name="has_social_insurance"/>
+                            <field name="insurance_number" invisible="not has_social_insurance"/>
+                        </group>
+                        <group string="Military Service">
+                            <field name="military_status"/>
+                            <field name="military_service_date_from"
+                                   invisible="military_status != 'served'"/>
+                            <field name="military_service_date_to"
+                                   invisible="military_status != 'served'"/>
+                            <field name="military_exemption_reason"
+                                   invisible="military_status != 'exempted'"/>
+                            <field name="military_postponement_reason"
+                                   invisible="military_status != 'postponed'"/>
+                            <field name="military_medical_reason"
+                                   invisible="military_status != 'medical'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Education">
+                            <field name="qualification"/>
+                            <field name="specialization"/>
+                            <field name="school_university"/>
+                            <field name="graduation_year"/>
+                        </group>
+                        <group string="Availability and salary">
+                            <field name="availability_start_date"/>
+                            <field name="current_salary"/>
+                            <field name="expected_salary"/>
+                            <field name="source_id"/>
+                        </group>
+                    </group>
+
+                    <separator string="Previous Work Experience"/>
+                    <field name="experience_ids">
+                        <list editable="bottom">
+                            <field name="company_name"/>
+                            <field name="job_title"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="salary"/>
+                            <field name="leave_reason"/>
+                        </list>
+                    </field>
+                    <separator string="Training Courses"/>
+                    <field name="training_ids">
+                        <list editable="bottom">
+                            <field name="course_name"/>
+                            <field name="institute"/>
+                            <field name="course_date"/>
+                        </list>
+                    </field>
+
+                    <group>
+                        <group string="At the company before">
+                            <field name="worked_before"/>
+                            <field name="previous_job_title" invisible="not worked_before"/>
+                            <field name="previous_branch_id" invisible="not worked_before"/>
+                            <field name="previous_leave_date" invisible="not worked_before"/>
+                            <field name="previous_leave_reason" invisible="not worked_before"/>
+                            <field name="has_relatives_at_company"/>
+                        </group>
+                        <group string="Health">
+                            <field name="has_health_issue"/>
+                            <field name="health_details" invisible="not has_health_issue"/>
+                            <div colspan="2" class="text-muted small">
+                                Confidential: used for recruitment purposes only.
+                            </div>
+                        </group>
+                    </group>
+                    <field name="relative_ids" invisible="not has_relatives_at_company">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="job_title"/>
+                            <field name="branch_id"/>
+                            <field name="relation"/>
+                        </list>
+                    </field>
+
+                    <group>
+                        <group string="Parent">
+                            <field name="parent_name"/>
+                            <field name="parent_job"/>
+                            <field name="parent_mobile" widget="phone"/>
+                        </group>
+                        <group string="References">
+                            <field name="reference_ids" nolabel="1" colspan="2">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="mobile"/>
+                                </list>
+                            </field>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Declaration">
+                            <field name="declaration_agreed"/>
+                            <field name="declarant_name"/>
+                            <field name="declaration_date"/>
+                            <field name="declaration_signature" widget="image"
+                                   invisible="not declaration_signature"/>
+                        </group>
+                        <group string="On hiring" groups="hr_recruitment.group_hr_recruitment_user">
+                            <field name="recommended_job_id" options="{'no_create': True}"/>
+                            <field name="proposed_salary"/>
+                            <field name="insurance_on_hire" widget="radio"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Who the applicant already is to us, the word a refused one gets, and the stock buttons
+         nobody uses here taken off. -->
+    <record id="hr_applicant_view_form_retail_history" model="ir.ui.view">
+        <field name="name">hr.applicant.form.retail.history</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div class="alert alert-warning d-flex gap-2 align-items-center" role="alert"
+                     groups="hr_recruitment.group_hr_recruitment_user"
+                     invisible="not retail_history_note">
+                    <i class="fa fa-history" aria-hidden="true"/>
+                    <field name="retail_history_note" class="fw-bold"/>
+                    <field name="retail_former_employee_id" invisible="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <field name="retail_rejection_whatsapp" invisible="1"/>
+                <button name="action_retail_send_rejection" type="object"
+                        string="Send the refusal on WhatsApp" icon="fa-whatsapp"
+                        class="btn-secondary" groups="hr_recruitment.group_hr_recruitment_user"
+                        invisible="active or not retail_rejection_whatsapp"/>
+            </xpath>
+            <!-- Talent pools are a list of people to call back that nobody here keeps. -->
+            <xpath expr="//button[@name='action_talent_pool_add_applicants']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_talent_pool_stat_button']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The board HR works from: the applications open on their stages, and a card carries
+         what is decided on from it (models/retail_applicant_card.py). -->
+    <!-- Odoo puts its list first (sequence 0) and the board second; an action takes one view per
+         mode, so the board's own entry is moved ahead rather than a second one added. -->
+    <record id="hr_recruitment.action_hr_sec_kanban_view_act_job" model="ir.actions.act_window.view">
+        <field name="sequence" eval="-1"/>
+    </record>
+
+    <record id="hr_applicant_kanban_retail_card" model="ir.ui.view">
+        <field name="name">hr.applicant.kanban.retail.card</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_kanban_view_applicant"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="o_rc_applicants" separator=" "/>
+            </xpath>
+            <xpath expr="//t[@t-name='card']" position="replace">
+                <t t-name="card" class="p-0">
+                    <widget name="web_ribbon" title="Hired" bg_color="text-bg-success" invisible="not date_closed"/>
+                    <widget name="web_ribbon" title="Refused" bg_color="text-bg-danger" invisible="application_status != 'refused'"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-secondary" invisible="application_status != 'archived'"/>
+                    <field name="kanban_state" invisible="1"/>
+                    <field name="retail_waiting_label" invisible="1"/>
+                    <field name="retail_interview_at" invisible="1"/>
+                    <field name="photo" invisible="1"/>
+                    <field name="retail_former_employee_id" invisible="1"
+                           groups="hr_recruitment.group_hr_recruitment_user"/>
+                    <field name="retail_applied_before" invisible="1"
+                           groups="hr_recruitment.group_hr_recruitment_user"/>
+                    <div class="rc-app-card">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rc-app-avatar">
+                                <img t-if="record.photo.raw_value" alt=""
+                                     t-att-src="kanban_image('hr.applicant', 'photo', record.id.raw_value)"/>
+                                <field t-else="" name="retail_initial"/>
+                            </div>
+                            <div class="min-w-0 flex-grow-1">
+                                <field name="partner_name" class="fw-bold d-block text-truncate rc-app-name"/>
+                                <div class="text-muted small text-truncate">
+                                    <field name="job_id" invisible="context.get('search_default_job_id', False) or is_pool_applicant"/>
+                                </div>
+                                <field name="retail_card_facts" class="text-muted small d-block"/>
+                            </div>
+                        </div>
+                        <div class="rc-app-chips">
+                            <span t-if="record.retail_waiting_label.raw_value" class="rc-chip rc-chip-warn">
+                                <i class="fa fa-hourglass-half" aria-hidden="true"/>
+                                <field name="retail_waiting_label"/>
+                            </span>
+                            <span t-if="record.retail_interview_at.raw_value" class="rc-chip rc-chip-info">
+                                <i class="fa fa-calendar" aria-hidden="true"/>
+                                <field name="retail_interview_at" widget="datetime"/>
+                            </span>
+                            <span class="rc-chip rc-chip-history" groups="hr_recruitment.group_hr_recruitment_user"
+                                  invisible="not retail_former_employee_id">
+                                <i class="fa fa-id-badge" aria-hidden="true"/> Worked here before
+                            </span>
+                            <span class="rc-chip rc-chip-history" groups="hr_recruitment.group_hr_recruitment_user"
+                                  invisible="retail_former_employee_id or not retail_applied_before">
+                                <i class="fa fa-history" aria-hidden="true"/> Applied before
+                            </span>
+                            <field name="categ_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </div>
+                        <footer class="rc-app-foot">
+                            <field name="priority" widget="priority"/>
+                            <field class="ms-1 align-items-center" name="activity_ids" widget="kanban_activity"/>
+                            <field name="is_rotting" invisible="1"/>
+                            <field name="rotting_days" class="d-flex" widget="rotting"/>
+                            <div class="d-flex ms-auto align-items-center gap-1">
+                                <t groups="hr_recruitment.group_hr_recruitment_user">
+                                    <field name="retail_call_url" invisible="1"/>
+                                    <field name="retail_chat_url" invisible="1"/>
+                                    <a t-if="record.retail_call_url.raw_value" class="rc-app-act"
+                                       t-att-href="record.retail_call_url.raw_value" title="Call">
+                                        <i class="fa fa-phone" aria-hidden="true"/>
+                                    </a>
+                                    <a t-if="record.retail_chat_url.raw_value" class="rc-app-act rc-app-act-wa"
+                                       t-att-href="record.retail_chat_url.raw_value" target="_blank" title="WhatsApp">
+                                        <i class="fa fa-whatsapp" aria-hidden="true"/>
+                                    </a>
+                                </t>
+                                <a t-if="record.attachment_number.raw_value" name="action_open_attachments"
+                                   type="object" class="rc-app-act" title="Documents">
+                                    <i class="fa fa-paperclip" aria-hidden="true"/>
+                                </a>
+                                <field name="attachment_number" invisible="1"/>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </footer>
+                    </div>
+                </t>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The head of the application: who it is at a glance (photo, name, job, number, how long
+         ago, age and governorate) and HR's call and WhatsApp beside it. Priority 99: applied
+         after the history alert, which goes before the title it replaces. -->
+    <record id="hr_applicant_form_retail_hero" model="ir.ui.view">
+        <field name="name">hr.applicant.form.retail.hero</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="o_rc_applicant_form" separator=" "/>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="replace">
+                <div class="o_rc_app_hero">
+                    <field name="photo" widget="image" class="o_rc_app_photo" nolabel="1"/>
+                    <div class="oe_title pe-0 flex-grow-1 min-w-0">
+                        <h1 class="mb-1">
+                            <field name="partner_name" options="{'line_breaks': False}"
+                                   context="{'default_company_id': company_id}" required="1"/>
+                        </h1>
+                        <field name="retail_hero_line" class="text-muted d-block"/>
+                        <div class="o_rc_app_chips">
+                            <span class="o_rc_chip" invisible="not retail_card_facts">
+                                <i class="fa fa-user" aria-hidden="true"/>
+                                <field name="retail_card_facts"/>
+                            </span>
+                            <span class="o_rc_chip o_rc_chip_info" invisible="not retail_interview_at">
+                                <i class="fa fa-calendar" aria-hidden="true"/>
+                                <field name="retail_interview_at" widget="datetime" readonly="1"/>
+                            </span>
+                            <span class="o_rc_chip o_rc_chip_warn" invisible="not retail_waiting_label">
+                                <i class="fa fa-hourglass-half" aria-hidden="true"/>
+                                <field name="retail_waiting_label"/>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="o_rc_app_contact" groups="hr_recruitment.group_hr_recruitment_user">
+                        <field name="retail_chat_url" invisible="1"/>
+                        <field name="retail_call_url" invisible="1"/>
+                        <button name="action_retail_open_chat" type="object" icon="fa-whatsapp"
+                                string="WhatsApp" class="o_rc_app_wa" invisible="not retail_chat_url"/>
+                        <button name="action_retail_call" type="object" icon="fa-phone"
+                                string="Call" class="btn-secondary" invisible="not retail_call_url"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- HR approves an application before it gets an interview: «Approve for the interview»
+         books the next free slot; then the date goes out on WhatsApp, the message ready and HR
+         pressing send. Refuse is Odoo's own button, beside it. -->
+    <record id="hr_applicant_form_retail_approval" model="ir.ui.view">
+        <field name="name">hr.applicant.form.retail.approval</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='archive_applicant']" position="before">
+                <field name="retail_approval_state" invisible="1"/>
+                <field name="retail_interview_at" invisible="1"/>
+                <button name="action_retail_approve_interview" type="object"
+                        string="Approve for the interview" icon="fa-check" class="btn-primary"
+                        groups="hr_recruitment.group_hr_recruitment_user"
+                        invisible="not active or retail_approval_state != 'waiting'"/>
+                <button name="action_retail_send_invitation" type="object"
+                        string="Send the date on WhatsApp" icon="fa-whatsapp" class="btn-success o_rc_wa_btn"
+                        groups="hr_recruitment.group_hr_recruitment_user"
+                        invisible="not active or not retail_interview_at"/>
+                <field name="retail_invitation" widget="CopyClipboardButton" string="Copy the message"
+                       options="{'btn_class': 'secondary'}" groups="hr_recruitment.group_hr_recruitment_user"
+                       invisible="not active or not retail_invitation"/>
+            </xpath>
+            <xpath expr="//sheet/div[@name='button_box']" position="after">
+                <widget name="web_ribbon" title="Waiting for HR approval" bg_color="text-bg-warning"
+                        invisible="application_status != 'ongoing' or retail_approval_state != 'waiting'"/>
+                <widget name="web_ribbon" title="Approved" bg_color="text-bg-success"
+                        invisible="application_status != 'ongoing' or retail_approval_state == 'waiting'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_applicant_list_retail_approval" model="ir.ui.view">
+        <field name="name">hr.applicant.list.retail.approval</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="arch" type="xml">
+            <field name="stage_id" position="after">
+                <field name="retail_approval_state" string="Status" widget="badge" optional="show"
+                       decoration-warning="retail_approval_state == 'waiting'"
+                       decoration-success="retail_approval_state != 'waiting'"/>
+                <field name="retail_interview_at" string="Interview date" optional="show"/>
+                <button name="action_retail_open_applicant" type="object"
+                        string="Open the applicant's file" icon="fa-arrow-left" class="btn-link"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_applicant_search_retail_approval" model="ir.ui.view">
+        <field name="name">hr.applicant.search.retail.approval</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_search_bis"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="retail_waiting_approval" string="Waiting for HR approval"
+                        domain="[('retail_interview_approved', '=', False), ('retail_interview_at', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_applicant_list_retail_history" model="ir.ui.view">
+        <field name="name">hr.applicant.list.retail.history</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="arch" type="xml">
+            <field name="partner_name" position="after">
+                <field name="retail_applied_before" string="Applied before" optional="show"
+                       groups="hr_recruitment.group_hr_recruitment_user"
+                       decoration-warning="retail_applied_before" invisible="not retail_applied_before"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_applicant_search_retail_history" model="ir.ui.view">
+        <field name="name">hr.applicant.search.retail.history</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_search_bis"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="retail_applied_before" string="Applied before"
+                        domain="[('retail_applied_before', '>', 0)]"
+                        groups="hr_recruitment.group_hr_recruitment_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_recruitment.menu_hr_talent_pools" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <function model="hr.applicant" name="_retail_unbind_sms"/>
+</odoo>

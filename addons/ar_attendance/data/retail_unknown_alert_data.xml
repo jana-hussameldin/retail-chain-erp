@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_notify_unknown_numbers" model="ir.cron">
+            <field name="name">Retail Chain: Report Fingerprints With No Employee</field>
+            <field name="model_id" ref="model_retail_unknown_punch_alert"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_notify_unknown_numbers()</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+
+    <!-- Outside the noupdate block so it runs on install and on upgrade alike, and guarded inside
+         by the table being empty. It writes down the numbers that ALREADY belong to nobody without
+         telling anybody: there are 125 of them, some first seen in June 2024, and announcing
+         months-old data as news is how a notification earns being ignored. -->
+    <function model="retail.unknown.punch.alert" name="_record_baseline"/>
+
+    <!-- Numbers enrolled before each said which fingerprint it is. Every upgrade, and only the
+         empty ones: an order HR corrected stays as they set it. -->
+    <function model="retail.device.enrolment" name="_retail_backfill_fingerprint_order"/>
+
+    <!-- Scans whose time was corrected before the terminal's own time was kept: it is read
+         back from what the terminal sent. Once, by marker. -->
+    <function model="retail.attendance.punch" name="_retail_backfill_terminal_time"/>
+
+</odoo>

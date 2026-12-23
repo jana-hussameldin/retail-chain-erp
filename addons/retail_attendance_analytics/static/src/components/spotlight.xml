@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_attendance_analytics.Spotlight">
+        <section class="ga_panel ga_spotlight">
+            <header class="ga_panel_head">
+                <h3 class="ga_panel_title">
+                    <i class="fa fa-trophy ga_spotlight_icon"/>
+                    <span t-esc="props.block.title"/>
+                </h3>
+                <span t-if="props.block.subtitle" class="ga_panel_subtitle" t-esc="props.block.subtitle"/>
+            </header>
+            <div t-if="!props.block.person" class="ga_empty">
+                <i class="fa fa-trophy"/>
+                <span t-esc="props.block.empty"/>
+            </div>
+            <button t-else="" type="button" class="ga_spotlight_body" t-on-click="() => this.open()">
+                <span class="ga_spotlight_who">
+                    <span class="ga_spotlight_name" t-esc="props.block.person.name"/>
+                    <span t-if="props.block.person.branch" class="ga_spotlight_branch">
+                        <i class="fa fa-map-marker"/>
+                        <span t-esc="props.block.person.branch"/>
+                    </span>
+                </span>
+                <span class="ga_spotlight_value" t-esc="value"/>
+                <span class="ga_spotlight_facts">
+                    <span t-foreach="props.block.person.facts" t-as="fact" t-key="fact_index"
+                          class="ga_spotlight_fact" t-esc="fact"/>
+                </span>
+            </button>
+        </section>
+    </t>
+
+</templates>

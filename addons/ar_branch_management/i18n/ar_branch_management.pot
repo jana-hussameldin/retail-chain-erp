@@ -1,0 +1,166 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ar_branch_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260926\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-26 09:00+0000\n"
+"PO-Revision-Date: 2026-10-26 09:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ar_branch_management
+#. odoo-python
+#: code:addons/ar_branch_management/models/res_users.py:0
+msgid ""
+"%(user)s must be allowed at least one branch. A user with none allowed can "
+"see nothing at all, which reads as a broken account rather than as a "
+"restricted one."
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_res_users__branch_ids
+msgid "Allowed Branches"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_res_users__branch_company_count
+msgid "Allowed Branches Count"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_retail_attendance_report
+msgid "Attendance Report"
+msgstr ""
+
+#. module: ar_branch_management
+#. odoo-python
+#: code:addons/ar_branch_management/models/hr_department.py:0
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_department__branch_company_id
+msgid "Branch Company"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_resource_calendar__retail_branch_hours_set
+msgid "Branch Hours Applied"
+msgstr ""
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_department_form_branch_company
+msgid "Create the company for this branch"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_hr_department
+msgid "Department"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_retail_attendance_report__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_retail_branch_alignment__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_department__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_res_users__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_resource_calendar__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_hr_employee
+msgid "Employee"
+msgstr ""
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_users_form_branches
+msgid "Head office, one branch, or several"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_retail_attendance_report__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_retail_branch_alignment__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_department__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_employee__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_res_users__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_resource_calendar__id
+msgid "ID"
+msgstr ""
+
+#. module: ar_branch_management
+#. odoo-python
+#: code:addons/ar_branch_management/models/hr_department.py:0
+msgid "No company has been created for %s yet."
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_retail_branch_alignment
+msgid "One-time alignment of existing records onto their branch company"
+msgstr ""
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_department_form_branch_company
+msgid "Open the branch company"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_department__branch_company_owner_id
+msgid "Owning Branch Company"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_resource_calendar
+msgid "Resource Working Time"
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model.fields,help:ar_branch_management.field_hr_department__branch_company_owner_id
+msgid ""
+"The branch company a record sitting in this department belongs to: this "
+"branch, or the branch above it for a section inside one. Derived, never "
+"typed."
+msgstr ""
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_employee_form_branch_work_address
+msgid ""
+"The branch the employee physically works at, taken from their department. "
+"Set automatically."
+msgstr ""
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_employee_form_branch_work_address
+msgid ""
+"The branch this employee belongs to, taken from their company. Set "
+"automatically; change the company to change it."
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model.fields,help:ar_branch_management.field_res_users__branch_ids
+msgid ""
+"The branches this user may see. Choosing one shows that branch's data only; "
+"choosing several shows all of them together. This sets the user's allowed "
+"companies, which is what every access rule reads."
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model.fields,help:ar_branch_management.field_hr_department__branch_company_id
+msgid ""
+"The company this branch operates as. Created from the branch itself, so the "
+"branch stays the thing that is named and the company follows it."
+msgstr ""
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: ar_branch_management
+#. odoo-python
+#: code:addons/ar_branch_management/models/retail_working_calendar.py:0
+msgid "Working Day"
+msgstr ""

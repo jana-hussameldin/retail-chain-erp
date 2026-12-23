@@ -1,0 +1,142 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_device_admin,device administrator,model_retail_biometric_device,group_device_administrator,1,1,1,1
+access_device_hr_manager,device HR manager,model_retail_biometric_device,hr.group_hr_manager,1,1,1,1
+access_device_hr_user,device HR officer,model_retail_biometric_device,hr.group_hr_user,1,0,0,0
+access_device_ceo,device CEO,model_retail_biometric_device,ar_hr.group_ceo,1,0,0,0
+access_device_executive_viewer,device senior management viewer,model_retail_biometric_device,ar_hr.group_executive_viewer,1,0,0,0
+access_device_finance_manager,device finance manager,model_retail_biometric_device,ar_hr.group_finance_manager,1,0,0,0
+access_device_operations_manager,device operations manager,model_retail_biometric_device,ar_hr.group_operations_manager,1,0,0,0
+access_punch_hr_manager,punch HR manager,model_retail_attendance_punch,hr.group_hr_manager,1,1,1,1
+access_punch_hr_user,punch HR officer,model_retail_attendance_punch,hr.group_hr_user,1,1,0,0
+access_punch_ceo,punch CEO,model_retail_attendance_punch,ar_hr.group_ceo,1,0,0,0
+access_punch_executive_viewer,punch senior management viewer,model_retail_attendance_punch,ar_hr.group_executive_viewer,1,0,0,0
+access_punch_team_leader,punch team leader,model_retail_attendance_punch,ar_hr.group_team_leader,1,0,0,0
+access_punch_link_wizard,punch link wizard,model_retail_punch_link_wizard,hr.group_hr_user,1,1,1,1
+access_enrolment_hr_manager,enrolment HR manager,model_retail_device_enrolment,hr.group_hr_manager,1,1,1,1
+access_enrolment_hr_user,enrolment HR officer,model_retail_device_enrolment,hr.group_hr_user,1,1,1,1
+access_enrolment_device_admin,enrolment device administrator,model_retail_device_enrolment,group_device_administrator,1,0,0,0
+access_enrolment_ceo,enrolment CEO,model_retail_device_enrolment,ar_hr.group_ceo,1,0,0,0
+access_enrolment_executive_viewer,enrolment senior management viewer,model_retail_device_enrolment,ar_hr.group_executive_viewer,1,0,0,0
+access_shift_type_hr_manager,shift type HR manager,model_retail_shift_type,hr.group_hr_manager,1,1,1,1
+access_shift_type_hr_user,shift type HR officer,model_retail_shift_type,hr.group_hr_user,1,1,1,0
+access_shift_type_ceo,shift type CEO,model_retail_shift_type,ar_hr.group_ceo,1,0,0,0
+access_shift_type_executive_viewer,shift type senior management viewer,model_retail_shift_type,ar_hr.group_executive_viewer,1,0,0,0
+access_branch_policy_hr_manager,branch policy HR manager,model_retail_branch_policy,hr.group_hr_manager,1,1,1,1
+access_branch_policy_hr_user,branch policy HR officer,model_retail_branch_policy,hr.group_hr_user,1,0,0,0
+access_branch_policy_ceo,branch policy CEO,model_retail_branch_policy,ar_hr.group_ceo,1,0,0,0
+access_branch_policy_executive_viewer,branch policy senior management viewer,model_retail_branch_policy,ar_hr.group_executive_viewer,1,0,0,0
+access_shift_roster_hr_manager,roster HR manager,model_retail_shift_roster,hr.group_hr_manager,1,1,1,1
+access_shift_roster_hr_user,roster HR officer,model_retail_shift_roster,hr.group_hr_user,1,1,1,1
+access_shift_roster_ceo,roster CEO,model_retail_shift_roster,ar_hr.group_ceo,1,0,0,0
+access_shift_roster_executive_viewer,roster senior management viewer,model_retail_shift_roster,ar_hr.group_executive_viewer,1,0,0,0
+access_shift_roster_operations_manager,roster operations manager,model_retail_shift_roster,ar_hr.group_operations_manager,1,1,1,1
+access_roster_wizard,roster wizard,model_retail_roster_wizard,hr.group_hr_user,1,1,1,1
+access_shift_assignment_wizard_hr,shift assignment wizard HR,model_retail_shift_assignment_wizard,hr.group_hr_user,1,1,1,1
+access_shift_assignment_wizard_ops,shift assignment wizard operations manager,model_retail_shift_assignment_wizard,ar_hr.group_operations_manager,1,1,1,1
+access_shift_assignment_line_hr,shift assignment line HR,model_retail_shift_assignment_line,hr.group_hr_user,1,1,1,1
+access_shift_assignment_line_ops,shift assignment line operations manager,model_retail_shift_assignment_line,ar_hr.group_operations_manager,1,1,1,1
+access_shift_type_operations_manager,shift type operations manager,model_retail_shift_type,ar_hr.group_operations_manager,1,0,0,0
+access_attendance_day_hr_manager,attendance day HR manager,model_retail_attendance_day,hr.group_hr_manager,1,0,0,0
+access_attendance_day_hr_user,attendance day HR officer,model_retail_attendance_day,hr.group_hr_user,1,0,0,0
+access_attendance_day_team_leader,attendance day team leader,model_retail_attendance_day,ar_hr.group_team_leader,1,0,0,0
+access_attendance_day_ceo,attendance day CEO,model_retail_attendance_day,ar_hr.group_ceo,1,0,0,0
+access_attendance_day_executive_viewer,attendance day senior management viewer,model_retail_attendance_day,ar_hr.group_executive_viewer,1,0,0,0
+access_attendance_day_finance_manager,attendance day finance manager,model_retail_attendance_day,ar_hr.group_finance_manager,1,0,0,0
+access_attendance_day_operations_manager,attendance day operations manager,model_retail_attendance_day,ar_hr.group_operations_manager,1,0,0,0
+access_overtime_class_hr_manager,overtime class HR manager,model_retail_overtime_class,hr.group_hr_manager,1,1,1,1
+access_overtime_class_hr_user,overtime class HR officer,model_retail_overtime_class,hr.group_hr_user,1,0,0,0
+access_overtime_class_ceo,overtime class CEO,model_retail_overtime_class,ar_hr.group_ceo,1,0,0,0
+access_overtime_class_executive_viewer,overtime class senior management viewer,model_retail_overtime_class,ar_hr.group_executive_viewer,1,0,0,0
+access_overtime_exception_hr_manager,overtime exception HR manager,model_retail_overtime_exception,hr.group_hr_manager,1,1,1,1
+access_overtime_exception_hr_user,overtime exception HR officer,model_retail_overtime_exception,hr.group_hr_user,1,1,1,0
+access_overtime_exception_ops_manager,overtime exception operations manager,model_retail_overtime_exception,ar_hr.group_operations_manager,1,1,1,0
+access_overtime_exception_ceo,overtime exception CEO,model_retail_overtime_exception,ar_hr.group_ceo,1,0,0,0
+access_overtime_exception_executive_viewer,overtime exception senior management viewer,model_retail_overtime_exception,ar_hr.group_executive_viewer,1,0,0,0
+access_overtime_refusal_wizard_hr,overtime refusal wizard HR,model_retail_overtime_refusal_wizard,hr.group_hr_manager,1,1,1,1
+access_manual_attendance_wizard_hr,manual attendance wizard HR,model_retail_manual_attendance_wizard,hr.group_hr_user,1,1,1,1
+access_attendance_ops_manager,attendance operations manager,hr_attendance.model_hr_attendance,ar_hr.group_operations_manager,1,0,0,0
+access_overtime_refusal_wizard_ops,overtime refusal wizard operations manager,model_retail_overtime_refusal_wizard,ar_hr.group_operations_manager,1,1,1,1
+access_month_close_hr_manager,attendance close HR manager,model_retail_attendance_month_close,hr.group_hr_manager,1,1,1,1
+access_month_close_hr_user,attendance close HR officer,model_retail_attendance_month_close,hr.group_hr_user,1,1,1,0
+access_month_close_ceo,attendance close CEO,model_retail_attendance_month_close,ar_hr.group_ceo,1,0,0,0
+access_month_close_executive_viewer,attendance close senior management viewer,model_retail_attendance_month_close,ar_hr.group_executive_viewer,1,0,0,0
+access_month_close_finance_manager,attendance close finance manager,model_retail_attendance_month_close,ar_hr.group_finance_manager,1,0,0,0
+access_cycle_board_hr_manager,attendance cycle board HR manager,model_retail_attendance_cycle_board,hr.group_hr_manager,1,1,1,1
+access_cycle_board_hr_user,attendance cycle board HR officer,model_retail_attendance_cycle_board,hr.group_hr_user,1,1,1,0
+access_cycle_board_ceo,attendance cycle board CEO,model_retail_attendance_cycle_board,ar_hr.group_ceo,1,0,0,0
+access_cycle_board_executive_viewer,attendance cycle board senior management viewer,model_retail_attendance_cycle_board,ar_hr.group_executive_viewer,1,0,0,0
+access_daily_attendance_hr_manager,daily attendance HR manager,model_ar_daily_attendance,hr.group_hr_manager,1,0,0,0
+access_daily_attendance_hr_user,daily attendance HR officer,model_ar_daily_attendance,hr.group_hr_user,1,0,0,0
+access_daily_attendance_ceo,daily attendance CEO,model_ar_daily_attendance,ar_hr.group_ceo,1,0,0,0
+access_daily_attendance_executive_viewer,daily attendance senior management viewer,model_ar_daily_attendance,ar_hr.group_executive_viewer,1,0,0,0
+access_daily_attendance_team_leader,daily attendance team leader,model_ar_daily_attendance,ar_hr.group_team_leader,1,0,0,0
+access_unknown_alert_hr_user,unknown number alert HR,model_retail_unknown_punch_alert,hr.group_hr_user,1,1,0,0
+access_unknown_alert_device_admin,unknown number alert device admin,model_retail_unknown_punch_alert,ar_attendance.group_device_administrator,1,0,0,0
+access_attendance_permission_hr_manager,attendance permission HR manager,model_retail_attendance_permission,hr.group_hr_manager,1,1,1,1
+access_attendance_permission_hr_user,attendance permission HR officer,model_retail_attendance_permission,hr.group_hr_user,1,1,1,0
+access_attendance_permission_ops,attendance permission operations manager,model_retail_attendance_permission,ar_hr.group_operations_manager,1,0,0,0
+access_attendance_permission_ceo,attendance permission CEO,model_retail_attendance_permission,ar_hr.group_ceo,1,0,0,0
+access_attendance_permission_executive_viewer,attendance permission senior management viewer,model_retail_attendance_permission,ar_hr.group_executive_viewer,1,0,0,0
+access_attendance_permission_internal,attendance permission direct manager,model_retail_attendance_permission,base.group_user,1,1,1,0
+access_attendance_mission_hr_manager,official errand HR manager,model_retail_attendance_mission,hr.group_hr_manager,1,1,1,1
+access_attendance_mission_hr_user,official errand HR officer,model_retail_attendance_mission,hr.group_hr_user,1,1,1,0
+access_attendance_mission_ops,official errand operations manager,model_retail_attendance_mission,ar_hr.group_operations_manager,1,0,0,0
+access_attendance_mission_ceo,official errand CEO,model_retail_attendance_mission,ar_hr.group_ceo,1,0,0,0
+access_attendance_mission_executive_viewer,official errand senior management viewer,model_retail_attendance_mission,ar_hr.group_executive_viewer,1,0,0,0
+access_attendance_mission_internal,official errand asked for by the employee,model_retail_attendance_mission,base.group_user,1,0,1,0
+access_attendance_today_hr_manager,attendance today HR manager,model_retail_attendance_today,hr.group_hr_manager,1,0,0,0
+access_attendance_today_hr_user,attendance today HR officer,model_retail_attendance_today,hr.group_hr_user,1,0,0,0
+access_attendance_today_team_leader,attendance today team leader,model_retail_attendance_today,ar_hr.group_team_leader,1,0,0,0
+access_attendance_today_ceo,attendance today CEO,model_retail_attendance_today,ar_hr.group_ceo,1,0,0,0
+access_attendance_today_executive_viewer,attendance today senior management viewer,model_retail_attendance_today,ar_hr.group_executive_viewer,1,0,0,0
+access_attendance_today_finance_manager,attendance today finance manager,model_retail_attendance_today,ar_hr.group_finance_manager,1,0,0,0
+access_attendance_today_operations_manager,attendance today operations manager,model_retail_attendance_today,ar_hr.group_operations_manager,1,0,0,0
+access_attendance_report_hr_user,attendance report HR officer,model_retail_attendance_report,hr.group_hr_user,1,1,1,1
+access_attendance_report_ceo,attendance report general manager,model_retail_attendance_report,ar_hr.group_ceo,1,1,1,1
+access_attendance_report_executive_viewer,attendance report senior management viewer,model_retail_attendance_report,ar_hr.group_executive_viewer,1,1,1,1
+access_attendance_report_operations,attendance report operations manager,model_retail_attendance_report,ar_hr.group_operations_manager,1,1,1,1
+access_overtime_adjust_wizard_hr,overtime adjust wizard HR,model_retail_overtime_adjust_wizard,hr.group_hr_user,1,1,1,1
+access_attendance_rejudge_system,attendance rejudge marks,model_retail_attendance_rejudge,base.group_system,1,1,1,1
+access_manual_request_hr_user,manual attendance request HR officer,model_retail_manual_attendance_request,hr.group_hr_user,1,0,0,0
+access_manual_request_ceo,manual attendance request general manager,model_retail_manual_attendance_request,ar_hr.group_ceo,1,1,0,0
+access_manual_request_executive_viewer,manual attendance request senior management viewer,model_retail_manual_attendance_request,ar_hr.group_executive_viewer,1,0,0,0
+access_overtime_rest_day_wizard_hr,overtime rest day wizard HR,model_retail_overtime_rest_day_wizard,hr.group_hr_user,1,1,1,1
+access_ignored_number_hr_user,ignored number HR officer,model_retail_ignored_number,hr.group_hr_user,1,1,1,1
+access_unknown_number_hr_user,unknown number HR officer,model_retail_unknown_number,hr.group_hr_user,1,0,0,0
+access_daily_attendance_operations_manager,daily attendance operations manager,model_ar_daily_attendance,ar_hr.group_operations_manager,1,0,0,0
+access_punch_operations_manager,punch operations manager,model_retail_attendance_punch,ar_hr.group_operations_manager,1,0,0,0
+access_cycle_board_operations_manager,attendance cycle board operations manager,model_retail_attendance_cycle_board,ar_hr.group_operations_manager,1,0,0,0
+access_manual_request_operations_manager,manual attendance request operations manager,model_retail_manual_attendance_request,ar_hr.group_operations_manager,1,0,0,0
+access_month_close_operations_manager,attendance close operations manager,model_retail_attendance_month_close,ar_hr.group_operations_manager,1,0,0,0
+access_enrolment_operations_manager,enrolment operations manager,model_retail_device_enrolment,ar_hr.group_operations_manager,1,0,0,0
+access_month_close_open_hr_user,open a month close HR officer,model_retail_attendance_month_close_open,hr.group_hr_user,1,1,1,0
+access_month_close_open_ceo,open a month close general manager,model_retail_attendance_month_close_open,ar_hr.group_ceo,1,1,1,0
+access_month_close_open_executive_viewer,open a month close senior management viewer,model_retail_attendance_month_close_open,ar_hr.group_executive_viewer,1,1,1,0
+access_month_close_open_finance_manager,open a month close finance manager,model_retail_attendance_month_close_open,ar_hr.group_finance_manager,1,1,1,0
+access_month_close_open_operations_manager,open a month close operations manager,model_retail_attendance_month_close_open,ar_hr.group_operations_manager,1,1,1,0
+access_roster_week_hr_user,roster week HR officer,model_retail_roster_week,hr.group_hr_user,1,1,1,0
+access_roster_week_ops,roster week operations manager,model_retail_roster_week,ar_hr.group_operations_manager,1,1,1,0
+access_roster_week_ceo,roster week CEO,model_retail_roster_week,ar_hr.group_ceo,1,0,0,0
+access_roster_week_executive_viewer,roster week senior management viewer,model_retail_roster_week,ar_hr.group_executive_viewer,1,0,0,0
+access_roster_log_hr_user,roster change log HR officer,model_retail_shift_roster_log,hr.group_hr_user,1,0,0,0
+access_roster_log_ops,roster change log operations manager,model_retail_shift_roster_log,ar_hr.group_operations_manager,1,0,0,0
+access_roster_log_ceo,roster change log CEO,model_retail_shift_roster_log,ar_hr.group_ceo,1,0,0,0
+access_roster_log_executive_viewer,roster change log senior management viewer,model_retail_shift_roster_log,ar_hr.group_executive_viewer,1,0,0,0
+access_month_close_fix_hr_user,settle the month close HR officer,model_retail_month_close_fix,hr.group_hr_user,1,1,1,0
+access_month_close_fix_ceo,settle the month close general manager,model_retail_month_close_fix,ar_hr.group_ceo,1,1,1,0
+access_month_close_fix_operations,settle the month close operations manager,model_retail_month_close_fix,ar_hr.group_operations_manager,1,1,1,0
+access_month_close_fix_overtime_hr_user,settle the month close overtime HR officer,model_retail_month_close_fix_overtime,hr.group_hr_user,1,1,1,0
+access_month_close_fix_overtime_ceo,settle the month close overtime general manager,model_retail_month_close_fix_overtime,ar_hr.group_ceo,1,1,1,0
+access_month_close_fix_overtime_operations,settle the month close overtime operations manager,model_retail_month_close_fix_overtime,ar_hr.group_operations_manager,1,1,1,0
+access_new_hire_attendance_hr_user,new employee attendance by hand HR officer,model_retail_new_hire_attendance,hr.group_hr_user,1,1,1,0
+access_punch_owner_wizard_hr_user,correct who scans belong to HR officer,model_retail_punch_owner_wizard,hr.group_hr_user,1,1,1,0
+access_split_number_hr_user,number on more than one employee HR officer,model_retail_split_number,hr.group_hr_user,1,0,0,0
+access_day_decision_hr_user,attendance day HR decision HR officer,model_retail_attendance_day_decision,hr.group_hr_user,1,1,1,0
+access_overtime_month_hr_user,monthly overtime HR officer,model_retail_overtime_month,hr.group_hr_user,1,0,0,0
+access_overtime_month_operations_manager,monthly overtime operations manager,model_retail_overtime_month,ar_hr.group_operations_manager,1,0,0,0
+access_overtime_month_finance_manager,monthly overtime finance manager,model_retail_overtime_month,ar_hr.group_finance_manager,1,0,0,0
+access_overtime_month_ceo,monthly overtime CEO,model_retail_overtime_month,ar_hr.group_ceo,1,0,0,0
+access_attendance_ceo,attendance general manager,hr_attendance.model_hr_attendance,ar_hr.group_ceo,1,0,0,0
+access_overtime_refusal_wizard_ceo,overtime refusal wizard general manager,model_retail_overtime_refusal_wizard,ar_hr.group_ceo,1,1,1,1
+access_overtime_adjust_wizard_ceo,overtime adjust wizard general manager,model_retail_overtime_adjust_wizard,ar_hr.group_ceo,1,1,1,1
+access_overtime_month_hours_wizard_ceo,monthly overtime hours wizard general manager,model_retail_overtime_month_hours_wizard,ar_hr.group_ceo,1,1,1,1

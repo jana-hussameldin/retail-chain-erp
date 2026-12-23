@@ -1,0 +1,104 @@
+// The "no fingerprint number" page. It sits inside .rc_dash, so surfaces, ink and the three
+// meaning colours are the board's own and follow the light or dark setting with it.
+
+.rc_unlinked {
+    .rc_main { max-width: 1400px; }
+}
+
+.rc_unlinked_summary { grid-template-columns: repeat(auto-fit, minmax(220px, 280px)); }
+.rc_unlinked_figure { cursor: default; &:hover { transform: none; } }
+
+.rc_unlinked_search { min-width: 220px; }
+
+.rc_unlinked_empty {
+    padding: 32px; text-align: center; color: var(--rc-muted);
+    .fa { color: var(--rc-good); }
+}
+
+.rc_unlinked_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    gap: 14px;
+}
+@media (max-width: 640px) {
+    .rc_unlinked_grid { grid-template-columns: 1fr; }
+}
+
+.rc_unlinked_card {
+    background: var(--rc-panel);
+    border: 1px solid var(--rc-line);
+    border-inline-start: 3px solid var(--rc-bad);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+}
+
+.rc_unlinked_head { display: flex; gap: 12px; align-items: center; }
+.rc_unlinked_avatar {
+    width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+    display: grid; place-items: center; font-weight: 700; font-size: 16px;
+    background: var(--rc-brand-soft); color: var(--rc-brand);
+}
+.rc_unlinked_who { min-width: 0; }
+.rc_unlinked_name { font-size: 16px; font-weight: 700; }
+.rc_unlinked_meta { color: var(--rc-muted); font-size: 13px; margin-top: 2px; }
+.rc_unlinked_since {
+    margin-inline-start: auto; display: flex; flex-direction: column; text-align: end;
+    font-size: 12.5px; color: var(--rc-muted); white-space: nowrap;
+    strong { color: var(--rc-ink); font-size: 13.5px; }
+}
+
+.rc_unlinked_section {
+    margin-top: 14px;
+    h4 { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: var(--rc-muted); }
+}
+
+.rc_unlinked_device {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; margin-inline-end: 6px;
+    border: 1px solid var(--rc-line); border-radius: 999px; padding: 4px 12px; font-size: 12.5px;
+}
+.rc_unlinked_dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rc-idle); }
+.rc_unlinked_dot_fresh { background: var(--rc-good); }
+.rc_unlinked_dot_stale { background: var(--rc-warn); }
+.rc_unlinked_dot_silent { background: var(--rc-bad); }
+
+.rc_unlinked_number {
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    border: 1px solid var(--rc-line); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px;
+    &:hover { border-color: var(--rc-muted); }
+}
+.rc_unlinked_number_on { border-color: var(--rc-brand); background: var(--rc-brand-soft); }
+.rc_unlinked_radio {
+    width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--rc-idle); flex: 0 0 auto;
+    .rc_unlinked_number_on & { border: 5px solid var(--rc-brand); }
+}
+.rc_unlinked_code { font-size: 18px; font-weight: 700; min-width: 44px; }
+.rc_unlinked_seen { color: var(--rc-muted); font-size: 12.5px; }
+.rc_unlinked_probable {
+    margin-inline-start: auto; white-space: nowrap; border-radius: 999px; padding: 3px 10px;
+    font-size: 12px; font-weight: 600; background: var(--rc-good-soft); color: var(--rc-good);
+}
+
+.rc_unlinked_note {
+    color: var(--rc-muted); font-size: 13px; background: var(--rc-warn-soft);
+    border-radius: 10px; padding: 9px 12px; margin-bottom: 6px;
+}
+
+.rc_unlinked_manual {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px;
+    font-size: 13px; color: var(--rc-muted);
+    input { width: 110px; }
+}
+
+.rc_unlinked_actions {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px;
+}
+.rc_unlinked_skip {
+    margin-inline-start: auto; color: var(--rc-muted); font-size: 12.5px; text-decoration: underline;
+}
+
+// The period an absence card counts, under its figure.
+.rc_kpi_range {
+    display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 999px;
+    font-size: 12px; background: var(--rc-brand-soft); color: var(--rc-brand);
+}

@@ -1,0 +1,21 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_travel_rate_hr_manager,travel rate HR manager,model_retail_travel_rate,hr.group_hr_manager,1,1,1,1
+access_travel_rate_hr_user,travel rate HR officer,model_retail_travel_rate,hr.group_hr_user,1,1,1,0
+access_travel_rate_approver,travel rate approver,model_retail_travel_rate,ar_hr.group_operations_manager,1,0,0,0
+access_travel_rate_ceo,travel rate CEO,model_retail_travel_rate,ar_hr.group_ceo,1,0,0,0
+access_travel_rate_executive_viewer,travel rate senior management viewer,model_retail_travel_rate,ar_hr.group_executive_viewer,1,0,0,0
+access_governorate_hr_manager,governorate HR manager,model_retail_governorate_tariff,hr.group_hr_manager,1,1,1,1
+access_governorate_hr_user,governorate HR officer,model_retail_governorate_tariff,hr.group_hr_user,1,1,1,0
+access_governorate_approver,governorate approver,model_retail_governorate_tariff,ar_hr.group_operations_manager,1,0,0,0
+access_governorate_ceo,governorate CEO,model_retail_governorate_tariff,ar_hr.group_ceo,1,0,0,0
+access_governorate_executive_viewer,governorate senior management viewer,model_retail_governorate_tariff,ar_hr.group_executive_viewer,1,0,0,0
+access_travel_request_hr_manager,travel request HR manager,model_retail_travel_allowance_request,hr.group_hr_manager,1,1,1,1
+access_travel_request_hr_user,travel request HR officer,model_retail_travel_allowance_request,hr.group_hr_user,1,1,1,0
+access_travel_request_approver,travel request approver,model_retail_travel_allowance_request,ar_hr.group_operations_manager,1,1,1,0
+access_travel_request_ceo,travel request CEO,model_retail_travel_allowance_request,ar_hr.group_ceo,1,0,0,0
+access_travel_request_executive_viewer,travel request senior management viewer,model_retail_travel_allowance_request,ar_hr.group_executive_viewer,1,0,0,0
+access_travel_request_finance_manager,travel request finance manager,model_retail_travel_allowance_request,ar_hr.group_finance_manager,1,0,0,0
+access_travel_request_user,travel request own,model_retail_travel_allowance_request,base.group_user,1,0,0,0
+access_travel_refusal_approver,travel refusal operations manager,model_retail_travel_refusal,ar_hr.group_operations_manager,1,1,1,0
+access_travel_refusal_ceo,travel refusal general manager,model_retail_travel_refusal,ar_hr.group_ceo,1,1,1,0
+access_travel_refusal_hr_user,travel refusal HR officer,model_retail_travel_refusal,hr.group_hr_user,1,1,1,0

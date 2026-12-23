@@ -1,0 +1,1104 @@
+// «المبيعات الذكية» in the system's one look: a night-to-violet band on top of every page, the system's type, the
+// page's first figure as its one block of colour, quiet cards, and colour that says something -- green working, gold
+// look here, red wrong -- never colour alone. Odoo's own variables still give the surfaces and the ink, so the page
+// follows the user's light or dark theme (ar_theme) instead of a switch of its own; the band and the headline card are
+// the plum in both. Headings take the ink: the dark bundle keeps Bootstrap's near-black heading colour, which left
+// every title black on black.
+
+// One type for the whole system: the text face for every word, name and figure, and Kufi for the page
+// title and the big figures only. Cairo, which these screens had on their own, is gone with it.
+
+$gss-deep: #2B1D38;
+$gss-main: $o-brand-primary;
+$gss-mint: #F7C8A3;
+
+// The palette in one place: the pages (.gss) and the sales screens built on Odoo's own views
+// (.o_gss_zaki_screen, at the end of this file) read the same tokens, so the two cannot drift apart.
+@mixin gss-tokens {
+    --gss-deep: #{$gss-deep};
+    --gss-main: #{$gss-main};
+    --gss-mint: #{$gss-mint};
+    --gss-bg: #{mix($o-webclient-background-color, $gss-main, 95%)};
+    --gss-panel: #{$o-view-background-color};
+    --gss-ink: #{$o-main-text-color};
+    --gss-muted: #{$o-gray-600};
+    --gss-line: #{mix($o-gray-200, $gss-main, 88%)};
+    --gss-soft: #{mix($o-view-background-color, $gss-main, 94%)};
+    --gss-tint: #{mix($o-view-background-color, $gss-main, 88%)};
+    --gss-brand: #{mix($gss-main, $o-main-text-color, 55%)};
+    --gss-good: var(--rc-ok);
+    --gss-warn: var(--rc-warn);
+    --gss-bad: var(--rc-bad);
+    --gss-prev: #{mix($o-gray-400, $gss-mint, 60%)};
+    --gss-shadow: 0 2px 14px rgba(43, 29, 56, .07);
+    --gss-font: #{$o-font-family-sans-serif};
+    --gss-title: var(--rc-kufi, #{$o-font-family-sans-serif});
+}
+
+.gss {
+    @include gss-tokens;
+
+    background: var(--gss-bg);
+    color: var(--gss-ink);
+    font-family: var(--gss-font);
+    height: 100%;
+    position: relative;
+    // One drill at a time (openDrill): while one is on its way, say so wherever the pointer is.
+    &.gss_drilling * { cursor: progress !important; }
+
+    .gss_scroll { height: 100%; overflow: auto; padding: 0 24px 48px; }
+    .gss_click { cursor: pointer; }
+    // A date read left to right and never broken at its hyphens (scopeParts).
+    bdi { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+    // ------------------------------------------------------------------ the header Light, as every
+    // other screen of the system: the title in the ink, the days and the backup as chips under it, the
+    // pages of the menu as tabs.
+    .gss_band {
+        margin: 16px 0 14px; padding: 18px 22px 0; background: var(--gss-panel); color: var(--gss-ink);
+        border: 1px solid var(--gss-line); border-radius: 18px; box-shadow: var(--gss-shadow);
+        h1 { font-family: var(--gss-title); font-weight: 700; font-size: 1.9rem; line-height: 1.35; margin: 2px 0 10px; color: var(--gss-ink);
+             .fa { font-size: .78em; color: var(--gss-brand); margin-inline-end: 8px; } }
+        .gss_group { color: var(--gss-brand); font-size: .94rem; font-weight: 700; }
+    }
+    .gss_band_top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .gss_band_line {
+        margin: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: .95rem;
+        // The period as a quiet line under the title, not a chip.
+        .gss_scope { display: inline-flex; align-items: center; gap: 4px; color: var(--gss-muted); font-weight: 500;
+                     .fa { color: var(--gss-brand); margin-inline-end: 4px; } }
+        .gss_scope.gss_partial, .gss_scope.gss_partial .fa { color: var(--gss-warn); }
+        .gss_date { font-weight: 700; color: var(--gss-brand); margin: 0 4px; font-variant-numeric: tabular-nums; }
+    }
+    .gss_tabs {
+        display: flex; gap: 4px; margin: 16px -22px 0; padding: 0 16px; border-top: 1px solid var(--gss-line);
+        overflow-x: auto; scrollbar-width: none;
+        &::-webkit-scrollbar { display: none; }
+        button {
+            border: 0; background: transparent; color: var(--gss-muted); white-space: nowrap;
+            padding: 12px 14px; font-size: .95rem; font-weight: 600; border-bottom: 3px solid transparent;
+            .fa { margin-inline-end: 5px; }
+        }
+        button:hover { color: var(--gss-brand); }
+        button.gss_on { color: var(--gss-brand); border-bottom-color: var(--gss-main); }
+    }
+
+    // ------------------------------------------------------------------ buttons
+    .gss_print { display: flex; flex-wrap: wrap; gap: 8px; }
+    .gss_btn {
+        display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 10px;
+        font-size: .94rem; font-weight: 600; border: 1px solid transparent; transition: background .15s, border-color .15s;
+        &:disabled { opacity: .55; }
+    }
+    .gss_btn_solid { background: var(--gss-main); color: #fff; &:hover { background: $gss-deep; } }
+    // The ink-mixed plum: the plain plum on the dark panel read at 2.4 (test_screen).
+    .gss_btn_ghost { background: var(--gss-panel); color: var(--gss-brand); border-color: var(--gss-line);
+                     &:hover { border-color: var(--gss-main); } }
+    .gss_btn_icon { width: 36px; padding: 0; justify-content: center; background: var(--gss-panel); color: var(--gss-brand);
+                    border-color: var(--gss-line); &:hover { border-color: var(--gss-main); } }
+
+    // ------------------------------------------------------------------ the toolbar
+    .gss_toolbar {
+        display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; padding: 12px 14px;
+        background: var(--gss-panel); border: 1px solid var(--gss-line); border-radius: 16px; box-shadow: var(--gss-shadow);
+    }
+    .gss_row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    // On a phone the six periods wrap to a second line rather than break "Last month" over three.
+    .gss_segmented {
+        display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; background: var(--gss-soft);
+        button { border: 0; background: transparent; color: var(--gss-ink); padding: 6px 13px; border-radius: 9px;
+                 font-size: .92rem; font-weight: 600; white-space: nowrap; }
+        button:hover { color: var(--gss-brand); }
+        button.gss_on { background: $gss-deep; color: #fff; box-shadow: 0 1px 4px rgba(43, 29, 56, .3); }
+    }
+    // A merged page's own tabs (the discounts and the returns pages), above its cards.
+    .gss_page_tabs { margin-bottom: 14px; }
+    // The custom range as the month card's panel draws it (ar_theme), the one look everywhere.
+    .gss_dates {
+        display: inline-flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center;
+        padding: .45rem .8rem; border: 1px solid var(--gss-line); border-radius: 14px; background: var(--gss-panel);
+        label { display: inline-flex; align-items: center; gap: .4rem; margin: 0; color: var(--gss-muted, #{$text-muted}); }
+        input { width: 10.5rem; }
+        .gss_dates_arrow { color: var(--gss-muted, #{$text-muted}); }
+    }
+    .gss_chips { gap: 6px; }
+    .gss_chip {
+        border: 1px solid var(--gss-line); background: var(--gss-panel); color: var(--gss-ink); border-radius: 20px;
+        padding: 4px 13px; font-size: .9rem; white-space: nowrap;
+        &:hover { border-color: var(--gss-main); }
+    }
+    .gss_chip.gss_on { background: var(--gss-main); border-color: var(--gss-main); color: #fff; font-weight: 600; }
+    .gss_notice { background: rgba(176, 131, 32, .12); color: var(--gss-warn); border-radius: 10px; padding: 7px 12px; font-size: .9rem; }
+    // The search, a row of its own: the glass breathes until something is typed.
+    .gss_search { position: relative; display: flex; align-items: center;
+        input { padding-inline-start: 44px; padding-inline-end: 34px; border-radius: 12px; width: 100%; height: 44px;
+                font-size: 1rem; border: 1.5px solid var(--gss-line); background: var(--gss-soft); transition: border-color .15s, box-shadow .15s, background .15s;
+                &:focus { border-color: var(--gss-main); background: var(--gss-panel); box-shadow: 0 0 0 4px var(--gss-tint); } }
+        input::-webkit-search-cancel-button { display: none; }
+    }
+    .gss_search_icon { position: absolute; inset-inline-start: 10px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+                       background: var(--gss-main); color: #fff; font-size: .8rem; pointer-events: none; animation: gss-glass 2.4s ease-in-out infinite; }
+    .gss_search_on .gss_search_icon { animation: none; }
+    @keyframes gss-glass {
+        0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rc-plum) 35%, transparent); transform: scale(1); }
+        50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--rc-plum) 0%, transparent); transform: scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) { .gss_search_icon { animation: none; } }
+    .gss_search_clear { position: absolute; inset-inline-end: 8px; border: 0; background: transparent; color: var(--gss-muted); padding: 6px; line-height: 1;
+        &:hover { color: var(--gss-ink); }
+    }
+    .gss_search_results { background: var(--gss-panel); border: 1px solid var(--gss-line); border-radius: 16px; padding: 12px 16px; margin-bottom: 14px;
+                          box-shadow: var(--gss-shadow); animation: gss-drop .18s ease-out; }
+    @keyframes gss-drop { from { opacity: 0; transform: translateY(-6px); } }
+    .gss_search_header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .gss_search_group { margin-bottom: 12px;
+        h6 { font-size: .82rem; color: var(--gss-muted); margin-bottom: 6px; }
+    }
+    .gss_hits { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .gss_search_hit { display: flex; flex-direction: column; align-items: stretch; gap: 4px; border: 1px solid var(--gss-line); border-radius: 12px;
+                      background: var(--gss-panel); color: var(--gss-ink); padding: 10px 12px; text-align: start; transition: border-color .12s, transform .12s, box-shadow .12s;
+        &:hover { border-color: var(--gss-main); transform: translateY(-1px); box-shadow: var(--gss-shadow); }
+    }
+    .gss_hit_top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .gss_hit_name { font-weight: 700; font-family: var(--gss-font); font-size: .95rem; }
+    .gss_hit_extra { color: var(--gss-muted); }
+    .gss_two_prices { flex: none; font-size: .74rem; font-weight: 700; color: var(--gss-brand); background: var(--gss-tint); border-radius: 20px; padding: 1px 8px; }
+    .gss_hit_figures { display: flex; gap: 16px; border-top: 1px dashed var(--gss-line); padding-top: 6px; margin-top: 2px;
+        > span { display: flex; flex-direction: column; }
+        small { color: var(--gss-muted); font-size: .76rem; }
+        b { font-family: var(--gss-font); font-size: 1.05rem; }
+    }
+    .gss_facts_band { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .gss_fact { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: var(--gss-soft); border: 1px solid var(--gss-line);
+                border-radius: 12px; padding: 8px 12px;
+        small { color: var(--gss-muted); font-size: .78rem; }
+        b { font-family: var(--gss-font); font-size: 1.1rem; }
+    }
+    .gss_flag { margin-inline-start: 6px; vertical-align: middle; }
+    .gss_fact.gss_click { cursor: pointer; &:hover { border-color: var(--gss-main); } }
+    .gss_drill_zaki { background: var(--gss-tint); color: var(--gss-ink); border-radius: 12px; padding: 9px 14px; margin-bottom: 12px; font-weight: 500;
+        .fa { color: var(--gss-brand); }
+    }
+    .gss_drill_family { margin-top: 14px;
+        h6 { font-size: .86rem; color: var(--gss-muted); margin-bottom: 6px; }
+    }
+    .gss_error { background: rgba(179, 64, 47, .1); color: var(--gss-bad); border-radius: 12px; padding: 12px 16px; margin: 6px 0; }
+    .gss_loading { text-align: center; padding: 70px; color: var(--gss-muted); font-size: 1.6rem; }
+    // The sales data not coming through: amber, what happened and what to do.
+    .gss_unreachable {
+        display: flex; gap: 14px; align-items: flex-start; margin: 6px 0 14px; padding: 16px 18px;
+        border: 1px solid var(--gss-warn); border-radius: 14px; background: var(--gss-panel);
+        .gss_unreachable_icon {
+            flex: 0 0 40px; height: 40px; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: var(--gss-warn); background: rgba(176, 106, 0, .12); font-size: 1.15rem;
+        }
+        .gss_unreachable_text { flex: 1; min-width: 0; b { font-size: 1.05rem; } p { margin: 4px 0 10px; color: var(--gss-muted); } }
+        .gss_unreachable_actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .gss_unreachable_told { color: var(--gss-good); font-weight: 600; }
+    }
+    // Closed to clicks at once, dimmed only past a quarter of a second, so a quick reload does not flash.
+    .gss_body, .gss_stale { transition: opacity .15s; }
+    .gss_busy, .gss_stale { opacity: .45; transition-delay: .25s; }
+    .gss_busy { pointer-events: none; }
+
+    // ------------------------------------------------------------------ the figures
+    .gss_kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .gss_kpi_band { grid-column: 1 / -1; font-family: var(--gss-font); font-weight: 700; font-size: .95rem; color: var(--gss-brand);
+                    margin-top: 4px; padding-inline-start: 10px; border-inline-start: 3px solid var(--gss-main); }
+    .gss_kpi {
+        position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 4px;
+        background: var(--gss-panel); color: var(--gss-ink); border: 1px solid var(--gss-line); border-radius: 16px;
+        padding: 14px 16px 13px; box-shadow: var(--gss-shadow); transition: transform .12s, box-shadow .12s, border-color .12s;
+        .gss_kpi_label { color: var(--gss-muted); font-size: .88rem; font-weight: 600; }
+        .gss_hint { opacity: .5; font-size: .81rem; padding: 2px 4px; cursor: help; }
+        .gss_hint:hover { opacity: 1; }
+        .gss_kpi_hint { color: var(--gss-muted); font-size: .84rem; border-top: 1px dashed var(--gss-line); margin-top: 6px; padding-top: 6px; }
+        .gss_kpi_value { font-family: var(--gss-title); font-weight: 700; font-size: 1.7rem; line-height: 1.35;
+                         font-variant-numeric: tabular-nums; }
+        .gss_kpi_sub { color: var(--gss-muted); font-size: .85rem; line-height: 1.5; }
+    }
+    .gss_kpi.gss_click:hover { transform: translateY(-2px); border-color: var(--gss-mint); box-shadow: 0 6px 20px rgba(43, 29, 56, .1); }
+    // A card is a <button>, which Bootstrap gives a hand cursor: one with nothing to open must not look it.
+    .gss_kpi:not(.gss_click) { cursor: default; }
+    // A tone is a bar on the card's leading edge: never the colour of the figure alone.
+    .gss_kpi.gss_kpi_bad, .gss_kpi.gss_kpi_warn, .gss_kpi.gss_kpi_good {
+        &::before { content: ""; position: absolute; inset-block: 14px; inset-inline-start: 0; width: 4px; border-radius: 4px; }
+    }
+    .gss_kpi.gss_kpi_bad::before { background: var(--gss-bad); }
+    .gss_kpi.gss_kpi_warn::before { background: var(--gss-warn); }
+    .gss_kpi.gss_kpi_good::before { background: var(--gss-good); }
+    .gss_kpi.gss_up .gss_kpi_value { color: var(--gss-good); }
+    .gss_kpi.gss_down .gss_kpi_value { color: var(--gss-bad); }
+    // The headline: the one block of colour on the page.
+    .gss_kpi.gss_kpi_hero {
+        background: radial-gradient(circle at 0% 120%, rgba(244, 137, 53, .45), transparent 50%), linear-gradient(135deg, #5b3a55, $gss-main); border-color: transparent; color: #fff;
+        .gss_kpi_label, .gss_kpi_sub, .gss_kpi_hint { color: rgba(255, 255, 255, .8); }
+        .gss_kpi_value { color: #fff; font-size: 2rem; }
+        .gss_delta { background: rgba(255, 255, 255, .16); color: #fff; }
+        &::before { display: none; }
+    }
+
+    // The space after it is dropped by OWL (a whitespace text with a line break), and two signed
+    // figures side by side then read as one: "+27.3%+2.3%".
+    .gss_delta { font-weight: 700; display: inline-block; margin-inline-end: .4em; padding: 0 7px; border-radius: 10px; font-size: .81rem; }
+    .gss_delta.gss_up { background: rgba(31, 122, 85, .12); }
+    .gss_delta.gss_down { background: rgba(179, 64, 47, .1); }
+    .gss_up { color: var(--gss-good); } .gss_down { color: var(--gss-bad); }
+
+    // ------------------------------------------------------------------ the sections
+    .gss_grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    @for $span from 3 through 12 { .gss_span_#{$span} { grid-column: span $span; } }
+    @media (max-width: 1100px) { .gss_grid > div { grid-column: span 12; } }
+    .gss_card {
+        background: var(--gss-panel); border: 1px solid var(--gss-line); border-radius: 16px; padding: 16px 18px;
+        min-width: 0; overflow-x: auto; box-shadow: var(--gss-shadow);
+    }
+    .gss_card_head {
+        margin-bottom: 12px;
+        h3 { font-family: var(--gss-font); font-weight: 700; font-size: 1.02rem; line-height: 1.5; margin: 0; color: var(--gss-ink); }
+        .gss_card_sub { margin: 3px 0 0; color: var(--gss-muted); font-size: .86rem; line-height: 1.55; max-width: 980px; }
+    }
+    // Zaki: what the system inferred has one look of its own -- a tinted panel and a mark -- so it is
+    // never read as one of the figures.
+    .gss_card.gss_card_zaki {
+        background: linear-gradient(135deg, var(--gss-tint), var(--gss-panel) 70%); border-color: color-mix(in srgb, var(--rc-plum) 28%, transparent);
+        .gss_zaki_icon { color: var(--gss-brand); margin-inline-end: 8px; }
+    }
+
+    .gss_table {
+        width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem;
+        th { background: var(--gss-soft); color: var(--gss-muted); font-weight: 700; font-size: .84rem; padding: 8px 10px;
+             white-space: nowrap; border-bottom: 1px solid var(--gss-line); }
+        td { padding: 8px 10px; border-bottom: 1px solid var(--gss-line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+        tr:last-child td { border-bottom: 0; }
+        tr.gss_click:hover td, td.gss_cell_link:hover { background: var(--gss-soft); cursor: pointer; }
+        td.gss_cell_link { text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+        tr.gss_click:hover td.gss_cell_inert { cursor: default; }
+        // A figure that explains itself on the pointer (a balance below zero) carries a small sign.
+        td.gss_cell_explained::after { font-family: FontAwesome; content: "\f05a"; margin-inline-start: .3em;
+                                       font-size: .8em; color: var(--gss-muted); }
+        // A row's tone is a tint and a bar at its leading edge.
+        tr.gss_good td { background: rgba(31, 122, 85, .07); }
+        tr.gss_bad td { background: rgba(179, 64, 47, .06); }
+        tr.gss_warn td { background: rgba(176, 131, 32, .07); }
+        tr.gss_good td:first-child { border-inline-start: 3px solid var(--gss-good); }
+        tr.gss_bad td:first-child { border-inline-start: 3px solid var(--gss-bad); }
+        tr.gss_warn td:first-child { border-inline-start: 3px solid var(--gss-warn); }
+        tr.gss_total td { font-weight: 700; background: var(--gss-soft); border-top: 2px solid var(--gss-line); }
+        td.gss_cell_good { background: rgba(31, 122, 85, .13); color: var(--gss-good); font-weight: 700; }
+        td.gss_cell_bad { background: rgba(179, 64, 47, .12); color: var(--gss-bad); font-weight: 700; }
+        .gss_badge_cell { color: var(--gss-brand); font-size: .81rem; }
+        td.gss_wrap { white-space: normal; min-width: 280px; line-height: 1.55; }
+        @media (max-width: 600px) { td.gss_wrap { min-width: 0; } }
+    }
+    .gss_empty { text-align: center; color: var(--gss-muted); padding: 24px; }
+    .gss_matrix {
+        border-spacing: 3px;
+        td { border-bottom: 0; }
+        th { border-radius: 8px; border-bottom: 0; }
+        td.gss_heat { text-align: center; border-radius: 8px; font-weight: 700; font-size: .86rem; transition: transform .1s; }
+        td.gss_heat:hover { transform: scale(1.08); box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .45); }
+    }
+    // A figure's share of its column's largest, drawn behind it (cellStyle).
+    .gss_table td[style*="--gss-fill"] {
+        background-image: linear-gradient(to left, color-mix(in srgb, var(--rc-plum) 10%, transparent) var(--gss-fill), transparent var(--gss-fill));
+        background-size: 100% 46%; background-repeat: no-repeat; background-position: center;
+    }
+    .gss_badge { background: var(--gss-soft); color: var(--gss-brand); border-radius: 10px; padding: 1px 8px; font-size: .81rem; font-weight: 600; }
+    .gss_code { display: block; color: var(--gss-muted); font-size: .75rem; line-height: 1.2; }
+
+    // ------------------------------------------------------------------ the discount cards
+    .gss_cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .gss_rcard {
+        position: relative; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; cursor: pointer;
+        background: var(--gss-panel); border: 1px solid var(--gss-line); border-radius: 14px;
+        transition: transform .12s, box-shadow .12s, border-color .12s;
+        &:hover { transform: translateY(-2px); border-color: var(--gss-mint); box-shadow: 0 6px 20px rgba(43, 29, 56, .1); }
+        &.gss_good, &.gss_bad, &.gss_warn {
+            &::before { content: ""; position: absolute; inset-block: 14px; inset-inline-start: 0; width: 4px; border-radius: 4px; }
+        }
+        &.gss_good::before { background: var(--gss-good); }
+        &.gss_bad::before { background: var(--gss-bad); }
+        &.gss_warn::before { background: var(--gss-warn); }
+        header { display: flex; flex-direction: column; gap: 6px; }
+        h4 { margin: 0; font-size: .95rem; font-weight: 700; line-height: 1.5; color: var(--gss-ink); }
+    }
+    .gss_tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .gss_tag { display: inline-flex; align-items: center; gap: 5px; border-radius: 20px; padding: 1px 9px; font-size: .79rem;
+               font-weight: 600; background: var(--gss-soft); color: var(--gss-muted); }
+    .gss_tag_offer { background: color-mix(in srgb, var(--rc-plum) 12%, transparent); color: var(--gss-brand); }
+    .gss_tag_cashier { background: rgba(176, 131, 32, .14); color: var(--gss-warn); }
+    .gss_tag_live { background: rgba(31, 122, 85, .14); color: var(--gss-good); }
+    .gss_live { width: 7px; height: 7px; border-radius: 50%; background: var(--gss-good); animation: gss_pulse 1.6s infinite; }
+    @keyframes gss_pulse {
+        0% { box-shadow: 0 0 0 0 rgba(31, 122, 85, .5); }
+        70% { box-shadow: 0 0 0 6px rgba(31, 122, 85, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(31, 122, 85, 0); }
+    }
+    .gss_card_tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .gss_search_small { flex: 1 1 220px; max-width: 360px;
+        input { height: 36px; font-size: .9rem; padding-inline-start: 40px; }
+        .gss_search_icon { width: 22px; height: 22px; font-size: .7rem; animation: none; }
+    }
+    .gss_price { display: flex; align-items: baseline; gap: 10px; }
+    .gss_price_now { font-family: var(--gss-font); font-weight: 800; font-size: 1.6rem; color: var(--gss-brand); line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .gss_price_was { color: var(--gss-muted); font-size: 1rem; font-variant-numeric: tabular-nums; }
+    .gss_offer_lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px;
+        li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 6px 8px; border-radius: 10px; background: var(--gss-soft); cursor: pointer;
+             &:hover { outline: 1px solid var(--gss-mint); } }
+        .gss_price_now { font-size: 1.1rem; }
+        .gss_price_was { font-size: .85rem; }
+        .gss_up { color: var(--gss-good); font-weight: 700; }
+        .gss_down { color: var(--gss-bad); font-weight: 700; }
+    }
+    .gss_big_2 { grid-template-columns: repeat(2, 1fr) !important; }
+    .gss_big {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--gss-soft); min-width: 0; }
+        .gss_big_label { color: var(--gss-muted); font-size: .79rem; font-weight: 600; }
+        .gss_big_value { font-family: var(--gss-font); font-weight: 700; font-size: 1.2rem; line-height: 1.4; font-variant-numeric: tabular-nums;
+                         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        > .gss_pct .gss_big_value { color: var(--gss-brand); }
+        > .gss_up .gss_big_value { color: var(--gss-good); }
+        > .gss_down .gss_big_value { color: var(--gss-bad); }
+        // A change said in words (an offer's sales, features/promo.py): green up, gold down, never red money.
+        > .gss_cell_good .gss_big_value { color: var(--gss-good); }
+        > .gss_cell_warn .gss_big_value { color: var(--gss-warn); }
+        > .gss_cell_link { cursor: pointer; }
+        > .gss_cell_link:hover { outline: 1px solid var(--gss-mint); }
+        // A word in place of a figure ("no history") is not a figure: smaller, and it may wrap.
+        > .gss_badge_cell .gss_big_value { font-family: inherit; font-size: .88rem; font-weight: 600; white-space: normal;
+                                           color: var(--gss-muted); }
+    }
+    .gss_facts {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin: 0; font-size: .86rem;
+        > div { display: flex; flex-direction: column; min-width: 0; }
+        dt { color: var(--gss-muted); font-weight: 400; font-size: .77rem; }
+        dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        > .gss_cell_link dd { text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+        > .gss_up dd { color: var(--gss-good); }
+        > .gss_down dd { color: var(--gss-bad); }
+        // A competitor under our price (a department's every item).
+        > .gss_cell_bad dd { color: var(--gss-bad); }
+        > .gss_badge_cell dd { color: var(--gss-muted); font-weight: 400; }
+    }
+    .gss_big_1 { grid-template-columns: 1fr !important; }
+    .gss_card_note { margin: 0; padding-top: 8px; border-top: 1px dashed var(--gss-line); font-size: .84rem; font-weight: 600;
+                     color: var(--gss-muted); }
+    .gss_card_note_bad { color: var(--gss-bad); }
+    .gss_card_note_good { color: var(--gss-good); }
+    .gss_card_note_warn { color: var(--gss-warn); }
+    .gss_card_pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; color: var(--gss-muted); }
+    // An item card opened on its sales.
+    .gss_card_more { background: var(--gss-soft); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; cursor: default;
+        h5 { margin: 0; font-size: .86rem; font-weight: 700; color: var(--gss-brand); }
+        .gss_btn { align-self: flex-start; }
+    }
+    .gss_card_open_hint { font-size: .76rem; color: var(--gss-muted); }
+    .gss_rcard_open { border-color: var(--gss-mint); }
+
+    // ------------------------------------------------------------------ the competitor prices page
+    .gss_pulled { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+    .gss_pulled_label { color: var(--gss-muted); font-size: .85rem; font-weight: 600; }
+    .gss_pulled_pill { border: 1px solid var(--gss-line); background: var(--gss-panel); border-radius: 20px; padding: 3px 12px;
+                       font-size: .84rem; color: var(--gss-muted);
+                       b { color: var(--gss-brand); font-weight: 700; } }
+    .gss_tab_badge { display: inline-block; margin-inline-start: 6px; border-radius: 10px; padding: 0 7px; font-size: .76rem;
+                     background: var(--gss-soft); color: var(--gss-brand); }
+    .gss_tab_badge_links { background: rgba(176, 131, 32, .16); color: var(--gss-warn); }
+    .gss_callout { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 12px; padding: 12px 18px;
+                   border-radius: 16px; background: rgba(176, 131, 32, .12); border: 1px solid rgba(176, 131, 32, .3); color: var(--gss-ink);
+                   > .fa { color: var(--gss-warn); font-size: 1.1rem; }
+                   > .gss_btn { margin-inline-start: auto; } }
+    .gss_market_search { max-width: none; flex: 1 1 280px; align-self: flex-end; }
+    .gss_rivals { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .gss_rival { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; text-align: start;
+                 background: var(--gss-panel); border: 1px solid var(--gss-line); border-radius: 16px; box-shadow: var(--gss-shadow);
+                 border-top: 4px solid var(--gss-line); cursor: pointer; transition: transform .12s, border-color .12s;
+        &:hover { transform: translateY(-2px); border-color: var(--gss-mint); }
+        &.gss_rival_bad { border-top-color: var(--gss-bad); }
+        &.gss_rival_good { border-top-color: var(--gss-good); }
+    }
+    .gss_rival_name { font-size: 1rem; }
+    .gss_rival_where { color: var(--gss-muted); font-size: .76rem; }
+    .gss_rival_head { font-family: var(--gss-font); font-size: 1.15rem; font-weight: 700; margin: 4px 0;
+        .gss_rival_bad & { color: var(--gss-bad); }
+        .gss_rival_good & { color: var(--gss-good); }
+    }
+    .gss_rival_bar { display: flex; height: 8px; border-radius: 5px; overflow: hidden; background: var(--gss-soft); margin: 4px 0;
+        i { display: block; height: 100%; }
+        .gss_rival_good_bar { background: var(--gss-good); }
+        .gss_rival_same_bar { background: var(--gss-line); }
+        .gss_rival_bad_bar { background: var(--gss-bad); }
+    }
+    .gss_rival_counts { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+        .gss_pill { border: 0; border-radius: 8px; padding: 2px 9px; font-size: .78rem; font-weight: 700; cursor: pointer; }
+        .gss_pill_good { background: rgba(31, 122, 85, .14); color: var(--gss-good); }
+        .gss_pill_bad { background: rgba(179, 38, 30, .12); color: var(--gss-bad); }
+    }
+    .gss_rival_add { align-items: center; justify-content: center; text-align: center; cursor: pointer; color: var(--gss-brand);
+                     border: 2px dashed var(--gss-main); box-shadow: none;
+        .gss_rival_plus { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+        small { color: var(--gss-muted); }
+        &:hover { background: var(--gss-soft); }
+    }
+    .gss_links { display: flex; flex-direction: column; gap: 12px; }
+    .gss_links_bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        .gss_search_small { max-width: none; flex: 1 1 320px; }
+        .gss_segmented b { margin-inline-start: 4px; }
+    }
+    .gss_link_rows { display: flex; flex-direction: column; gap: 8px; }
+    .gss_link { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr) auto;
+                gap: 14px; align-items: center; padding: 10px 16px; background: var(--gss-panel); border: 1px solid var(--gss-line);
+                border-radius: 14px; border-inline-start: 5px solid var(--gss-line);
+        &.gss_link_good { border-inline-start-color: var(--gss-good); }
+        &.gss_link_bad { border-inline-start-color: var(--gss-bad); }
+    }
+    .gss_link_pair { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 8px; align-items: center;
+        small { display: block; color: var(--gss-muted); font-size: .74rem; }
+        b { display: block; line-height: 1.5; }
+    }
+    .gss_link_price { font-weight: 700; color: var(--gss-brand); font-variant-numeric: tabular-nums; }
+    .gss_link_vs { width: 28px; height: 28px; border-radius: 50%; background: var(--gss-soft); display: grid; place-items: center;
+                   font-weight: 700; color: var(--gss-brand); }
+    .gss_link_checks { display: flex; flex-wrap: wrap; gap: 6px;
+        span { border-radius: 8px; padding: 2px 8px; font-size: .78rem; font-weight: 700; }
+        .gss_check_ok { background: rgba(31, 122, 85, .14); color: var(--gss-good); }
+        .gss_check_no { background: rgba(179, 38, 30, .12); color: var(--gss-bad); }
+    }
+    .gss_link_actions { display: flex; gap: 6px; }
+    @media (max-width: 767px) {
+        .gss_link { grid-template-columns: 1fr; }
+    }
+    // The competitor page's department and competitor.
+    .gss_market_filters { align-items: flex-end; gap: 12px;
+        .gss_pick { display: flex; flex-direction: column; gap: 3px; margin: 0; font-size: .78rem; color: var(--gss-muted);
+                    select { min-width: 200px; height: 38px; border-radius: 12px; font-size: .95rem; font-weight: 600; color: var(--gss-ink); } }
+        .gss_pick_hint { color: var(--gss-muted); font-size: .85rem; padding-bottom: 8px; }
+    }
+
+    // ------------------------------------------------------------------ bars and notes
+    .gss_legend { display: flex; gap: 14px; font-size: .83rem; color: var(--gss-muted); margin-bottom: 6px; }
+    // Day by day as columns: the period's from orange to plum, the days compared beside it in grey.
+    .gss_bars { display: flex; align-items: stretch; gap: 3px; height: 230px; padding-top: 4px; }
+    .gss_bars_row { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 8px; padding: 2px 0; }
+    .gss_bars_row:hover { background: var(--gss-soft); }
+    .gss_bars_row.gss_projected { opacity: .45; }
+    .gss_bars_pair { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+    .gss_bar { display: block; width: 40%; max-width: 14px; border-radius: 5px 5px 2px 2px; transition: height .3s; }
+    .gss_bar_now { background: linear-gradient(180deg, #f39a55, var(--gss-main)); }
+    .gss_bar_prev { background: var(--gss-prev); opacity: .7; }
+    .gss_bars_label { font-size: .75rem; color: var(--gss-muted); font-weight: 600; }
+    // Every figure would collide on a month of days: only the hovered column's shows.
+    .gss_bars_val { font-size: .73rem; color: var(--gss-ink); font-weight: 700; white-space: nowrap; visibility: hidden; font-variant-numeric: tabular-nums; }
+    .gss_bars_row:hover .gss_bars_val { visibility: visible; }
+    .gss_sw { display: inline-block; width: 12px; height: 5px; border-radius: 3px; margin: 0 5px; vertical-align: middle; }
+    .gss_sw_now { background: linear-gradient(90deg, #f39a55, var(--gss-main)); } .gss_sw_prev { background: var(--gss-prev); }
+
+    .gss_notes {
+        list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;
+        li { display: flex; gap: 10px; align-items: baseline; padding: 9px 12px; border-radius: 10px; font-size: .95rem; line-height: 1.6;
+             background: var(--gss-panel); border: 1px solid var(--gss-line); }
+        li.gss_click:hover { border-color: var(--gss-main); }
+        .gss_note_bad { border-inline-start: 3px solid var(--gss-bad); .fa { color: var(--gss-bad); } }
+        .gss_note_warn { border-inline-start: 3px solid var(--gss-warn); .fa { color: var(--gss-warn); } }
+        .gss_note_good { border-inline-start: 3px solid var(--gss-good); .fa { color: var(--gss-good); } }
+        .gss_note_info .fa { color: var(--gss-muted); }
+    }
+    .gss_check { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; > * { width: auto; } }
+
+    // ------------------------------------------------------------------ the drill
+    .gss_drill_backdrop { position: absolute; inset: 0; background: rgba(43, 29, 56, .45); display: flex; justify-content: center;
+                          align-items: flex-start; padding: 30px 20px; z-index: 10; }
+    // The border draws its edge in the dark, where the shadow and the backdrop barely show.
+    .gss_drill { background: var(--gss-panel); border: 1px solid var(--gss-line); border-radius: 18px; width: 100%; max-width: 1280px;
+                 max-height: 100%; display: flex; flex-direction: column; box-shadow: 0 18px 50px rgba(0, 0, 0, .25); overflow: hidden; }
+    .gss_drill_head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px;
+                      border-bottom: 1px solid var(--gss-line); background: var(--gss-soft); }
+    .gss_crumbs {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+        button { border: 0; background: transparent; color: var(--gss-brand); font-size: .95rem; padding: 0; }
+        button.gss_on { color: var(--gss-ink); font-weight: 700; }
+    }
+    .gss_drill_body { overflow: auto; padding: 10px 16px; }
+    .gss_pager { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 8px; border-top: 1px solid var(--gss-line); font-size: .9rem; }
+
+    @media (max-width: 576px) {
+        .gss_scroll { padding: 0 12px 32px; }
+        .gss_band { margin: 0 -12px 14px; padding: 16px 16px 0; border-radius: 0 0 18px 18px;
+                    h1 { font-size: 1.4rem; } }
+        .gss_print { width: 100%; }
+        .gss_chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+        .gss_kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+        .gss_kpi { padding: 11px 12px; .gss_kpi_value { font-size: 1.3rem; } }
+        .gss_kpi.gss_kpi_hero { grid-column: span 2; .gss_kpi_value { font-size: 1.7rem; } }
+        .gss_card { padding: 13px 12px; }
+        .gss_cards { grid-template-columns: 1fr; }
+        .gss_drill_backdrop { padding: 10px 6px; }
+    }
+    // ------------------------------------------------------------------ Zaki in the corner
+    .gss_zaki { position: fixed; inset-inline-end: 28px; bottom: 26px; z-index: 20; display: flex; flex-direction: column;
+                align-items: flex-end; gap: 10px; pointer-events: none; }
+    .gss_zaki_bot { width: 78px; height: 85px; overflow: visible; cursor: pointer; pointer-events: auto;
+                    filter: drop-shadow(0 6px 10px rgba(43, 29, 56, .25)); animation: gss-zaki-float 3s ease-in-out infinite;
+                    transform: rotate(var(--gss-zaki-tilt, 0deg)); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
+                    transform-origin: 50% 90%; }
+    @keyframes gss-zaki-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+    .gss_zaki_eye { transform-origin: center; transform-box: fill-box; animation: gss-zaki-blink 3.5s infinite; }
+    @keyframes gss-zaki-blink { 0%, 92%, 100% { scale: 1 1; } 95% { scale: 1 .1; } }
+    .gss_zaki_arm_r { transform-origin: 44px 25px; transform-box: view-box; }
+    .gss_zaki_near .gss_zaki_arm_r, .gss_zaki_wave .gss_zaki_arm_r { animation: gss-zaki-wave .7s ease-in-out infinite; }
+    @keyframes gss-zaki-wave { 0%, 100% { transform: rotate(-150deg); } 50% { transform: rotate(-110deg); } }
+    .gss_zaki_near .gss_zaki_ant { fill: #FFC66B; filter: drop-shadow(0 0 4px #FFC66B); }
+    .gss_zaki_happy, .gss_zaki_blush, .gss_zaki_frown { opacity: 0; transition: opacity .2s; }
+    // Thinking: the antenna pulses while he reads a card, and the card is swept by a light.
+    .gss_zaki_thinking .gss_zaki_ant { fill: #8FE3FF; animation: gss-zaki-think .6s ease-in-out infinite alternate; }
+    @keyframes gss-zaki-think { from { filter: drop-shadow(0 0 2px #8FE3FF); } to { filter: drop-shadow(0 0 9px #8FE3FF); } }
+    .gss_kpi.gss_scanning, .gss_rcard.gss_scanning, .gss_rival.gss_scanning, .gss_link.gss_scanning { position: relative; overflow: hidden; }
+    .gss_kpi.gss_scanning::after, .gss_rcard.gss_scanning::after, .gss_rival.gss_scanning::after, .gss_link.gss_scanning::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(100deg, transparent 30%, rgba(143, 227, 255, .45) 50%, transparent 70%);
+        animation: gss-zaki-scan .7s ease-in-out; }
+    @keyframes gss-zaki-scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+    // His face goes with the figure: a frown on a bad one, a smile with closed eyes on a good one.
+    .gss_zaki_worried .gss_zaki_smile { opacity: 0; }
+    .gss_zaki_worried .gss_zaki_frown { opacity: 1; }
+    .gss_zaki_glad .gss_zaki_happy { opacity: 1; }
+    .gss_zaki_glad .gss_zaki_eyes { opacity: 0; }
+    // Shy: blushing, eyes closed in a smile, head bowed a little.
+    .gss_zaki_shy .gss_zaki_blush { opacity: 1; }
+    .gss_zaki_shy .gss_zaki_happy { opacity: 1; }
+    .gss_zaki_shy .gss_zaki_eyes { opacity: 0; }
+    .gss_zaki_shy .gss_zaki_bot { --gss-zaki-tilt: 8deg; }
+    .gss_zaki_spin .gss_zaki_bot { animation: gss-zaki-spin .8s ease-in-out 1; }
+    @keyframes gss-zaki-spin { 0% { rotate: 0deg; } 40% { translate: 0 -24px; rotate: 180deg; } 100% { rotate: 360deg; } }
+    // A white card with a tail toward him, his name on top: what the owner chose.
+    .gss_zaki_bubble { position: relative; max-width: 360px; background: var(--gss-panel); color: var(--gss-ink);
+                       border: 1.5px solid var(--gss-main); border-inline-start: 6px solid var(--gss-main); border-radius: 16px;
+                       padding: 12px 16px; box-shadow: 0 14px 36px rgba(43, 29, 56, .28); display: flex; flex-direction: column; gap: 4px;
+                       font-size: 1.05rem; font-weight: 500; line-height: 1.6; animation: gss-zaki-pop .22s ease-out;
+                       pointer-events: auto;
+        .gss_zaki_text { white-space: pre-line; }
+        .gss_zaki_question { font-weight: 700; margin-top: 4px; }
+        b { font-family: var(--gss-font); color: var(--gss-brand); font-size: .95rem; }
+        &::after { content: ""; position: absolute; bottom: -9px; inset-inline-end: 32px; width: 16px; height: 16px; background: var(--gss-panel);
+                   border-inline-end: 1.5px solid var(--gss-main); border-bottom: 1.5px solid var(--gss-main); transform: rotate(45deg); }
+    }
+    @keyframes gss-zaki-pop { from { opacity: 0; transform: translateY(6px) scale(.96); } }
+    @media (prefers-reduced-motion: reduce) {
+        .gss_zaki_bot, .gss_zaki_eye, .gss_zaki_near .gss_zaki_arm_r, .gss_zaki_wave .gss_zaki_arm_r,
+        .gss_zaki_thinking .gss_zaki_ant, .gss_kpi.gss_scanning::after, .gss_rcard.gss_scanning::after, .gss_rival.gss_scanning::after, .gss_link.gss_scanning::after, .gss_zaki_dots i { animation: none; }
+    }
+    @media print { .gss_zaki { display: none; } }
+}
+
+// Zaki's strip under the header: the notes' own tokens and tones, nothing of its own to theme.
+.gss .gss_headline {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0;
+    .gss_headline_note {
+        flex: 1 1 18rem; text-align: start; padding: 8px 12px; border-radius: 10px; font-size: .86rem; line-height: 1.6;
+        background: var(--gss-panel); border: 1px solid var(--gss-line); color: inherit;
+    }
+    .gss_headline_note:hover { border-color: var(--gss-main); }
+    .gss_note_bad { border-inline-start: 3px solid var(--gss-bad); .fa { color: var(--gss-bad); } }
+    .gss_note_warn { border-inline-start: 3px solid var(--gss-warn); .fa { color: var(--gss-warn); } }
+    .gss_note_good { border-inline-start: 3px solid var(--gss-good); .fa { color: var(--gss-good); } }
+    .gss_note_info .fa { color: var(--gss-muted); }
+    .gss_headline_more { border: 0; background: transparent; color: var(--gss-brand); font-size: .86rem; }
+}
+
+// ------------------------------------------------------------------ the drawings (features/charts.py)
+// The module's own tokens only: the plum for the figure, the orange-to-plum of the day-by-day
+// columns, the grey of the days compared, and green, gold and red for what a figure means.
+.gss {
+    .gss_sw_normal { background: none; border-top: 2px dashed var(--gss-muted); height: 0; }
+    .gss_rank {
+        flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+        border-radius: 50%; background: var(--gss-soft); color: var(--gss-brand); font-family: var(--gss-font);
+        font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+
+    // The day's pulse: a line and its area over a column an hour.
+    .gss_curve { position: relative; height: 230px; }
+    .gss_curve_svg { position: absolute; inset: 0 0 22px; width: 100%; height: calc(100% - 22px); overflow: visible; }
+    .gss_curve_area { fill: color-mix(in srgb, var(--rc-plum) 14%, transparent); stroke: none; }
+    .gss_curve_line { fill: none; stroke: var(--gss-main); stroke-width: 3; vector-effect: non-scaling-stroke;
+                      stroke-linejoin: round; stroke-linecap: round; }
+    .gss_curve_normal { fill: none; stroke: var(--gss-muted); stroke-width: 2; stroke-dasharray: 6 5;
+                        vector-effect: non-scaling-stroke; }
+    .gss_curve_cols { position: absolute; inset: 0; display: flex; }
+    .gss_curve_col {
+        flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+        border-radius: 8px; padding-top: 2px;
+        &:hover { background: color-mix(in srgb, var(--rc-plum) 7%, transparent); }
+        &.gss_ahead .gss_bars_label { opacity: .45; }
+    }
+    .gss_curve_val { font-size: .73rem; font-weight: 700; visibility: hidden; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .gss_curve_col:hover .gss_curve_val { visibility: visible; }
+
+    // Bars side by side, ranked.
+    .gss_hbars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .gss_hbar {
+        display: flex; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 12px; border: 1px solid transparent;
+        &.gss_click:hover { background: var(--gss-soft); border-color: var(--gss-line); }
+        &.gss_bad .gss_hbar_fill { background: var(--gss-bad); }
+        &.gss_bad { border-inline-start: 3px solid var(--gss-bad); }
+        &:first-child .gss_rank { background: var(--gss-main); color: #fff; }
+    }
+    .gss_hbar_body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .gss_hbar_head { display: flex; justify-content: space-between; gap: 8px; font-size: .9rem; }
+    .gss_hbar_label { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gss_hbar_value { font-family: var(--gss-font); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .gss_hbar_track { display: block; height: 8px; border-radius: 6px; background: var(--gss-soft); overflow: hidden; }
+    .gss_hbar_fill { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #f39a55, var(--gss-main)); }
+    .gss_hbar_note { color: var(--gss-muted); font-size: .8rem; }
+    // The branches today: the bar is the pace to the branch's own normal, one plain colour by it.
+    // A figure a row with no bar (the price index): the figure in the row's tone.
+    .gss_hbars_bare {
+        max-width: 480px;
+        .gss_hbar_value { font-weight: 700; }
+        .gss_good .gss_hbar_value { color: var(--gss-good); }
+        .gss_bad .gss_hbar_value { color: var(--gss-bad); }
+    }
+    .gss_hbars_paced {
+        .gss_hbar_fill { background: var(--gss-muted); }
+        .gss_good .gss_hbar_fill { background: var(--gss-good); }
+        .gss_warn .gss_hbar_fill { background: var(--gss-warn); }
+        .gss_bad .gss_hbar_fill { background: var(--gss-bad); }
+    }
+    .gss_scale { margin: 10px 0 0; color: var(--gss-muted); font-size: .8rem; text-align: center; }
+    // A card's own figure in its corner, the same place on both halves of the day.
+    // The title and its line on one side, the card's own figure on the other: the line no longer
+    // squeezed the title onto three rows.
+    .gss_card_head_figure { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: start;
+        h3 { grid-column: 1; grid-row: 1; }
+        .gss_card_sub { grid-column: 1; grid-row: 2; }
+        .gss_headline_figure { grid-column: 2; grid-row: 1 / span 2; } }
+    .gss_headline_figure { text-align: end; flex-shrink: 0;
+        b { display: block; font-family: var(--gss-font); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+        small { font-size: .8rem; color: var(--gss-muted); } }
+    .gss_pace_chip { display: inline-block; border-radius: 14px; padding: 2px 10px; font-size: .78rem; font-weight: 700;
+                     background: var(--gss-soft); color: var(--gss-muted); }
+    .gss_pace_good { background: rgba(31, 122, 85, .1); color: var(--gss-good); }
+    .gss_pace_warn { background: rgba(176, 131, 32, .12); color: var(--gss-warn); }
+    .gss_pace_bad { background: rgba(179, 64, 47, .1); color: var(--gss-bad); }
+    // Where the day has got: a line down the hour, its badge on top.
+    .gss_curve_col.gss_now { position: relative; box-shadow: inset 0 0 0 0 transparent;
+        &::before { content: ""; position: absolute; top: 18px; bottom: 22px; left: 50%; border-inline-start: 1px dashed var(--gss-main); } }
+    .gss_now_badge { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); background: var(--gss-main); color: #fff;
+                     border-radius: 10px; padding: 1px 8px; font-size: .75rem; font-weight: 700; white-space: nowrap; z-index: 1; }
+
+    // The podium: the first in the middle, highest.
+    .gss_podium { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 10px; min-height: 230px; }
+    .gss_step {
+        display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; border: 0;
+        background: transparent; color: var(--gss-ink); padding: 0; min-width: 0;
+        &:hover .gss_step_block { filter: brightness(1.08); }
+    }
+    .gss_step_name { font-weight: 700; font-size: .88rem; line-height: 1.45; overflow: hidden; display: -webkit-box;
+                     -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .gss_step_note { color: var(--gss-muted); font-size: .78rem; }
+    .gss_step_value { font-family: var(--gss-font); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+    .gss_step_block {
+        width: 100%; border-radius: 12px 12px 4px 4px; display: flex; align-items: flex-start; justify-content: center;
+        padding-top: 8px; color: #fff; font-family: var(--gss-font); font-size: 1.5rem; font-weight: 700;
+        background: var(--gss-prev);
+    }
+    .gss_place_1 .gss_step_block { height: 120px; background: radial-gradient(circle at 0% 120%, rgba(244, 137, 53, .45), transparent 50%), linear-gradient(135deg, #5b3a55, $gss-main); }
+    .gss_place_2 .gss_step_block { height: 86px; background: mix($gss-main, #fff, 60%); }
+    .gss_place_3 .gss_step_block { height: 62px; background: mix(#F48935, #fff, 70%); }
+
+    // The departments as tiles: the size is the figure, the plum's depth its shade.
+    .gss_tiles { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 460px; border-radius: 12px; overflow: hidden; }
+    .gss_tile {
+        position: absolute; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+        gap: 2px; padding: 8px 10px; text-align: start; overflow: hidden; border: 2px solid var(--gss-panel);
+        border-radius: 10px; background: color-mix(in srgb, var(--rc-plum) calc(var(--gss-shade, .5) * 100%), transparent); transition: filter .12s;
+        &:hover { filter: brightness(1.1); z-index: 1; }
+        &.gss_tile_bad { box-shadow: inset 0 0 0 3px var(--gss-bad); }
+        &.gss_tile_small { padding: 3px 5px; .gss_tile_value, .gss_tile_sub { display: none; } .gss_tile_label { font-size: .75rem; } }
+    }
+    .gss_tile_label { font-weight: 700; font-size: .86rem; line-height: 1.35; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .gss_tile_value { font-family: var(--gss-font); font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+    .gss_tile_sub { font-size: .75rem; opacity: .85; }
+    .gss_shade_legend { align-items: center; margin-top: 8px; }
+    .gss_shade_scale { display: inline-block; width: 120px; height: 8px; border-radius: 4px;
+                       background: linear-gradient(to left, var(--rc-plum), color-mix(in srgb, var(--rc-plum) 15%, transparent)); }
+
+    // The branches' league: a card a branch, its line under its figure.
+    .gss_league { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .gss_team {
+        position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px;
+        background: var(--gss-panel); border: 1px solid var(--gss-line); transition: transform .12s, box-shadow .12s, border-color .12s;
+        &:hover { transform: translateY(-2px); border-color: var(--gss-mint); box-shadow: 0 6px 20px rgba(43, 29, 56, .1); }
+        header { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        &.gss_first .gss_rank { background: var(--gss-main); color: #fff; }
+        &.gss_bad::before, &.gss_warn::before, &.gss_good::before {
+            content: ""; position: absolute; inset-block: 12px; inset-inline-start: 0; width: 4px;
+            border-radius: 4px; background: var(--gss-bad); }
+        &.gss_warn::before { background: var(--gss-warn); }
+        &.gss_good::before { background: var(--gss-good); }
+    }
+    .gss_team_name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gss_team_facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 4px;
+        > div { background: var(--gss-soft); border-radius: 8px; padding: 4px 8px; }
+        dt { font-size: .75rem; color: var(--gss-muted); font-weight: 500; }
+        dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .gss_click:hover { background: var(--gss-tint); } }
+    .gss_team_value { font-family: var(--gss-font); font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums;
+                      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+                      .gss_delta, .gss_badge { font-family: inherit; } }
+    .gss_spark {
+        width: 100%; height: 34px; cursor: pointer; border-radius: 6px;
+        polyline { fill: none; stroke: var(--gss-main); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+        &:hover { background: var(--gss-soft); }
+    }
+
+    // Rings: days left, or a margin.
+    .gss_rings { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+    .gss_ring {
+        position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px;
+        border-radius: 14px; border: 1px solid var(--gss-line); background: var(--gss-panel); color: var(--gss-ink);
+        text-align: center; min-width: 0;
+        &:hover { border-color: var(--gss-main); }
+        svg { width: 76px; height: 76px; transform: rotate(-90deg); }
+        &.gss_warn .gss_ring_arc { stroke: var(--gss-warn); }
+        &.gss_bad .gss_ring_arc { stroke: var(--gss-bad); }
+        // Nothing to draw out of the most (a margin under zero): the whole ring says it.
+        &.gss_bad .gss_ring_track { stroke: rgba(179, 64, 47, .2); }
+        &.gss_bad .gss_ring_value { color: var(--gss-bad); }
+    }
+    .gss_ring_track { fill: none; stroke: var(--gss-soft); stroke-width: 7; }
+    .gss_ring_arc { fill: none; stroke: var(--gss-main); stroke-width: 7; stroke-linecap: round; }
+    .gss_ring_value { position: absolute; top: 12px; height: 76px; display: flex; align-items: center; justify-content: center;
+                      gap: 2px; font-family: var(--gss-font); font-weight: 700; font-size: .98rem; font-variant-numeric: tabular-nums;
+                      small { font-family: inherit; font-size: .75rem; color: var(--gss-muted); } }
+    .gss_ring_label { font-size: .84rem; line-height: 1.4; max-width: 100%; overflow: hidden; display: -webkit-box;
+                      -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .gss_ring_note { color: var(--gss-muted); font-size: .78rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    // The waterfall.
+    .gss_steps { display: flex; gap: 12px; height: 240px; align-items: stretch; }
+    .gss_steps_col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px;
+                     border-radius: 10px; padding: 2px; &:hover { background: var(--gss-soft); } }
+    .gss_steps_val { font-family: var(--gss-font); font-weight: 700; font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .gss_steps_track { position: relative; flex: 1; width: 64%; max-width: 90px; }
+    .gss_steps_bar { position: absolute; inset-inline: 0; border-radius: 6px; background: linear-gradient(180deg, #f39a55, var(--gss-main)); }
+    .gss_step_down .gss_steps_bar { background: var(--gss-prev); }
+    .gss_step_total.gss_good .gss_steps_bar { background: var(--gss-good); }
+    .gss_step_total.gss_bad .gss_steps_bar { background: var(--gss-bad); }
+
+    // A whole and its parts.
+    .gss_split_bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: var(--gss-soft);
+                     i { display: block; height: 100%; cursor: pointer; &:hover { filter: brightness(1.1); } } }
+    .gss_split_0 { background: linear-gradient(90deg, #f39a55, var(--gss-main)); }
+    .gss_split_1 { background: var(--gss-prev); }
+    // The third part, the C items: the long tail, the faintest.
+    .gss_split_2 { background: var(--gss-prev); opacity: .45; }
+    .gss_split_parts { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px;
+                       li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; flex-wrap: wrap; }
+                       li.gss_click:hover { background: var(--gss-soft); }
+                       .gss_sw { width: 14px; height: 10px; } }
+    .gss_split_foot { margin: 10px 0 0; font-size: .9rem; color: var(--gss-muted); }
+    .gss_split_value { font-family: var(--gss-font); font-weight: 700; font-variant-numeric: tabular-nums; margin-inline-start: auto; }
+
+    // The busiest and the quietest hour of the rush.
+    .gss_bars_row.gss_mark_peak .gss_bar_now { background: var(--gss-main); }
+    .gss_bars_row.gss_mark_peak .gss_bars_label { color: var(--gss-brand); }
+    .gss_bars_row.gss_mark_quiet .gss_bar_now { background: transparent; box-shadow: inset 0 0 0 2px var(--gss-main); }
+    .gss_bars_row.gss_mark_peak .gss_bars_val, .gss_bars_row.gss_mark_quiet .gss_bars_val { visibility: visible; }
+
+    // Zaki in three columns.
+    .gss_lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .gss_lane h4 { display: flex; align-items: center; gap: 8px; font-family: var(--gss-font); font-size: .98rem;
+                   margin: 0 0 10px; padding-bottom: 8px; border-bottom: 3px solid var(--gss-line); color: var(--gss-ink); }
+    .gss_lane_urgent h4 { border-bottom-color: var(--gss-bad); }
+    .gss_lane_chance h4 { border-bottom-color: var(--gss-good); }
+    .gss_lane_know h4 { border-bottom-color: var(--gss-warn); }
+    .gss_note_body { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+    .gss_why { border: 0; background: transparent; padding: 0; color: var(--gss-brand); font-size: .8rem; }
+    .gss_why_text { font-size: .82rem; color: var(--gss-muted); border-top: 1px dashed var(--gss-line); padding-top: 4px; }
+
+    // The receipt check: Odoo's own date input, the page's own fields and button.
+    .gss_check {
+        align-items: center;
+        .form-select, .form-control, .gss_check_day .o_input { border-radius: 9px; height: 36px; }
+        .form-select { width: auto; min-width: 150px; }
+        .gss_check_day { width: 150px; .o_input { padding: 0 10px; } }
+        input[type=text], input[type=number] { width: 150px; }
+    }
+
+    @media (max-width: 1100px) { .gss_lanes { grid-template-columns: 1fr; } }
+    // The period chip ran 120px past a phone's edge: its dates never break, so the chip must.
+    .gss_band_title { min-width: 0; max-width: 100%; }
+    .gss_band_line .gss_scope { flex-wrap: wrap; max-width: 100%; }
+    .gss_updated { position: relative; margin-inline-start: auto; }
+    .gss_updated_btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 20px; padding: 6px 14px;
+                       background: rgba(31, 122, 85, .09); color: var(--gss-good); font-weight: 600; font-size: .9rem; }
+    .gss_updated_dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(31, 122, 85, .18); }
+    .gss_updated_btn.gss_updated_late { background: rgba(176, 131, 32, .12); color: var(--gss-warn);
+                                         .gss_updated_dot { box-shadow: 0 0 0 3px rgba(176, 131, 32, .2); } }
+    .gss_updated_pop { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 30; width: 340px;
+                       background: var(--gss-panel); border: 1px solid var(--gss-line); border-radius: 14px; padding: 12px 16px;
+                       box-shadow: 0 14px 36px rgba(43, 29, 56, .18); font-size: .92rem; line-height: 1.9; }
+    .gss_updated_row { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--gss-line);
+                       b { font-variant-numeric: tabular-nums; } }
+    .gss_updated_note { margin: 8px 0 0; color: var(--gss-muted); font-size: .85rem; line-height: 1.6; }
+    .gss_updated_more { padding: 6px 0 0; }
+    .gss_subpages { margin-top: 12px; align-self: flex-start; }
+    // Meeting mode: one figure a slide on the system's own deep purple, the whole screen.
+    .gss_meeting { position: fixed; inset: 0; z-index: 1050; display: flex; align-items: center; justify-content: center;
+                   background: linear-gradient(135deg, #2a1f3d, var(--gss-main)); color: #fff; }
+    .gss_meeting_slide { width: 86vw; max-width: 1100px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .gss_meeting_title { font-size: 1.4rem; opacity: .85; }
+    .gss_meeting_value { font-family: var(--gss-font); font-weight: 800; font-size: 6rem; line-height: 1.1; font-variant-numeric: tabular-nums;
+                         small { font-size: 2rem; opacity: .8; } &.gss_meeting_small { font-size: 3.6rem; } }
+    // White on the purple, the arrow saying which way: green on purple could not be read.
+    .gss_meeting_chip { background: rgba(255, 255, 255, .16); border-radius: 18px; padding: 6px 16px; font-size: 1.15rem; font-weight: 600;
+                        color: #fff !important;
+        &.gss_up::before { content: "▲ "; color: #8ee6b5; } &.gss_down::before { content: "▼ "; color: #f6a596; } }
+    .gss_meeting_line { margin-top: 24px; width: 100%; background: rgba(255, 255, 255, .1); border-radius: 16px; padding: 14px 20px; font-size: 1.25rem; }
+    .gss_meeting_rows { list-style: none; padding: 0; margin: 8px 0 0; width: 100%; display: flex; flex-direction: column; gap: 8px;
+        li { display: flex; justify-content: space-between; background: rgba(255, 255, 255, .08); border-radius: 12px; padding: 10px 16px;
+             font-size: 1.2rem; border-inline-start: 5px solid rgba(255, 255, 255, .3); }
+        b { font-variant-numeric: tabular-nums; }
+        .gss_tone_good { border-inline-start-color: #6fd3a5; } .gss_tone_warn { border-inline-start-color: #f2c66d; }
+        .gss_tone_bad { border-inline-start-color: #f08a7a; } }
+    .gss_meeting_dots { position: absolute; top: 28px; inset-inline-start: 50%; transform: translateX(50%); display: flex; gap: 8px;
+        i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .35); cursor: pointer; }
+        i.gss_on { background: #fff; } }
+    .gss_meeting_close { position: absolute; top: 20px; inset-inline-end: 24px; border: 0; background: transparent; color: #fff; font-size: 1.6rem; }
+    .gss_meeting_step { position: absolute; top: 50%; transform: translateY(-50%); border: 0; width: 56px; height: 56px; border-radius: 50%;
+                        background: rgba(255, 255, 255, .14); color: #fff; font-size: 2rem; }
+    .gss_meeting_prev { inset-inline-start: 24px; }
+    .gss_meeting_next { inset-inline-end: 24px; }
+    @media print { .gss_meeting, .gss_meeting_btn { display: none !important; } }
+    @media (max-width: 576px) {
+        .gss_curve { height: 190px; }
+        .gss_curve_col .gss_bars_label { font-size: .6rem; }
+        .gss_tiles { aspect-ratio: 1 / 1.1; }
+        .gss_league { grid-template-columns: 1fr 1fr; }
+        .gss_rings { grid-template-columns: 1fr 1fr; }
+        .gss_podium { min-height: 200px; gap: 6px; }
+        .gss_check > * , .gss_check .gss_check_day, .gss_check input[type=text], .gss_check input[type=number] { width: 100%; }
+    }
+}
+
+// ------------------------------------------------------------------ the review board The system's cards
+// (ar_hr's rc_ui): rounded, a soft shadow, a stripe on the side in the alert's severity, the money at
+// stake in large figures, and who holds the card and since when at its foot.
+.o_gss_review {
+    .o_kanban_record { border-radius: var(--rc-radius, 16px); box-shadow: var(--rc-shadow); border: 1px solid $o-gray-200;
+                       overflow: hidden; margin-bottom: 10px; }
+    .o_kanban_record:hover { box-shadow: var(--rc-shadow-hover); }
+    .o_gss_review_card {
+        position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 10px;
+        &::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 5px; background: $gss-main; }
+        &.o_gss_sev_bad::before { background: var(--rc-bad-fill); }
+        &.o_gss_sev_warn::before { background: var(--rc-warn-fill); }
+    }
+    .o_gss_review_top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: .78rem; }
+    .o_gss_review_kind { font-weight: 700; color: $o-gray-600; }
+    .o_gss_sev_bad .o_gss_review_kind { color: var(--rc-bad); }
+    .o_gss_sev_warn .o_gss_review_kind { color: var(--rc-warn); }
+    .o_gss_sev_info .o_gss_review_kind { color: mix($gss-main, $o-main-text-color, 55%); }
+    .o_gss_review_gone { padding: 1px 8px; border-radius: 20px; background: $o-gray-200; color: $o-gray-700; }
+    .o_gss_review_amount {
+        font-family: var(--gss-font); font-weight: 700; font-size: 1.45rem; line-height: 1.3; color: $o-main-text-color;
+        font-variant-numeric: tabular-nums;
+        small { font-size: .75rem; color: $o-gray-600; font-family: inherit; }
+    }
+    .o_gss_review_text { font-size: .86rem; line-height: 1.55; color: $o-main-text-color; }
+    .o_gss_review_branch { font-size: .8rem; color: $o-gray-600; }
+    .o_gss_review_foot {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+        margin-top: 4px; padding-top: 8px; border-top: 1px dashed $o-gray-300; font-size: .78rem; color: $o-gray-600;
+    }
+    .o_gss_review_who { font-weight: 600; color: $o-main-text-color;
+                        &::before { content: "\f007"; font-family: FontAwesome; margin-inline-end: 5px; color: $gss-main; } }
+
+}
+
+// ------------------------------------------------------------------ the sales screens on Odoo's views
+// The review board, the families, the competitor links, the items of one name, the stores and the
+// brands are Odoo's own list, form and kanban views, so they carry .o_gss_zaki_screen on their root
+// and take the pages' tokens from it: the violet, the tinted panels, the system's type, and Zaki's
+// face beside the title. Odoo's variables still give the surfaces, so the dark bundle repaints these
+// as it does .gss.
+$gss-zaki-face: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 52'%3E%3Ccircle cx='24' cy='6' r='3.2' fill='%23C98A5A'/%3E%3Cpath d='M24 9.2v5.3' stroke='%236E61A8' stroke-width='2.5' stroke-linecap='round'/%3E%3Crect x='1.5' y='24' width='5' height='11' rx='2.5' fill='%236E61A8'/%3E%3Crect x='41.5' y='24' width='5' height='11' rx='2.5' fill='%236E61A8'/%3E%3Crect x='8' y='14.5' width='32' height='26' rx='10' fill='%236E61A8'/%3E%3Crect x='12' y='19' width='24' height='16' rx='7' fill='%232A1F3D'/%3E%3Ccircle cx='19' cy='26' r='3.4' fill='%238FE3FF'/%3E%3Ccircle cx='29' cy='26' r='3.4' fill='%238FE3FF'/%3E%3Cpath d='M20 31.5q4 2.6 8 0' stroke='%238FE3FF' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3Crect x='16' y='40.5' width='16' height='5' rx='2.5' fill='%235A4E92'/%3E%3C/svg%3E";
+
+.o_gss_zaki_screen {
+    @include gss-tokens;
+    background: var(--gss-bg);
+    font-family: var(--gss-font);
+
+    // The title as on the pages: Kufi, the ink, and Zaki standing beside it.
+    .o_control_panel { background: transparent; }
+    .o_last_breadcrumb_item {
+        font-family: var(--gss-title); font-weight: 700; color: var(--gss-ink);
+        &::before { content: ""; flex: none; width: 26px; height: 28px; margin-inline-end: 8px;
+                    background: url("#{$gss-zaki-face}") center / contain no-repeat;
+                    filter: drop-shadow(0 3px 5px rgba(43, 29, 56, .22)); }
+    }
+    .o_control_panel .btn-primary { border-radius: 20px; }
+
+    // ------------------------------------------------------------------ lists: one quiet card
+    .o_list_renderer {
+        margin: 0 16px 16px; background: var(--gss-panel); border: 1px solid var(--gss-line);
+        border-radius: 16px; box-shadow: var(--gss-shadow);
+    }
+    .o_list_table {
+        font-variant-numeric: tabular-nums;
+        thead th { background: var(--gss-soft); color: var(--gss-muted); font-weight: 700; font-size: .84rem;
+                   border-bottom: 1px solid var(--gss-line); }
+        tbody tr.o_data_row:hover > td { background: var(--gss-soft); }
+        tfoot td { background: var(--gss-soft); font-family: var(--gss-font); font-weight: 700; color: var(--gss-brand); }
+    }
+
+    // ------------------------------------------------------------------ forms: the pages' card
+    .o_form_sheet_bg { background: var(--gss-bg); }
+    .o_form_sheet {
+        border: 1px solid var(--gss-line); border-radius: 18px; box-shadow: var(--gss-shadow);
+        background: var(--gss-panel);
+    }
+    .oe_title h1, .oe_title h2 { font-family: var(--gss-font); font-weight: 700; color: var(--gss-ink); line-height: 1.5; }
+    .o_horizontal_separator { font-family: var(--gss-font); color: var(--gss-brand); }
+    .o_field_one2many .o_list_renderer { margin: 0; box-shadow: none; }
+    // What to check before approving reads as Zaki's note on the pages (.gss_card_zaki): a tinted panel
+    // and his mark, so it is never taken for one of the figures.
+    .o_gss_zaki_note {
+        background: linear-gradient(135deg, var(--gss-tint), var(--gss-panel) 70%); color: var(--gss-ink);
+        border: 1px solid color-mix(in srgb, var(--rc-plum) 28%, transparent); border-radius: 14px; padding: 10px 14px; margin: 12px 0;
+        &::before { content: "\f0d0"; font-family: FontAwesome; color: var(--gss-brand); margin-inline-end: 8px; }
+    }
+
+    // ------------------------------------------------------------------ the board's columns
+    .o_kanban_renderer { background: var(--gss-bg); }
+    .o_kanban_group .o_column_title { font-family: var(--gss-font); font-weight: 700; color: var(--gss-ink); }
+    .o_kanban_record { background: var(--gss-panel); border-color: var(--gss-line); }
+}
+
+// ------------------------------------------------------------------ Zaki's own words and the drill
+// screen: his buttons and a card's steps in the bubble, the day chips, and the drill as the owner chose
+// it: his strip, toned cards, two drawings and a clean table. The page's tokens only.
+.gss {
+    .gss_day_chip { display: block; font-size: .75rem; font-weight: 700; line-height: 1.2; color: var(--gss-warn); }
+    .gss_day_chip.gss_day_whole { color: var(--gss-good); }
+    .gss_on .gss_day_chip { color: inherit; opacity: .9; }
+    .gss_why_btn { display: inline-block; margin-inline-start: 4px; padding: 0 7px; border-radius: 10px; font-size: .75rem; font-weight: 700;
+                   background: var(--gss-tint); color: var(--gss-brand); cursor: pointer; vertical-align: middle;
+                   &:hover { background: var(--gss-main); color: #fff; } }
+
+    .gss_zaki_pinned .gss_zaki_bubble { pointer-events: auto; max-width: 400px; }
+    .gss_zaki_bubble.gss_zaki_mood_worried { border-color: var(--gss-bad); b { color: var(--gss-bad); } }
+    .gss_zaki_bubble.gss_zaki_mood_happy { border-color: var(--gss-good); b { color: var(--gss-good); } }
+    .gss_zaki_dots { display: inline-flex; gap: 4px; padding: 4px 0;
+        i { width: 7px; height: 7px; border-radius: 50%; background: var(--gss-main); animation: gss-zaki-dot 1s infinite; }
+        i:nth-child(2) { animation-delay: .15s; }
+        i:nth-child(3) { animation-delay: .3s; }
+    }
+    @keyframes gss-zaki-dot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .gss_zaki_close { position: absolute; top: 6px; inset-inline-end: 8px; border: 0; background: transparent; color: var(--gss-muted); }
+    .gss_zaki_actions { display: flex; gap: 6px; margin-top: 6px; }
+    .gss_zaki_steps { width: 100%; font-size: .9rem; border-collapse: collapse; font-variant-numeric: tabular-nums;
+        td { padding: 3px 4px; border-bottom: 1px solid var(--gss-line); }
+        .gss_sign { width: 1.2em; color: var(--gss-muted); font-weight: 700; text-align: center; }
+        .gss_num { text-align: end; white-space: nowrap; }
+        tr.gss_click { cursor: pointer; &:hover td { background: var(--gss-soft); } }
+        tr.gss_total td { font-weight: 700; border-top: 2px solid var(--gss-main); border-bottom: 0; }
+    }
+
+    .gss_drill_tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .gss_alerts { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .gss_alert { display: flex; gap: 8px; align-items: baseline; text-align: start; padding: 8px 12px; border-radius: 10px; border: 1px solid;
+                 font-size: .9rem; line-height: 1.6; background: var(--gss-panel); color: var(--gss-ink); }
+    .gss_alert_bad { border-color: rgba(179, 64, 47, .35); background: rgba(179, 64, 47, .07); .fa, b { color: var(--gss-bad); } }
+    .gss_alert_warn { border-color: rgba(201, 138, 34, .4); background: rgba(201, 138, 34, .08); .fa, b { color: var(--gss-warn); } }
+    .gss_alert_good { border-color: rgba(31, 122, 85, .35); background: rgba(31, 122, 85, .07); .fa, b { color: var(--gss-good); } }
+    .gss_alert.gss_click:hover { box-shadow: var(--gss-shadow); }
+
+    .gss_fact b { font-variant-numeric: tabular-nums; }
+    .gss_fact_warn { border-color: var(--gss-warn); background: rgba(201, 138, 34, .08); b { color: var(--gss-warn); } }
+    .gss_fact_bad small:last-of-type { color: var(--gss-bad); }
+    .gss_fact_good small:last-of-type { color: var(--gss-good); }
+
+    .gss_drill_charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .gss_drill_chart { border: 1px solid var(--gss-line); border-radius: 12px; padding: 10px 12px; background: var(--gss-panel);
+        h6 { font-size: .86rem; color: var(--gss-muted); margin-bottom: 8px; small { font-weight: 400; margin-inline-start: 6px; } }
+    }
+    .gss_mbar { display: grid; grid-template-columns: minmax(70px, 9rem) 1fr auto 4rem; gap: 8px; align-items: center; padding: 3px 0;
+                font-size: .86rem; font-variant-numeric: tabular-nums;
+        &.gss_click { cursor: pointer; &:hover .gss_mbar_fill { background: var(--gss-main); } }
+    }
+    .gss_mbar_label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .gss_mbar_track { height: 10px; border-radius: 5px; background: var(--gss-soft); overflow: hidden; }
+    .gss_mbar_fill { display: block; height: 100%; border-radius: 5px; background: var(--gss-brand); }
+    .gss_mbar_value { text-align: end; }
+    .gss_mbar_margin { text-align: end; font-weight: 700; }
+    .gss_track { width: 100%; height: 110px; }
+    .gss_track_line { fill: none; stroke: var(--gss-main); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+    .gss_track_old { stroke: var(--gss-bad); stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+    .gss_track_dot { fill: var(--gss-main); }
+    .gss_track_legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+    .gss_tagpill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: .78rem; font-weight: 700; white-space: nowrap;
+                   background: var(--gss-soft); color: var(--gss-ink); }
+    .gss_tagpill.gss_tag_bad, td.gss_tag_bad .gss_tagpill { background: rgba(179, 64, 47, .12); color: var(--gss-bad); }
+    .gss_tagpill.gss_tag_good, td.gss_tag_good .gss_tagpill { background: rgba(31, 122, 85, .12); color: var(--gss-good); }
+
+    // The drill's table: white, tabular figures, one thin bar under the net only (cellStyle).
+    .gss_drill .gss_table { background: var(--gss-panel); font-variant-numeric: tabular-nums;
+        td[style*="--gss-fill"] { background-size: 100% 3px; background-position: bottom 3px center;
+            background-image: linear-gradient(to left, var(--gss-brand) var(--gss-fill), transparent var(--gss-fill)); }
+    }
+    .gss_drill .gss_table tr.gss_warn td.gss_num { color: var(--gss-warn); }
+    // A line under a figure (the cheapest competitor: who, how old its price, how many we beat).
+    .gss_table .gss_cell_sub { display: block; margin-top: 2px; font-size: .74rem; font-weight: 400; color: var(--gss-muted);
+                               white-space: normal; }
+    .gss_print_head { display: none; }
+}
+// The drill alone on paper, under the file name it was printed as. Portrait always, the table the
+// width of the paper with its words wrapping and its header on every sheet: a dozen columns were cut
+// at its left edge.
+@media print {
+    body.gss_printing_drill {
+        .o_main_navbar, .gss_scroll, .gss_drill_tools, .gss_pager, .gss_zaki, .gss_crumbs,
+        .gss_drill .gss_noprint { display: none !important; }
+        .gss_print_head { display: block; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #222;
+            h4 { margin: 0; font-family: var(--gss-font); font-size: 15pt; font-weight: 800; color: #000; }
+            small { font-size: 10.5pt; color: #333; }
+        }
+        .gss_card_sub { font-size: 9.5pt; color: #333; }
+        .gss_facts_band { break-inside: avoid; }
+        .gss_drill_backdrop { position: static; background: none; padding: 0; }
+        .gss_drill { max-height: none; max-width: none; width: 100%; box-shadow: none; border: 0; }
+        .gss_drill_body, .gss_drill_body > * { overflow: visible !important; }
+        .gss_drill .gss_table { width: 100% !important; table-layout: auto; font-size: 10.5pt; }
+        .gss_drill .gss_table th, .gss_drill .gss_table td { white-space: normal !important; padding: 4px 5px;
+                                                          overflow-wrap: anywhere; }
+        .gss_drill .gss_table tr { break-inside: avoid; }
+        .gss_drill .gss_table thead { display: table-header-group; }
+    }
+}
+
+// Zaki's words when a page opens: what the page is, and the steps it stands on, over the cards.
+.gss .gss_intro {
+    display: flex; gap: 14px; align-items: flex-start; margin: 0 0 14px; padding: 14px 18px;
+    background: var(--gss-panel); border: 1px solid var(--gss-line); border-inline-start: 5px solid var(--gss-main);
+    border-radius: 16px; box-shadow: var(--gss-shadow); line-height: 1.8;
+    .gss_intro_avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: inline-flex;
+                        align-items: center; justify-content: center; color: #fff;
+                        background: linear-gradient(135deg, var(--gss-deep), var(--gss-main)); }
+    h3 { font-family: var(--gss-font); font-size: 1.1rem; font-weight: 700; margin: 2px 0 4px; color: var(--gss-ink); }
+    p { margin: 0 0 10px; color: var(--gss-ink); }
+    .gss_intro_steps { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 0 0 6px; }
+    .gss_intro_steps li { display: flex; gap: 8px; align-items: center; }
+    .gss_intro_steps li[role="button"] { cursor: pointer; }
+    .gss_intro_steps b { display: block; font-size: .92rem; color: var(--gss-ink); }
+    .gss_intro_steps small { display: block; color: var(--gss-muted); font-size: .78rem; }
+    .gss_step_num { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center;
+                    justify-content: center; font-size: .85rem; font-weight: 700; background: var(--gss-soft);
+                    color: var(--gss-brand); }
+    .gss_step_done .gss_step_num { background: var(--gss-good); color: #fff; }
+    .gss_step_now .gss_step_num { background: var(--gss-main); color: #fff; }
+    .gss_intro_progress { color: var(--gss-muted); font-size: .85rem; }
+}

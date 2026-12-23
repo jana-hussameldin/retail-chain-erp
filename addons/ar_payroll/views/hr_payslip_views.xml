@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        The payroll officer's screen, simplified at the owner's request:
+
+        - No approval cycle. OCA's Confirm/Refund/Set to Draft/Cancel/Compute Sheet/Refetch
+          header becomes three buttons: Confirm, Cancel, Needs Review. The monthly report's own
+          HR/Finance/GM signatures are a separate screen entirely and are untouched by this.
+        - Confirm now shows from draft too — action_payslip_done already calls compute_sheet
+          internally before writing "done" (payroll/models/hr_payslip.py:206-212), so the extra
+          manual step was never actually required, only exposed.
+        - "Refetch Payslip Data" is gone because the lines are never stale to refetch: ar_payroll's
+          own write/create override recomputes them automatically while the payslip is still
+          draft (models/hr_payslip.py, RetailRecompute triggers).
+        - The Reference field stays on the model — other records link to it — but is hidden from
+          every user; nothing here reads it operationally.
+        - Salary structure is shown read-only: there is one fixed structure, assigned from the
+          contract, and picking a different one from this screen is not a thing HR does.
+
+        Tightened further, at the owner's explicit instruction: the contract type is
+        now unconditionally read-only too (it used to stay editable when the employee's own
+        contract had none set — models/hr_payslip.py) and the salary structure is locked from
+        every screen that could set it, not just this one (views/retail_salary_structure_lock.xml).
+
+        Corrected again, from a screenshot showing the previous pass had not
+        actually landed the way it read: read-only alone left the salary structure showing red as
+        required (OCA's own required="contract_id" was never overridden), which looks broken
+        rather than fixed, so it is hidden entirely instead. Compute Payslip is restored as an
+        explicit first button — it changes nothing Confirm would not already do, since the lines
+        are never stale while draft, but the owner wants to see the figures settle before
+        deciding. "Hide Child Lines" and "Show only lines that appear on payslip" are given
+        Arabic labels rather than hidden, since both control something the officer genuinely uses.
+-->
+    <!-- OCA payslip-line form leads with amount_select (which reads "code"),
+         amount_python_compute (the raw Python), rate and quantity, none of which mean anything
+         to the officer who clicked on a line to check a figure. Replace with a clean form
+         showing the name, the amount, and the legal reference and detail action the line
+         carries. The salary rule own form is unchanged and still available to whoever needs to
+         debug a rule (developer mode). -->
+    <record id="hr_payslip_line_view_form_retail" model="ir.ui.view">
+        <field name="name">hr.payslip.line.form.retail</field>
+        <field name="model">hr.payslip.line</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_line_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Sweep OCA's calculation panel: amount_select ("code"), amount_python_compute,
+                 rate, quantity, percentage. These are DEVELOPER concerns; the payslip line
+                 dialog is meant for whoever clicks a figure to read what it is. -->
+            <!-- Kill the technical panel: it holds amount_select, amount_python_compute,
+                 rate, quantity and amount, fine for a developer, useless for whoever clicked a
+                 line to check a figure. Replace with the legal reference. -->
+            <xpath expr="//field[@name='amount_select']/.." position="replace">
+                <group string="Reference">
+                    <field name="retail_legal_reference" readonly="1" nolabel="1"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='code']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='child_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='note']" position="after">
+                <footer>
+                    <button name="action_retail_details" type="object"
+                            string="Full Details" class="btn-primary"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The standalone "Payslip Computation Details" screen (the payslip's own Action menu,
+         not the embedded lines above) is a second, separate OCA view of the same model, missed
+         by the cleanup above. Owner's report: it showed rows grouped under "كود بايثون"
+         (amount_select's own selection label, "Python Code") and "لا شيء" (register_id's,
+         which none of our rules ever set) as if they were real categories — every one of our
+         16 rules sets amount_select='code' by design (every figure is worked out in Python),
+         so grouping by it puts literally all of them in one meaningless bucket, and none
+         carries a contribution register at all. Removed rather than relabelled: neither
+         concept exists in this project's payroll for a group-by to sensibly offer. Test note,
+         the screen still read badly. Every one of our rules gives a quantity of 1 at a rate of
+         100%, so Amount, Quantity and Rate only ever repeat Total; they are hidden by default
+         (optional, so whoever edits lines can still show them), and so is the sequence number.
+         The lines read in the structure's order, gross and net in bold, and a negative figure
+         in red, so the page reads earnings, gross, deductions, net. -->
+    <record id="hr_payslip_line_view_tree_retail" model="ir.ui.view">
+        <field name="name">hr.payslip.line.list.retail</field>
+        <field name="model">hr.payslip.line</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_line_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="/list" position="attributes">
+                <attribute name="default_order">slip_id, sequence</attribute>
+                <attribute name="decoration-bf">code in ('GROSS', 'NET')</attribute>
+                <attribute name="decoration-danger">total &lt; 0</attribute>
+            </xpath>
+            <field name="code" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </field>
+            <field name="sequence" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="quantity" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="rate" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="amount" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_payslip_line_view_search_retail" model="ir.ui.view">
+        <field name="name">hr.payslip.line.select.retail</field>
+        <field name="model">hr.payslip.line</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_line_view_search"/>
+        <field name="arch" type="xml">
+            <field name="amount_select" position="replace"/>
+            <filter name="amount_select" position="replace"/>
+            <filter name="register_id" position="replace"/>
+        </field>
+    </record>
+
+    <!-- A payslip confirmed over an open attendance month is stamped so the accountant can find
+         every settled month that rested on figures that could still move: a column and a filter,
+         because a flag nobody can list is not a reminder. -->
+    <record id="hr_payslip_view_tree_retail" model="ir.ui.view">
+        <field name="name">hr.payslip.list.retail</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_tree"/>
+        <field name="arch" type="xml">
+            <!-- Approved design: the person once, the branch, the days and the money in
+                 columns, the state on its badge; OCA's reference, period and activities one
+                 click away in the optional columns. -->
+            <xpath expr="//list" position="attributes">
+                <attribute name="js_class">retail_quick_list</attribute>
+            </xpath>
+            <field name="number" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="name" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="date_from" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="date_to" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="activity_ids" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+            <field name="employee_id" position="after">
+                <field name="retail_department_id" string="Branch" optional="show"
+                       context="{'hierarchical_naming': False}"/>
+                <field name="retail_paid_working_days" string="Days" optional="show"/>
+                <field name="retail_currency_id" column_invisible="1"/>
+                <field name="retail_gross_amount" string="Gross" sum="Gross" optional="show"/>
+                <field name="retail_overtime_amount" string="Overtime" sum="Overtime" optional="hide"/>
+                <field name="retail_insurance_employee" string="Insurance" sum="Insurance" optional="show"/>
+                <field name="retail_income_tax" string="Tax" sum="Tax" optional="show"/>
+                <field name="retail_net_amount" string="Net" sum="Net" class="fw-bold"/>
+            </field>
+            <field name="state" position="after">
+                <field name="retail_gm_state" string="Approval" widget="badge" optional="show"
+                       decoration-info="retail_gm_state == 'pending'"
+                       decoration-success="retail_gm_state == 'approved'"
+                       decoration-danger="retail_gm_state == 'refused'"/>
+                <field name="retail_confirmed_before_close" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_payslip_view_search_retail" model="ir.ui.view">
+        <field name="name">hr.payslip.select.retail</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="verify" position="attributes">
+                <attribute name="string">Computed</attribute>
+            </filter>
+            <filter name="done" position="after">
+                <filter string="Waiting for approval" name="gm_pending"
+                        domain="[('retail_gm_state', '=', 'pending')]"/>
+                <separator/>
+                <!-- The payroll month the quick bar steps through: a payslip runs from the 21st,
+                     so its first day is in the month it is paid for or the one before. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('date_from', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('date_from', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date_from', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+            </filter>
+            <filter name="credit_note" position="after">
+                <separator/>
+                <filter string="Confirmed on an Open Attendance Month" name="confirmed_before_close"
+                        domain="[('retail_confirmed_before_close', '=', True)]"/>
+                <separator/>
+                <filter string="Branch" name="group_branch"
+                        context="{'group_by': 'retail_department_id'}"/>
+            </filter>
+            <xpath expr="//search" position="inside">
+                <field name="retail_department_id"/>
+                <!-- The branches always beside the list. -->
+                <searchpanel>
+                    <field name="retail_department_id" string="Branches" icon="fa-building" enable_counters="1"/>
+                </searchpanel>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The payslips open on the month being paid, with the month card and a card for each
+         state; the action is OCA's, given this context from here. -->
+    <record id="payroll.hr_payslip_action" model="ir.actions.act_window">
+        <field name="context">{'search_default_this_month_previous': 1, 'retail_quick_months': 1,
+                               'retail_quick_filters': ['draft', 'verify', 'gm_pending', 'done', 'pay_paid'],
+                               'retail_quick_tones': {'draft': ['fa-pencil', 'plain'],
+                                                          'verify': ['fa-calculator', 'warn'],
+                                                          'gm_pending': ['fa-hourglass-half', 'info'],
+                                                          'done': ['fa-check-circle', 'ok'],
+                                                          'pay_paid': ['fa-money', 'ok']},
+                               'retail_quick_month_field': 'date_from'}</field>
+    </record>
+
+    <record id="hr_payslip_view_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form.retail</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="replace">
+                <header>
+                    <!-- Explicit again at the owner's request: the lines were never stale
+                         while draft (see the note above), so this changes nothing Confirm
+                         would not already do — it exists so the officer can see the figures
+                         settle before deciding, not because anything here needed recomputing. -->
+                    <!-- Payroll's own buttons: Finance and the General Manager read a payslip
+                         and are refused every one of these. -->
+                    <button string="Compute Payslip" name="action_retail_compute" type="object"
+                            icon="fa-calculator" groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"
+                            invisible="state not in ('draft', 'verify') or not employee_id"/>
+                    <!-- HR's Confirm confirms; anybody else's sends it for approval, and these
+                         buttons decide it: HR's, and the General Manager's, whose note is his
+                         alone. -->
+                    <button string="Confirm" name="action_payslip_done" type="object"
+                            groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"
+                            invisible="state not in ('draft', 'verify') or retail_gm_state == 'pending'"
+                            class="oe_highlight"/>
+                    <button string="Approve" name="action_retail_gm_approve" type="object"
+                            groups="hr.group_hr_user,ar_hr.group_ceo" class="oe_highlight"
+                            invisible="retail_gm_state != 'pending'"/>
+                    <button string="Approve with a Note" name="action_retail_gm_approve_with_note"
+                            type="object" groups="ar_hr.group_ceo"
+                            invisible="retail_gm_state != 'pending'"/>
+                    <button string="Refuse" name="action_retail_gm_refuse" type="object"
+                            groups="hr.group_hr_user,ar_hr.group_ceo"
+                            invisible="retail_gm_state != 'pending'"/>
+                    <field name="retail_gm_state" widget="badge" invisible="not retail_gm_state"
+                           decoration-warning="retail_gm_state == 'pending'"
+                           decoration-success="retail_gm_state == 'approved'"
+                           decoration-danger="retail_gm_state == 'refused'"/>
+                    <button string="Cancel" name="action_payslip_cancel" type="object"
+                            groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"
+                            invisible="state in ('cancel',) or (state == 'done' and not allow_cancel_payslips)"/>
+                    <button string="Needs Review" name="action_retail_toggle_needs_review"
+                            groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"
+                            type="object" invisible="retail_needs_review"/>
+                    <button string="Reviewed" name="action_retail_toggle_needs_review"
+                            groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"
+                            type="object" invisible="not retail_needs_review"/>
+                    <!-- The previous and the current financial month one click away; hidden
+                         until there is an employee to open them for. -->
+                    <button string="Previous Month" name="action_retail_previous_cycle"
+                            groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"
+                            type="object" class="btn-link" icon="fa-chevron-left"
+                            invisible="not employee_id or not date_from"/>
+                    <button string="Current Month" name="action_retail_current_cycle"
+                            groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"
+                            type="object" class="btn-link" icon="fa-calendar-check-o"
+                            invisible="not employee_id"/>
+                    <button string="Next Month" name="action_retail_next_cycle"
+                            groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"
+                            type="object" class="btn-link" icon="fa-chevron-right"
+                            invisible="not employee_id or not date_from"/>
+                    <field name="allow_cancel_payslips" invisible="1"/>
+                    <field name="retail_needs_review" invisible="1"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,verify,done,cancel"/>
+                </header>
+            </xpath>
+
+            <!-- The answer first: what the employee takes home, and how the gross got there,
+                 above everything else on the payslip. -->
+            <xpath expr="//sheet/*[1]" position="before">
+                <div class="row g-2 mb-3" invisible="not employee_id or not retail_gross_amount">
+                    <div class="col-4">
+                        <div class="border rounded p-2 text-center bg-light">
+                            <div class="text-muted small">Gross</div>
+                            <div class="fs-5 fw-bold">
+                                <field name="retail_gross_amount" widget="monetary" nolabel="1"
+                                       options="{'currency_field': 'retail_currency_id'}"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border rounded p-2 text-center bg-light">
+                            <div class="text-muted small">Total Deductions</div>
+                            <div class="fs-5 fw-bold text-danger">
+                                <field name="retail_total_deductions" widget="monetary"
+                                       nolabel="1"
+                                       options="{'currency_field': 'retail_currency_id'}"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border border-success rounded p-2 text-center">
+                            <div class="text-muted small">Net Pay</div>
+                            <div class="fs-4 fw-bold text-success">
+                                <field name="retail_net_amount" widget="monetary" nolabel="1"
+                                       options="{'currency_field': 'retail_currency_id'}"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+
+            <!-- An internal link other records still quote; hidden rather than removed. -->
+            <xpath expr="//field[@name='number']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- One fixed structure, company-wide, set from Settings and never picked here —
+                 removed from the screen entirely rather than shown read-only: a field the
+                 officer cannot touch but still sees as required, in red, reads as broken
+                 rather than as fixed. OCA's own `required="contract_id"` is overridden to
+                 false for the same reason — readonly alone left it looking mandatory. -->
+            <xpath expr="//field[@name='struct_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+                <attribute name="required">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='struct_id']" position="after">
+                <field name="retail_contract_type_id" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='compute_date']" position="attributes">
+                <attribute name="string">Computed On</attribute>
+            </xpath>
+
+            <xpath expr="//group[@name='right']" position="inside">
+                <field name="retail_needs_review_note" invisible="not retail_needs_review"/>
+                <field name="retail_payment_hold"
+                       groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"/>
+                <field name="retail_hold_reason" invisible="not retail_payment_hold"
+                       required="retail_payment_hold"
+                       groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"/>
+                <field name="retail_sheet_note"
+                       groups="ar_payroll.group_payroll_officer,payroll.group_payroll_user"/>
+                <field name="retail_gm_approval_note" invisible="not retail_gm_approval_note"/>
+            </xpath>
+
+            <!-- What is missing from the employee's file, above everything else: a payslip that
+                 looks complete but is computed on an empty field is the failure this screen has
+                 already had once. -->
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="not retail_missing_data">
+                    <b>Missing from the employee's file:</b>
+                    <field name="retail_missing_data" readonly="1" class="d-block"/>
+                </div>
+                <!-- A net below zero printed -2,000.00 with nothing said; confirming refuses
+                     it (_retail_check_payable), and the draft now says so first. -->
+                <div class="alert alert-danger mb-0" role="alert"
+                     invisible="not retail_net_refused or state not in ('draft', 'verify')">
+                    <b>Net pay is below zero:</b> the deductions are more than this month pays. This payslip cannot be confirmed like this: move a deduction to next month, or settle it in the employee's final settlement.
+                </div>
+                <div class="alert alert-info mb-0" role="alert">
+                    The financial month runs from the 21st to the 20th. Any date you pick snaps to
+                    the whole month containing it -- payroll is a full cycle, not a slice of one.
+                </div>
+            </xpath>
+
+            <!-- Each line opens the records behind it and carries the rule it applies. -->
+            <xpath expr="//field[@name='dynamic_filtered_payslip_lines']/list/field[@name='total']"
+                   position="after">
+                <field name="retail_legal_reference" optional="show"/>
+                <button name="action_retail_details" type="object" string="Details"
+                        icon="fa-search"/>
+            </xpath>
+            <!-- Odoo code and category on a payslip line read as jargon: BASIC or GROSS or DED,
+                 not as pay. Hidden here so the reader sees only the NAME (which is Arabic) plus
+                 the TOTAL, which are the two things a payslip is meant to answer. -->
+            <xpath expr="//field[@name='dynamic_filtered_payslip_lines']/list/field[@name='code']"
+                   position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='dynamic_filtered_payslip_lines']/list/field[@name='category_id']"
+                   position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='dynamic_filtered_payslip_lines']/list/field[@name='amount']"
+                   position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='dynamic_filtered_payslip_lines']/list/field[@name='quantity']"
+                   position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='dynamic_filtered_payslip_lines']/list/field[@name='rate']"
+                   position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+
+            <!-- OCA's worked-days and inputs page: no rule of this structure reads either, so an
+                 empty grid that looks like it wants filling in is left off the screen. -->
+            <xpath expr="//page[@name='input']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='input']" position="before">
+                <page name="retail_breakdown" string="How It Was Worked Out">
+                    <group>
+                        <group string="From the employee's file">
+                            <field name="retail_currency_id" invisible="1"/>
+                            <field name="retail_cycle_working_days"/>
+                            <field name="retail_paid_working_days"/>
+                            <field name="retail_daily_rate"/>
+                            <field name="retail_transport_detail"
+                                   invisible="not retail_transport_detail"/>
+                            <field name="retail_insured"
+                                   readonly="state not in ('draft', 'verify')"/>
+                            <field name="retail_insurance_wage"
+                                   readonly="state not in ('draft', 'verify')"
+                                   invisible="not retail_insured"/>
+                            <field name="retail_insurance_base"
+                                   invisible="not retail_insured"/>
+                        </group>
+                        <group string="Attendance this month">
+                            <field name="retail_absence_days"/>
+                            <field name="retail_unpaid_leave_days"
+                                   invisible="not retail_unpaid_leave_days"/>
+                            <field name="retail_unpaid_month_days_difference"
+                                   invisible="not retail_unpaid_month_days_difference"/>
+                            <field name="retail_lateness_days"/>
+                            <field name="retail_manual_day_days"
+                                   invisible="not retail_manual_day_days"/>
+                            <field name="retail_manual_day_brought"
+                                   invisible="not retail_manual_day_brought"/>
+                            <field name="retail_manual_day_carried"
+                                   invisible="not retail_manual_day_carried"/>
+                            <field name="retail_motammem_minutes"/>
+                            <field name="retail_motammem_amount"
+                                   invisible="not retail_motammem_minutes"/>
+                            <field name="retail_missing_punch_days"/>
+                            <field name="retail_disciplinary_amount"/>
+                            <field name="retail_penalty_cap_relief"/>
+                            <field name="retail_deduction_month_closed"/>
+                            <field name="retail_pay_before_close"
+                                   readonly="state not in ('draft', 'verify')"
+                                   invisible="retail_deduction_month_closed"/>
+                            <field name="retail_pay_before_close_reason"
+                                   readonly="state not in ('draft', 'verify')"
+                                   required="retail_pay_before_close"
+                                   invisible="not retail_pay_before_close"/>
+                            <field name="retail_confirmed_before_close"
+                                   invisible="not retail_confirmed_before_close"/>
+                            <field name="retail_open_deduction_days"
+                                   invisible="not retail_confirmed_before_close"/>
+                        </group>
+                        <group string="Tax">
+                            <field name="retail_gross_amount"/>
+                            <field name="retail_taxable_amount"/>
+                            <field name="retail_income_tax"/>
+                            <field name="retail_insurance_employer"/>
+                        </group>
+                    </group>
+                    <separator string="Manual Adjustments"/>
+                    <field name="retail_adjustment_ids"
+                           readonly="state not in ('draft', 'verify')">
+                        <list editable="bottom">
+                            <field name="kind"/>
+                            <field name="addition_type" invisible="kind != 'addition'"
+                                   required="kind == 'addition'"/>
+                            <field name="for_month" invisible="addition_type != 'settlement' or kind != 'addition'"
+                                   required="kind == 'addition' and addition_type == 'settlement'"/>
+                            <field name="amount"/>
+                            <field name="reason"/>
+                            <field name="create_uid" string="Entered By" readonly="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+            <!-- OCA's own labels, left in English — given Arabic ones instead of hidden, since
+                 both toggle something the officer genuinely uses when reviewing a computed
+                 payslip's lines. -->
+            <xpath expr="//field[@name='hide_child_lines']" position="attributes">
+                <attribute name="string">Hide Sub-Lines</attribute>
+            </xpath>
+            <xpath expr="//field[@name='hide_invisible_lines']" position="attributes">
+                <attribute name="string">Show Only Lines On the Printed Payslip</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

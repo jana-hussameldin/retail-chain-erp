@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_dashboard.TasksBar">
+        <section t-if="props.tasks.length" class="rc_tasks" t-att-class="{ rc_tasks_big: props.big }" t-ref="root">
+            <header class="rc_tasks_head">
+                <span class="rc_tasks_bell"><i class="fa fa-bell" aria-hidden="true"/></span>
+                <div class="rc_tasks_heading">
+                    <div class="rc_tasks_title">Waiting for you</div>
+                    <div class="rc_tasks_hint">Press a card to open exactly what it counts</div>
+                </div>
+                <span class="rc_tasks_total" t-esc="total"/>
+            </header>
+            <!-- Zaki says where to start: the late cards first. -->
+            <div class="rc_tasks_lead">
+                <t t-call="retail_dashboard.ZakiFace"/>
+                <span class="rc_tasks_lead_text"><b>Zaki:</b> <t t-esc="lead.text"/></span>
+                <button type="button" class="btn btn-sm rc_tasks_lead_go"
+                        t-on-click="() => this.open(lead.task)">Start with the first</button>
+            </div>
+            <div class="rc_tasks_grid">
+                <div t-foreach="props.tasks" t-as="task" t-key="task.key" class="rc_task_wrap"
+                     t-att-data-task="task.key">
+                    <!-- Zaki in his corner reads the card the pointer rests on. -->
+                    <button type="button" class="rc_task"
+                            t-att-class="{ ['rc_task_' + (task.tone or 'warning')]: true,
+                                           rc_scanning: props.zaki and props.zaki.state.scan === zakiKey(task) }"
+                            t-on-click="() => this.open(task)"
+                            t-on-pointerenter="(ev) => this.rest(task, ev)"
+                            t-on-pointerleave="() => this.leave(task)">
+                        <span class="rc_task_icon"><i class="fa" t-att-class="task.icon" aria-hidden="true"/></span>
+                        <span class="rc_task_body">
+                            <span class="rc_task_label" t-esc="task.label"/>
+                            <span t-if="task.sub" class="rc_task_sub" t-esc="task.sub"/>
+                        </span>
+                        <span class="rc_task_count" t-esc="task.count"/>
+                    </button>
+                </div>
+            </div>
+        </section>
+        <section t-elif="props.big" class="rc_tasks rc_tasks_done">
+            <span class="rc_tasks_bell rc_tasks_bell_ok"><i class="fa fa-check" aria-hidden="true"/></span>
+            <div class="rc_tasks_heading">
+                <div class="rc_tasks_title">Nothing is waiting for you. Well done.</div>
+            </div>
+        </section>
+    </t>
+
+    <!-- Zaki's face, still, as in the corner of the board. -->
+    <t t-name="retail_dashboard.ZakiFace">
+        <svg class="rc_zaki_face" viewBox="0 0 48 52" aria-hidden="true">
+            <circle cx="24" cy="6" r="3.2" fill="#C98A5A"/>
+            <path d="M24 9.2v5.3" stroke="#6E61A8" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="1.5" y="24" width="5" height="11" rx="2.5" fill="#6E61A8"/>
+            <rect x="41.5" y="24" width="5" height="11" rx="2.5" fill="#6E61A8"/>
+            <rect x="8" y="14.5" width="32" height="26" rx="10" fill="#6E61A8"/>
+            <rect x="12" y="19" width="24" height="16" rx="7" fill="#2A1F3D"/>
+            <circle cx="19" cy="26" r="3.4" fill="#8FE3FF"/>
+            <circle cx="29" cy="26" r="3.4" fill="#8FE3FF"/>
+            <path d="M20 31.5q4 2.6 8 0" stroke="#8FE3FF" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <rect x="16" y="40.5" width="16" height="5" rx="2.5" fill="#5A4E92"/>
+        </svg>
+    </t>
+
+</templates>

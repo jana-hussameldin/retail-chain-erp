@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Each button sits in an o_row beside the field it acts on, not loose in the group: a loose
+         button takes a grid cell of its own and pushes every label after it into the wrong
+         column. See ar_hr's view_department_form_retail. -->
+    <record id="view_department_form_branch_company" model="ir.ui.view">
+        <field name="name">hr.department.form.branch.company</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="ar_hr.view_department_form_retail"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='branch_number']" position="after">
+                <label for="branch_company_id" groups="base.group_system"/>
+                <div class="o_row" groups="base.group_system">
+                    <field name="branch_company_id" readonly="1"/>
+                    <button name="action_create_branch_company" type="object"
+                            string="Create the company for this branch"
+                            class="btn-link"
+                            invisible="branch_company_id"/>
+                    <button name="action_open_branch_company" type="object"
+                            string="Open the branch company"
+                            class="btn-link"
+                            invisible="not branch_company_id"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

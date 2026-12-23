@@ -1,0 +1,4 @@
+# retail_leave
+
+Placeholder — not yet implemented. Part of the Retail Chain HR roadmap (see docs/ENGINEERING.md).
+This module will `depends` on `retail_hr`.

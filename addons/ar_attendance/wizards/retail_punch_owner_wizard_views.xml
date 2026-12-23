@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- «تصحيح صاحب البصمة»: what moves is shown before anything moves, and the button is
+         there only when there is something to move and nothing stands in the way. -->
+    <record id="view_punch_owner_wizard_form" model="ir.ui.view">
+        <field name="name">retail.punch.owner.wizard.form</field>
+        <field name="model">retail.punch.owner.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Correct Who These Scans Belong To">
+                <div class="alert alert-info" role="status">
+                    The scans of this number on this terminal, from the first day to the last, that sit on anybody other than the right employee move to them. The attendance made from them is paired again and both people's days are judged again. Nothing outside those days moves.
+                </div>
+                <group>
+                    <group string="The Number">
+                        <field name="device_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="device_user_id"/>
+                        <field name="enrolled_employee_id" invisible="not enrolled_employee_id"
+                               options="{'no_open': True}"/>
+                    </group>
+                    <group string="Whose It Is">
+                        <field name="employee_id" options="{'no_create': True, 'no_open': True}"
+                               placeholder="Search by name, staff number or badge"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="status" invisible="not enrolment_elsewhere">
+                    <field name="enrolment_elsewhere" invisible="1"/>
+                    <p class="mb-2"><field name="enrolment_note" readonly="1" nolabel="1"/></p>
+                    <div class="o_row">
+                        <field name="repoint_enrolment" nolabel="1"/>
+                        <label for="repoint_enrolment"/>
+                    </div>
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="not preview_refusal">
+                    <field name="preview_refusal" readonly="1" nolabel="1"/>
+                </div>
+                <group string="What Will Happen" invisible="not preview_scan_count">
+                    <field name="preview_scan_count"/>
+                    <field name="preview_from"/>
+                    <field name="preview_days"/>
+                    <field name="preview_attendance_count"/>
+                    <field name="preview_emptied" invisible="not preview_emptied"/>
+                </group>
+                <div class="alert alert-secondary mb-0" role="status"
+                     invisible="preview_scan_count or preview_refusal or not date_from">
+                    No scan of this number in those days sits on anybody other than the right employee, so there is nothing to move.
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Move the Scans"
+                            class="btn-primary" data-hotkey="q"
+                            invisible="not preview_scan_count or preview_refusal"
+                            confirm="The scans move to the right employee, and the attendance and the days of both people are made again. Go ahead?"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

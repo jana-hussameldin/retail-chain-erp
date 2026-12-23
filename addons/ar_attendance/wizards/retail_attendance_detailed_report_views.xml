@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- HR's paper form «تقرير الحضور والانصراف التفصيلي» (HR change 13): one employee a page,
+         one row a day. HR only. -->
+    <record id="paperformat_attendance_detailed" model="report.paperformat">
+        <field name="name">Detailed Attendance Report</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">6</field>
+        <field name="margin_right">6</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_attendance_detailed" model="ir.actions.report">
+        <field name="name">Detailed Attendance Report</field>
+        <field name="model">hr.employee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ar_attendance.report_attendance_detailed</field>
+        <field name="report_file">ar_attendance.report_attendance_detailed</field>
+        <field name="print_report_name">'Detailed attendance - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="paperformat_attendance_detailed"/>
+        <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_user'), ref('ar_hr.group_ceo')])]"/>
+    </record>
+
+    <template id="report_attendance_detailed">
+        <t t-call="web.html_container">
+            <t t-foreach="sheets" t-as="sheet">
+                <t t-set="o" t-value="sheet['employee']"/>
+                <t t-call="web.basic_layout">
+                    <t t-set="totals" t-value="sheet['totals']"/>
+                    <style>
+                        .rc-detail { font-size: 9px; color: #000000; }
+                        .rc-detail h2 { font-size: 17px; font-weight: bold; margin: 0 0 4px 0; }
+                        .rc-detail .rc-head { width: 100%; margin-bottom: 4px; }
+                        .rc-detail .rc-head td, .rc-detail .rc-foot td td { padding: 1px 4px; vertical-align: top; }
+                        .rc-detail .rc-label { font-weight: bold; white-space: nowrap; }
+                        .rc-detail .rc-days { width: 100%; border-collapse: collapse; }
+                        .rc-detail .rc-days th { border: 1px solid #000000; background: #d9d9d9; padding: 2px; text-align: center; }
+                        .rc-detail .rc-days td { border: 1px solid #000000; padding: 1px 2px; text-align: center; }
+                        .rc-detail .rc-days tr.rc-grey td { background: #bfbfbf; }
+                        .rc-detail .rc-foot { width: 100%; margin-top: 6px; }
+                        .rc-detail .rc-foot > tbody > tr > td { vertical-align: top; padding: 0 4px; width: 25%; }
+                        .rc-detail .rc-block-title { font-weight: bold; border-bottom: 1px solid #000000; margin-bottom: 2px; }
+                    </style>
+                    <div class="page rc-detail">
+                        <h2>Detailed Attendance Report</h2>
+                        <table class="rc-head">
+                            <tr>
+                                <td style="width: 34%">
+                                    <table>
+                                        <tr><td class="rc-label" colspan="2">Administrative Details</td></tr>
+                                        <tr><td class="rc-label">Branch</td><td t-out="sheet['branch']"/></tr>
+                                        <tr><td class="rc-label">Management</td><td t-out="sheet['management']"/></tr>
+                                        <tr><td class="rc-label">Section</td><td t-out="sheet['section']"/></tr>
+                                    </table>
+                                </td>
+                                <td style="width: 38%">
+                                    <table>
+                                        <tr><td class="rc-label" colspan="2">Employee</td></tr>
+                                        <tr><td class="rc-label">Name</td><td t-out="'%s %s' % (sheet['code'], sheet['name'])"/></tr>
+                                        <tr><td class="rc-label">Insurance No.</td><td t-out="sheet['insurance']"/></tr>
+                                        <tr><td class="rc-label">Job Position</td><td t-out="sheet['job']"/></tr>
+                                        <tr><td class="rc-label">Shift</td><td t-out="sheet['shift']"/></tr>
+                                    </table>
+                                </td>
+                                <td style="width: 28%">
+                                    <table>
+                                        <tr><td class="rc-label" colspan="2">Report</td></tr>
+                                        <tr><td class="rc-label">Print Date</td><td t-out="printed_date"/></tr>
+                                        <tr><td class="rc-label">Print Time</td><td t-out="printed_time"/></tr>
+                                        <tr><td class="rc-label">Period</td>
+                                            <td t-out="'%s - %s' % (date_from.strftime('%d/%m/%Y'), date_to.strftime('%d/%m/%Y'))"/></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="rc-days">
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Date</th>
+                                    <th>Time In</th>
+                                    <th>Time Out</th>
+                                    <th>Work Hours</th>
+                                    <th>Lateness</th>
+                                    <th>Extra Time</th>
+                                    <th>Shortfall</th>
+                                    <th>On Leave</th>
+                                    <th>Errand</th>
+                                    <th>Permission</th>
+                                    <th>Weekly Rest</th>
+                                    <th>Absence</th>
+                                    <th>Manual</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="sheet['rows']" t-as="row"
+                                    t-att-class="'rc-grey' if row['grey'] else None">
+                                    <td t-out="row['weekday']"/>
+                                    <td t-out="row['date_text']"/>
+                                    <td t-out="row['check_in']"/>
+                                    <td t-out="row['check_out']"/>
+                                    <td t-out="hhmm(row['worked_minutes'])"/>
+                                    <td t-out="hhmm(row['late_minutes'])"/>
+                                    <td t-out="hhmm(row['overtime_minutes'])"/>
+                                    <td t-out="hhmm(row['motammem_minutes'])"/>
+                                    <td t-out="'✓' if row['leave'] else ''"/>
+                                    <td t-out="'✓' if row['mission'] else ''"/>
+                                    <td t-out="'✓' if row['permission'] else ''"/>
+                                    <td t-out="'✓' if row['rest'] else ''"/>
+                                    <td t-out="'✓' if row['absent'] else ''"/>
+                                    <td t-out="'✓' if row['manual'] else ''"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table class="rc-foot" style="page-break-inside: avoid">
+                            <tr>
+                                <td>
+                                    <div class="rc-block-title">Work Days</div>
+                                    <table>
+                                        <tr><td class="rc-label">Work</td><td t-out="totals['work_days']"/><td>(day)</td></tr>
+                                        <tr><td class="rc-label">Errand</td><td t-out="totals['mission_days']"/><td>(day)</td></tr>
+                                        <tr><td class="rc-label">Work Hours</td><td t-out="hhmm(totals['worked_minutes'])"/><td>(hour)</td></tr>
+                                    </table>
+                                </td>
+                                <td>
+                                    <div class="rc-block-title">Days Off</div>
+                                    <table>
+                                        <tr><td class="rc-label">Weekly Rest Days</td><td t-out="totals['rest_days']"/><td>(day)</td></tr>
+                                        <tr><td class="rc-label">Leave Days</td><td t-out="totals['leave_days']"/><td>(day)</td></tr>
+                                        <tr><td class="rc-label">Absence</td><td t-out="totals['absent_days']"/><td>(day)</td></tr>
+                                    </table>
+                                </td>
+                                <td>
+                                    <div class="rc-block-title">Overtime Worked</div>
+                                    <table>
+                                        <tr><td class="rc-label">Normal</td><td t-out="totals['overtime_normal']"/><td>(minute)</td></tr>
+                                        <tr><td class="rc-label">Rest Days</td><td t-out="totals['overtime_rest']"/><td>(minute)</td></tr>
+                                        <tr><td class="rc-label">Overall</td><td t-out="totals['overtime_total']"/><td>(minute)</td></tr>
+                                        <tr><td/><td t-out="hhmm(totals['overtime_total'])"/><td>(hour)</td></tr>
+                                    </table>
+                                </td>
+                                <td>
+                                    <div class="rc-block-title">Lateness and Shortfall Total</div>
+                                    <table>
+                                        <tr><td class="rc-label">Lateness</td><td t-out="hhmm(totals['late_minutes'])"/><td>(hour)</td></tr>
+                                        <tr><td class="rc-label">Shortfall</td><td t-out="hhmm(totals['motammem_minutes'])"/><td>(hour)</td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- From the attendance report: the same period, branches and people, HR and the
+         General Manager. -->
+    <record id="view_attendance_report_form_detailed" model="ir.ui.view">
+        <field name="name">retail.attendance.report.form.detailed</field>
+        <field name="model">retail.attendance.report</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_report_form"/>
+        <field name="arch" type="xml">
+            <button name="action_preview" position="after">
+                <button name="action_print_detailed" type="object" string="Detailed Report"
+                        class="btn-secondary" icon="fa-file-text-o"
+                        groups="hr.group_hr_user,ar_hr.group_ceo"/>
+            </button>
+            <!-- HR may pick any department for the detailed report, so HR sees full names
+                 ("Branch / كاشير"): every branch has its own كاشير and تشغيل. Everybody else
+                 keeps the branch picker with its short names. -->
+            <field name="department_ids" position="attributes">
+                <attribute name="groups">!hr.group_hr_user</attribute>
+            </field>
+            <field name="department_ids" position="after">
+                <field name="department_ids" widget="many2many_tags" string="Departments"
+                       options="{'no_create': True}" domain="branch_domain"
+                       placeholder="All branches" groups="hr.group_hr_user"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- From the employee: the attendance report opened on this person, to pick the period. -->
+    <record id="view_employee_form_detailed_attendance" model="ir.ui.view">
+        <field name="name">hr.employee.form.detailed.attendance</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(ar_attendance.action_attendance_report)d" type="action"
+                        class="oe_stat_button" icon="fa-file-text-o"
+                        context="{'default_employee_ids': [id]}"
+                        groups="hr.group_hr_user,ar_hr.group_ceo">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Detailed Attendance</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

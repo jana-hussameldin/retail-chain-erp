@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The eight leave types the owner named, approved. Every localisation package pulled in
+        by OCA payroll ships its own leave types (Mexican social security, Hong Kong, Poland,
+        generic templates — 73 of them on production, most in no language anybody here reads),
+        and hooks.py archives all of them on install: not deleted, so nothing about the
+        underlying data is disturbed, and not named here one by one, because the exact set
+        varies with whichever localisation modules happen to be installed. noupdate="1": once
+        HR has adjusted one of these from the interface, an upgrade must not put it back. A
+        later correction goes through a <function> outside this block, guarded by "only if it
+        still holds the value it was seeded with" — the same rule every other seed in this
+        project follows. company_id is left empty on all eight, on purpose: Retail Chain is
+        nine branch companies under one commercial registration, and an empty company is the
+        one setting hr_holidays offers every one of those companies without repeating the
+        record. leave_validation_type is 'manager' throughout: one approval, by whoever
+        hr.employee._retail_request_decider names — HR for branch staff, the direct manager for
+        head office. No second HR signature, because there is no allocation and no rule yet for
+        HR to be signing off against. -->
+    <data noupdate="1">
+
+        <!-- ⚠️ TEMPORARY, EXPLICITLY: no allocation, so no ceiling. The graduated 21/30-day
+             balance is phase 2 and has not been built. Until it is, HR (or the
+             direct manager for head office) is the only thing standing between a request and it
+             being granted — there is no number anywhere checking it. Documented in
+             docs/reference/22-ar-leave.md so this is not mistaken later for a finished feature. -->
+        <record id="leave_type_annual" model="hr.leave.type">
+            <field name="name">إجازة سنوية</field>
+            <field name="requires_allocation">False</field>
+            <field name="leave_validation_type">manager</field>
+            <field name="time_type">leave</field>
+            <field name="request_unit">day</field>
+            <field name="color">4</field>
+        </record>
+
+        <record id="leave_type_sick" model="hr.leave.type">
+            <field name="name">إجازة مرضية</field>
+            <field name="requires_allocation">False</field>
+            <field name="leave_validation_type">manager</field>
+            <field name="time_type">leave</field>
+            <field name="request_unit">day</field>
+            <field name="color">1</field>
+        </record>
+
+        <record id="leave_type_maternity" model="hr.leave.type">
+            <field name="name">إجازة وضع</field>
+            <field name="requires_allocation">False</field>
+            <field name="leave_validation_type">manager</field>
+            <field name="time_type">leave</field>
+            <field name="request_unit">day</field>
+            <field name="color">3</field>
+        </record>
+
+        <record id="leave_type_marriage" model="hr.leave.type">
+            <field name="name">إجازة زواج</field>
+            <field name="requires_allocation">False</field>
+            <field name="leave_validation_type">manager</field>
+            <field name="time_type">leave</field>
+            <field name="request_unit">day</field>
+            <field name="color">5</field>
+        </record>
+
+        <record id="leave_type_bereavement" model="hr.leave.type">
+            <field name="name">إجازة وفاة</field>
+            <field name="requires_allocation">False</field>
+            <field name="leave_validation_type">manager</field>
+            <field name="time_type">leave</field>
+            <field name="request_unit">day</field>
+            <field name="color">2</field>
+        </record>
+
+        <record id="leave_type_paternity" model="hr.leave.type">
+            <field name="name">إجازة أبوة</field>
+            <field name="requires_allocation">False</field>
+            <field name="leave_validation_type">manager</field>
+            <field name="time_type">leave</field>
+            <field name="request_unit">day</field>
+            <field name="color">6</field>
+        </record>
+
+        <record id="leave_type_hajj" model="hr.leave.type">
+            <field name="name">إجازة حج</field>
+            <field name="requires_allocation">False</field>
+            <field name="leave_validation_type">manager</field>
+            <field name="time_type">leave</field>
+            <field name="request_unit">day</field>
+            <field name="color">7</field>
+        </record>
+
+        <record id="leave_type_unpaid" model="hr.leave.type">
+            <field name="name">إجازة بدون أجر</field>
+            <field name="requires_allocation">False</field>
+            <field name="leave_validation_type">manager</field>
+            <field name="time_type">leave</field>
+            <field name="request_unit">day</field>
+            <field name="unpaid">True</field>
+            <field name="color">8</field>
+        </record>
+
+    </data>
+
+    <!-- Outside noupdate, so it reaches every database; the method only moves a type still on
+         the whole days it was seeded with. -->
+    <function model="hr.leave.type" name="_retail_annual_half_days"/>
+</odoo>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="retail_activity.Accounts">
+        <div class="rc_dash o_rc_activity">
+            <div class="rc_main">
+                <t t-set="title" t-value="'حسابات النظام'"/>
+                <t t-call="retail_activity.PeriodBar"/>
+
+                <t t-if="!state.data">
+                    <div class="rc_panel"><div class="rc_sk_line rc_sk_tall"/></div>
+                </t>
+                <t t-else="">
+                    <t t-set="c" t-value="state.data.counts"/>
+                    <section class="rc_filters">
+                        <div class="rc_segmented">
+                            <t t-foreach="filters" t-as="f" t-key="f[0]">
+                                <button class="rc_seg" t-att-class="{ rc_seg_on: view.filter === f[0] }"
+                                        t-on-click="() => this.setFilter(f[0])">
+                                    <t t-esc="f[1]"/> <span class="o_rc_act_count" t-esc="c[f[0]]"/>
+                                </button>
+                            </t>
+                        </div>
+                        <div class="o_rc_act_searchbox">
+                            <i class="fa fa-search"/>
+                            <input type="search" placeholder="ابحث عن حساب أو فرع" t-on-input="onSearch"
+                                   t-att-value="view.search"/>
+                        </div>
+                    </section>
+
+                    <div class="rc_panel o_rc_act_table_panel" t-att-class="{ rc_refreshing: state.loading }">
+                        <div class="o_rc_act_table" role="table">
+                            <div class="tr th" role="row">
+                                <span>الحساب</span>
+                                <span>الحالة</span>
+                                <span>الآن</span>
+                                <span>آخر مرة فتح</span>
+                                <span>أيام الدخول</span>
+                                <span class="n">ساعات</span>
+                                <span class="n">تعديلات</span>
+                                <span>ماذا فعل</span>
+                            </div>
+                            <t t-if="!rows.length">
+                                <div class="rc_muted o_rc_act_empty">لا حسابات بهذا الشكل</div>
+                            </t>
+                            <div t-foreach="rows" t-as="r" t-key="r.id" t-attf-class="tr rc_clickable {{r.status}}"
+                                 role="row" t-on-click="() => this.openUser(r.id)">
+                                <span class="acc">
+                                    <span t-attf-class="av {{r.status}}" t-esc="initials(r.name)"/>
+                                    <span class="who">
+                                        <span class="nm" t-esc="r.name"/>
+                                        <span class="rc_muted where" t-esc="r.where || '—'"/>
+                                    </span>
+                                </span>
+                                <span><span t-attf-class="o_rc_act_pill {{r.status}}" t-esc="statusLabel(r.status)"/></span>
+                                <span class="now">
+                                    <t t-if="r.online"><span class="o_rc_act_pill online"><i class="fa fa-circle o_rc_act_pulse"/> أونلاين</span></t>
+                                    <t t-elif="r.closed_at"><span class="o_rc_act_pill">أغلق <t t-esc="timeOnly(r.closed_at)"/></span></t>
+                                    <t t-else=""><span class="rc_muted">—</span></t>
+                                </span>
+                                <span class="seen">
+                                    <t t-if="r.last_seen">
+                                        <b t-esc="sinceWhen(r.last_seen)"/>
+                                        <small class="rc_muted" t-esc="exactWhen(r.last_seen)"/>
+                                    </t>
+                                    <t t-else=""><b class="never">لم يفتح بعد</b></t>
+                                </span>
+                                <span class="days">
+                                    <t t-if="r.dots.length">
+                                        <i t-foreach="r.dots" t-as="on" t-key="on_index" t-att-class="{ on: on }"/>
+                                    </t>
+                                    <small class="rc_muted"><t t-esc="r.days"/> من <t t-esc="state.data.period.days"/></small>
+                                </span>
+                                <span class="n" t-esc="hours(r.hours)"/>
+                                <span class="n" t-esc="r.changes"/>
+                                <span class="did" t-att-class="{ rc_muted: !r.did }" t-esc="r.did || 'بلا تعديلات'"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

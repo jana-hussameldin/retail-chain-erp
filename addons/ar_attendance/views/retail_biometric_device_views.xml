@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_biometric_device_list" model="ir.ui.view">
+        <field name="name">retail.biometric.device.list</field>
+        <field name="model">retail.biometric.device</field>
+        <field name="arch" type="xml">
+            <list string="Attendance Devices">
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="serial_number"/>
+                <field name="brand" optional="show"/>
+                <field name="device_model" optional="show"/>
+                <field name="comm_key_state" optional="show" widget="badge"
+                       decoration-success="comm_key_state == 'configured'"
+                       decoration-warning="comm_key_state == 'missing'"/>
+                <field name="agent_key_state" optional="show" widget="badge"
+                       decoration-success="agent_key_state == 'configured'"
+                       decoration-warning="agent_key_state == 'missing'"/>
+                <field name="link_state" widget="badge"
+                       decoration-success="link_state == 'fresh'"
+                       decoration-warning="link_state == 'stale'"
+                       decoration-danger="link_state == 'silent'"/>
+                <field name="clock_wrong" column_invisible="1"/>
+                <field name="clock_offset" optional="show" decoration-danger="clock_wrong"/>
+                <field name="health" widget="badge" optional="show"
+                       decoration-success="health == 'ok'"
+                       decoration-warning="health == 'device'"
+                       decoration-danger="health == 'agent'"/>
+                <field name="agent_seen" optional="show"/>
+                <field name="agent_error" optional="show"/>
+                <field name="log_used" widget="progressbar" optional="hide"/>
+                <field name="last_seen"/>
+                <!-- Beside the time on purpose. The time alone says something
+                     authenticated, not who: a test made from the server stamps it
+                     exactly like the branch agent does, and was read as the branch
+                     twice before this column existed. -->
+                <field name="ip_address" optional="show"/>
+                <field name="punch_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_biometric_device_form" model="ir.ui.view">
+        <field name="name">retail.biometric.device.form</field>
+        <field name="model">retail.biometric.device</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Device">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_punches" type="object"
+                                class="oe_stat_button" icon="fa-hand-o-up">
+                            <field name="punch_count" widget="statinfo" string="Punches"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Maryoutia - main door"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="serial_number"/>
+                            <field name="brand" placeholder="Read it off the label"/>
+                            <field name="device_model" placeholder="Read it off the label"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Location">
+                            <field name="department_id"/>
+                            <field name="work_location_id"/>
+                        </group>
+                        <group string="Connection">
+                            <field name="comm_key_state"/>
+                            <!-- The key itself is stripped from this form for anyone outside the
+                                 device administrator group, by the groups= on the field. It is
+                                 readonly because the .env file on the server is the only source:
+                                 an editable box here would imply otherwise. -->
+                            <field name="comm_key" password="True" readonly="1"
+                                   placeholder="Not set on this server"/>
+                            <field name="comm_key_env_var"/>
+                        </group>
+                        <group string="Collection Agent">
+                            <field name="agent_key_state"/>
+                            <!-- Same treatment as the comm key, and for the same reason. This one
+                                 is the credential the branch agent quotes at our own endpoint, so
+                                 it is the one that guards the attendance record itself. -->
+                            <field name="agent_key" password="True" readonly="1"
+                                   placeholder="Not set on this server"/>
+                            <field name="agent_key_env_var"/>
+                        </group>
+                        <group string="Status">
+                            <field name="link_state" widget="badge"
+                                   decoration-success="link_state == 'fresh'"
+                                   decoration-warning="link_state == 'stale'"
+                                   decoration-danger="link_state == 'silent'"/>
+                            <field name="last_seen"/>
+                            <field name="ip_address"/>
+                            <field name="clock_offset" decoration-danger="clock_wrong"/>
+                            <field name="clock_checked_at"/>
+                            <field name="clock_wrong" invisible="1"/>
+                        </group>
+                        <group string="Branch Agent">
+                            <field name="health" widget="badge"
+                                   decoration-success="health == 'ok'"
+                                   decoration-warning="health == 'device'"
+                                   decoration-danger="health == 'agent'"/>
+                            <field name="agent_seen"/>
+                            <field name="agent_error" invisible="not agent_error"/>
+                            <field name="agent_note" invisible="not agent_note"/>
+                            <field name="agent_version"/>
+                            <field name="terminal_ip"/>
+                            <field name="log_used" widget="progressbar"/>
+                            <field name="log_records"/>
+                            <field name="log_cleared_on" invisible="not log_cleared_on"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="note" placeholder="Anything the next person needs to know about this terminal."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_biometric_device_search" model="ir.ui.view">
+        <field name="name">retail.biometric.device.search</field>
+        <field name="model">retail.biometric.device</field>
+        <field name="arch" type="xml">
+            <search string="Attendance Devices">
+                <field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('serial_number', 'ilike', self), ('department_id', 'ilike', self)]"/>
+                <field name="department_id"/>
+                <filter name="awaiting_comm_key" string="Awaiting Comm Key"
+                        domain="[('comm_key_state', '=', 'missing')]"/>
+                <filter name="awaiting_agent_key" string="Awaiting Agent Key"
+                        domain="[('agent_key_state', '=', 'missing')]"/>
+                <filter name="never_seen" string="Never Reported" domain="[('last_seen', '=', False)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_department" string="Branch" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_biometric_device" model="ir.actions.act_window">
+        <field name="name">Attendance Devices</field>
+        <field name="res_model">retail.biometric.device</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register the first fingerprint terminal</p>
+            <p>One per branch, plus the one in head office. The serial number has to match the label
+               behind the device exactly, because that is how the terminal identifies itself.</p>
+        </field>
+    </record>
+
+    <!-- My Tasks → "Terminals silent for over 12 hours": each terminal with when it was last
+         heard. The task gives the domain. -->
+    <record id="view_silent_terminal_list" model="ir.ui.view">
+        <field name="name">retail.biometric.device.silent.list</field>
+        <field name="model">retail.biometric.device</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0" decoration-danger="True">
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="last_seen"/>
+                <field name="ip_address" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_silent_terminals" model="ir.actions.act_window">
+        <field name="name">Silent Fingerprint Terminals</field>
+        <field name="res_model">retail.biometric.device</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_silent_terminal_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Every terminal is sending</p>
+            <p>A fingerprint terminal that has sent nothing for a while appears here, so a
+               dead one is found before the month closes.</p>
+        </field>
+    </record>
+
+</odoo>

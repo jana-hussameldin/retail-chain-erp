@@ -1,0 +1,53 @@
+// The Interview tab: the date card, the slots to move it to, and the WhatsApp message as the
+// applicant will read it.
+.o_rc_applicant_form, .o_form_view {
+    .o_rc_iv_card {
+        padding: 14px 16px; border: 1px solid $border-color; border-radius: 8px; background-color: $o-view-background-color;
+    }
+    .o_rc_iv_card_title {
+        display: flex; align-items: center; gap: 6px; margin-bottom: 10px;
+        font-size: .9rem; font-weight: 600; color: $text-muted;
+    }
+    .o_rc_wa_icon { color: #25d366; }
+    .o_rc_wa_btn { color: #fff; background-color: #25d366; border-color: #25d366;
+        &:hover, &:focus { color: #fff; background-color: #1ebe5a; border-color: #1ebe5a; } }
+    .o_rc_wa_phone { padding: 12px; border-radius: 10px; background-color: #efeae2; border: 1px solid #e2dccf; }
+    .o_rc_wa_to {
+        display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .85rem; color: #495057;
+        .o_field_widget { width: auto; }
+    }
+    .o_rc_wa_avatar {
+        width: 26px; height: 26px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 50%; color: #fff; background-color: #25d366;
+    }
+    .o_rc_wa_bubble {
+        padding: 10px 12px; border-radius: 8px 0 8px 8px; background-color: #d9fdd3; color: #111b21;
+        box-shadow: 0 1px .5px rgba(0, 0, 0, .13); line-height: 1.7; font-size: .9rem;
+        .o_field_widget, .o_field_text { white-space: pre-line; }
+    }
+}
+
+.o_rc_slots_field {
+    .o_rc_when {
+        display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px;
+        background-color: color-mix(in srgb, var(--rc-plum) 8%, transparent); border: 1px solid color-mix(in srgb, var(--rc-plum) 20%, transparent);
+    }
+    .o_rc_cal {
+        width: 52px; flex: none; overflow: hidden; text-align: center; border-radius: 6px;
+        background-color: $o-view-background-color; border: 1px solid color-mix(in srgb, var(--rc-plum) 30%, transparent);
+        i { display: block; padding: 2px 0; font-style: normal; font-size: .75rem; color: #fff; background-color: $o-brand-primary; }
+        b { display: block; padding: 2px 0; font-size: 1.25rem; }
+    }
+    .o_rc_when_time { font-size: 1rem; font-weight: 700; }
+    .o_rc_when_place { font-size: .8rem; color: $text-muted; }
+    .o_rc_slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin-top: 10px; }
+    .o_rc_slots_day { grid-column: 1 / -1; margin-top: 4px; font-size: .8rem; color: $text-muted; }
+    .o_rc_slot {
+        padding: 6px 4px; text-align: center; font-size: .8rem; color: $o-main-text-color; border-radius: 6px;
+        background-color: $o-view-background-color; border: 1px solid $border-color;
+        &:not(:disabled):hover { border-color: $o-brand-primary; color: var(--rc-plum-ink); }
+        &:disabled { opacity: 1; }
+        &.o_rc_slot_on { color: #fff; font-weight: 700; background-color: $o-brand-primary; border-color: $o-brand-primary; }
+        &.o_rc_slot_taken { color: $o-gray-500; background-color: $o-gray-100; text-decoration: line-through; }
+    }
+}

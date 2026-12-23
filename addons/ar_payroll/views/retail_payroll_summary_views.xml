@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_payroll_summary_form" model="ir.ui.view">
+        <field name="name">retail.payroll.summary.form</field>
+        <field name="model">retail.payroll.summary</field>
+        <field name="arch" type="xml">
+            <!-- No decision buttons here on purpose. Approving and refusing live on the expense
+                 request, so "was this approved, and by whom" has one place to be asked. This
+                 screen answers a different question: what the figure is made of. -->
+            <form create="false" delete="false" edit="false">
+                <header>
+                    <button name="action_refresh" type="object" string="Recalculate"
+                            class="btn-secondary" icon="fa-refresh"
+                            groups="ar_payroll.group_payroll_officer,hr.group_hr_manager,ar_hr.group_finance_manager"/>
+                    <button name="action_view_payslips" type="object" string="Payslips"
+                            class="btn-secondary" icon="fa-list"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="display_name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="employee_count"/>
+                            <field name="payslip_count"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="total_amount"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="By Branch" name="by_branch">
+                            <field name="line_ids" readonly="1">
+                                <list create="false" delete="false"
+                                      decoration-warning="excluded_line_count">
+                                    <field name="department_id"/>
+                                    <field name="employee_count" sum="Employees"/>
+                                    <field name="payslip_count" sum="Payslips"/>
+                                    <field name="basic_amount" sum="Basic"/>
+                                    <field name="travel_amount" sum="Allowances"/>
+                                    <field name="overtime_amount" sum="Overtime"/>
+                                    <field name="gross_amount" sum="Gross"/>
+                                    <field name="charge_amount" sum="Deductions"/>
+                                    <field name="insurance_amount" sum="Insurance" optional="show"/>
+                                    <field name="tax_amount" sum="Tax" optional="show"/>
+                                    <field name="total_amount" sum="Net"/>
+                                    <field name="employer_insurance_amount" sum="Employer" optional="show"/>
+                                    <field name="cost_amount" sum="Cost"/>
+                                    <field name="excluded_line_count" sum="Manual exclusions"
+                                           widget="badge"
+                                           decoration-warning="excluded_line_count"
+                                           decoration-muted="not excluded_line_count"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payroll_summary_list" model="ir.ui.view">
+        <field name="name">retail.payroll.summary.list</field>
+        <field name="model">retail.payroll.summary</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false">
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="department_id"/>
+                <field name="employee_count"/>
+                <field name="total_amount" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

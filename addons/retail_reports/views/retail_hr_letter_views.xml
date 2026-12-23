@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_hr_letter_form" model="ir.ui.view">
+        <field name="name">retail.hr.letter.form</field>
+        <field name="model">retail.hr.letter</field>
+        <field name="arch" type="xml">
+            <form string="HR Letter">
+                <sheet>
+                    <div class="alert alert-info mb-3" role="status">
+                        The letter states the employee's job, branch, hire date and pay as they stand today, and keeps them: printed again later, it still says what it said the day it was issued.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" options="{'no_create': True}"
+                                   readonly="number != '/'"/>
+                            <field name="kind" widget="radio" readonly="number != '/'"/>
+                            <field name="addressed_to"/>
+                        </group>
+                        <group invisible="number == '/'">
+                            <field name="number"/>
+                            <field name="issued_on"/>
+                            <field name="issued_by"/>
+                            <field name="total_wage" invisible="kind == 'experience'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_print" type="object" string="Issue and Print"
+                            class="btn-primary" icon="fa-print" data-hotkey="q"/>
+                    <button name="action_print_word" type="object" string="Issue in Word"
+                            class="btn-secondary" icon="fa-file-word-o"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_letter_list" model="ir.ui.view">
+        <field name="name">retail.hr.letter.list</field>
+        <field name="model">retail.hr.letter</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="number"/>
+                <field name="issued_on"/>
+                <field name="employee_name"/>
+                <field name="kind"/>
+                <field name="addressed_to"/>
+                <field name="issued_by"/>
+                <button name="action_print" type="object" string="Print" icon="fa-print"/>
+                <button name="action_print_word" type="object" string="Word" icon="fa-file-word-o"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hr_letter_new" model="ir.actions.act_window">
+        <field name="name">New HR Letter</field>
+        <field name="res_model">retail.hr.letter</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_hr_letter_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_hr_letter_register" model="ir.actions.act_window">
+        <field name="name">Letters Issued</field>
+        <field name="res_model">retail.hr.letter</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No letter issued yet</p>
+            <p>Every letter HR prints is recorded here with its number, so a copy brought
+               back can be checked.</p>
+        </field>
+    </record>
+
+    <!-- From the employee's own page, for HR: the letter is asked for about a person. -->
+    <record id="view_employee_form_hr_letter" model="ir.ui.view">
+        <field name="name">hr.employee.form.hr.letter</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="%(retail_reports.action_hr_letter_new)d" type="action"
+                        string="HR Letter" icon="fa-file-text-o" groups="hr.group_hr_user"
+                        context="{'default_employee_id': id}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

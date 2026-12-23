@@ -1,0 +1,919 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* retail_insights
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-14 18:30+0000\n"
+"PO-Revision-Date: 2026-10-05 20:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid ""
+"%(absent)s days of absence (%(absent_before)s the month before), %(late)s "
+"late arrivals (%(late_before)s), %(deducted)s days of pay deducted "
+"(%(deducted_before)s)"
+msgstr "%(absent)s يوم غياب (%(absent_before)s الشهر السابق)، %(late)s مرة تأخير (%(late_before)s)، %(deducted)s يوم خصم (%(deducted_before)s)"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_insight_anomaly.py:0
+msgid ""
+"%(branch)s: %(value)s absent, against about %(baseline)s a day in the two "
+"weeks before"
+msgstr "%(branch)s: %(value)s غياب، والمعتاد نحو %(baseline)s في اليوم خلال الأسبوعين الماضيين"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_insight_anomaly.py:0
+msgid ""
+"%(branch)s: %(value)s fingerprint scans, against about %(baseline)s on the "
+"same weekday in the weeks before"
+msgstr "%(branch)s: %(value)s بصمة فقط، والمعتاد نحو %(baseline)s في اليوم نفسه من الأسابيع الماضية"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_insight_anomaly.py:0
+msgid ""
+"%(branch)s: %(value)s late arrivals, against about %(baseline)s a day in the"
+" two weeks before"
+msgstr "%(branch)s: %(value)s تأخير، والمعتاد نحو %(baseline)s في اليوم خلال الأسبوعين الماضيين"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid ""
+"%(branch)s: attendance %(rate)s, against %(before)s the same day last week"
+msgstr "%(branch)s: الحضور %(rate)s، وكان %(before)s في اليوم نفسه من الأسبوع الماضي"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_insight_anomaly.py:0
+msgid ""
+"%(branch)s: the terminal sent %(value)s fingerprint scans, against about "
+"%(baseline)s on the same weekday -- it is probably not connected (internet "
+"or power). Its people are not counted absent until it delivers."
+msgstr "%(branch)s: أرسل الجهاز %(value)s بصمة، والمعتاد نحو %(baseline)s في اليوم نفسه من الأسبوع — على الأرجح غير متصل (إنترنت أو كهرباء). لا يُحسب موظفوه غائبين حتى يُرسل."
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_forecast.py:0
+msgid "%(count)s days absent"
+msgstr "غاب %(count)s يوم"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_forecast.py:0
+msgid "%(count)s forgotten punches"
+msgstr "نسي البصمة %(count)s مرات"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "%(count)s people left (%(before)s the month before)"
+msgstr "%(count)s تركوا العمل (%(before)s الشهر السابق)"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_forecast.py:0
+msgid "%(days)s days in the job"
+msgstr "له %(days)s يوم في العمل"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_insight_anomaly.py:0
+msgid ""
+"%(employee)s (%(branch)s) clocked in at %(at)s, though they usually clock in"
+" around %(usual)s"
+msgstr ""
+"بصمة حضور %(employee)s (%(branch)s) كانت الساعة %(at)s، والمعتاد حوالي "
+"%(usual)s"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.monthly_report_page
+msgid ""
+",\n"
+"                against"
+msgstr "، مقابل"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid ": what the first"
+msgstr ": تكلفة أول"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid ""
+"<i class=\"fa fa-check text-success\"/> No overtime this month or in the "
+"three before."
+msgstr "<i class=\"fa fa-check text-success\"/> لا يوجد أجر إضافي هذا الشهر ولا في الأشهر الثلاثة السابقة."
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "<i class=\"fa fa-check text-success\"/> Nobody shows the signs this month."
+msgstr "<i class=\"fa fa-check text-success\"/> لا تظهر العلامات على أحد هذا الشهر."
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid ""
+"<i class=\"fa fa-check text-success\"/> Nothing unusual: every branch was "
+"within its usual numbers"
+msgstr "<i class=\"fa fa-check text-success\"/> لا شيء غير معتاد: كل الفروع في أرقامها المعتادة"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "<i class=\"fa fa-check-circle text-success\"/> Present"
+msgstr "<i class=\"fa fa-check-circle text-success\"/> حاضرون"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "<i class=\"fa fa-clock-o text-warning\"/> Late"
+msgstr "<i class=\"fa fa-clock-o text-warning\"/> تأخير"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid ""
+"<i class=\"fa fa-hourglass-half text-warning\"/> Overtime by the end of the "
+"month"
+msgstr "<i class=\"fa fa-hourglass-half text-warning\"/> الأجر الإضافي حتى نهاية الشهر"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.monthly_report_page
+msgid ""
+"<i class=\"fa fa-info-circle\"/> This month's payslips are not confirmed "
+"yet, so its payroll shows zero."
+msgstr "<i class=\"fa fa-info-circle\"/> قسائم هذا الشهر لم تُؤكَّد بعد، فتظهر الرواتب صفرًا."
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid ""
+"<i class=\"fa fa-info-circle\"/> Too early in the month to tell: the "
+"forecast starts on the fourth day."
+msgstr "<i class=\"fa fa-info-circle\"/> ما زال الوقت مبكرًا في الشهر: يبدأ التوقع من اليوم الرابع."
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "<i class=\"fa fa-user-plus text-primary\"/> Hiring next month"
+msgstr "<i class=\"fa fa-user-plus text-primary\"/> التعيين الشهر القادم"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "<i class=\"fa fa-user-times text-danger\"/> Absent"
+msgstr "<i class=\"fa fa-user-times text-danger\"/> غياب"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "<i class=\"fa fa-user-times text-danger\"/> Who shows the signs of leaving"
+msgstr "<i class=\"fa fa-user-times text-danger\"/> من تظهر عليه علامات ترك العمل"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.view_daily_brief_kanban
+msgid "<span class=\"o_rc_brief_label\">attendance</span>"
+msgstr "<span class=\"o_rc_brief_label\">حضور</span>"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.view_daily_brief_kanban
+msgid "<span>Absent</span>"
+msgstr "<span>غائب</span>"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.view_daily_brief_kanban
+msgid "<span>Late</span>"
+msgstr "<span>متأخر</span>"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.view_daily_brief_kanban
+msgid "<span>Present</span>"
+msgstr "<span>حاضر</span>"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Absence days"
+msgstr "أيام الغياب"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Absence rose most at %(branch)s: %(now)s days against %(before)s"
+msgstr "أكبر زيادة في الغياب في %(branch)s: %(now)s يوم مقابل %(before)s"
+
+#. module: retail_insights
+#: model:ir.model.fields.selection,name:retail_insights.selection__retail_insight_anomaly__kind__branch_absence
+msgid "Absences jumped"
+msgstr "الغياب زاد فجأة"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__card_absent
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "Absent"
+msgstr "غائب"
+
+#. module: retail_insights
+#: model:ir.model.fields.selection,name:retail_insights.selection__retail_insight_anomaly__severity__high
+msgid "Act on it"
+msgstr "يحتاج إجراء"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__card_rate_change
+msgid "Against Last Week"
+msgstr "عن الأسبوع الماضي"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "All branches"
+msgstr "كل الفروع"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid "And %(count)s more unusual patterns in the brief"
+msgstr "و%(count)s ملاحظة أخرى في الملخص"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "Approved requests waiting"
+msgstr "طلبات احتياج معتمدة تنتظر"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__card_rate
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "Attendance"
+msgstr "الحضور"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid "Attendance %(rate)s · %(absent)s absent · %(late)s late"
+msgstr "الحضور %(rate)s · %(absent)s غياب · %(late)s تأخير"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid ""
+"Attendance yesterday %(rate)s (%(before)s the same day last week): "
+"%(present)s present, %(absent)s absent and %(late)s late, across "
+"%(branches)s branches"
+msgstr "نسبة الحضور أمس %(rate)s (وكانت %(before)s في اليوم نفسه من الأسبوع الماضي): %(present)s حاضر، %(absent)s غياب و%(late)s تأخير، في %(branches)s فروع"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid ""
+"Attendance yesterday %(rate)s: %(present)s present, %(absent)s absent and "
+"%(late)s late, across %(branches)s branches"
+msgstr "نسبة الحضور أمس %(rate)s: %(present)s حاضر، %(absent)s غياب و%(late)s تأخير، في %(branches)s فروع"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__baseline
+msgid "Baseline"
+msgstr "المعتاد"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid ""
+"Best attendance %(best)s (%(best_rate)s), lowest %(worst)s (%(worst_rate)s)"
+msgstr ""
+"أعلى حضور %(best)s (%(best_rate)s)، وأقل حضور %(worst)s (%(worst_rate)s)"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__body
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__body
+msgid "Body"
+msgstr "الملخص"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__department_id
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+#: model_terms:ir.ui.view,arch_db:retail_insights.monthly_report_page
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: retail_insights
+#: model:ir.model.fields.selection,name:retail_insights.selection__retail_insight_anomaly__kind__branch_terminal
+msgid "Branch terminal not sending"
+msgstr "جهاز الفرع لا يُرسل"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+#: model_terms:ir.ui.view,arch_db:retail_insights.monthly_report_page
+msgid "Branches"
+msgstr "الفروع"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__page
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__brief_id
+msgid "Brief"
+msgstr "الملخص"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "By the month's end"
+msgstr "حتى آخر الشهر"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__card_has_rate
+msgid "Card Has Rate"
+msgstr "بها نسبة حضور"
+
+#. module: retail_insights
+#: model:ir.model.fields.selection,name:retail_insights.selection__retail_insight_anomaly__kind__checkin_shift
+msgid "Check-in time moved"
+msgstr "تغيّر موعد الحضور"
+
+#. module: retail_insights
+#: model_terms:ir.actions.act_window,help:retail_insights.action_monthly_report
+msgid ""
+"Closing a month is done from Attendance, by whoever closes it; nothing here closes\n"
+"                one."
+msgstr "يُقفل الشهر من الحضور، على يد من يقفله؛ ولا شيء هنا يقفل شهرًا."
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__create_uid
+#: model:ir.model.fields,field_description:retail_insights.field_retail_forecast__create_uid
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__create_uid
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__create_date
+#: model:ir.model.fields,field_description:retail_insights.field_retail_forecast__create_date
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__create_date
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__date
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__date_from
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__date_to
+msgid "Date To"
+msgstr "إلى تاريخ"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__card_weekday
+msgid "Day"
+msgstr "اليوم"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Days deducted"
+msgstr "أيام الخصم"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_attendance_month_close__display_name
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__display_name
+#: model:ir.model.fields,field_description:retail_insights.field_retail_forecast__display_name
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__display_name
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__display_name
+#: model:ir.model.fields,field_description:retail_insights.field_hr_payslip_run__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__employee_id
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.view_daily_brief_form
+msgid "Every Day"
+msgstr "كل الأيام"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__facts
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__facts
+msgid "Facts"
+msgstr "الأرقام"
+
+#. module: retail_insights
+#: model:ir.model.fields.selection,name:retail_insights.selection__retail_insight_anomaly__kind__branch_punches
+msgid "Fingerprint scans fell"
+msgstr "البصمات قلت"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_forecast.py:0
+#: model:ir.actions.server,name:retail_insights.action_forecast
+#: model:ir.model,name:retail_insights.model_retail_forecast
+#: model:ir.model.fields,field_description:retail_insights.field_retail_forecast__page
+#: model:ir.ui.menu,name:retail_insights.menu_forecast
+msgid "Forecasts"
+msgstr "التوقعات"
+
+#. module: retail_insights
+#: model:ir.actions.server,name:retail_insights.cron_daily_brief_ir_actions_server
+msgid "Retail Chain: the General Manager's morning brief"
+msgstr "نخيل ماركت: ملخص الصباح للمدير العام"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "High"
+msgstr "مرتفع"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "Highlighted: more than a fifth above its usual month."
+msgstr "الملوّن: أكثر من شهره المعتاد بأكثر من الخُمس."
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_attendance_month_close__id
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__id
+#: model:ir.model.fields,field_description:retail_insights.field_retail_forecast__id
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__id
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__id
+#: model:ir.model.fields,field_description:retail_insights.field_hr_payslip_run__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__retail_headline
+msgid "In a line"
+msgstr "اليوم في سطر"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__write_uid
+#: model:ir.model.fields,field_description:retail_insights.field_retail_forecast__write_uid
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__write_uid
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__write_date
+#: model:ir.model.fields,field_description:retail_insights.field_retail_forecast__write_date
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__write_date
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__card_late
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "Late"
+msgstr "متأخر"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Late arrivals"
+msgstr "مرات التأخير"
+
+#. module: retail_insights
+#: model:ir.model.fields.selection,name:retail_insights.selection__retail_insight_anomaly__kind__branch_late
+msgid "Lateness jumped"
+msgstr "التأخير زاد فجأة"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "Leave in an average month"
+msgstr "يغادرون في الشهر العادي"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Left"
+msgstr "تركوا"
+
+#. module: retail_insights
+#: model:ir.model,name:retail_insights.model_retail_attendance_month_close
+msgid "Monthly Attendance Close"
+msgstr "قفل الحضور الشهري"
+
+#. module: retail_insights
+#: model:ir.actions.act_window,name:retail_insights.action_monthly_report
+#: model:ir.ui.menu,name:retail_insights.menu_monthly_report
+msgid "Monthly Report"
+msgstr "التقرير الشهري"
+
+#. module: retail_insights
+#: model:ir.model,name:retail_insights.model_retail_monthly_report
+msgid "Monthly report"
+msgstr "التقرير الشهري"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+#: model:ir.actions.act_window,name:retail_insights.action_daily_brief
+#: model:ir.actions.server,name:retail_insights.action_daily_brief_latest
+#: model:ir.ui.menu,name:retail_insights.menu_daily_brief
+msgid "Morning Brief"
+msgstr "ملخص الصباح"
+
+#. module: retail_insights
+#: model:ir.model,name:retail_insights.model_retail_daily_brief
+msgid "Morning brief"
+msgstr "ملخص الصباح"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Most absence: %(branch)s, %(count)s days"
+msgstr "أكثر غياب: %(branch)s، %(count)s يوم"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Net payroll"
+msgstr "صافي الرواتب"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Net payroll %(now)s (%(before)s the month before)"
+msgstr "صافي الرواتب %(now)s (%(before)s الشهر السابق)"
+
+#. module: retail_insights
+#: model_terms:ir.actions.act_window,help:retail_insights.action_monthly_report
+msgid "No month has been closed yet"
+msgstr "لم يُقفل أي شهر بعد"
+
+#. module: retail_insights
+#: model_terms:ir.actions.act_window,help:retail_insights.action_daily_brief
+msgid "No morning brief yet"
+msgstr "لا ملخص صباحي بعد"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "No roster to measure against"
+msgstr "لا يوجد جدول للقياس"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid "Nothing unusual: every branch was within its usual numbers"
+msgstr "لا شيء غير معتاد: كل الفروع في حدود أرقامها المعتادة"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid "Open the brief"
+msgstr "افتح الملخص"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Open the report, branch by branch"
+msgstr "افتح التقرير فرع فرع"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Overtime cost rose most at %(branch)s: %(now)s against %(before)s"
+msgstr "أكبر زيادة في تكلفة الأجر الإضافي في %(branch)s: %(now)s مقابل %(before)s"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Overtime hours"
+msgstr "الساعات الإضافية"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Overtime pay"
+msgstr "الأجر الإضافي"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid ""
+"Overtime: %(hours)s hours costing %(pay)s (%(hours_before)s hours, "
+"%(pay_before)s)"
+msgstr "الأجر الإضافي: %(hours)s ساعة بتكلفة %(pay)s (%(hours_before)s ساعة، %(pay_before)s)"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Payroll not final yet: %(done)s of %(total)s payslips confirmed"
+msgstr "الرواتب ليست نهائية بعد: أُكّدت %(done)s من %(total)s قسيمة"
+
+#. module: retail_insights
+#: model:ir.model,name:retail_insights.model_hr_payslip_run
+msgid "Payslip Batches"
+msgstr "دفعات الرواتب"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__card_present
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "Present"
+msgstr "حاضر"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid ""
+"Rates count the %(due)s people who had a shift to come to yesterday; the "
+"others have no schedule yet"
+msgstr "النسب محسوبة من %(due)s شخص كانت لديهم وردية أمس؛ والباقون ليس لهم جدول بعد"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__page
+msgid "Report"
+msgstr "التقرير"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "Risk"
+msgstr "الخطر"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "Same day last week"
+msgstr "اليوم ذاته الأسبوع الماضي"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+#: model_terms:ir.ui.view,arch_db:retail_insights.monthly_report_page
+msgid "Sent"
+msgstr "الإرسال"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__sent_at
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__sent_at
+msgid "Sent At"
+msgstr "أُرسل في"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__recipient_ids
+#: model:ir.model.fields,field_description:retail_insights.field_retail_monthly_report__recipient_ids
+msgid "Sent To"
+msgstr "أُرسل إلى"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__severity
+msgid "Severity"
+msgstr "الأهمية"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "So far"
+msgstr "حتى الآن"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Staff"
+msgstr "الموظفين"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "Staff today"
+msgstr "الموظفون اليوم"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__device_id
+msgid "Terminal"
+msgstr "الجهاز"
+
+#. module: retail_insights
+#: model:ir.model.fields.selection,name:retail_insights.selection__retail_insight_anomaly__kind__terminal_silent
+msgid "Terminal silent"
+msgstr "جهاز بصمة متوقف"
+
+#. module: retail_insights
+#: model_terms:ir.actions.act_window,help:retail_insights.action_daily_brief
+msgid ""
+"The brief is written every morning about the day before: who was absent or\n"
+"               late, and what waits for a decision."
+msgstr "يُكتب الملخص كل صباح عن اليوم السابق: من غاب أو تأخر، وما ينتظر قرارًا."
+
+#. module: retail_insights
+#: model:ir.model.fields,help:retail_insights.field_retail_daily_brief__date
+msgid "The day the brief is about: the day before it was sent."
+msgstr "اليوم الذي يتناوله الملخص: اليوم السابق لإرساله."
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid ""
+"The last 30 days against the 30 before: absence, lateness that rises, "
+"forgotten punches, and the first three months in the job. A talk with them "
+"now costs less than hiring again."
+msgstr "آخر 30 يومًا مقابل الـ30 السابقة: الغياب، والتأخير المتزايد، ونسيان البصمة، وأول ثلاثة أشهر في العمل. الجلوس معهم الآن أقل تكلفة من التعيين من جديد."
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid ""
+"The leavers of an average month over the last six, rounded up, plus what "
+"approved staffing requests still wait for. Start hiring now: a hire takes "
+"weeks."
+msgstr "من يغادرون في الشهر العادي من آخر ستة أشهر (مقرّبًا لأعلى)، مضافًا إليهم ما لا تزال طلبات الاحتياج المعتمدة تنتظره. ابدأوا التعيين من الآن: فالتعيين يستغرق أسابيع."
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "The month at Retail Chain · %(start)s to %(end)s"
+msgstr "الشهر في نخيل ماركت · من %(start)s إلى %(end)s"
+
+#. module: retail_insights
+#: model_terms:ir.actions.act_window,help:retail_insights.action_monthly_report
+msgid ""
+"The monthly report is written by itself the day the last branch of a month is\n"
+"                closed: every branch against the month before -- absence, lateness, days deducted,\n"
+"                overtime and its cost, the payroll, and who left. It is sent to the General Manager\n"
+"                and senior management, and kept here."
+msgstr "يُكتب التقرير الشهري تلقائيًا يوم قفل آخر فرع في الشهر: كل فرع مقابل الشهر السابق -- الغياب، والتأخير، وأيام الخصم، والأجر الإضافي وتكلفته، والرواتب، ومن ترك العمل. ويُرسل إلى المدير العام والإدارة العليا، ويُحفظ هنا."
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_insight_anomaly.py:0
+msgid ""
+"The terminal %(device)s (%(branch)s) has sent nothing for %(value)s hours"
+msgstr "لم يُرسل جهاز البصمة %(device)s (%(branch)s) أي شيء منذ %(value)s ساعة"
+
+#. module: retail_insights
+#: model:ir.model.constraint,message:retail_insights.constraint_retail_daily_brief_date_unique
+msgid "There is one brief per day."
+msgstr "ملخص واحد فقط لكل يوم."
+
+#. module: retail_insights
+#: model:ir.model.constraint,message:retail_insights.constraint_retail_monthly_report_period_unique
+msgid "There is one report per month."
+msgstr "لكل شهر تقرير واحد."
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid ""
+"This month's payroll is not confirmed yet; the month before paid %(before)s "
+"net"
+msgstr "رواتب هذا الشهر لم تُؤكَّد بعد؛ وصافي الشهر السابق %(before)s"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "To hire"
+msgstr "يتعيّن"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.monthly_report_page
+msgid "Under each figure: the month before. Green is better, red is worse."
+msgstr "تحت كل رقم: الشهر السابق. الأخضر أفضل والأحمر أسوأ."
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__anomaly_count
+msgid "Unusual"
+msgstr "ملاحظات"
+
+#. module: retail_insights
+#: model:ir.model,name:retail_insights.model_retail_insight_anomaly
+msgid "Unusual pattern"
+msgstr "ملاحظة غير معتادة"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_daily_brief__anomaly_ids
+msgid "Unusual patterns"
+msgstr "الأمور الغريبة"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "Usual month"
+msgstr "الشهر المعتاد"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__value
+msgid "Value"
+msgstr "القيمة"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "Watch"
+msgstr "متابعة"
+
+#. module: retail_insights
+#: model:ir.model.fields,field_description:retail_insights.field_retail_insight_anomaly__note
+msgid "What happened"
+msgstr "ما حدث"
+
+#. module: retail_insights
+#: model:ir.model.fields,help:retail_insights.field_retail_insight_anomaly__value
+msgid "What happened: scans, people, minutes of the day or hours silent."
+msgstr "ما حدث: بصمات، أو عدد أشخاص، أو دقيقة من اليوم، أو ساعات توقف الجهاز."
+
+#. module: retail_insights
+#: model:ir.model.fields,help:retail_insights.field_retail_insight_anomaly__baseline
+msgid "What is usual for the same place or person."
+msgstr "المعتاد لنفس المكان أو الشخص."
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid "Why"
+msgstr "لمَ"
+
+#. module: retail_insights
+#: model:ir.model.fields.selection,name:retail_insights.selection__retail_insight_anomaly__severity__watch
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "Worth a look"
+msgstr "تستحق نظرة"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid "Yesterday at Retail Chain · %(date)s"
+msgstr "نخيل ماركت أمس · %(date)s"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid "Yesterday: %(present)s present, %(absent)s absent and %(late)s late"
+msgstr "أمس: %(present)s حاضر، %(absent)s غياب و%(late)s تأخير"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_monthly_report.py:0
+msgid "Your monthly report 📊"
+msgstr "تقريرك الشهري 📊"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_daily_brief.py:0
+msgid "Your morning brief ☀️"
+msgstr "ملخصك الصباحي ☀️"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "branches"
+msgstr "فرع"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.forecast_page
+msgid ""
+"days cost, approved and still waiting, carried to the month's end, against "
+"the average of the three months before."
+msgstr "يوم (المعتمد والمنتظر)، موزّعة على الشهر كله، مقابل متوسط الأشهر الثلاثة السابقة."
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_forecast.py:0
+msgid "late %(now)s times"
+msgstr "تأخر %(now)s مرات"
+
+#. module: retail_insights
+#. odoo-python
+#: code:addons/retail_insights/models/retail_forecast.py:0
+msgid "late %(now)s times, %(then)s the month before"
+msgstr "تأخر %(now)s مرات، و%(then)s الشهر السابق"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "minutes in all"
+msgstr "دقيقة إجمالي"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "on leave"
+msgstr "في إجازة"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.view_daily_brief_kanban
+msgid "points against the same day last week"
+msgstr "نقطة عن اليوم نفسه من الأسبوع الماضي"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+msgid "points against the same day last week ("
+msgstr "نقطة عن اليوم نفسه من الأسبوع الماضي ("
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.monthly_report_page
+msgid "the month before:"
+msgstr "الشهر السابق:"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.daily_brief_page
+#: model_terms:ir.ui.view,arch_db:retail_insights.monthly_report_page
+msgid "to"
+msgstr "إلى"
+
+#. module: retail_insights
+#: model_terms:ir.ui.view,arch_db:retail_insights.view_daily_brief_kanban
+msgid "unusual"
+msgstr "ملاحظة"

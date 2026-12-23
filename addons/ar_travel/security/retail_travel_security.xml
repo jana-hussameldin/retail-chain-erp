@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The approver of a travel request is the Operations Manager, and the group is
+         ar_hr.group_operations_manager.
+
+         WHY THAT ROLE
+           * HR enters the request, on the branch's word. Whoever asked for a trip approving it would make the approval a formality.
+           * A move BETWEEN branches has no single branch owner. The Operations Manager is the
+             first role standing above both ends of it.
+           * The FINANCE MANAGER cannot be reused as-is: that group is read-only on `wage` and
+             holds no write access anywhere, so making it an approver would be building a new
+             capability rather than reusing a role.
+           * The HR MANAGER keeps the disbursement gate, being the only role with full write.
+
+         WHY THE GROUP IS NOT DEFINED HERE
+         It used to be: `group_travel_approver`, a second group for the same human that
+         ar_attendance was already calling `group_operations_manager`. Appointing somebody meant
+         doing it twice, and missing the second one left travel requests waiting on a person who
+         could see no button. Borrowing the attendance group instead would have made a travel
+         claim depend on the punch module, which it has nothing to do with — so the role moved
+         down into ar_hr, which both modules already depend on. The pre-migration in
+         migrations/19.0.1.3.0 moves whoever held the old group.-->
+
+    <data noupdate="0">
+        <!-- Record rules are rewritten on every upgrade on purpose: a boundary that only reaches
+             freshly installed databases is not a boundary. Same reasoning as the other modules. -->
+
+        <!-- Everybody can read their own, so an employee can see what was approved for their
+             own trip without being able to touch the figures. -->
+        <record id="travel_rule_own" model="ir.rule">
+            <field name="name">Travel requests: an employee sees their own</field>
+            <field name="model_id" ref="model_retail_travel_allowance_request"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- The approver and HR see everything: an approver who can only see part of the queue
+             cannot be the approver. -->
+        <record id="travel_rule_approver_all" model="ir.rule">
+            <field name="name">Travel requests: approver and HR see all</field>
+            <field name="model_id" ref="model_retail_travel_allowance_request"/>
+            <!-- (6, 0, ...) and not (4, ...): a link only ADDS, so when the group this rule pointed at
+                 moved to ar_hr the old link stayed behind, and Postgres then refused to delete the
+                 group it still referenced. Replacing the whole set is also the honest reading of a
+                 security rule: these are the groups it applies to, not some of them. -->
+            <field name="groups" eval="[(6, 0, [ref('ar_hr.group_operations_manager'),
+                                                ref('hr.group_hr_user')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- The General Manager, senior management (the watch-only owner and CCO among them) and
+             Finance hold read access on the model, but without a rule of their own they fell to
+             travel_rule_own and saw only their own trips: an empty list, and a dashboard card
+             reading 0 pending transfers. Read only: their ACL grants nothing else, and a rule
+             that also allowed writing would quietly widen anybody later given write access. -->
+        <record id="travel_rule_readers_all" model="ir.rule">
+            <field name="name">Travel requests: management and finance read all</field>
+            <field name="model_id" ref="model_retail_travel_allowance_request"/>
+            <field name="groups" eval="[(6, 0, [ref('ar_hr.group_ceo'),
+                                                ref('ar_hr.group_executive_viewer'),
+                                                ref('ar_hr.group_finance_manager')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <!-- The refusal dialog holds a reason before it is applied: only whoever opened it reads
+             or edits it. Global, as for the report wizards. -->
+        <record id="travel_refusal_rule_own" model="ir.rule">
+            <field name="name">Travel refusal: own dialogs only</field>
+            <field name="model_id" ref="model_retail_travel_refusal"/>
+            <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        </record>
+    </data>
+
+</odoo>

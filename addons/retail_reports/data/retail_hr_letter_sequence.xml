@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: an upgrade must never reset the counter and number a letter twice. -->
+    <data noupdate="1">
+        <record id="sequence_hr_letter" model="ir.sequence">
+            <field name="name">HR Letter</field>
+            <field name="code">retail.hr.letter</field>
+            <field name="prefix">HR/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

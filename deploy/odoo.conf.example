@@ -1,0 +1,79 @@
+; Retail Chain - Odoo 19 server configuration.
+;
+; Copy to config/odoo.conf on the server, fill in admin_passwd, and mount it into the container
+; (deploy/docker-compose.yml already does). The real file is never committed: it holds the master
+; password, and .gitignore excludes *.conf for exactly that reason.
+;
+; Ownership matters and is easy to get wrong. The file must be readable by the odoo user *inside*
+; the image (uid 100 on odoo:19), not only by root. A plain `chmod 600` leaves the container
+; unable to read it, and Odoo then falls back to the image default silently -- master password
+; back to its default, database manager listed, proxy_mode off -- while looking healthy:
+;
+;   chown 100:root config/odoo.conf && chmod 640 config/odoo.conf
+
+[options]
+; Both entries are required. Odoo only finds modules sitting *directly* under an addons path, and
+; retail_addons is a folder of modules rather than a module itself -- so without the second
+; entry every module inside it (attendance, leave, payroll, ...) is invisible. The failure gives no
+; warning at all: `-i retail_attendance` against a module Odoo cannot see exits 0 and installs
+; nothing, and the only evidence is the module's absence from ir_module_module.
+# The NESTED path comes first, and the order is load-bearing rather than cosmetic.
+#
+# Odoo resolves which module a source file belongs to by matching its path against these entries
+# in order and taking the next segment as the module name. With the parent first, a file at
+# .../retail_addons/retail_attendance/models/x.py matched /mnt/extra-addons and produced
+# the module name "retail_addons", which is not a module -- so every translatable string in
+# PYTHON CODE under here was attributed to nothing and silently dropped from the .pot.
+#
+# Nothing failed and nothing warned. Field labels, views and selections still translated, because
+# those come from the database; only runtime messages -- every UserError somebody actually reads
+# -- stayed English. 115 strings in the attendance module alone, plus payroll and travel.
+#
+# retail_hr was unaffected because it sits directly under /mnt/extra-addons, which is exactly
+# why the gap went unnoticed: one module's .pot had code references and nobody compared.
+addons_path = /mnt/extra-addons/addons,/mnt/extra-addons
+data_dir = /var/lib/odoo
+
+; Generate with: openssl rand -base64 24
+admin_passwd = CHANGE_ME
+
+; Closed because the server is reachable from the internet. This stops Odoo naming its databases;
+; the manager form itself is blocked separately in the nginx vhost, which is what still holds once
+; the IP restriction there is lifted.
+list_db = False
+
+; Odoo sits behind nginx terminating TLS. Without this it builds http:// URLs and treats nginx as
+; the client, so every request appears to come from 127.0.0.1.
+proxy_mode = True
+
+; Multi-process. Beyond serving more than one request at a time, this is what starts the gevent
+; worker on 8072 that the nginx vhost proxies /websocket to. With workers = 0 the websocket is
+; served on the main port instead, and that nginx rule points at nothing.
+; Five workers on the 4-core, 8 GB server (2026-09-29): two left every screen waiting behind the
+; dashboard and the reports whenever a few people worked at once. Each stays well under the
+; memory limits below; five at the hard limit would still leave room for PostgreSQL.
+workers = 5
+max_cron_threads = 1
+
+limit_memory_soft = 838860800
+limit_memory_hard = 1073741824
+limit_time_cpu = 600
+limit_time_real = 1200
+
+# Pin the hostname to the one real database.
+#
+# Load-bearing for anything that is not the web UI. When more than one database exists on the
+# server and none is selected, Odoo serves only its *server-wide* routes and answers every module
+# route with 404 "No database is selected" -- so a controller that is installed, loaded and
+# correct simply is not there. The web UI keeps working throughout, because the browser carries a
+# session cookie naming the database, which is what makes this so hard to spot.
+#
+# It cost a debugging session on the attendance endpoint. list_db = False does not help: it hides
+# the list, it does not choose for you.
+dbfilter = ^retail_staging$
+
+# The scheduled jobs of this server's own database only (2026-09-29). dbfilter above chooses the
+# database for web requests but not for the cron worker, which walked every database on the
+# server -- the staging copy and the old test databases included -- and spent its single thread,
+# and the CPU, running their jobs too.
+db_name = retail_staging

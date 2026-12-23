@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_retail_daily_brief_ceo,retail.daily.brief.ceo,model_retail_daily_brief,ar_hr.group_ceo,1,0,0,0
+access_retail_daily_brief_executive_viewer,retail.daily.brief.executive.viewer,model_retail_daily_brief,ar_hr.group_executive_viewer,1,0,0,0
+access_retail_daily_brief_system,retail.daily.brief.system,model_retail_daily_brief,base.group_system,1,1,1,1
+access_retail_insight_anomaly_ceo,retail.insight.anomaly.ceo,model_retail_insight_anomaly,ar_hr.group_ceo,1,0,0,0
+access_retail_insight_anomaly_executive_viewer,retail.insight.anomaly.executive.viewer,model_retail_insight_anomaly,ar_hr.group_executive_viewer,1,0,0,0
+access_retail_insight_anomaly_system,retail.insight.anomaly.system,model_retail_insight_anomaly,base.group_system,1,1,1,1
+access_retail_monthly_report_ceo,retail.monthly.report.ceo,model_retail_monthly_report,ar_hr.group_ceo,1,0,0,0
+access_retail_monthly_report_executive_viewer,retail.monthly.report.executive.viewer,model_retail_monthly_report,ar_hr.group_executive_viewer,1,0,0,0
+access_retail_monthly_report_hr,retail.monthly.report.hr,model_retail_monthly_report,hr.group_hr_user,1,0,0,0
+access_retail_monthly_report_system,retail.monthly.report.system,model_retail_monthly_report,base.group_system,1,1,1,1
+access_retail_forecast_ceo,retail.forecast.ceo,model_retail_forecast,ar_hr.group_ceo,1,1,1,0
+access_retail_forecast_executive_viewer,retail.forecast.executive.viewer,model_retail_forecast,ar_hr.group_executive_viewer,1,1,1,0
+access_retail_forecast_hr,retail.forecast.hr,model_retail_forecast,hr.group_hr_user,1,1,1,0
+access_retail_forecast_system,retail.forecast.system,model_retail_forecast,base.group_system,1,1,1,1
+access_retail_daily_brief_operations,retail.daily.brief.operations,model_retail_daily_brief,ar_hr.group_operations_manager,1,0,0,0
+access_retail_insight_anomaly_operations,retail.insight.anomaly.operations,model_retail_insight_anomaly,ar_hr.group_operations_manager,1,0,0,0

@@ -1,0 +1,27 @@
+// Left out for a view-only user: the parts of the web client that no view describes.
+.o_ar_view_only {
+    // A button or a link of a custom screen that changes or exports something.
+    .o_ar_changes,
+    // The chatter: writing, activities, attachments, followers, reactions.
+    .o-mail-Chatter-sendMessage,
+    .o-mail-Chatter-logNote,
+    .o-mail-Chatter-activity,
+    .o-mail-Chatter-attachFiles,
+    .o-mail-Chatter-fileUploader,
+    .o-mail-Followers,
+    .o-mail-Composer,
+    .o-mail-Message-actions,
+    .o-mail-Activity-info ~ div button,
+    .o-mail-ActivityListPopover button,
+    // Starting a conversation.
+    .o_employee_chat_btn,
+    .o-mail-MessagingMenu-header .flex-grow-1 + button,
+    // Exporting (printing stays).
+    .o_pivot_download,
+    .o_export_all_menu,
+    // Saving a search as a favourite.
+    .o_favorite_menu .o_add_favorite,
+    .o_save_favorite {
+        display: none !important;
+    }
+}

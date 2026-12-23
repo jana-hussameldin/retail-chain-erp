@@ -1,0 +1,10 @@
+# Writing retail_sales, through pos_sync_agent's own connection (sink.py): pure Python, for the
+# reason given in pos_sync_agent/requirements.txt.
+pg8000>=1.31
+
+# Reading staff price sheets saved as XLSX. A CSV needs nothing.
+openpyxl>=3.1
+
+# HTTPS certificates checked as Windows and the browsers check them (fetch.use_system_certificates):
+# pure Python, and the agent runs without it.
+truststore>=0.10

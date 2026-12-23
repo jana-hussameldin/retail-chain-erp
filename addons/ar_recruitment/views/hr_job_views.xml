@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Publishing a job, as it really is. The stock "Published" toggle turned green on a job
+         no branch had open, which the website does not list: it said published and nothing
+         reached a candidate. The job now says where it stands, the button publishes it or
+         opens the staffing request that will, and the link to send candidates is one click
+         away. -->
+
+    <record id="hr_job_form_retail_publish" model="ir.ui.view">
+        <field name="name">hr.job.form.retail.publish</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="website_hr_recruitment.view_hr_job_form_website_published_button"/>
+        <field name="arch" type="xml">
+            <field name="website_published" position="replace"/>
+            <!-- The website in a section of its own. It sat inside Odoo's "Job Posting" group,
+                 next to the target, the expected skills and the degree, so one heading carried
+                 both "is it on the website" and "who are we looking for" and read as neither.
+                 The stock group keeps its fields and gets the name of what is in it. -->
+            <xpath expr="//group[@name='job_posting']" position="before">
+                <group name="retail_website" string="Website">
+                    <field name="retail_website_state" widget="badge" nolabel="1" colspan="2"
+                           decoration-success="retail_website_state == 'live'"
+                           decoration-warning="retail_website_state in ('paused', 'waiting')"
+                           decoration-muted="retail_website_state == 'closed'"/>
+                    <field name="full_url" string="Link for candidates" widget="CopyClipboardChar"
+                           invisible="retail_website_state != 'live'"/>
+                    <field name="retail_website_branch_ids" widget="many2many_tags"
+                           placeholder="Every branch" options="{'no_create': True}"/>
+                    <div colspan="2" class="d-flex gap-2 mb-2"
+                         groups="hr_recruitment.group_hr_recruitment_user">
+                        <button name="action_retail_publish_preview" type="object"
+                                string="Publish" class="btn-primary" icon="fa-globe"
+                                invisible="retail_website_state == 'live'"/>
+                        <button name="action_retail_publish_preview" type="object"
+                                string="Edit what candidates read" class="btn-secondary"
+                                icon="fa-pencil" invisible="retail_website_state != 'live'"/>
+                        <button name="action_retail_unpublish" type="object"
+                                string="Take off the website" class="btn-secondary"
+                                invisible="retail_website_state != 'live'"/>
+                    </div>
+                </group>
+            </xpath>
+            <xpath expr="//group[@name='job_posting']" position="attributes">
+                <attribute name="string">Who we are looking for</attribute>
+            </xpath>
+            <!-- Odoo's own words, which Odoo 19 ships untranslated: "new employees" after the
+                 target and "Expected Degree" stayed English on an Arabic form. -->
+            <xpath expr="//div[@name='recruitment_target']/span" position="replace">
+                <span>to hire</span>
+            </xpath>
+            <field name="expected_degree" position="attributes">
+                <attribute name="string">Required qualification</attribute>
+            </field>
+            <!-- When HR interviews for this job; the applicants HR approves are booked into
+                 it. -->
+            <field name="expected_degree" position="after">
+                <field name="retail_auto_interview"/>
+                <label for="retail_interview_from_time" string="Interview hours"
+                       invisible="not retail_auto_interview"/>
+                <!-- A twelve-hour clock: 1 and 2 in the afternoon, not 13 and 14. -->
+                <div class="o_row" invisible="not retail_auto_interview">
+                    <field name="retail_interview_from_time" class="oe_inline"/>
+                    <span>to</span>
+                    <field name="retail_interview_to_time" class="oe_inline"/>
+                </div>
+                <field name="retail_interview_minutes" invisible="not retail_auto_interview"/>
+                <field name="retail_interview_day_ids" widget="many2many_checkboxes"
+                       options="{'horizontal': true}" invisible="not retail_auto_interview"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- The Job Positions screen as HR reads it: the four figures and the tabs above the cards
+         (static/src/jobs_board/), and on a card where its applicants stand, how many of the
+         places are filled, and the new ones left waiting. -->
+    <record id="hr_job_kanban_retail_copy_link" model="ir.ui.view">
+        <field name="name">hr.job.kanban.retail.board</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="website_hr_recruitment.hr_job_website_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_class">retail_jobs_kanban</attribute>
+                <attribute name="class">o_retail_jobs_board</attribute>
+                <!-- Where a job stands follows from its website and its target: not something to
+                     drag a card into, or to create a job inside. -->
+                <attribute name="records_draggable">0</attribute>
+                <attribute name="quick_create">0</attribute>
+                <attribute name="group_create">0</attribute>
+                <attribute name="default_order">is_favorite desc, no_of_recruitment desc, name</attribute>
+            </xpath>
+            <xpath expr="//t[@t-name='card']" position="replace">
+                <t t-name="card" class="p-0">
+                    <field name="retail_website_state" invisible="1"/>
+                    <field name="retail_listing" invisible="1"/>
+                    <field name="retail_hired_percent" invisible="1"
+                           groups="hr_recruitment.group_hr_recruitment_interviewer"/>
+                    <div t-attf-class="d-flex flex-column h-100 rc-job-card rc-job-{{ record.retail_listing.raw_value }}">
+                        <div class="d-flex align-items-start gap-2 rc-job-head">
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="d-flex align-items-center gap-1">
+                                    <field name="is_favorite" widget="boolean_favorite" nolabel="1"/>
+                                    <field name="name" class="fw-bold fs-5 text-truncate"/>
+                                </div>
+                                <div class="text-muted small">
+                                    <i class="fa fa-map-marker me-1" aria-hidden="true"/>
+                                    <field name="retail_branch_label"/>
+                                </div>
+                            </div>
+                            <div class="rc-job-state rc-job-state-live"
+                                 invisible="retail_website_state != 'live'">On the website</div>
+                            <div class="rc-job-state rc-job-state-waiting"
+                                 invisible="retail_website_state != 'waiting'">Waiting for management</div>
+                            <div class="rc-job-state"
+                                 invisible="retail_website_state in ('live', 'waiting')">Not published</div>
+                        </div>
+                        <div class="rc-job-funnel" groups="hr_recruitment.group_hr_recruitment_interviewer"
+                             t-if="record.retail_count_new.raw_value + record.retail_count_hr.raw_value + record.retail_count_second.raw_value + record.retail_count_accepted.raw_value">
+                            <div t-attf-class="{{ record.retail_count_new.raw_value ? 'rc-on' : '' }}">
+                                <b><field name="retail_count_new"/></b><span>New</span></div>
+                            <div t-attf-class="{{ record.retail_count_hr.raw_value ? 'rc-on' : '' }}">
+                                <b><field name="retail_count_hr"/></b><span>HR interview</span></div>
+                            <div t-attf-class="{{ record.retail_count_second.raw_value ? 'rc-on' : '' }}">
+                                <b><field name="retail_count_second"/></b><span>Second interview</span></div>
+                            <div t-attf-class="{{ record.retail_count_accepted.raw_value ? 'rc-on' : '' }}">
+                                <b><field name="retail_count_accepted"/></b><span>Accepted</span></div>
+                        </div>
+                        <div t-else="" class="text-muted small mt-2"
+                             groups="hr_recruitment.group_hr_recruitment_interviewer">No applications</div>
+                        <div class="rc-job-progress" groups="hr_recruitment.group_hr_recruitment_interviewer"
+                             t-if="record.retail_wanted.raw_value">
+                            <field name="retail_wanted" invisible="1"/>
+                            <div class="rc-job-bar"><i t-attf-style="width: {{ record.retail_hired_percent.raw_value }}%"/></div>
+                            <field name="retail_hired_label" class="small fw-bold text-nowrap"/>
+                        </div>
+                        <field name="retail_count_waiting" invisible="1"
+                               groups="hr_recruitment.group_hr_recruitment_interviewer"/>
+                        <div t-if="record.retail_count_waiting.raw_value" class="rc-job-waiting"
+                              groups="hr_recruitment.group_hr_recruitment_interviewer">
+                            <i class="fa fa-exclamation-triangle me-1" aria-hidden="true"/>
+                            <field name="retail_waiting_label"/>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 mt-auto rc-job-foot">
+                            <!-- The job's settings, at the other end from Publish. The same
+                                 "open" Odoo's own Configuration entry does. -->
+                            <a type="open" class="btn btn-secondary btn-sm"
+                               groups="hr_recruitment.group_hr_recruitment_user">
+                                <i class="fa fa-cog me-1" aria-hidden="true"/>Configuration</a>
+                            <field name="retail_recent_initials" invisible="1"
+                                   groups="hr_recruitment.group_hr_recruitment_interviewer"/>
+                            <field name="retail_recent_more" invisible="1"
+                                   groups="hr_recruitment.group_hr_recruitment_interviewer"/>
+                            <div t-if="record.retail_recent_initials.raw_value"
+                                 class="rc-job-faces" groups="hr_recruitment.group_hr_recruitment_interviewer">
+                                <span t-foreach="record.retail_recent_initials.raw_value.split('|')" t-as="face"
+                                      t-key="face_index" t-attf-class="rc-face rc-face-{{ face_index }}" t-esc="face"/>
+                                <span t-if="record.retail_recent_more.raw_value" class="rc-face rc-face-more">
+                                    +<t t-esc="record.retail_recent_more.raw_value"/>
+                                </span>
+                            </div>
+                            <span class="ms-auto"/>
+                            <field name="full_url" widget="rc_copy_link"
+                                   invisible="retail_website_state != 'live'"/>
+                            <a type="object" name="open_website_url" class="btn btn-link btn-sm p-0"
+                               title="Job Page" invisible="retail_website_state != 'live'">
+                                <i class="fa fa-external-link" aria-hidden="true"/>
+                            </a>
+                            <button name="action_retail_publish_preview" type="object"
+                                    class="btn btn-primary btn-sm" icon="fa-globe" string="Publish"
+                                    groups="hr_recruitment.group_hr_recruitment_user"
+                                    invisible="retail_website_state in ('live', 'waiting')"/>
+                        </div>
+                    </div>
+                </t>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The tabs above the cards (static/src/jobs_board/) switch between these. -->
+    <record id="hr_job_search_retail_listing" model="ir.ui.view">
+        <field name="name">hr.job.search.retail.listing</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.view_job_filter_recruitment"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="retail_listing_hiring" string="Hiring"
+                        domain="[('retail_listing', '=', 'hiring')]"/>
+                <filter name="retail_listing_published" string="On the website"
+                        domain="[('retail_listing', '=', 'published')]"/>
+                <filter name="retail_listing_closed" string="Off the website"
+                        domain="[('retail_listing', '=', 'closed')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_job_list_retail_copy_link" model="ir.ui.view">
+        <field name="name">hr.job.list.retail.copy.link</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="retail_website_state" widget="badge" optional="show"
+                       decoration-success="retail_website_state == 'live'"
+                       decoration-warning="retail_website_state in ('paused', 'waiting')"/>
+                <field name="full_url" string="Link for candidates" widget="CopyClipboardChar"
+                       optional="show" invisible="retail_website_state != 'live'"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- The wording a candidate reads, checked and corrected before the job goes up. it opens
+         on the job as the website shows it, to approve as it is, edit first, or refuse with a
+         reason. -->
+    <record id="view_retail_job_publish_form" model="ir.ui.view">
+        <field name="name">retail.job.publish.form</field>
+        <field name="model">retail.job.publish</field>
+        <field name="arch" type="xml">
+            <form class="o_rc_publish">
+                <field name="job_id" invisible="1"/>
+                <field name="mode" invisible="1"/>
+
+                <!-- As the candidate will read it. -->
+                <div invisible="mode != 'review'" class="o_rc_publish_preview">
+                    <div class="o_rc_publish_head">
+                        <div class="o_rc_publish_kicker">
+                            <i class="fa fa-globe" aria-hidden="true"/> This is how it shows on the website
+                        </div>
+                        <h2><field name="job_name" readonly="1"/></h2>
+                        <div class="o_rc_publish_meta">
+                            <span><i class="fa fa-map-marker" aria-hidden="true"/> <field name="branch_label"/></span>
+                            <span invisible="not no_of_recruitment"><i class="fa fa-users" aria-hidden="true"/>
+                                <field name="no_of_recruitment" readonly="1" class="d-inline"/> to hire</span>
+                        </div>
+                    </div>
+                    <div class="o_rc_publish_body">
+                        <field name="description" readonly="1" nolabel="1"/>
+                        <div invisible="not website_description" class="o_rc_publish_why">
+                            <h4>Why work with us</h4>
+                            <field name="website_description" readonly="1" nolabel="1"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The wording, to correct. -->
+                <div invisible="mode != 'edit'">
+                    <div class="alert alert-info" role="status">
+                        Correct anything now: it goes up exactly as it is below.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="branch_ids" widget="many2many_tags"
+                                   placeholder="Every branch" options="{'no_create': True}"/>
+                            <field name="requested_branch_ids" widget="many2many_tags"
+                                   invisible="not requested_branch_ids"/>
+                        </group>
+                        <group>
+                            <field name="no_of_recruitment"/>
+                        </group>
+                    </group>
+                    <div class="text-muted small mb-3">
+                        One branch: the candidate is not asked which one, and sees its address. Several:
+                        they choose among them.
+                    </div>
+                    <h4>HR interviews</h4>
+                    <group>
+                        <group>
+                            <field name="auto_interview"/>
+                            <field name="interview_day_ids" widget="many2many_checkboxes"
+                                   options="{'horizontal': true}" invisible="not auto_interview"/>
+                        </group>
+                        <group invisible="not auto_interview">
+                            <label for="interview_from_time" string="Hours"/>
+                            <div class="o_row">
+                                <field name="interview_from_time" class="oe_inline"/>
+                                <span>to</span>
+                                <field name="interview_to_time" class="oe_inline"/>
+                            </div>
+                            <field name="interview_minutes"/>
+                        </group>
+                    </group>
+                    <div class="text-muted small mb-3" invisible="not auto_interview">
+                        Each applicant is given the next free time from the next day on, and finds it on
+                        «تابع طلبك». HR can move any of them.
+                    </div>
+                    <h4>The job</h4>
+                    <field name="description" class="border rounded p-2 mb-3"
+                           placeholder="Duties, requirements, working hours, who it reports to..."/>
+                    <h4>Why work with us</h4>
+                    <field name="website_description" class="border rounded p-2"/>
+                </div>
+
+                <!-- Refused, and why. -->
+                <div invisible="mode != 'refuse'">
+                    <div class="alert alert-warning" role="status">
+                        The job stays off the website. The reason is written on the job for whoever opens it next.
+                    </div>
+                    <field name="refuse_reason" placeholder="e.g. the duties are not final yet, the branch withdrew the request..."
+                           required="mode == 'refuse'"/>
+                </div>
+
+                <footer>
+                    <button name="action_publish" type="object" string="Approve and publish"
+                            class="btn-success" icon="fa-check" invisible="mode == 'refuse'"/>
+                    <button name="action_edit" type="object" string="Edit the wording"
+                            class="btn-secondary" icon="fa-pencil" invisible="mode != 'review'"/>
+                    <button name="action_review" type="object" string="See it as the website shows it"
+                            class="btn-secondary" icon="fa-eye" invisible="mode != 'edit'"/>
+                    <button name="action_ask_refuse" type="object" string="Refuse"
+                            class="btn-outline-danger" icon="fa-times" invisible="mode == 'refuse'"/>
+                    <button name="action_refuse" type="object" string="Refuse it"
+                            class="btn-danger" icon="fa-times" invisible="mode != 'refuse'"/>
+                    <button name="action_review" type="object" string="Back"
+                            class="btn-secondary" invisible="mode != 'refuse'"/>
+                    <button special="cancel" string="Close" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

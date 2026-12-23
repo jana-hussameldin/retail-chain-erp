@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_attendance.RosterBoard">
+        <div class="o_rc_roster o_action h-100 overflow-auto">
+            <t t-set="board" t-value="state.board"/>
+            <div t-if="board" class="o_rc_roster_inner">
+                <div class="o_rc_roster_head">
+                    <div class="flex-grow-1">
+                        <h2 class="o_rc_roster_title">Week roster</h2>
+                        <div class="text-muted">
+                            <t t-esc="board.summary"/>
+                            <span t-if="board.missing_label" class="o_rc_roster_alert">
+                                <i class="fa fa-exclamation-circle" aria-hidden="true"/>
+                                <t t-esc="board.missing_label"/>
+                            </span>
+                        </div>
+                    </div>
+                    <select t-if="board.branches.length > 1" class="form-select o_rc_roster_branch"
+                            t-on-change="selectBranch">
+                        <t t-foreach="board.branches" t-as="branch" t-key="branch.id">
+                            <option t-att-value="branch.id" t-att-selected="branch.id === board.department_id"
+                                    t-esc="branch.name"/>
+                        </t>
+                    </select>
+                    <div class="btn-group o_rc_roster_nav" role="group">
+                        <button class="btn btn-light" t-on-click="() => this.shiftWeek(-7)" title="Previous week">
+                            <i class="fa fa-chevron-left" aria-hidden="true"/>
+                        </button>
+                        <button class="btn btn-light" t-on-click="() => this.shiftWeek(7)" title="Next week">
+                            <i class="fa fa-chevron-right" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <button t-if="board.can_edit" class="btn btn-primary" t-on-click="assign">
+                        <i class="fa fa-calendar-check-o" aria-hidden="true"/> Assign shifts
+                    </button>
+                    <button class="btn btn-light" t-on-click="openList" title="As a list">
+                        <i class="fa fa-list" aria-hidden="true"/>
+                    </button>
+                </div>
+
+                <div t-if="board.locked" class="o_rc_roster_locked">
+                    <i class="fa fa-lock" aria-hidden="true"/>
+                    This week's deadline has passed: only HR or operations change it now, with a reason.
+                </div>
+
+                <div t-if="!board.rows.length" class="o_rc_roster_empty">No employees in this branch.</div>
+                <div t-else="" class="o_rc_roster_grid" t-att-class="{ 'o_rc_roster_loading': state.loading }">
+                    <div class="o_rc_roster_corner"/>
+                    <div t-foreach="board.days" t-as="day" t-key="day.date"
+                         t-attf-class="o_rc_roster_day {{ day.today ? 'o_rc_today' : '' }}">
+                        <span t-esc="day.name"/> <b t-esc="day.day"/>
+                    </div>
+                    <t t-foreach="board.rows" t-as="row" t-key="row.id">
+                        <div class="o_rc_roster_person">
+                            <span t-attf-class="o_rc_roster_avatar o_rc_tone_{{ row_index % 6 }}" t-esc="initial(row.name)"/>
+                            <span class="min-w-0">
+                                <b class="d-block text-truncate" t-esc="row.name"/>
+                                <small class="text-muted d-block text-truncate" t-esc="row.job"/>
+                            </span>
+                        </div>
+                        <div t-foreach="row.cells" t-as="cell" t-key="cell.date"
+                             t-attf-class="o_rc_cell o_rc_cell_{{ cell.state }} {{ cell.family ? 'o_rc_fam_' + cell.family : '' }} {{ cell.temporary ? 'o_rc_cell_temp' : '' }} {{ board.days[cell_index].today ? 'o_rc_today' : '' }}"
+                             t-att-title="cell.title">
+                            <span class="o_rc_cell_label">
+                                <i t-if="cell.supervisor" class="fa fa-star" aria-hidden="true"/>
+                                <t t-esc="cell.label"/>
+                            </span>
+                            <span t-if="cell.hours" class="o_rc_cell_hours" t-esc="cell.hours"/>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="o_rc_roster_legend">
+                    <span><i class="o_rc_key o_rc_fam_morning"/> Morning</span>
+                    <span><i class="o_rc_key o_rc_fam_evening"/> Evening</span>
+                    <span><i class="o_rc_key o_rc_fam_night"/> Night</span>
+                    <span><i class="o_rc_key o_rc_fam_split"/> Split</span>
+                    <span><i class="o_rc_key o_rc_cell_leave"/> On leave</span>
+                    <span><i class="o_rc_key o_rc_cell_rest"/> Rest</span>
+                    <span><i class="o_rc_key o_rc_cell_missing"/> Not set</span>
+                    <span><i class="o_rc_key o_rc_cell_temp"/> Copied forward, not confirmed</span>
+                    <span><i class="fa fa-star text-warning" aria-hidden="true"/> Shift supervisor</span>
+                </div>
+            </div>
+            <!-- The grid's shape while the first month loads, where the screen stood empty. -->
+            <div t-else="" class="o_rc_skel p-3" role="status" aria-busy="true">
+                <div t-foreach="[1, 2, 3, 4, 5, 6, 7, 8]" t-as="n" t-key="n" class="o_rc_skel_row"/>
+            </div>
+        </div>
+    </t>
+</templates>

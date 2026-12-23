@@ -1,0 +1,167 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ar_branch_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20260810\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-28 08:52+0000\n"
+"PO-Revision-Date: 2026-09-28 08:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ar_branch_management
+#. odoo-python
+#: code:addons/ar_branch_management/models/res_users.py:0
+msgid ""
+"%(user)s must be allowed at least one branch. A user with none allowed can "
+"see nothing at all, which reads as a broken account rather than as a "
+"restricted one."
+msgstr "%(user)s يجب أن يُسمح له بفرع واحد على الأقل. المستخدم غير المسموح له بأي فرع لا يرى شيئًا، ويبدو ذلك كأنه حساب معطّل لا حساب محدود."
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_res_users__branch_ids
+msgid "Allowed Branches"
+msgstr "الفروع المسموح بها"
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_res_users__branch_company_count
+msgid "Allowed Branches Count"
+msgstr "عدد الفروع المسموح بها"
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_retail_attendance_report
+msgid "Attendance Report"
+msgstr "تقرير الحضور"
+
+#. module: ar_branch_management
+#. odoo-python
+#: code:addons/ar_branch_management/models/hr_department.py:0
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_department__branch_company_id
+msgid "Branch Company"
+msgstr "شركة الفرع"
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_resource_calendar__retail_branch_hours_set
+msgid "Branch Hours Applied"
+msgstr "طُبّقت ساعات الفرع"
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_department_form_branch_company
+msgid "Create the company for this branch"
+msgstr "إنشاء شركة لهذا الفرع"
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_hr_department
+msgid "Department"
+msgstr "القسم"
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_retail_attendance_report__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_retail_branch_alignment__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_department__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_res_users__display_name
+#: model:ir.model.fields,field_description:ar_branch_management.field_resource_calendar__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_hr_employee
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_users_form_branches
+msgid "Head office, one branch, or several"
+msgstr "الإدارة، أو فرع واحد، أو أكثر"
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_retail_attendance_report__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_retail_branch_alignment__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_department__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_employee__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_res_users__id
+#: model:ir.model.fields,field_description:ar_branch_management.field_resource_calendar__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: ar_branch_management
+#. odoo-python
+#: code:addons/ar_branch_management/models/hr_department.py:0
+msgid "No company has been created for %s yet."
+msgstr "لم تُنشأ شركة لـ %s بعد."
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_retail_branch_alignment
+msgid "One-time alignment of existing records onto their branch company"
+msgstr "مواءمة لمرة واحدة للسجلات الموجودة على شركة فرعها"
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_department_form_branch_company
+msgid "Open the branch company"
+msgstr "فتح شركة الفرع"
+
+#. module: ar_branch_management
+#: model:ir.model.fields,field_description:ar_branch_management.field_hr_department__branch_company_owner_id
+msgid "Owning Branch Company"
+msgstr "شركة الفرع المالكة"
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_resource_calendar
+msgid "Resource Working Time"
+msgstr "مواعيد العمل"
+
+#. module: ar_branch_management
+#: model:ir.model.fields,help:ar_branch_management.field_hr_department__branch_company_owner_id
+msgid ""
+"The branch company a record sitting in this department belongs to: this "
+"branch, or the branch above it for a section inside one. Derived, never "
+"typed."
+msgstr "شركة الفرع التي يتبعها أي سجل في هذا القسم: الفرع نفسه، أو الفرع الأعلى منه إذا كان القسم جزءًا منه. محسوبة تلقائيًا، ولا تُكتب يدويًا."
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_employee_form_branch_work_address
+msgid ""
+"The branch the employee physically works at, taken from their department. "
+"Set automatically."
+msgstr "الفرع الذي يعمل فيه الموظف فعليًا، مأخوذ من قسمه. يُحدَّد تلقائيًا."
+
+#. module: ar_branch_management
+#: model_terms:ir.ui.view,arch_db:ar_branch_management.view_employee_form_branch_work_address
+msgid ""
+"The branch this employee belongs to, taken from their company. Set "
+"automatically; change the company to change it."
+msgstr "الفرع الذي يتبعه الموظف، مأخوذ من شركته. يُحدَّد تلقائيًا؛ غيّر الشركة لتغييره."
+
+#. module: ar_branch_management
+#: model:ir.model.fields,help:ar_branch_management.field_res_users__branch_ids
+msgid ""
+"The branches this user may see. Choosing one shows that branch's data only; "
+"choosing several shows all of them together. This sets the user's allowed "
+"companies, which is what every access rule reads."
+msgstr "الفروع التي يستطيع هذا المستخدم رؤيتها. اختيار فرع واحد يعرض بيانات هذا الفرع فقط، واختيار أكثر من فرع يعرضها كلها معًا. هذا يحدد الشركات المسموح بها للمستخدم، وهي التي تقرأ منها كل قواعد الصلاحيات."
+
+#. module: ar_branch_management
+#: model:ir.model.fields,help:ar_branch_management.field_hr_department__branch_company_id
+msgid ""
+"The company this branch operates as. Created from the branch itself, so the "
+"branch stays the thing that is named and the company follows it."
+msgstr "الشركة التي يعمل هذا الفرع باسمها. تُنشأ من الفرع نفسه، فيبقى الفرع صاحب الاسم وتتبعه الشركة."
+
+#. module: ar_branch_management
+#: model:ir.model,name:ar_branch_management.model_res_users
+msgid "User"
+msgstr "المستخدم"
+
+#. module: ar_branch_management
+#. odoo-python
+#: code:addons/ar_branch_management/models/retail_working_calendar.py:0
+msgid "Working Day"
+msgstr "يوم عمل"

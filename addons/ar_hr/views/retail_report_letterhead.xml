@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The company letterhead for printed HR reports: logo, company name and the department,
+         the print date and page numbers on every page, a confidentiality line at the foot, and
+         the shared styles. Called inside web.basic_layout with `company`, `printed_on` and
+         `department_line` set. Inline styles in the header and the footer: the PDF engine renders
+         them as separate documents, where a style block in the page does not reach. -->
+    <template id="retail_report_letterhead">
+        <style>
+            .rc-report { font-size: 10px; color: #232935; }
+            .rc-title { font-size: 18px; font-weight: bold; color: #394152; margin: 0; }
+            .rc-sub { color: #6b7385; font-size: 10px; }
+            .rc-cards { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 8px 0 12px 0; }
+            .rc-card { background: #f2f5f9; border: 1px solid #dde3ec; border-top: 3px solid #394152;
+                       padding: 6px 8px; text-align: center; }
+            .rc-card .rc-label { color: #6b7385; font-size: 9px; }
+            .rc-card .rc-value { font-size: 13px; font-weight: bold; color: #232935; }
+            .rc-section { font-size: 12px; font-weight: bold; color: #394152;
+                          border-bottom: 1px solid #dde3ec; padding-bottom: 3px; margin: 10px 0 6px 0; }
+            .rc-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+            .rc-table th { background: #394152; color: #ffffff; padding: 4px; border: 1px solid #394152; }
+            .rc-table td { padding: 3px 4px; border: 1px solid #dde3ec; }
+            .rc-table tr.rc-branch td { background: #e7ecf3; font-weight: bold; color: #394152; }
+            .rc-table tr.rc-subtotal td { background: #f5f7fa; font-weight: bold; }
+            .rc-table tr.rc-total td { background: #394152; color: #ffffff; font-weight: bold; }
+            .rc-table tr.rc-zebra td { background: #fbfcfd; }
+            .rc-bad { color: #91352d; font-weight: bold; }
+            .rc-warn { color: #915b0e; }
+            .rc-ok { color: #1f653c; }
+            .rc-muted { color: #6b7385; }
+        </style>
+        <div class="header">
+            <table style="width: 100%; border-bottom: 3px solid #394152; font-size: 10px; color: #6b7385">
+                <tr>
+                    <td style="width: 22%; vertical-align: middle; padding-bottom: 6px">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                             style="max-height: 62px; max-width: 200px;"/>
+                    </td>
+                    <td style="width: 56%; vertical-align: middle; text-align: center; padding-bottom: 6px">
+                        <div style="font-size: 15px; font-weight: bold; color: #394152" t-out="company.name"/>
+                        <div t-out="department_line"/>
+                    </td>
+                    <td class="text-end" style="width: 22%; vertical-align: middle; padding-bottom: 6px">
+                        <div><span>Printed</span> <span t-out="printed_on" t-options="{'widget': 'date'}"/></div>
+                        <div><span>Page</span> <span class="page"/> / <span class="topage"/></div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="footer">
+            <div style="border-top: 1px solid #dde3ec; padding-top: 3px; text-align: center; font-size: 9px; color: #6b7385">
+                <span t-out="company.name"/> - <span>Confidential: for internal use.</span>
+            </div>
+        </div>
+    </template>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_recruitment.CopyLink">
+        <span class="o_rc_copy_wrap">
+            <button type="button" t-on-click="copy"
+                    t-attf-class="o_rc_copy {{ props.small ? 'o_rc_copy_sm' : '' }} {{ state.copied ? 'o_rc_copied' : '' }}">
+                <span class="o_rc_copy_icon">
+                    <i t-attf-class="fa {{ props.icon or 'fa-link' }} o_rc_copy_from" aria-hidden="true"/>
+                    <i class="fa fa-check o_rc_copy_to" aria-hidden="true"/>
+                </span>
+                <span t-if="state.copied">Copied!</span>
+                <span t-else="" t-esc="label"/>
+            </button>
+            <input t-if="state.failed" class="o_rc_copy_manual form-control form-control-sm"
+                   readonly="1" dir="ltr" t-att-value="props.url" t-on-focus="(ev) => ev.target.select()"/>
+        </span>
+    </t>
+
+    <t t-name="ar_recruitment.CopyLinkField">
+        <RetailCopyLink url="props.record.data[props.name] or ''" small="true"/>
+    </t>
+</templates>

@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_absence_review_list" model="ir.ui.view">
+        <field name="name">retail.absence.review.list</field>
+        <field name="model">retail.absence.review</field>
+        <field name="arch" type="xml">
+            <list js_class="retail_quick_list"
+                  decoration-info="state in ('submitted', 'errand')"
+                  decoration-muted="state == 'refused'">
+                <!-- On the rows ticked: one click for a day's queue, not open, approve, back for each. -->
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            groups="hr.group_hr_user"/>
+                </header>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="shift_type_id" optional="hide"/>
+                <field name="classification"/>
+                <field name="leave_balance" string="Balance (days)"/>
+                <field name="balance_note" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('submitted', 'errand')"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'refused'"/>
+                <field name="outcome" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- HR's own list: HR classifies and approves any absence on its row. -->
+    <record id="view_absence_review_hr_list" model="ir.ui.view">
+        <field name="name">retail.absence.review.hr.list</field>
+        <field name="model">retail.absence.review</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list js_class="retail_quick_list" editable="bottom" create="false"
+                  delete="false" open_form_view="1"
+                  decoration-info="state in ('submitted', 'errand')"
+                  decoration-muted="state == 'refused'">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            groups="hr.group_hr_user"/>
+                </header>
+                <field name="may_classify" column_invisible="1"/>
+                <field name="by_day_decision" column_invisible="1"/>
+                <field name="date" readonly="1"/>
+                <field name="employee_id" readonly="1"/>
+                <field name="department_id" optional="show" readonly="1"/>
+                <field name="shift_type_id" optional="hide"/>
+                <field name="classification" readonly="not may_classify"/>
+                <field name="reason" optional="show" readonly="not may_classify"/>
+                <field name="leave_balance" string="Balance (days)"/>
+                <field name="balance_note" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('submitted', 'errand')"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'refused'"/>
+                <field name="outcome" optional="show"/>
+                <button name="action_approve" type="object" string="Approve" icon="fa-check"
+                        class="btn-link text-success" groups="hr.group_hr_user"
+                        invisible="state not in ('submitted', 'errand') or not classification or by_day_decision"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_absence_review_form" model="ir.ui.view">
+        <field name="name">retail.absence.review.form</field>
+        <field name="model">retail.absence.review</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <!-- HR classifies and approves or refuses any absence, an errand included. -->
+                    <field name="may_classify" invisible="1"/>
+                    <field name="by_day_decision" invisible="1"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="state not in ('submitted', 'errand') or by_day_decision"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            class="btn-secondary" groups="hr.group_hr_user"
+                            invisible="state == 'refused' or by_day_decision"/>
+                    <button name="action_approve_errand" type="object" string="Approve"
+                            class="btn-primary"
+                            groups="ar_hr.group_ceo,ar_hr.group_operations_manager,!hr.group_hr_user"
+                            invisible="state != 'errand'"/>
+                    <button name="action_open_errand_refusal" type="object" string="Refuse"
+                            class="btn-secondary"
+                            groups="ar_hr.group_ceo,ar_hr.group_operations_manager,!hr.group_hr_user"
+                            invisible="state != 'errand'"/>
+                    <button name="action_reset" type="object" string="Reclassify"
+                            class="btn-secondary" invisible="state != 'refused' or by_day_decision"/>
+                    <field name="state" widget="statusbar" statusbar_visible="submitted,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="1"/></h1>
+                        <div class="text-muted">
+                            <field name="date" readonly="1" class="oe_inline"/>
+                            <span class="mx-2">-</span>
+                            <field name="department_id" readonly="1" class="oe_inline"/>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <div class="border rounded p-2 text-center bg-light">
+                                <div class="text-muted small">Annual leave balance</div>
+                                <div class="fs-4 fw-bold"><field name="leave_balance" nolabel="1"/></div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-2 text-center bg-light">
+                                <div class="text-muted small">Casual days used this year (of 7)</div>
+                                <div class="fs-4 fw-bold"><field name="casual_used" nolabel="1"/></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert alert-warning" role="status" invisible="not by_day_decision">
+                        HR decided this absence by hand on the attendance day. It changes there,
+                        and opens again here only when that decision is taken back on the day.
+                    </div>
+                    <group>
+                        <group string="What it was">
+                            <field name="classification" widget="radio"
+                                   readonly="not may_classify"/>
+                            <field name="notified_day_before"
+                                   invisible="classification != 'permission'"
+                                   readonly="not may_classify"/>
+                            <field name="reason" invisible="classification not in ('permission', 'annual', 'casual', 'mission')"
+                                   required="classification in ('permission', 'casual', 'mission')"
+                                   readonly="not may_classify"
+                                   placeholder="Why the employee was away"/>
+                            <field name="errand_destination" invisible="classification != 'mission'"
+                                   readonly="not may_classify"/>
+                        </group>
+                        <group string="The decision">
+                            <field name="balance_note" invisible="not classification"/>
+                            <field name="outcome" invisible="not outcome"/>
+                            <field name="errand_approver_role" invisible="not errand_approver_role"/>
+                            <field name="errand_requested_by" invisible="not errand_requested_by"/>
+                            <field name="mission_id" invisible="not mission_id"/>
+                            <field name="decided_by" invisible="not decided_by"/>
+                            <field name="decided_on" invisible="not decided_on"/>
+                        </group>
+                    </group>
+                    <group string="Reason for refusal">
+                        <field name="refusal_reason" nolabel="1" readonly="state == 'refused'"/>
+                    </group>
+                    <div class="alert alert-info" role="status">
+                        Without permission: a day and a half is deducted from pay, the day not
+                        worked and half a day's penalty. With permission or casual leave: the day comes from the
+                        employee's annual leave balance, or, with no balance left, one day is
+                        deducted from pay without any penalty. Annual leave: the day comes from the
+                        balance, and only while there is a day in it. Casual leave is at most seven
+                        days in the leave year. An official errand costs nothing once HR approves it.
+                        Until HR decides it the absence stays without permission.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_absence_review_search" model="ir.ui.view">
+        <field name="name">retail.absence.review.search</field>
+        <field name="model">retail.absence.review</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="submitted" string="Waiting for HR" domain="[('state', '=', 'submitted')]"/>
+                <filter name="errand" string="Waiting for the errand approval" domain="[('state', '=', 'errand')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <separator/>
+                <filter name="this_month" string="This financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_branch" string="Branch" context="{'group_by': 'department_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+                <!-- The branches always beside the list. -->
+                <searchpanel>
+                    <field name="department_id" string="Branches" icon="fa-building" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_absence_review" model="ir.actions.act_window">
+        <field name="name">Absences to Classify</field>
+        <field name="res_model">retail.absence.review</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_absence_review_hr_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_absence_review_form')})]"/>
+        <field name="search_view_id" ref="view_absence_review_search"/>
+        <field name="context">{'search_default_submitted': 1,
+                               'search_default_this_month': 1, 'retail_quick_months': 1,
+                               'retail_quick_filters': ['submitted', 'approved'],
+                               'retail_quick_summary': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No absence waiting</p>
+            <p>Every absence the attendance records opens here. HR says whether it was
+               with permission, casual leave or without permission, and approves it.</p>
+        </field>
+    </record>
+
+    <!-- ============================================================ the errand approval What the
+general manager or the operations manager opens from My Tasks: who, which day, why, who asked,
+and one button. Nothing else on it, since the leave balance and the classification are HR's
+business, not the approver's. -->
+    <record id="view_absence_review_errand_list" model="ir.ui.view">
+        <field name="name">retail.absence.review.errand.list</field>
+        <field name="model">retail.absence.review</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-info="state == 'errand'">
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="reason"/>
+                <field name="errand_requested_by"/>
+                <field name="state" widget="badge" decoration-info="state == 'errand'"
+                       decoration-success="state == 'approved'" decoration-danger="state == 'refused'"/>
+                <button name="action_approve_errand" type="object" string="Approve" icon="fa-check"
+                        class="btn-primary" invisible="state != 'errand'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_absence_review_errand_form" model="ir.ui.view">
+        <field name="name">retail.absence.review.errand.form</field>
+        <field name="model">retail.absence.review</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <header>
+                    <button name="action_approve_errand" type="object" string="Approve"
+                            class="btn-primary" invisible="state != 'errand'"/>
+                    <button name="action_open_errand_refusal" type="object" string="Refuse"
+                            class="btn-secondary" invisible="state != 'errand'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="errand,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="1"/></h1>
+                        <div class="text-muted">
+                            <field name="date" readonly="1" class="oe_inline"/>
+                            <span class="mx-2">-</span>
+                            <field name="department_id" readonly="1" class="oe_inline"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="The errand">
+                            <field name="reason"/>
+                            <field name="errand_destination" invisible="not errand_destination"/>
+                        </group>
+                        <group string="Who asked">
+                            <field name="errand_requested_by"/>
+                            <field name="errand_requested_on"/>
+                            <field name="decided_by" invisible="not decided_by"/>
+                            <field name="decided_on" invisible="not decided_on"/>
+                            <field name="refusal_reason" invisible="state != 'refused'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_absence_errand_approval" model="ir.actions.act_window">
+        <field name="name">Errands to Approve</field>
+        <field name="res_model">retail.absence.review</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_absence_review_errand_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_absence_review_errand_form')})]"/>
+        <field name="search_view_id" ref="view_absence_review_search"/>
+        <field name="domain">[('classification', '=', 'mission')]</field>
+        <field name="context">{'search_default_errand': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No errand waiting</p>
+            <p>An absence HR classified as an official errand waits here for its approval.</p>
+        </field>
+    </record>
+
+    <record id="view_absence_errand_refusal_form" model="ir.ui.view">
+        <field name="name">retail.absence.errand.refusal.form</field>
+        <field name="model">retail.absence.errand.refusal</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="review_ids" invisible="1"/>
+                <group>
+                    <field name="reason" placeholder="Why the errand is not approved"/>
+                </group>
+                <footer>
+                    <button name="action_refuse" type="object" string="Refuse" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ absent several days in a row A
+task, not an automatic decision: the three answers are buttons, and nothing is archived or
+excused until somebody presses one. -->
+    <record id="view_absence_streak_list" model="ir.ui.view">
+        <field name="name">retail.absence.streak.list</field>
+        <field name="model">retail.absence.streak</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" decoration-danger="state == 'open'"
+                  decoration-muted="state != 'open'">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="day_count"/>
+                <field name="state" widget="badge" decoration-danger="state == 'open'"/>
+                <field name="handled_by" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_absence_streak_form" model="ir.ui.view">
+        <field name="name">retail.absence.streak.form</field>
+        <field name="model">retail.absence.streak</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false" edit="false">
+                <header>
+                    <button name="action_left_the_job" type="object" string="Left the job"
+                            class="btn-danger" groups="hr.group_hr_user"
+                            invisible="state != 'open'"/>
+                    <button name="action_leave" type="object" string="Leave"
+                            class="btn-primary" invisible="state != 'open'"/>
+                    <button name="action_errand" type="object" string="Official errand"
+                            class="btn-secondary" invisible="state != 'open'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="1"/></h1>
+                        <field name="department_id" readonly="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="day_count"/>
+                        </group>
+                        <group>
+                            <field name="handled_by" invisible="not handled_by"/>
+                            <field name="handled_on" invisible="not handled_on"/>
+                            <field name="leave_id" invisible="not leave_id"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="status" invisible="state != 'open'">
+                        Absent on every working day from the first absence to the last. Left the
+                        job opens Departures with the last day set to the day before the first
+                        absence; Leave asks for a leave over these days, approved the usual way;
+                        Official errand records the days as an errand when HR presses it, or
+                        sends them to HR from the branch. Until one is chosen, every day stays an
+                        absence.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_absence_streak_search" model="ir.ui.view">
+        <field name="name">retail.absence.streak.search</field>
+        <field name="model">retail.absence.streak</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="open" string="To decide" domain="[('state', '=', 'open')]"/>
+                <group>
+                    <filter name="by_branch" string="Branch" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_absence_streak" model="ir.actions.act_window">
+        <field name="name">Absent Several Days in a Row</field>
+        <field name="res_model">retail.absence.streak</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_absence_streak_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nobody absent several days in a row</p>
+            <p>Somebody absent on consecutive working days appears here once, to be marked as
+               having left, on leave, or on an official errand.</p>
+        </field>
+    </record>
+
+    <record id="view_absence_streak_wizard_form" model="ir.ui.view">
+        <field name="name">retail.absence.streak.wizard.form</field>
+        <field name="model">retail.absence.streak.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="streak_id" invisible="1"/>
+                <field name="choice" invisible="1"/>
+                <group>
+                    <field name="leave_type_id" invisible="choice != 'leave'"
+                           required="choice == 'leave'" options="{'no_create': True}"/>
+                    <field name="is_unpaid" invisible="1"/>
+                    <field name="unpaid_reason" invisible="not is_unpaid" required="is_unpaid"/>
+                    <field name="reason" required="choice == 'mission' or unpaid_reason == 'other'"
+                           placeholder="Why the employee was away"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_absence_streak" name="Absent Several Days in a Row"
+              parent="ar_attendance.menu_attendance_group" action="action_absence_streak"
+              groups="hr.group_hr_user" sequence="9"/>
+
+    <!-- The absences already on record in open months get their review on install. -->
+    <function model="retail.absence.review" name="_retail_sync"/>
+
+    <menuitem id="menu_absence_review" name="Absences to Classify"
+              parent="ar_attendance.menu_attendance_group" action="action_absence_review"
+              groups="hr.group_hr_user" sequence="8"/>
+
+    <!-- The month close's own step for absences, opening them to decide. -->
+    <record id="view_attendance_month_close_form_leave" model="ir.ui.view">
+        <field name="name">retail.attendance.month.close.form.leave</field>
+        <field name="model">retail.attendance.month.close</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_month_close_form"/>
+        <field name="arch" type="xml">
+            <!-- An absence nobody has decided keeps the month open: the "anyway" buttons go
+                 while one waits, and the lock says what opens it. The same rule is on the
+                 server, in action_close. -->
+            <xpath expr="//button[@name='action_close'][hasclass('btn-danger')][1]" position="attributes">
+                <attribute name="invisible">state != 'open' or not pending_count or not retail_month_over or not retail_user_closes or undecided_absence_count</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_close'][hasclass('btn-danger')][2]" position="attributes">
+                <attribute name="invisible">state != 'open' or not pending_count or not retail_month_over or retail_user_closes or undecided_absence_count</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_close'][hasclass('btn-danger')][1]" position="before">
+                <button name="action_close" type="object" string="Close the Month" icon="fa-lock"
+                        class="btn-secondary o_rc_close_locked"
+                        invisible="state != 'open' or not undecided_absence_count"
+                        groups="hr.group_hr_user"/>
+                <span class="text-muted small align-self-center"
+                      invisible="state != 'open' or not undecided_absence_count">Opens once the absences are done</span>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <widget name="rc_absence_gate" invisible="state == 'closed' or not undecided_absence_count"/>
+            </xpath>
+            <xpath expr="//div[@name='retail_steps']" position="inside">
+                <div class="d-flex align-items-center gap-1">
+                    <i class="fa fa-circle-o text-danger"
+                       invisible="not undecided_absence_count"/>
+                    <i class="fa fa-check-circle text-success"
+                       invisible="undecided_absence_count"/>
+                    <button name="action_view_undecided_absences" type="object"
+                            string="Absences waiting for you"
+                            class="btn btn-link p-0 text-danger fw-bold"
+                            invisible="not undecided_absence_count"/>
+                    <button name="action_view_undecided_absences" type="object"
+                            string="Absences waiting for you"
+                            class="btn btn-link p-0 text-success"
+                            invisible="undecided_absence_count"/>
+                    <field name="undecided_absence_count" class="fw-bold text-danger"
+                           invisible="not undecided_absence_count"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

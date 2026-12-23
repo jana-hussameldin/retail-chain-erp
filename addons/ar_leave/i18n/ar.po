@@ -1,0 +1,3193 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"POT-Creation-Date: 2026-10-06 19:10+0000\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid " The days beyond it are requested as annual leave."
+msgstr " الأيام الزائدة تُطلب كإجازة سنوية."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid ""
+"%(count)s absences in %(name)s are still waiting. The month closes once "
+"every absence in it is classified."
+msgstr ""
+"بقي %(count)s غياب غير مصنّف في %(name)s. يُقفل الشهر عند تصنيف كل غياب فيه."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "%(days)s day(s), for the final settlement"
+msgstr "%(days)s يوم، للتصفية"
+
+#. module: ar_leave
+#. odoo-javascript
+#: code:addons/ar_leave/static/src/absence_gate/absence_gate.js:0
+msgid ""
+"%(done)s of %(total)s classified · the month closes once the rest are done"
+msgstr "صُنّف %(done)s من %(total)s · يُقفل الشهر عند إنجاز الباقي"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/hr_leave.py:0
+msgid "%(employee)s asks HR for leave: %(leave)s, %(start)s to %(end)s."
+msgstr ""
+"%(employee)s يطلب من الموارد البشرية إجازة: %(leave)s، من %(start)s إلى "
+"%(end)s."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(employee)s has %(balance)s day(s) of annual leave left in this leave year "
+"and asked for %(days)s (clause 10)."
+msgstr ""
+"رصيد %(employee)s من الإجازة السنوية في سنة الإجازة هذه %(balance)s يوم، "
+"والطلب %(days)s يوم (بند 10)."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_adjustment.py:0
+msgid ""
+"%(employee)s has no hire date on file, or was not employed on %(date)s, so "
+"there is no leave year to adjust. HR records the hire date first."
+msgstr ""
+"%(employee)s ليس له تاريخ تعيين، أو لم يكن معيّنًا يوم %(date)s، فلا توجد "
+"سنة إجازة لتعديلها. سجّلوا تاريخ التعيين أولًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(employee)s has no unused annual leave left for the year ending %(end)s "
+"anymore: it was taken after the year closed."
+msgstr ""
+"%(employee)s لم يعد له رصيد سنوي متبقٍّ عن السنة التي انتهت %(end)s: فقد "
+"أُخذ بعد إقفال السنة."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(employee)s left %(days)s day(s) of annual leave unused in the year ending "
+"%(end)s."
+msgstr ""
+"تبقّى لـ %(employee)s %(days)s يوم من الإجازة السنوية دون استخدام في السنة "
+"المنتهية في %(end)s."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid ""
+"%(employee)s's absence on %(date)s was decided by HR. The day carries that "
+"decision and cannot be deleted."
+msgstr ""
+"غياب %(employee)s يوم %(date)s حسمته الموارد البشرية. هذا اليوم يحمل ذلك "
+"القرار ولا يمكن حذفه."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_adjustment.py:0
+msgid ""
+"%(employee)s's balance is %(balance)s day(s), so %(days)s cannot be removed:"
+" a balance does not go below zero."
+msgstr ""
+"رصيد %(employee)s %(balance)s يوم، فلا يمكن خصم %(days)s منه: الرصيد لا ينزل"
+" تحت الصفر."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_adjustment.py:0
+msgid ""
+"%(employee)s's balance is already %(balance)s day(s): there is nothing to "
+"adjust."
+msgstr "رصيد %(employee)s هو %(balance)s يوم أصلًا: لا يوجد ما يُعدَّل."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid ""
+"%(employee)s's day on %(date)s is no longer an absence, so there is nothing "
+"left to decide."
+msgstr "يوم %(date)s لدى %(employee)s لم يعد غيابًا، فلم يبق ما يُحسم."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "%(employee)s's errand is approved by the %(approver)s."
+msgstr "مأمورية %(employee)s يعتمدها %(approver)s."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(employee)s's leave covers %(date)s, in a month that is closed, so it can "
+"no longer be approved, changed or withdrawn there. Its days and pay are "
+"already settled."
+msgstr ""
+"إجازة %(employee)s تغطي %(date)s، في شهر مقفل، فلم يعد ممكنًا اعتمادها أو "
+"تعديلها أو سحبها هناك. وقد سُوّيت أيامها وأجرها بالفعل."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(employee)s's leave year holding %(date)s is closed and its unused days "
+"were already carried or paid, so no more annual leave is taken from it."
+msgstr ""
+"سنة إجازات %(employee)s التي تشمل %(date)s أُقفلت، وأيامها المتبقية رُحّلت "
+"أو صُرفت بالفعل، فلا تؤخذ منها إجازة سنوية أخرى."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_gm_gaps.py:0
+msgid ""
+"%(employee)s's unused leave changed by %(drift)s day(s) since the approval "
+"was asked for. Refuse it, and HR asks again with the new figure."
+msgstr ""
+"تغيرت إجازة %(employee)s غير المأخوذة %(drift)s يوم منذ طلب الموافقة. "
+"ارفضها، وتطلب الموارد البشرية مجددًا بالرقم الجديد."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(employee)s's unused leave has already been decided or sent for approval, "
+"so its days and decision cannot change."
+msgstr ""
+"رصيد إجازات %(employee)s غير المستخدم تم البت فيه أو أُرسل للاعتماد، فلا "
+"يمكن تغيير أيامه أو قراره."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(kind)s approved for %(employee)s over %(count)s day(s) of a closed month "
+"(%(first)s to %(last)s). %(taken)s day(s) of pay were deducted for them. The"
+" leave is paid in full: add the whole deduction back for that month on the "
+"next payslip."
+msgstr ""
+"اعتُمدت %(kind)s لـ%(employee)s على %(count)s يوم من شهر مقفل (من %(first)s "
+"إلى %(last)s)، وخُصم عنها %(taken)s يوم. هذه الإجازة براتب كامل: أعيدوا "
+"الخصم كله عن هذا الشهر في قسيمة الراتب القادمة."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(kind)s depends on length of service (clause %(clause)s), and %(employee)s "
+"has no hire date on file. HR records it first."
+msgstr ""
+"%(kind)s تعتمد على مدة الخدمة (بند %(clause)s)، ولا يوجد تاريخ تعيين لـ "
+"%(employee)s. تسجله الموارد البشرية أولًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid "%(kind)s does not apply to %(employee)s (clause %(clause)s)."
+msgstr "%(kind)s لا تنطبق على %(employee)s (بند %(clause)s)."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(kind)s is approved against a document (clause %(clause)s): attach it "
+"before approving."
+msgstr "%(kind)s تُعتمد بمستند (بند %(clause)s): أرفقه قبل الاعتماد."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(kind)s is due after %(months)s months of service (clause %(clause)s). "
+"%(employee)s joined on %(hired)s."
+msgstr ""
+"%(kind)s تستحق بعد %(months)s شهرًا من الخدمة (بند %(clause)s). تاريخ تعيين "
+"%(employee)s هو %(hired)s."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(kind)s is granted at most %(times)s time(s) during service (clause "
+"%(clause)s), and %(employee)s has had it already."
+msgstr ""
+"%(kind)s تُمنح %(times)s مرة كحد أقصى طوال مدة الخدمة (بند %(clause)s)، وقد "
+"حصل عليها %(employee)s بالفعل."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(kind)s is up to %(max)s day(s) (clause %(clause)s); this request covers "
+"%(span)s.%(extra)s"
+msgstr ""
+"%(kind)s حتى %(max)s يوم (بند %(clause)s)، وهذا الطلب %(span)s يوم.%(extra)s"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"%(kind)s is up to %(max)s day(s) (clause %(clause)s); with the requests next"
+" to it, from %(first)s to %(last)s, this leave covers %(span)s.%(extra)s"
+msgstr ""
+"%(kind)s حتى %(max)s يوم (بند %(clause)s)، ومع الطلبات الملاصقة له من "
+"%(first)s إلى %(last)s تبقى الإجازة %(span)s يوم.%(extra)s"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid "%(kind)s on a closed month: settle it"
+msgstr "%(kind)s على شهر مقفول: سوّوها"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/hr_leave.py:0
+msgid "%(leave)s for %(employee)s is decided by HR."
+msgstr "%(leave)s لـ%(employee)s تقررها الموارد البشرية."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_errand_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+msgid "<span class=\"mx-2\">-</span>"
+msgstr ""
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_month_close_form_leave
+msgid ""
+"<span class=\"text-muted small align-self-center\" invisible=\"state != "
+"'open' or not undecided_absence_count\">Opens once the absences are "
+"done</span>"
+msgstr ""
+"<span class=\"text-muted small align-self-center\" invisible=\"state != "
+"'open' or not undecided_absence_count\">يُفتح عند انتهاء الغياب</span>"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_employee_form_retail_leave_adjustment
+msgid "<span>adjustment(s)</span>"
+msgstr "<span>تعديل</span>"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__outcome__unexcused
+msgid "Deducted as absence without permission"
+msgstr "خُصم كغياب بدون إذن"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "%(days)s day(s) from pay, as an absence without permission."
+msgstr "%(days)s يوم من الأجر، كغياب بدون إذن."
+
+#. module: ar_leave
+#: model:ir.model.constraint,message:ar_leave.constraint_retail_public_holiday_dates_in_order
+msgid "A holiday ends on or after the day it starts."
+msgstr "تنتهي الإجازة الرسمية في يوم بدايتها أو بعده."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_medical_certificate.py:0
+msgid "A medical certificate is for HR to read."
+msgstr "الشهادة الطبية تطّلع عليها الموارد البشرية فقط."
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_absence_review
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day__absence_review_id
+msgid "Absence Review"
+msgstr "تصنيف الغياب"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__classification
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__classification
+msgid "Absence type"
+msgstr "نوع الغياب"
+
+#. module: ar_leave
+#: model:ir.actions.act_window,name:ar_leave.action_absence_review
+#: model:ir.ui.menu,name:ar_leave.menu_absence_review
+msgid "Absences to Classify"
+msgstr "غياب يحتاج تصنيف"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Absences to approve"
+msgstr "غياب للموافقة"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_month_close__undecided_absence_count
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_month_close_form_leave
+msgid "Absences waiting for you"
+msgstr "غياب في انتظارك"
+
+#. module: ar_leave
+#. odoo-javascript
+#: code:addons/ar_leave/static/src/absence_gate/absence_gate.xml:0
+msgid "Absences waiting for you before the month closes"
+msgstr "غياب في انتظارك قبل قفل الشهر"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day__absence_in_a_row
+msgid "Absent Days in a Row"
+msgstr "غياب أيام متتالية"
+
+#. module: ar_leave
+#: model:ir.actions.act_window,name:ar_leave.action_absence_streak
+#: model:ir.ui.menu,name:ar_leave.menu_absence_streak
+msgid "Absent Several Days in a Row"
+msgstr "غياب عدة أيام تباعًا"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_streak.py:0
+msgid "Absent from %(first)s to %(last)s (%(days)s working days)"
+msgstr "غائب من %(first)s حتى %(last)s (%(days)s يوم عمل)"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Absent several days in a row"
+msgstr "غياب عدة أيام تباعًا"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_streak.py:0
+msgid "Absent several days in a row: %(days)s day(s) deducted"
+msgstr "غياب عدة أيام تباعًا: خصم %(days)s يوم"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_res_groups
+msgid "Access Groups"
+msgstr "مجموعات الوصول"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_needaction
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_needaction
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب إجراء"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__active
+msgid "Active"
+msgstr "نشطة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_exception_decoration
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_state
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_type_icon
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_leave_adjustment__method__add
+msgid "Add or remove days"
+msgstr "زِد أو أنقص أيامًا"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_adjustment__days
+msgid ""
+"Added to the balance; a negative number removes days. With 'Set the balance "
+"to', the system works it out."
+msgstr ""
+"يُضاف إلى الرصيد، والرقم السالب يخصم أيامًا. ومع «الرصيد يبقى» يحسبه النظام "
+"تلقائيًا."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_employee_form_retail_leave_adjustment
+msgid "Adjust a balance"
+msgstr "تعديل رصيد"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_adjustment.py:0
+msgid "Adjust a leave balance"
+msgstr "تعديل رصيد إجازة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_annual_adjusted
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_holiday_adjusted
+msgid "Adjusted by HR"
+msgstr "تعديلات الموارد البشرية"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__method
+msgid "Adjustment"
+msgstr "التعديل"
+
+#. module: ar_leave
+#. odoo-javascript
+#: code:addons/ar_leave/static/src/absence_gate/absence_gate.xml:0
+msgid "All branches"
+msgstr "كل الفروع"
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_absence_errand_approval
+msgid ""
+"An absence HR classified as an official errand waits here for its approval."
+msgstr "الغياب الذي صنّفته الموارد البشرية مأمورية رسمية ينتظر اعتماده هنا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "An absence is approved by HR."
+msgstr "الغياب تعتمده الموارد البشرية."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "An absence is refused by HR."
+msgstr "الغياب ترفضه الموارد البشرية."
+
+#. module: ar_leave
+#. odoo-javascript
+#: code:addons/ar_leave/static/src/absence_gate/absence_gate.js:0
+msgid "And %(count)s more"
+msgstr "و%(count)s غياب آخر"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_employee_form_retail_leave_balance
+msgid "Annual Leave"
+msgstr "الإجازة السنوية"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__classification__annual
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day__hr_decision__annual
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day_decision__choice__annual
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_leave_adjustment__balance_type__annual
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_month_close_fix_absence__classification__annual
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_day_form_leave_decision
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_search
+msgid "Annual leave"
+msgstr "الإجازة السنوية"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__leave_balance
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_annual_balance
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+msgid "Annual leave balance"
+msgstr "رصيد الإجازة السنوية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid "Annual leave balance before this request: %(days)s day(s)."
+msgstr "رصيد الإجازة السنوية قبل هذا الطلب: %(days)s يوم."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__days
+msgid "Annual leave days left unused at the end of the leave year."
+msgstr "أيام الإجازة السنوية المتبقية دون استخدام في نهاية سنة الإجازة."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_annual_entitlement
+msgid "Annual leave due this leave year"
+msgstr "الإجازة السنوية المستحقة هذه السنة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_annual_taken
+msgid "Annual leave taken or requested"
+msgstr "الإجازة السنوية المأخوذة أو المطلوبة"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_adjustment__date
+msgid ""
+"Annual leave: the leave year containing this date is the one adjusted. "
+"Official holidays: the calendar year of this date."
+msgstr ""
+"السنوية: يُعدَّل رصيد سنة الإجازة التي تشمل هذا التاريخ. الرسمية: سنته "
+"الميلادية."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_errand_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_errand_list
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_hr_list
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_list
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__state__approved
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_search
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__gm_approver
+msgid "Approved by"
+msgstr "يوافق عليه"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__gm_note
+msgid "Approver's note"
+msgstr "ملحوظة صاحب الموافقة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__date
+msgid "As of"
+msgstr "في تاريخ"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Ask the branch what happened."
+msgstr "اسأل الفرع عما حدث."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__errand_requested_by
+msgid "Asked by"
+msgstr "طلبها"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__errand_requested_on
+msgid "Asked on"
+msgstr "تاريخ الطلب"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_attachment_count
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_attachment_count
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_attendance_day
+msgid "Attendance Day"
+msgstr "يوم الحضور"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_attendance_report
+msgid "Attendance Report"
+msgstr "تقرير الحضور"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_leave_carryover__state__pending
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_search
+msgid "Awaiting decision"
+msgstr "بانتظار القرار"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__balance_type
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_search
+msgid "Balance"
+msgstr "الرصيد"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_hr_list
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_list
+msgid "Balance (days)"
+msgstr "الرصيد (أيام)"
+
+#. module: ar_leave
+#: model:ir.ui.menu,name:ar_leave.menu_leave_adjustment
+msgid "Balance Adjustments"
+msgstr "تعديلات الرصيد"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__balance_at_close
+msgid "Balance At Close"
+msgstr "الرصيد عند القفل"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__balance_after
+msgid "Balance after"
+msgstr "الرصيد بعد"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__balance_before
+msgid "Balance before"
+msgstr "الرصيد قبل"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__current_balance
+msgid "Balance now"
+msgstr "الرصيد الآن"
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_leave_adjustment
+msgid ""
+"Balances are worked out by the system. When one has to differ -- the days a person\n"
+"               had left on paper before the system, a decision -- HR enters it here, with the\n"
+"               reason. To enter the whole chain's opening balances at once, use Import records\n"
+"               from the list's menu: one line per person with the employee, the balance, the date\n"
+"               and the new balance."
+msgstr ""
+"يحسب النظام الأرصدة تلقائيًا. وإن وجب أن يختلف رصيد (الأيام التي كانت متبقية"
+" للموظف في الورق قبل النظام، أو قرار) فالموارد البشرية تسجّله هنا مع السبب. "
+"ولإدخال الأرصدة الافتتاحية للفروع كلها مرة واحدة، استخدموا «استيراد السجلات»"
+" من قائمة الشاشة: سطر لكل موظف فيه الموظف، والرصيد، والتاريخ، والرصيد "
+"الجديد."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__before_day_decision
+msgid "Before Day Decision"
+msgstr "قبل قرار اليوم"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__department_id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__department_id
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_search
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_streak_search
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_search
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__calendar_leave_id
+msgid "Calendar Leave"
+msgstr "إجازة التقويم"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_errand_refusal_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_streak_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_form
+msgid ""
+"Carried days are added to the next leave year. Days paid in cash are added\n"
+"                        to the next payslip at the daily wage."
+msgstr ""
+"الأيام المرحّلة تُضاف لسنة الإجازة التالية، والأيام المصروفة نقدًا تُضاف "
+"لإيصال الراتب التالي بأجر اليوم."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_annual_carried
+msgid "Carried from last year"
+msgstr "المرحّل من السنة السابقة"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_search
+msgid "Carried into the next year"
+msgstr "رُحّل للسنة القادمة"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_leave_carryover__decision__carry
+msgid "Carry into the next year"
+msgstr "ترحيل للسنة التالية"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_search
+msgid "Cash, not paid yet"
+msgstr "نقدًا لم يُصرف"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__casual_used
+msgid "Casual days already approved in this leave year, out of seven."
+msgstr "أيام العارضة المعتمدة في سنة الإجازة من أصل سبعة."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__casual_used
+msgid "Casual days used this year"
+msgstr "أيام العارضة المستخدمة هذه السنة"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+msgid "Casual days used this year (of 7)"
+msgstr "العارضة المستخدمة هذه السنة (من 7)"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__classification__casual
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day__hr_decision__casual
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day_decision__choice__casual
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_month_close_fix_absence__classification__casual
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_day_form_leave_decision
+msgid "Casual leave"
+msgstr "إجازة عارضة"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__hr_leave__retail_unpaid_reason__childcare
+msgid "Childcare (Labour Law, Article 57)"
+msgstr "رعاية طفل (قانون العمل، المادة ٥٧)"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_hr_leave__retail_unpaid_reason
+msgid ""
+"Childcare is the one unpaid leave the law gives as a right, and its "
+"conditions are checked. Any other unpaid leave is agreed with the company."
+msgstr ""
+"رعاية الطفل هي الإجازة الوحيدة بدون أجر التي يمنحها القانون حقًّا، وتُراجع "
+"شروطها. وأي إجازة أخرى بدون أجر تكون باتفاق مع الشركة."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_unpaid_leave.py:0
+msgid ""
+"Childcare leave is due after a year of service (Article 57), and "
+"%(employee)s has no hire date on file. HR records it first."
+msgstr ""
+"إجازة رعاية الطفل بعد سنة خدمة (المادة ٥٧)، و%(employee)s ليس له تاريخ تعيين"
+" في ملفه. تسجّله الموارد البشرية أولًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_unpaid_leave.py:0
+msgid ""
+"Childcare leave is due after a year of service (Article 57). %(employee)s "
+"joined on %(hired)s."
+msgstr ""
+"إجازة رعاية الطفل بعد سنة خدمة (المادة ٥٧). %(employee)s عُيّن في %(hired)s."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_unpaid_leave.py:0
+msgid ""
+"Childcare leave is granted at most three times during service (Article 57), "
+"and %(employee)s has had it already."
+msgstr ""
+"إجازة رعاية الطفل بحد أقصى ٣ مرات طوال الخدمة (المادة ٥٧)، وقد حصلت عليها "
+"%(employee)s بالفعل."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_unpaid_leave.py:0
+msgid "Childcare leave is up to two years at a time (Article 57)."
+msgstr "إجازة رعاية الطفل حتى سنتين في المرة (المادة ٥٧)."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_unpaid_leave.py:0
+msgid ""
+"Childcare leave under Article 57 is the working mother's leave; %(employee)s"
+" is not recorded as female."
+msgstr ""
+"إجازة رعاية الطفل في المادة ٥٧ للعاملة الأم؛ و%(employee)s غير مسجّلة أنثى."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__choice
+msgid "Choice"
+msgstr "الاختيار"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "Choose the absence type first."
+msgstr "اختر نوع الغياب أولًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_streak.py:0
+msgid "Choose the leave type."
+msgstr "اختر نوع الإجازة."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid "Choose whether the days are carried or paid in cash."
+msgstr "اختر ترحيل الأيام أو صرفها نقدًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Choose: carry them into the new year, or pay them in cash."
+msgstr "اختر: تُرحَّل للسنة الجديدة، أو تُصرف نقدًا."
+
+#. module: ar_leave
+#. odoo-javascript
+#: code:addons/ar_leave/static/src/absence_gate/absence_gate.xml:0
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__classify
+msgid "Classify"
+msgstr "صنّف"
+
+#. module: ar_leave
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+#: code:addons/ar_leave/static/src/absence_gate/absence_gate.xml:0
+msgid "Classify the absences"
+msgstr "صنّف الغياب"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_month_close_form_leave
+msgid "Close the Month"
+msgstr "قفل الشهر"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_streak_wizard_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_form
+msgid "Confirm the decision"
+msgstr "تأكيد القرار"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_absence_streak
+msgid "Consecutive Absences"
+msgstr "غياب متتالي"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_errand_refusal__create_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__create_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__create_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__create_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__create_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__create_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__create_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_errand_refusal__create_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__create_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__create_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__create_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__create_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__create_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__create_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__day_id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__day
+msgid "Day"
+msgstr "اليوم"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__days
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__days
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_list
+msgid "Days"
+msgstr "الأيام"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_search
+msgid "Days added"
+msgstr "أيام زائدة"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_hr_employee__retail_holiday_balance
+msgid ""
+"Days earned by working an official holiday, having it as a rest day or being"
+" on leave over it, less the days taken off for them or paid. Lapses at the "
+"end of the year."
+msgstr ""
+"الأيام المكتسبة من العمل في إجازة رسمية، أو عند وقوعها في يوم راحته، أو "
+"أثناء إجازته، ناقص الأيام التي أُخذت بدلها أو صُرف مقابلها. تسقط في آخر "
+"السنة."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__leave_balance
+msgid ""
+"Days of annual leave the employee has left in this leave year, before this "
+"day."
+msgstr "أيام الإجازة السنوية المتبقية للموظف في سنة الإجازة قبل هذا اليوم."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_search
+msgid "Days removed"
+msgstr "أيام مخصومة"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_absence_streak_wizard
+msgid "Decide a Run of Absences"
+msgstr "حسم غياب متتالي"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_leave_carryover__state__decided
+msgid "Decided"
+msgstr "تم القرار"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__decided_by
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__decided_by
+msgid "Decided By"
+msgstr "قرّره"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__decided_on
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__decided_on
+msgid "Decided On"
+msgstr "تاريخ القرار"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__decision
+msgid "Decision"
+msgstr "القرار"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_hr_department
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__department_id
+msgid "Department"
+msgstr "القسم"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave__retail_unpaid_details
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_errand_refusal__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day_decision__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_month_close__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_report__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_departure__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_resignation__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_retail_task_board__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_hr_attendance__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_hr_department__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave_type__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_mail_message__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_res_groups__display_name
+#: model:ir.model.fields,field_description:ar_leave.field_res_users__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_hr_employee
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__employee_id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__employee_id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__employee_id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__employee_id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__employee_id
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_search
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"Employees whose leave year ended with days left. Nothing moves until HR "
+"decides for each one."
+msgstr ""
+"موظفون انتهت سنة إجازاتهم ولهم أيام متبقية. لا يتغير شيء حتى تقرر الموارد "
+"البشرية لكل واحد."
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_leave_adjustment
+msgid "Enter an opening balance or a correction"
+msgstr "سجّلوا رصيد افتتاحي أو تصحيح"
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_public_holiday
+msgid "Enter this year's official holidays"
+msgstr "سجّل إجازات هذه السنة الرسمية"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_list
+msgid "Entered by"
+msgstr "سجّله"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_form
+msgid "Entered on"
+msgstr "سُجّل في"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__errand_approver_role
+msgid "Errand approver"
+msgstr "معتمد المأمورية"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__errand_destination
+msgid "Errand destination"
+msgstr "جهة المأمورية"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__mission_id
+msgid "Errand recorded"
+msgstr "المأمورية المسجّلة"
+
+#. module: ar_leave
+#: model:ir.actions.act_window,name:ar_leave.action_absence_errand_approval
+msgid "Errands to Approve"
+msgstr "مأموريات للاعتماد"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__date_from
+msgid "First absence"
+msgstr "أول غياب"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_follower_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_follower_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_partner_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_partner_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__activity_type_icon
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__date_from
+msgid "From"
+msgstr "من"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "From %(start)s to %(end)s"
+msgstr "من %(start)s إلى %(end)s"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__errand_approver_role__ceo
+msgid "General manager"
+msgstr "المدير العام"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/hr_leave.py:0
+msgid "Retail Chain · a request for HR"
+msgstr "نخيل ماركت · طلب للموارد البشرية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "Retail Chain · close the month"
+msgstr "نخيل ماركت · قفل الشهر"
+
+#. module: ar_leave
+#: model:ir.actions.server,name:ar_leave.ir_cron_absence_close_reminder_ir_actions_server
+msgid "Retail Chain: Absences Still Waiting Before the Close"
+msgstr "نخيل ماركت: الغياب المنتظر قبل القفل"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave__retail_is_unpaid
+msgid "Retail Is Unpaid"
+msgstr "إجازة بدون أجر"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_leave_adjustment_count
+msgid "Retail Leave Adjustment Count"
+msgstr "عدد تعديلات الرصيد"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave__retail_policy_note
+msgid "Retail Policy Note"
+msgstr "ملاحظة اللائحة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__handled_by
+msgid "Handled By"
+msgstr "تعامل معه"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__handled_on
+msgid "Handled On"
+msgstr "تاريخ التعامل"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__has_message
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__has_message
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__has_message
+msgid "Has Message"
+msgstr "به رسالة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_errand_refusal__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day_decision__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_month_close__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_report__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_departure__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_resignation__id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_task_board__id
+#: model:ir.model.fields,field_description:ar_leave.field_hr_attendance__id
+#: model:ir.model.fields,field_description:ar_leave.field_hr_department__id
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__id
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave__id
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave_type__id
+#: model:ir.model.fields,field_description:ar_leave.field_ir_attachment__id
+#: model:ir.model.fields,field_description:ar_leave.field_mail_message__id
+#: model:ir.model.fields,field_description:ar_leave.field_res_groups__id
+#: model:ir.model.fields,field_description:ar_leave.field_res_users__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_exception_icon
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__activity_exception_icon
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تدل على نشاط استثنائي."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__message_needaction
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_streak__message_needaction
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج لاهتمامك."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__message_has_error
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__message_has_sms_error
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_streak__message_has_error
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_streak__message_has_sms_error
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__message_has_error
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_is_follower
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_is_follower
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__is_unpaid
+msgid "Is Unpaid"
+msgstr "إجازة بدون أجر"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "It leaves this list once one of the three is chosen."
+msgstr "تختفي من هنا فور اختيار واحدة من الثلاث."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "It leaves this list once the decision is confirmed."
+msgstr "تختفي من هنا فور تأكيد القرار."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"It leaves this list once you decide: an approved one may go on to a final "
+"approval."
+msgstr "تختفي من هنا فور قرارك، وما توافق عليه قد ينتقل إلى اعتماد نهائي."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_errand_refusal__write_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__write_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__write_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__write_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__write_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__write_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__write_uid
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_errand_refusal__write_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__write_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__write_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__write_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__write_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__write_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__write_date
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__date_to
+msgid "Last absence"
+msgstr "آخر غياب"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_streak.py:0
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_streak__state__leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_streak_wizard__choice__leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_streak_form
+msgid "Leave"
+msgstr "إجازة"
+
+#. module: ar_leave
+#: model:ir.actions.act_window,name:ar_leave.action_leave_adjustment
+msgid "Leave Balance Adjustments"
+msgstr "تعديلات رصيد الإجازات"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "Leave balance (days)"
+msgstr "رصيد الإجازات (أيام)"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_leave_adjustment
+msgid "Leave balance adjustment"
+msgstr "تعديل رصيد إجازة"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "Leave balance on the last day"
+msgstr "رصيد الإجازات في آخر يوم"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Leave paid in cash, to approve"
+msgstr "إجازات تُصرف نقدًا، للموافقة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__leave_id
+msgid "Leave request"
+msgstr "طلب الإجازة"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Leave requests for the final approval"
+msgstr "طلبات إجازة للاعتماد النهائي"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"Leave requests from the people you manage: the first approval is yours."
+msgstr "طلبات إجازة من الذين تديرهم: الموافقة الأولى لك."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Leave requests their manager approved, waiting for the final approval."
+msgstr "طلبات إجازة وافق عليها مديرها، تنتظر الاعتماد النهائي."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Leave requests to approve"
+msgstr "طلبات إجازة للاعتماد"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__leave_type_id
+msgid "Leave type"
+msgstr "نوع الإجازة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__period
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_leave_year
+msgid "Leave year"
+msgstr "سنة الإجازة"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_streak__state__left
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_streak_form
+msgid "Left the job"
+msgstr "ترك العمل"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__gm_state
+msgid "Management approval"
+msgstr "موافقة الإدارة"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_mail_message
+msgid "Message"
+msgstr "رسالة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_has_error
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_has_error
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_attendance_month_close
+msgid "Monthly Attendance Close"
+msgstr "قفل الحضور الشهري"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__target
+msgid "New balance"
+msgstr "الرصيد الجديد"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_calendar_event_id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "فعالية التقويم للنشاط التالي"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_date_deadline
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_summary
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_type_id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__next_year_start
+msgid "Next Year Start"
+msgstr "بداية السنة التالية"
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_absence_review
+msgid "No absence waiting"
+msgstr "لا يوجد غياب منتظر"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "No balance left for it: one day from pay, without the penalty."
+msgstr "لا يوجد رصيد: يُخصم يوم من الأجر بدون جزاء."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "No branch"
+msgstr "بلا فرع"
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_absence_errand_approval
+msgid "No errand waiting"
+msgstr "لا مأمورية منتظرة"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid "No hire date on file"
+msgstr "لا يوجد تاريخ تعيين"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"No hire date on file, so the annual leave balance cannot be worked out."
+msgstr "لا يوجد تاريخ تعيين، لذلك لا يمكن حساب رصيد الإجازة السنوية."
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_absence_streak
+msgid "Nobody absent several days in a row"
+msgstr "لا أحد غاب أيامًا متتالية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_streak.py:0
+msgid "None of these absences is still open to a decision."
+msgstr "لا غياب من هذه مفتوح لقرار بعد."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave__retail_outside_balance
+msgid "Not counted against the balance"
+msgstr "لا تُخصم من الرصيد"
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_leave_carryover
+msgid "Nothing to decide"
+msgstr "لا يوجد ما يحتاج قرارًا"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_needaction_counter
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_needaction_counter
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_has_error_counter
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_has_error_counter
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__message_needaction_counter
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_streak__message_needaction_counter
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__message_has_error_counter
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_streak__message_has_error_counter
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_public_holiday
+msgid "Official Holiday"
+msgstr "إجازة رسمية"
+
+#. module: ar_leave
+#: model:ir.actions.act_window,name:ar_leave.action_public_holiday
+#: model:ir.ui.menu,name:ar_leave.menu_public_holiday
+msgid "Official Holidays"
+msgstr "الإجازات الرسمية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_streak.py:0
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__classification__mission
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_streak__state__mission
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_streak_wizard__choice__mission
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_month_close_fix_absence__classification__mission
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_streak_form
+msgid "Official errand"
+msgstr "مأمورية رسمية"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__outcome__mission
+msgid "Official errand, nothing deducted"
+msgstr "مأمورية رسمية، دون خصم"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Official errands to approve"
+msgstr "مأموريات رسمية للاعتماد"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_holiday_balance
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_leave_adjustment__balance_type__holiday
+msgid "Official holiday balance"
+msgstr "رصيد الإجازات الرسمية"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_search
+msgid "Official holidays"
+msgstr "الإجازات الرسمية"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_holiday_earned
+msgid "Official holidays earned this year"
+msgstr "الإجازات الرسمية المكتسبة هذه السنة"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_employee_form_retail_holiday_balance
+msgid "Official holidays this year"
+msgstr "إجازات السنة الرسمية"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__outcome__salary_day
+msgid "One day deducted from pay"
+msgstr "خصم يوم من الأجر"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "One day from the leave balance, nothing from pay."
+msgstr "يوم من رصيد الإجازات بدون خصم من الأجر."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_attendance_day__absence_in_a_row
+msgid ""
+"One of two working days or more missed one after another: an absence until "
+"HR decides, rather than an absence without permission."
+msgstr ""
+"أحد يومَي عمل أو أكثر غاب عنهما الموظف تباعًا: يُحسب غيابًا حتى تقرر الموارد"
+" البشرية، لا غيابًا بدون إذن."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Open each one and read the days left."
+msgstr "افتح كلًّا منها واقرأ الأيام الباقية."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Open each one: the employee and the days."
+msgstr "افتح كلًّا منها: الموظف وعدد الأيام."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Open each one: who, which day, where and why."
+msgstr "افتح كل واحدة: من، وأي يوم، وأين، ولماذا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Open each request and check the dates and the balance."
+msgstr "افتح كل طلب وتأكّد من التواريخ والرصيد."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Open each request: the dates, the type and the balance left."
+msgstr "افتح كل طلب: التواريخ والنوع والرصيد الباقي."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Open the list: one line per person, with the days of the run."
+msgstr "افتح القائمة: سطر لكل موظف وأيام غيابه."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_form
+msgid "Opening balance from the paper file, a decision, a correction..."
+msgstr "رصيد افتتاحي من الملف الورقي، قرار، تصحيح..."
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__errand_approver_role__operations
+msgid "Operations manager"
+msgstr "مدير التشغيل"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__hr_leave__retail_unpaid_reason__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__outcome
+msgid "Outcome"
+msgstr "النتيجة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__paid
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_search
+msgid "Paid"
+msgstr "تم الصرف"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_leave_carryover__decision__cash
+msgid "Pay in cash"
+msgstr "صرف نقدي"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"People absent several working days in a row with no excuse: often somebody "
+"who has left without a word."
+msgstr ""
+"موظفون غائبون عدة أيام عمل تباعًا بلا عذر: وأحيانًا يكونون قد تركوا العمل "
+"دون إبلاغ."
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_departure
+msgid "People leaving"
+msgstr "موظفون مغادرون"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__hr_leave__retail_unpaid_reason__personal
+msgid "Personal circumstances"
+msgstr "ظرف شخصي"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Press “Approve” and nothing is deducted, or “Refuse” with the reason."
+msgstr "اضغط «اعتماد» فلا يُخصم شيء، أو «رفض» مع السبب."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"Press “Approve”, and an excused day comes from the balance; or “Refuse”, and"
+" the regulation's deduction stands."
+msgstr ""
+"اضغط «اعتماد» فيُخصم اليوم المعذور من الرصيد، أو «رفض» فيبقى خصم اللائحة."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Press “Approve”, or “Refuse” with the reason."
+msgstr "اضغط «موافقة»، أو «رفض» مع السبب."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Press “Confirm the decision”: cash goes to the General Manager first."
+msgstr "اضغط «تأكيد القرار»: يذهب الصرف النقدي إلى المدير العام أولًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"Press “Left the job” (HR records the departure), “Leave” for a leave request"
+" over those days, or “Official errand”."
+msgstr ""
+"اضغط «ترك العمل» (الموارد البشرية تسجّل المغادرة)، أو «إجازة» ليُنشأ طلب "
+"إجازة بهذه الأيام، أو «مأمورية رسمية»."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Press “Validate”, or “Refuse” with the reason."
+msgstr "اضغط «تصديق»، أو «رفض» مع السبب."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_search
+msgid "Previous financial month"
+msgstr "الشهر المالي السابق"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_errand_refusal__reason
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__reason
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__reason
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_adjustment__reason
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__unpaid_reason
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave__retail_unpaid_reason
+msgid "Reason for Unpaid Leave"
+msgstr "سبب الإجازة بدون أجر"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+msgid "Reason for refusal"
+msgstr "سبب الرفض"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+msgid "Reclassify"
+msgstr "إعادة التصنيف"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__refusal_reason
+msgid "Refusal Reason"
+msgstr "سبب الرفض"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_errand_refusal_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_errand_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_carryover_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Refuse"
+msgstr "رفض"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_absence_errand_refusal
+msgid "Refuse an Official Errand"
+msgstr "رفض مأمورية رسمية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "Refuse the errand"
+msgstr "رفض المأمورية"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__state__refused
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_resignation
+msgid "Resignation"
+msgstr "استقالة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__activity_user_id
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_errand_refusal__review_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__review_id
+msgid "Review"
+msgstr "المراجعة"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_streak.py:0
+msgid ""
+"Rostered for this day with no approved leave and not one scan arrived, two "
+"working days or more in a row: it counts as an absence until HR decides. "
+"%(days)s days deducted: the day not worked and half a day's penalty."
+msgstr ""
+"كانت مجدولة له وردية ولا توجد إجازة معتمدة ولم تصل أي بصمة، يومَي عمل أو "
+"أكثر تباعًا: يُحسب غيابًا حتى تقرر الموارد البشرية. يُخصم %(days)s يوم: يوم "
+"الغياب ونصف يوم جزاء."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__message_has_sms_error
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__message_has_sms_error
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_unpaid_leave.py:0
+msgid ""
+"Say why the unpaid leave is taken: childcare, personal circumstances, or "
+"other."
+msgstr "اكتب سبب الإجازة بدون أجر: رعاية طفل، أو ظرف شخصي، أو أخرى."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__gm_requested_by_id
+msgid "Sent for approval by"
+msgstr "أرسله للموافقة"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__paid
+msgid ""
+"Set by payroll once the cash amount has been carried by a confirmed payslip."
+msgstr "يُعلَّم تلقائيًا عند صرف المبلغ في إيصال راتب مؤكد."
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_leave_adjustment__method__set
+msgid "Set the balance to"
+msgstr "الرصيد يبقى"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__shift_type_id
+msgid "Shift"
+msgstr "الوردية"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__date
+msgid "Shift Day"
+msgstr "يوم الوردية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"Sick leave approved for %(employee)s over %(count)s day(s) of a closed month"
+" (%(first)s to %(last)s). %(taken)s day(s) of pay were deducted for them. "
+"Add a settlement for that month on the next payslip: the deduction back, "
+"less what sick leave pays."
+msgstr ""
+"اعتُمدت إجازة مرضية لـ%(employee)s على %(count)s يوم من شهر مقفل (من "
+"%(first)s إلى %(last)s)، وخُصم عنها %(taken)s يوم. أدخلوا تسوية عن هذا الشهر"
+" في أول قسيمة راتب: يُعاد الخصم، ناقص ما لا تدفعه الإجازة المرضية."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid "Sick leave on a closed month: settle it"
+msgstr "إجازة مرضية على شهر مقفول: سوّوها"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Sick leave: check the medical certificate is attached."
+msgstr "في الإجازة المرضية: تأكّد من إرفاق الشهادة الطبية."
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_absence_streak
+msgid ""
+"Somebody absent on consecutive working days appears here once, to be marked as\n"
+"               having left, on leave, or on an official errand."
+msgstr ""
+"من يغيب أيام عمل متتالية يظهر هنا مرة واحدة، ليُحدَّد هل ترك العمل، أو في "
+"إجازة، أو في مأمورية رسمية."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__state
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__state
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__activity_state
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة حسب الأنشطة\n"
+"متأخر: فات موعده\n"
+"اليوم: موعد النشاط اليوم\n"
+"مخطط: أنشطة قادمة."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak_wizard__streak_id
+msgid "Streak"
+msgstr "الغياب المتتالي"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__outcome__balance
+msgid "Taken from the leave balance"
+msgstr "من رصيد الإجازات"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_holiday_used
+msgid "Taken or paid this year"
+msgstr "المأخوذ أو المصروف هذا العام"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__balance_at_close
+msgid ""
+"The balance the leave year closed with when this row was made: what the days"
+" left are checked against when HR decides. Empty on rows made by hand."
+msgstr ""
+"الرصيد الذي أُقفلت به سنة الإجازات عند إنشاء هذا السطر: يُقارن به عدد الأيام"
+" المتبقية عندما تقرر الموارد البشرية. فارغ في السطور المُنشأة يدويًا."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__department_id
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_streak__department_id
+msgid ""
+"The branch the employee belonged to on this record's own date, not the one "
+"they are in today: a transfer leaves the past where it happened."
+msgstr ""
+"الفرع الذي كان فيه الموظف في تاريخ هذا السجل، لا فرعه اليوم: النقل يترك "
+"الماضي في مكانه."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "The day an absence review is for cannot change."
+msgstr "يوم مراجعة الغياب لا يمكن تغييره."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+msgid "The decision"
+msgstr "القرار"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"The decision made by hand on the attendance day was taken back by %(name)s: "
+"the absence is again as it was before it."
+msgstr "%(name)s ألغى القرار اليدوي على يوم الحضور: عاد الغياب كما كان قبله."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_errand_form
+msgid "The errand"
+msgstr "المأمورية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "The month of %(date)s is closed, so its days can no longer change."
+msgstr "شهر %(date)s مقفول، فلا يمكن تغيير أيامه."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_hr_employee__retail_annual_adjusted
+msgid ""
+"The opening balance and the corrections HR entered for this leave year "
+"(retail.leave.adjustment)."
+msgstr ""
+"الرصيد الافتتاحي والتصحيحات التي سجّلتها الموارد البشرية لسنة الإجازة هذه."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_hr_employee__retail_holiday_adjusted
+msgid ""
+"The opening balance and the corrections HR entered for this year "
+"(retail.leave.adjustment)."
+msgstr "الرصيد الافتتاحي والتصحيحات التي سجّلتها الموارد البشرية لهذه السنة."
+
+#. module: ar_leave
+#: model:ir.model.constraint,message:ar_leave.constraint_retail_leave_carryover_year_unique
+msgid "There is already a decision for this employee's leave year."
+msgstr "يوجد قرار بالفعل لسنة إجازة هذا الموظف."
+
+#. module: ar_leave
+#: model:ir.model.constraint,message:ar_leave.constraint_retail_absence_review_day_unique
+msgid "This absence already has a review."
+msgstr "هذا الغياب له تصنيف بالفعل."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "This absence has already been decided."
+msgstr "تم البت في هذا الغياب بالفعل."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "This absence is not waiting for an errand approval."
+msgstr "هذا الغياب لا ينتظر اعتماد مأمورية."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"This annual leave runs past %(last)s, the end of %(employee)s's leave year. "
+"Enter it as two requests, one in each year."
+msgstr ""
+"هذه الإجازة السنوية تتجاوز %(last)s، نهاية سنة الإجازات لـ %(employee)s. "
+"سجّلها طلبين، واحدًا في كل سنة."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_search
+msgid "This financial month"
+msgstr "الشهر المالي الحالي"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_employee_form_retail_leave_balance
+msgid "This leave year"
+msgstr "سنة الإجازة الحالية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_streak.py:0
+msgid "This run of absences has already been decided."
+msgstr "هذا الغياب المتتالي حُسم من قبل."
+
+#. module: ar_leave
+#: model:ir.model.constraint,message:ar_leave.constraint_retail_absence_streak_run_unique
+msgid "This run of absences is already recorded."
+msgstr "هذا الغياب المتتالي مسجّل بالفعل."
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_hr_leave
+msgid "Time Off"
+msgstr "الإجازات"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_hr_leave_type
+msgid "Time Off Type"
+msgstr "نوع الإجازة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_public_holiday__date_to
+msgid "To"
+msgstr "إلى"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_streak__state__open
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_streak_search
+msgid "To decide"
+msgstr "يلزمه قرار"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__notified_day_before
+msgid "Told the branch the day before"
+msgstr "أبلغ الفرع قبلها بيوم"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_unpaid_leave.py:0
+msgid ""
+"Two childcare leaves are at least two years apart (Article 57); the last one"
+" ended on %(end)s."
+msgstr ""
+"يجب أن تفصل سنتان على الأقل بين إجازتَي رعاية الطفل (المادة ٥٧)؛ وانتهت "
+"آخرها في %(end)s."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "Two days left before the close, and %(count)s absences still waiting."
+msgstr "بقي يومان على القفل، و%(count)s غياب لا يزال منتظرًا."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__activity_exception_decoration
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_leave_adjustment_form
+msgid ""
+"Type the balance as it should be on the date -- the opening balance from\n"
+"                        the paper file, say -- or the days to add or remove. Once saved it is not\n"
+"                        edited: a mistake is put right with another adjustment."
+msgstr ""
+"اكتبوا الرصيد الذي يجب أن يكون في التاريخ (الرصيد الافتتاحي من الملف الورقي "
+"مثلًا) أو الأيام التي تُضاف أو تُخصم. بعد الحفظ لا يُعدَّل: يُصحَّح الخطأ "
+"بتعديل آخر."
+
+#. module: ar_leave
+#: model:ir.actions.act_window,name:ar_leave.action_leave_carryover
+#: model:ir.ui.menu,name:ar_leave.menu_leave_carryover
+msgid "Unused Annual Leave"
+msgstr "رصيد الإجازة السنوية غير المستخدم"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_leave_carryover
+msgid "Unused Annual Leave Decision"
+msgstr "قرار رصيد الإجازات غير المستخدم"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid "Unused annual leave: carry or pay?"
+msgstr "رصيد إجازات غير مستخدم: ترحيل أم صرف؟"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid ""
+"Unused days brought to %(days)s: the leave year's balance moved by %(drift)s"
+" day(s) after it closed."
+msgstr ""
+"أصبحت الأيام المتبقية %(days)s: تغيّر رصيد سنة الإجازات %(drift)s يوم بعد "
+"إقفالها."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"Unused leave days HR decided to pay in cash: nothing is paid until you "
+"approve."
+msgstr ""
+"أيام إجازة لم تُؤخذ وقررت الموارد البشرية صرفها نقدًا: لا صرف إلا بموافقتك."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Unused leave to decide"
+msgstr "رصيد إجازة غير مستخدم يحتاج قرارًا"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_res_users
+msgid "User"
+msgstr "المستخدم"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__state__submitted
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_search
+msgid "Waiting for HR"
+msgstr "بانتظار الموارد البشرية"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__state__errand
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_search
+msgid "Waiting for the errand approval"
+msgstr "ينتظر اعتماد المأمورية"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__website_message_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__website_message_ids
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__website_message_ids
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_streak__website_message_ids
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_carryover__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__outcome
+msgid "What HR's approval did to the day."
+msgstr "ما فعله اعتماد الموارد البشرية باليوم."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__balance_note
+msgid "What approval would do"
+msgstr "نتيجة الاعتماد"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+msgid "What it was"
+msgstr "نوع الغياب"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_adjustment__target
+msgid ""
+"What the balance should be on this date. The system records the difference "
+"from what it works out itself."
+msgstr ""
+"الرصيد الذي يجب أن يكون في هذا التاريخ. يسجّل النظام الفرق بينه وبين ما "
+"يحسبه."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_hr_leave__retail_unpaid_details
+msgid ""
+"What the leave is for, in a few words. Required when the reason is Other."
+msgstr "سبب الإجازة في كلمتين. مطلوب عندما يكون السبب «أخرى»."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_adjustment__current_balance
+msgid ""
+"What the system works out for this balance on the date above, before this "
+"adjustment."
+msgstr "ما حسبه النظام لهذا الرصيد في التاريخ أعلاه، قبل هذا التعديل."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_hr_leave__retail_policy_note
+msgid "What the work regulation says about this kind of leave."
+msgstr "ما تنص عليه اللائحة لهذا النوع من الإجازات."
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_task_board
+msgid "What waits on the current user"
+msgstr "المهام المنتظرة للمستخدم"
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_leave_carryover
+msgid ""
+"When an employee's leave year ends with days unused, they appear here for HR to\n"
+"               carry them into the next year or pay them in cash."
+msgstr ""
+"عند انتهاء سنة إجازة موظف ولديه أيام غير مستخدمة تظهر هنا لتقرر الموارد "
+"البشرية ترحيلها للسنة التالية أو صرفها نقدًا."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__errand_destination
+msgid ""
+"Where the employee was sent. Optional; the reason is what the approver "
+"reads."
+msgstr "المكان الذي أُرسل إليه الموظف. اختياري؛ السبب هو ما يقرؤه المعتمد."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_leave_adjustment__reason
+msgid ""
+"Where the figure comes from: the paper file, a decision, a correction of an "
+"earlier adjustment."
+msgstr "مصدر الرقم: الملف الورقي، أو قرار، أو تصحيح لتعديل سابق."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_errand_form
+msgid "Who asked"
+msgstr "من طلب"
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_public_holiday
+msgid ""
+"Whoever works one, has it as a rest day or is on leave over it earns a day of\n"
+"               official holiday balance. Head office is closed for them."
+msgstr ""
+"من يعمل فيها، أو تقع في يوم راحته، أو يكون في إجازة وقتها، يحصل على يوم في "
+"رصيد الإجازات الرسمية. والإدارة مغلقة فيها."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_streak_wizard_form
+msgid "Why the employee was away"
+msgstr "سبب غياب الموظف"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_errand_refusal_form
+msgid "Why the errand is not approved"
+msgstr "سبب عدم اعتماد المأمورية"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__classification__permission
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_month_close_fix_absence__classification__permission
+msgid "With permission"
+msgstr "بإذن"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_absence_review__classification__unexcused
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_month_close_fix_absence__classification__unexcused
+msgid "Without permission"
+msgstr "بدون إذن"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_employee_form_retail_leave_balance
+msgid ""
+"Work regulation, clause 10: nothing is due before six months of service;\n"
+"                        the first year is proportional to the time served; then 21 days a year,\n"
+"                        30 after ten continuous years or at fifty. The balance is renewed for everybody\n"
+"                        on 1 January, from 2027. Days left at the end of a year are carried or paid\n"
+"                        in cash, as HR decides."
+msgstr ""
+"لائحة العمل، بند 10: لا تستحق إجازة قبل ستة أشهر من الخدمة، والسنة الأولى "
+"بنسبة المدة، ثم 21 يومًا سنويًا، و30 يومًا بعد عشر سنوات متصلة أو سن "
+"الخمسين. يتجدد الرصيد لجميع الموظفين يوم 1 يناير بدءًا من 2027، والأيام "
+"المتبقية في نهاية السنة تُرحّل أو تُصرف نقدًا بقرار الموارد البشرية."
+
+#. module: ar_leave
+#: model:ir.actions.server,name:ar_leave.cron_close_leave_years_ir_actions_server
+msgid "Work regulation: unused annual leave at the end of each leave year"
+msgstr "لائحة العمل: رصيد الإجازات غير المستخدم في نهاية كل سنة إجازة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_streak__day_count
+msgid "Working days absent"
+msgstr "أيام العمل التي غاب فيها"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "Write the reason for refusing before refusing."
+msgstr "اكتب سبب الرفض قبل الرفض."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+#: code:addons/ar_leave/models/retail_absence_streak.py:0
+msgid "Write the reason for the errand."
+msgstr "اكتب سبب المأمورية."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_unpaid_leave.py:0
+msgid "Write what the unpaid leave is for when the reason is Other."
+msgstr "اكتب غرض الإجازة بدون أجر عندما يكون السبب «أخرى»."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__year_end
+msgid "Year End"
+msgstr "نهاية السنة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_leave_carryover__year_start
+msgid "Year Start"
+msgstr "بداية السنة"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "Your own absence is decided by somebody else."
+msgstr "غيابك الشخصي يقرره شخص آخر غيرك."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "Your own errand is approved by somebody else."
+msgstr "مأموريتك الشخصية يوافق عليها شخص آخر غيرك."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_adjustment.py:0
+msgid "Your own leave balance is adjusted by another member of HR."
+msgstr "رصيد إجازاتك يعدّله موظف آخر من الموارد البشرية، لا أنت."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/hr_leave.py:0
+msgid "Your own leave is decided by somebody else."
+msgstr "إجازتك الشخصية يقررها شخص آخر غيرك."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_leave_policy.py:0
+msgid "Your own unused leave is decided by another member of HR."
+msgstr "إجازتك غير المأخوذة يقرر فيها موظف آخر من الموارد البشرية، لا أنت."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_gm_gaps.py:0
+msgid "paying %(name)s %(days)s unused leave day(s) in cash"
+msgstr "صرف %(days)s يوم إجازة غير مستخدمة نقدًا لـ%(name)s"
+
+#. module: ar_leave
+#. odoo-javascript
+#: code:addons/ar_leave/static/src/absence_gate/absence_gate.xml:0
+msgid "waiting for you"
+msgstr "في انتظارك"
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_paternity
+msgid "إجازة أبوة"
+msgstr ""
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_unpaid
+msgid "إجازة بدون أجر"
+msgstr ""
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_hajj
+msgid "إجازة حج"
+msgstr ""
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_marriage
+msgid "إجازة زواج"
+msgstr ""
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_annual
+msgid "إجازة سنوية"
+msgstr ""
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_sick
+msgid "إجازة مرضية"
+msgstr ""
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_maternity
+msgid "إجازة وضع"
+msgstr ""
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_bereavement
+msgid "إجازة وفاة"
+msgstr ""
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_holiday_compensation
+msgid "بدل إجازة رسمية"
+msgstr ""
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_month_close_fix.py:0
+msgid ""
+"%(who)s reminds you: %(count)s absence(s) in %(period)s wait for you. The "
+"month cannot close until each is decided."
+msgstr ""
+"%(who)s يذكّرك: هناك %(count)s غياب في %(period)s ينتظر قرارك. لن يُقفل "
+"الشهر حتى يُقرَّر كل غياب."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix__absence_count
+msgid "Absence Count"
+msgstr "عدد الغياب"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_month_close_fix_absence
+msgid "Absence Holding the Month Close"
+msgstr "غياب يوقف قفل الشهر"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix__absence_line_ids
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Absences"
+msgstr "الغياب"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Absences not yet decided"
+msgstr "غياب لم يحسم بعد"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Approve the ticked"
+msgstr "اعتماد المحدد"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__decide
+msgid "Decide"
+msgstr "القرار"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Done ✓"
+msgstr "تم ✓"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Holds the close"
+msgstr "يوقف القفل"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__may_refuse
+msgid "May Refuse"
+msgstr "له الرفض"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_month_close_fix.py:0
+msgid "Not yours to decide."
+msgstr "ليس لك أن تقرر فيه."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Reason for refusing (needed to refuse)"
+msgstr "سبب الرفض (مطلوب للرفض)"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix__absence_reason
+msgid "Reason for refusing absences"
+msgstr "سبب رفض الغياب"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Refuse the ticked"
+msgstr "رفض المحدد"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__remind
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Remind"
+msgstr "إرسال تذكير"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Remind the others"
+msgstr "ذكّر الآخرين"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid "Select all"
+msgstr "اختيار الكل"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix__absence_select_all
+msgid "Select all absences"
+msgstr "اختيار كل الغياب"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__selected
+msgid "Selected"
+msgstr "مختار"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_month_close_fix
+msgid "Settle What Holds the Month Close"
+msgstr "حلّ مشاكل قفل الشهر"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_month_close_fix_absence__classify
+msgid "The type and the reason can still be chosen on this row."
+msgstr "لا يزال ممكنًا تحديد نوع الغياب وسببه من هذا السطر."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__holder
+msgid "Waiting for"
+msgstr "لدى من الآن"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__note
+msgid "Why not you"
+msgstr "لمَ لست أنت"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_month_close_fix.py:0
+msgid "With the %(approver)s"
+msgstr "عند %(approver)s"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_month_close_fix_absence__wizard_id
+msgid "Wizard"
+msgstr "الشاشة"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_month_close_fix.py:0
+msgid "Your own absence: somebody else decides it."
+msgstr "هذا غيابك أنت: يقرر فيه شخص آخر."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid ""
+"The last recalculation of %(name)s found %(count)s absences nobody has "
+"classified yet. Classify them, then ask the General Manager again."
+msgstr ""
+"آخر إعادة حساب لـ %(name)s وجدت %(count)s غياب لم يصنّفه أحد بعد. صنّفها، ثم"
+" اطلب من المدير العام مرة أخرى."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid ""
+"%(employee)s has no day of annual leave left on %(date)s, so the absence "
+"cannot be annual leave. Choose with permission instead: one day from pay, "
+"without the penalty."
+msgstr ""
+"%(employee)s ليس له أي يوم إجازة سنوية متبقٍّ يوم %(date)s، فلا يمكن أن يكون"
+" الغياب إجازة سنوية. اختر «بإذن» بدلًا منها: يوم من الأجر بدون جزاء."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid ""
+"%(employee)s's absence on %(date)s was decided by hand on the attendance "
+"day. Change it there, or take that decision back there."
+msgstr ""
+"غياب %(employee)s يوم %(date)s قُرّر يدويًا على يوم الحضور. غيّره من هناك، "
+"أو ألغِ القرار من هناك."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"%(leave)s was recorded by HR's decision on the attendance day of %(date)s. "
+"Take it back from the day itself, with «Back to the automatic calculation»."
+msgstr ""
+"%(leave)s سُجّلت بقرار الموارد البشرية على يوم الحضور %(date)s. ألغها من "
+"اليوم نفسه، بزر «رجوع للحساب الأوتوماتيك»."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"A day off from the official holiday balance (%(left)s left), nothing "
+"deducted."
+msgstr "يوم بدل من رصيد الإجازات الرسمية (المتبقي %(left)s)، بدون خصم."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid "A leave is tied to an attendance day by HR's decision on it only."
+msgstr "لا تُربط الإجازة بيوم حضور إلا بقرار الموارد البشرية عليه."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_streak_form
+msgid ""
+"Absent on every working day from the first absence to the last. Left the\n"
+"                        job opens Departures with the last day set to the day before the first\n"
+"                        absence; Leave asks for a leave over these days, approved the usual way;\n"
+"                        Official errand records the days as an errand when HR presses it, or\n"
+"                        sends them to HR from the branch. Until one is chosen, every day stays an\n"
+"                        absence."
+msgstr ""
+"غائب كل أيام العمل من أول غياب إلى آخره. «ترك العمل» يفتح المغادرات وآخر يوم"
+" فيها اليوم السابق لأول غياب؛ «إجازة» تطلب إجازة على هذه الأيام وتُعتمد "
+"بالطريقة المعتادة؛ «مأمورية رسمية» تسجّل الأيام مأمورية إذا ضغطتها الموارد "
+"البشرية، أو ترسلها إلى الموارد البشرية من الفرع. وحتى يُختار أحدها، يبقى كل "
+"يوم غيابًا."
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day__hr_decision__excused
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day_decision__choice__excused
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_day_form_leave_decision
+msgid "Absent with permission"
+msgstr "غياب بإذن"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"An annual leave request for the day, approved by HR: one day from the annual"
+" leave balance (%(left)s left)."
+msgstr ""
+"طلب إجازة سنوية لليوم تعتمده الموارد البشرية: يوم من رصيد الإجازة السنوية "
+"(المتبقي %(left)s)."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day_decision__certificate_name
+msgid "Certificate file name"
+msgstr "اسم ملف الشهادة"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day__hr_decision__holiday
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day_decision__choice__holiday
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_day_form_leave_decision
+msgid "Day off for an official holiday"
+msgstr "بدل إجازة رسمي"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"Decided by hand by %(name)s: %(kind)s with nothing left to take it from, so "
+"only the day not worked is deducted (%(days)s day), without the penalty."
+msgstr ""
+"قرار يدوي من %(name)s: %(kind)s ولا يوجد رصيد يُخصم منه، فيُخصم يوم الغياب "
+"فقط (%(days)s يوم) بدون جزاء."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"Decided by hand by %(name)s: %(kind)s, one day taken from the annual leave "
+"balance, nothing deducted."
+msgstr ""
+"قرار يدوي من %(name)s: %(kind)s، أُخذ يوم من رصيد الإجازة السنوية، بدون خصم."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"Decided by hand by %(name)s: %(kind)s, recorded as a leave request HR "
+"approved, nothing deducted for the day."
+msgstr ""
+"قرار يدوي من %(name)s: %(kind)s، مسجّلة كطلب إجازة اعتمدته الموارد البشرية، "
+"ودون خصم لليوم."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid "Decided by hand on the attendance day by %(name)s: %(decision)s."
+msgstr "قُرّر يدويًا على يوم الحضور من %(name)s: %(decision)s."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__by_day_decision
+msgid "Decided on the attendance day"
+msgstr "قُرّر على يوم الحضور"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day__hr_decision
+msgid "HR Decision"
+msgstr "قرار الـ HR"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_retail_attendance_day_decision
+msgid "HR Decision on an Attendance Day"
+msgstr "قرار الـ HR على يوم حضور"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__by_day_decision
+msgid ""
+"HR decided the attendance day itself by hand, and this absence with it. It "
+"changes on the day, and opens again only when HR takes that decision back "
+"there."
+msgstr ""
+"قررت الموارد البشرية يوم الحضور نفسه يدويًا، ومعه هذا الغياب. يُغيَّر من "
+"اليوم، ولا يُفتح مرة أخرى إلا عندما تلغي الموارد البشرية القرار هناك."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+msgid ""
+"HR decided this absence by hand on the attendance day. It changes there,\n"
+"                        and opens again here only when that decision is taken back on the day."
+msgstr ""
+"قررت الموارد البشرية هذا الغياب يدويًا على يوم الحضور. يُغيَّر من هناك، ولا "
+"يُفتح هنا مرة أخرى إلا عند إلغاء القرار على اليوم."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Leave requests waiting"
+msgstr "طلبات إجازة منتظرة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_absence_review__may_classify
+msgid "May Classify"
+msgstr "له التصنيف"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day_decision__certificate
+msgid "Medical certificate"
+msgstr "الشهادة الطبية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "No balance left: it cannot be approved as annual leave."
+msgstr "لا يوجد رصيد: لا يمكن اعتمادها إجازة سنوية."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid "No day of annual leave left, so it cannot be recorded as annual leave."
+msgstr "لا يوجد يوم إجازة سنوية متبقٍّ، فلا يمكن تسجيلها إجازة سنوية."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"Official errands HR sent you for approval before it approved errands itself:"
+" the company sent the person out."
+msgstr ""
+"مأموريات أرسلتها لك الموارد البشرية لتعتمدها قبل أن تعتمد هي المأموريات "
+"بنفسها: الشركة أرسلت الموظف في مهمة."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"One day from the annual leave balance (%(left)s left), nothing deducted."
+msgstr "يوم من رصيد الإجازة السنوية (المتبقي %(left)s)، بدون خصم."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"Past the seven casual days of the leave year, or no balance left: one day "
+"deducted, without the penalty."
+msgstr ""
+"تجاوز الأيام العارضة السبعة في السنة، أو لا يوجد رصيد: يُخصم يوم بدون جزاء."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"Recorded and approved by %(name)s with the HR decision on the attendance "
+"day: %(reason)s"
+msgstr ""
+"سُجّلت واعتُمدت من %(name)s بقرار الموارد البشرية على يوم الحضور: %(reason)s"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_leave__retail_day_decision_id
+msgid "Recorded by the HR Decision on"
+msgstr "سُجّلت بقرار الـ HR على يوم"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day__hr_decision__sick
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day_decision__choice__sick
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_day_form_leave_decision
+msgid "Sick leave"
+msgstr "إجازة مرضية"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid "Taken back with the HR decision on the attendance day."
+msgstr "أُلغيت مع قرار الموارد البشرية على يوم الحضور."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_retail_attendance_day_decision__choice
+msgid "The day was"
+msgstr "اليوم كان"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"The decision made by hand on the attendance day was taken back by %(name)s: "
+"the absence waits to be classified again."
+msgstr ""
+"%(name)s ألغى القرار اليدوي على يوم الحضور: الغياب ينتظر التصنيف من جديد."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid ""
+"This absence has already been decided, so what it was classified as can no "
+"longer change."
+msgstr "حُسم هذا الغياب بالفعل، فلم يعد ممكنًا تغيير نوعه."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_attendance_day__hr_decision
+msgid ""
+"What HR decided this day was, by hand and with a reason. It holds through "
+"every recalculation until HR takes it back; the system's own calculation "
+"stays beside it."
+msgstr ""
+"ما قررته الموارد البشرية لهذا اليوم، يدويًا وبسبب. يبقى ثابتًا مع كل إعادة "
+"حساب حتى ترجعه الموارد البشرية، ويبقى حساب النظام ظاهرًا بجانبه."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__errand_approver_role
+msgid ""
+"Who an errand was sent to for approval before HR approved errands itself: "
+"the general manager for head office, the operations manager for the "
+"branches."
+msgstr ""
+"من كانت المأمورية تُرسل إليه لاعتمادها قبل أن تعتمد الموارد البشرية "
+"المأموريات بنفسها: المدير العام للإدارة، ومدير التشغيل للفروع."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"A sick leave for the day, approved by HR and paid as sick leave is. Attach "
+"the medical certificate here when HR has it."
+msgstr ""
+"إجازة مرضية لليوم، تعتمدها الموارد البشرية وتُصرف كأي إجازة مرضية. ارفع "
+"الشهادة الطبية هنا إن كانت لديك."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_search
+msgid "Branches"
+msgstr "الفروع"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"Decided by hand by %(name)s: absent with permission, one day deducted, "
+"without the penalty."
+msgstr "قرار يدوي من %(name)s: غياب بإذن، خُصم يوم بدون جزاء."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"One day deducted, without the penalty. For a day that should come from the "
+"annual leave balance, choose annual leave."
+msgstr ""
+"يُخصم يوم بدون جزاء. وإذا كان اليوم يجب أن يُخصم من رصيد الإجازة السنوية، "
+"فاختر إجازة سنوية."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid ""
+"One day from pay, without the penalty. For a day that should come from the "
+"leave balance, choose annual leave."
+msgstr ""
+"يوم من الراتب بدون جزاء. وإذا كان اليوم يجب أن يُخصم من رصيد الإجازات، فاختر"
+" إجازة سنوية."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__classification
+msgid ""
+"Without permission: a day and a half from pay, the day not worked and half a"
+" day's penalty. With permission: one day from pay, without any penalty. "
+"Casual leave: the day comes from the leave balance, or one day from pay when"
+" there is none. Annual leave: the day comes from the leave balance, and is "
+"approved only while there is a day in it. Official errand: nothing is "
+"deducted once HR approves it."
+msgstr ""
+"بدون إذن: يُخصم يوم ونصف من الراتب، يوم الغياب ونصف يوم جزاء. بإذن: يوم من "
+"الراتب بدون أي جزاء. إجازة عارضة: يُخصم اليوم من رصيد الإجازات، أو يوم من "
+"الراتب إن لم يوجد رصيد. إجازة سنوية: يُخصم اليوم من رصيد الإجازات، ولا "
+"تُعتمد إلا ما دام في الرصيد يوم. مأمورية رسمية: لا خصم فور اعتماد الـHR لها."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid ""
+"%(day)s is an official holiday, which already gives a day of the official "
+"holiday balance. The rest day worked stays overtime."
+msgstr ""
+"يوم %(day)s إجازة رسمية، وله يوم في رصيد الإجازات الرسمية أصلًا. ويبقى يوم "
+"الراحة الذي عُمل فيه أجرًا إضافيًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid ""
+"%(day)s is no longer a weekly rest day worked, or is an official holiday: "
+"the compensatory rest day given for it was taken back."
+msgstr ""
+"يوم %(day)s لم يعد يوم راحة عُمل فيه، أو أصبح إجازة رسمية: أُلغي بدل الراحة "
+"الخاص به."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid ""
+"%(day)s is on a confirmed payslip, so its overtime is settled and cannot "
+"become a day off."
+msgstr ""
+"يوم %(day)s ضمن قسيمة راتب مؤكدة، فأُقفل أجره الإضافي ولا يمكن تحويله إلى "
+"يوم راحة."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid ""
+"%(employee)s already took or asked for the compensatory rest day of %(day)s."
+" Cancel that leave first."
+msgstr ""
+"%(employee)s أخذ أو طلب بدل راحة يوم %(day)s بالفعل. ألغوا هذه الإجازة "
+"أولًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_public_holiday.py:0
+msgid ""
+"%(employee)s has %(left)s day(s) left of «%(leave)s» in %(year)s and asked "
+"for %(days)s."
+msgstr ""
+"تبقّى لـ%(employee)s %(left)s يوم من «%(leave)s» في %(year)s، والمطلوب "
+"%(days)s."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid ""
+"%(who)s gave a compensatory rest day for %(day)s instead of its overtime."
+msgstr "%(who)s منح بدل راحة عن يوم %(day)s بدلًا من أجره الإضافي."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid ""
+"%(who)s took back the compensatory rest day of %(day)s: it is overtime "
+"again."
+msgstr "%(who)s ألغى بدل راحة يوم %(day)s: عاد اليوم أجرًا إضافيًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid ""
+"A compensatory rest day is given for a weekly rest day worked whose overtime"
+" is waiting or approved."
+msgstr ""
+"يُمنح بدل الراحة عن يوم راحة أسبوعية عُمل فيه، وأجره الإضافي لا يزال منتظرًا"
+" أو معتمدًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_attendance_day_decision.py:0
+msgid ""
+"A day off for a weekly rest day worked (%(left)s left), nothing deducted."
+msgstr "يوم إجازة عن يوم راحة عُمل فيه (المتبقي %(left)s)، بدون أي خصم."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_overtime_form_rest_compensation
+msgid "Back to Overtime"
+msgstr "رجوع للإضافي"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_overtime_form_rest_compensation
+msgid "Compensatory Rest Day Instead"
+msgstr "راحة بدل الأجر الإضافي"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_rest_used
+msgid "Compensatory days taken this year"
+msgstr "أيام بدل الراحة المأخوذة هذه السنة"
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_rest_balance
+msgid "Compensatory rest balance"
+msgstr "رصيد بدل الراحة"
+
+#. module: ar_leave
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day__hr_decision__rest_compensation
+#: model:ir.model.fields.selection,name:ar_leave.selection__retail_attendance_day_decision__choice__rest_compensation
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_day_form_leave_decision
+msgid "Compensatory rest day"
+msgstr "بدل راحة"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_employee_form_retail_rest_balance
+msgid "Compensatory rest this year"
+msgstr "بدل راحة هذه السنة"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid "HR gave a compensatory rest day for %(day)s, so none of it is paid."
+msgstr "منحت الـHR بدل راحة عن يوم %(day)s، فلا يُصرف عنه أي مبلغ."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid "HR gave a compensatory rest day for this day. HR takes it back first."
+msgstr "منحت الـHR بدل راحة عن هذا اليوم. يجب أن تلغيه الـHR أولًا."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid "No compensatory rest day was given for this day."
+msgstr "لم يُمنح بدل راحة عن هذا اليوم."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid "Only HR chooses between overtime and a compensatory rest day."
+msgstr "الـHR وحدها تختار بين الأجر الإضافي وبدل الراحة."
+
+#. module: ar_leave
+#: model:ir.model.fields,field_description:ar_leave.field_hr_employee__retail_rest_earned
+msgid "Rest days given back this year"
+msgstr "أيام راحة عُمل فيها وحُوّلت إلى بدل راحة هذه السنة"
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_attendance_overtime_form_rest_compensation
+msgid ""
+"The employee gets a paid day off for this rest day and its overtime is not "
+"paid. Continue?"
+msgstr ""
+"سيحصل الموظف على يوم إجازة مدفوع عن يوم الراحة هذا، ولن يُصرف أجره الإضافي. "
+"هل نتابع؟"
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_hr_employee__retail_rest_balance
+msgid ""
+"Weekly rest days worked that HR gave back as days off instead of overtime, "
+"less the days taken or asked for. Lapses at the end of the year."
+msgstr ""
+"أيام الراحة الأسبوعية التي عُمل فيها ومنحت عنها الـHR يوم راحة بدل الأجر "
+"الإضافي، ناقص الأيام المأخوذة أو المطلوبة. يسقط آخر السنة."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_rest_compensation.py:0
+msgid "Your own rest day is decided by another HR officer."
+msgstr "يوم راحتك أنت يقرره موظف آخر في الـHR."
+
+#. module: ar_leave
+#: model:hr.leave.type,name:ar_leave.leave_type_rest_compensation
+msgid "بدل راحة"
+msgstr "بدل راحة"
+
+#. module: ar_leave
+#: model:ir.model,name:ar_leave.model_hr_attendance
+msgid "Attendance"
+msgstr "الحضور"
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_absence_review.py:0
+msgid "An absence is classified by HR."
+msgstr "الموارد البشرية هي التي تصنّف الغياب."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"Days people were absent: on the roster, no leave, not one scan. Until you "
+"decide them they count as without permission."
+msgstr ""
+"أيام غاب فيها موظفون: في الجدول، بدون إجازة ولا أي بصمة. وحتى تقرر فيها "
+"تُحسب بدون إذن."
+
+#. module: ar_leave
+#: model_terms:ir.actions.act_window,help:ar_leave.action_absence_review
+msgid ""
+"Every absence the attendance records opens here. HR says whether it was\n"
+"               with permission, casual leave or without permission, and approves it."
+msgstr ""
+"كل غياب يسجّله الحضور يُفتح هنا. الموارد البشرية تحدد هل كان\n"
+"               بإذن أو عارضة أو بدون إذن، وتعتمده."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid ""
+"Every leave request still waiting: the branches', those with no manager to "
+"approve them, and every sick leave."
+msgstr ""
+"كل طلب إجازة لا يزال منتظرًا: طلبات الفروع، ومن ليس له مدير يعتمده، وكل "
+"إجازة مرضية."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_month_close_fix_form_leave
+msgid ""
+"HR says what each absence was and approves or refuses it, an official errand"
+" included. Nobody decides their own absence."
+msgstr ""
+"الموارد البشرية تحدد نوع كل غياب وتعتمده أو ترفضه، والمأمورية الرسمية أيضًا."
+" ولا يقرر أحد في غيابه هو."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "Pick the “Absence type” on the row, and write the reason."
+msgstr "اختار «نوع الغياب» من على السطر، واكتب السبب."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__may_classify
+msgid ""
+"What the absence was can still be chosen by the person looking: HR, until it"
+" is decided."
+msgstr ""
+"لا يزال ممكنًا اختيار نوع الغياب ممن يفتح الشاشة: الموارد البشرية، حتى "
+"يُقرَّر فيه."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_month_close_fix_absence__decide
+msgid ""
+"What the person looking may do with the row. Empty: it is not theirs to "
+"decide."
+msgstr "ما يستطيع من يفتح الشاشة فعله بالسطر. فارغ: القرار ليس له."
+
+#. module: ar_leave
+#: model:ir.model.fields,help:ar_leave.field_retail_absence_review__reason
+msgid "Why the employee was away."
+msgstr "سبب غياب الموظف."
+
+#. module: ar_leave
+#: model_terms:ir.ui.view,arch_db:ar_leave.view_absence_review_form
+msgid ""
+"Without permission: a day and a half is deducted from pay, the day not\n"
+"                        worked and half a day's penalty. With permission or casual leave: the day comes from the\n"
+"                        employee's annual leave balance, or, with no balance left, one day is\n"
+"                        deducted from pay without any penalty. Annual leave: the day comes from the\n"
+"                        balance, and only while there is a day in it. Casual leave is at most seven\n"
+"                        days in the leave year. An official errand costs nothing once HR approves it.\n"
+"                        Until HR decides it the absence stays without permission."
+msgstr ""
+"بدون إذن: يُخصم يوم ونصف من الراتب، يوم الغياب ونصف يوم جزاء. بإذن أو عارضة: يُؤخذ اليوم من رصيد\n"
+"                        الإجازة السنوي، وإن لم يوجد رصيد يُخصم\n"
+"                        يوم من الراتب بدون جزاء. سنوي: يُؤخذ اليوم من\n"
+"                        الرصيد، فقط إن وُجد رصيد. العارضة سبعة\n"
+"                        أيام على الأكثر في سنة الإجازة. المأمورية الرسمية لا تخصم شيئًا بعد أن تعتمدها الموارد البشرية.\n"
+"                        وحتى تقرر الموارد البشرية، يبقى الغياب بدون إذن."
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "employee_id.leave_manager_id"
+msgstr ""
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "employee_id.user_id"
+msgstr ""
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "errand_approver_role"
+msgstr ""
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "gm_state"
+msgstr ""
+
+#. module: ar_leave
+#. odoo-python
+#: code:addons/ar_leave/models/retail_tasks.py:0
+msgid "state"
+msgstr ""

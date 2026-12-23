@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_attendance.OvertimeWeek">
+        <div t-if="week" class="o_rc_ot_week">
+            <div class="o_rc_ot_week_head">
+                <div class="o_rc_ot_week_title"><i class="fa fa-calendar" aria-hidden="true"/> <t t-esc="week.title"/></div>
+                <div class="o_rc_ot_week_pills">
+                    <span t-att-class="'o_rc_ot_pill ' + (week.all_worked ? 'o_rc_ot_pill_ok' : 'o_rc_ot_pill_gray')">
+                        <i t-if="week.all_worked" class="fa fa-check" aria-hidden="true"/> <t t-esc="week.worked"/></span>
+                    <span class="o_rc_ot_pill o_rc_ot_pill_info" t-esc="week.rest"/>
+                    <span class="o_rc_ot_pill o_rc_ot_pill_gray">Week total <t t-esc="week.total"/></span>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="o_rc_ot_week_table">
+                    <thead><tr>
+                        <th>Day</th><th>Roster shift</th><th>First scan</th><th>Last scan</th>
+                        <th>Hours worked</th><th>Note</th><th/>
+                    </tr></thead>
+                    <tbody>
+                        <tr t-foreach="week.rows" t-as="row" t-key="row.date"
+                            t-att-class="{ o_rc_ot_week_this: row.this, o_rc_ot_week_muted: row.muted }">
+                            <td class="o_rc_ot_week_day" t-esc="row.label"/>
+                            <td t-esc="row.shift"/>
+                            <td class="o_rc_ot_week_num" t-esc="row.in or '—'"/>
+                            <td class="o_rc_ot_week_num" t-esc="row.out or '—'"/>
+                            <td class="o_rc_ot_week_num" t-esc="row.worked or '—'"/>
+                            <td><span t-foreach="row.tags" t-as="tag" t-key="tag_index"
+                                      t-att-class="'o_rc_ot_tag o_rc_ot_tag_' + tag.kind" t-esc="tag.text"/></td>
+                            <td class="text-end">
+                                <button type="button" class="btn btn-link btn-sm o_rc_ot_week_scans"
+                                        t-if="row.in" t-on-click="() => this.scans(row)">Scans</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot><tr>
+                        <td colspan="4">Total</td><td class="o_rc_ot_week_num" t-esc="week.total"/><td colspan="2"/>
+                    </tr></tfoot>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

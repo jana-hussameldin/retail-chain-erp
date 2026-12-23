@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        web.internal_layout carries no logo at all, by design: it is Odoo's lightweight header
+        for internal-only documents (date, company name as text, page numbers), unlike
+        web.external_layout which is the full customer-facing letterhead. Every internal report
+        this project prints (the salary charge report today, more later) inherits it as-is, so the
+        fix belongs on the shared template itself, once, rather than on each report that calls it,
+        so the next report added gets the logo for free, the same reasoning as every other
+        single-source-of-truth decision in this project.
+
+        Placed inside the timestamp's own column, not as a new one: the header row's three
+        columns already sum to the full 12-column grid (3 + offset-2/2 + offset-3/2), so a new
+        sibling column would push the last one onto a second line. Adding to existing content
+        keeps every other column's math untouched.
+    -->
+    <template id="retail_internal_layout_logo" inherit_id="web.internal_layout">
+        <xpath expr="//div[hasclass('header')]/div[hasclass('row')]/div[hasclass('col-3')]"
+               position="inside">
+            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                 style="max-height: 28px; max-width: 100%; display: block; margin-bottom: 2px;"/>
+        </xpath>
+    </template>
+</odoo>

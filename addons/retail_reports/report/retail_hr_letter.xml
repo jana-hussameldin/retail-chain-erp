@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The letters are Arabic whatever the reader's language: they go to Egyptian banks and
+         offices, as the payroll files do. Written straight here rather than through the
+         translation files, so a letter never comes out half in English. -->
+    <template id="report_hr_letter">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.company_id"/>
+                <t t-set="report_title" t-value="{'salary': 'شهادة راتب', 'experience': 'شهادة خبرة', 'breakdown': 'مفردات راتب'}[o.kind]"/>
+                <t t-set="filters" t-value="[('رقم الخطاب', o.number), ('التاريخ', o.issued_on)]"/>
+                <t t-set="department_line" t-value="'الموارد البشرية'"/>
+                <t t-set="printed_on" t-value="o.issued_on"/>
+                <!-- No «prepared by» on a letter: its first box is the HR manager's, and the clerk's
+                     name printed there read as the manager's signature. Who issued it stays on the
+                     record. -->
+                <t t-set="prepared_by" t-value="False"/>
+                <t t-set="signatures" t-value="['مدير الموارد البشرية', 'ختم الشركة']"/>
+                <t t-set="notes" t-value="[]"/>
+                <t t-set="amount_words" t-value="o._retail_amount_words()"/>
+                <t t-set="external" t-value="True"/>
+                <t t-call="retail_reports.report_page">
+                    <div dir="rtl" style="font-size: 14px; line-height: 2.1; text-align: right; margin-top: 18px">
+                        <p><strong>السادة / <span t-out="o.addressed_to or 'لمن يهمه الأمر'"/></strong></p>
+                        <p>تحية طيبة وبعد،</p>
+
+                        <t t-if="o.kind == 'salary'">
+                            <p>
+                                تشهد <span t-out="o.company_id.name"/> بأن السيد/ة
+                                <strong t-out="o.employee_name"/>، الرقم القومي
+                                <strong t-out="o.national_id"/>، يعمل لديها بوظيفة
+                                <strong t-out="o.job_name"/> بـ<span t-out="o.branch_name"/>
+                                منذ <strong t-out="o.hire_date" t-options="{'widget': 'date'}"/>،
+                                ويتقاضى راتبًا شهريًا إجماليًا قدره
+                                <strong t-out="o.total_wage" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                (<span t-out="amount_words"/>).
+                            </p>
+                        </t>
+
+                        <t t-if="o.kind == 'experience'">
+                            <p>
+                                تشهد <span t-out="o.company_id.name"/> بأن السيد/ة
+                                <strong t-out="o.employee_name"/>، الرقم القومي
+                                <strong t-out="o.national_id"/>،
+                                <t t-if="o.left_on">
+                                    قد عمل لديها بوظيفة <strong t-out="o.job_name"/>
+                                    بـ<span t-out="o.branch_name"/> في الفترة من
+                                    <strong t-out="o.hire_date" t-options="{'widget': 'date'}"/>
+                                    إلى <strong t-out="o.left_on" t-options="{'widget': 'date'}"/>.
+                                </t>
+                                <t t-else="">
+                                    يعمل لديها بوظيفة <strong t-out="o.job_name"/>
+                                    بـ<span t-out="o.branch_name"/> منذ
+                                    <strong t-out="o.hire_date" t-options="{'widget': 'date'}"/>
+                                    ولا يزال على رأس عمله حتى تاريخه.
+                                </t>
+                            </p>
+                        </t>
+
+                        <t t-if="o.kind == 'breakdown'">
+                            <p>
+                                تشهد <span t-out="o.company_id.name"/> بأن مفردات الراتب الشهري
+                                للسيد/ة <strong t-out="o.employee_name"/>، الرقم القومي
+                                <strong t-out="o.national_id"/>، الذي يعمل لديها بوظيفة
+                                <strong t-out="o.job_name"/> بـ<span t-out="o.branch_name"/>
+                                منذ <strong t-out="o.hire_date" t-options="{'widget': 'date'}"/>، كالتالي:
+                            </p>
+                            <table class="rc-table" style="width: 60%; margin: 6px auto 12px auto">
+                                <tr><td>الراتب الأساسي</td>
+                                    <td class="rc-num" t-out="o.basic_wage" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></tr>
+                                <tr><td>بدل الانتقال</td>
+                                    <td class="rc-num" t-out="o.transport" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></tr>
+                                <tr class="rc-total"><td>الإجمالي الشهري</td>
+                                    <td class="rc-num" t-out="o.total_wage" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></tr>
+                            </table>
+                            <p>(<span t-out="amount_words"/>)</p>
+                        </t>
+
+                        <p>وقد أُعطيت هذه الشهادة بناءً على طلبه لتقديمها إلى من يهمه الأمر، دون أدنى مسئولية على الشركة.</p>
+                        <p>وتفضلوا بقبول فائق الاحترام،</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_hr_letter" model="ir.actions.report">
+        <field name="name">HR Letter</field>
+        <field name="model">retail.hr.letter</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">retail_reports.report_hr_letter</field>
+        <field name="report_file">retail_reports.report_hr_letter</field>
+        <field name="print_report_name">'%s - %s' % (object.number, object.employee_name)</field>
+        <field name="paperformat_id" ref="paperformat_report_portrait"/>
+        <field name="group_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+</odoo>

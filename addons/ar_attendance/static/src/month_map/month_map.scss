@@ -1,0 +1,125 @@
+// The month at a glance (month_map.js): branch cards, a legend that filters, and a grid of days.
+.o_rc_month_map {
+    // The text's own colour, thinned: $text-muted stays dark on the dark palette.
+    --rc-quiet: color-mix(in srgb, #{$o-main-text-color} 68%, transparent);
+    background-color: $o-webclient-background-color;
+    .o_rc_mm_inner { padding: 1.25rem 1.5rem; }
+    .o_rc_mm_head {
+        display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: 1rem;
+        .btn { border-radius: 10px; font-weight: 700; }
+    }
+    .o_rc_mm_title { font-weight: 800; margin: 0; }
+    .o_rc_good { color: var(--rc-ok); } .o_rc_mid { color: var(--rc-warn); } .o_rc_bad { color: var(--rc-bad); }
+
+    .o_rc_mm_branches {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .6rem;
+        margin-bottom: 1rem;
+    }
+    .o_rc_mm_branch {
+        display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem .5rem;
+        padding: .65rem .8rem; border-radius: 14px; text-align: start;
+        border: 1.5px solid $border-color; background-color: $o-view-background-color;
+        transition: transform .12s ease, border-color .15s ease;
+        &:hover { transform: translateY(-1px); border-color: $o-brand-primary; }
+        &.o_rc_on { border-color: $o-brand-primary; box-shadow: 0 0 0 3px color-mix(in srgb, var(--rc-plum) 18%, transparent); }
+    }
+    .o_rc_mm_branch_name { font-weight: 800; }
+    .o_rc_mm_branch_kept { font-weight: 800; font-size: 1.15rem; grid-row: span 2; }
+    .o_rc_mm_branch_facts { display: flex; gap: .7rem; font-size: .82rem; font-weight: 700; }
+
+    .o_rc_mm_legend {
+        display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: .8rem;
+    }
+    .o_rc_mm_key {
+        display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem;
+        border-radius: 20px; border: 1px solid $border-color; background-color: $o-view-background-color;
+        font-weight: 600; font-size: .85rem;
+        b { font-weight: 800; }
+        &.o_rc_on { border-color: $o-brand-primary; box-shadow: 0 0 0 2px color-mix(in srgb, var(--rc-plum) 20%, transparent); }
+        &.o_rc_mm_key_static { cursor: default; }
+    }
+    .o_rc_mm_empty { padding: 3rem; text-align: center; color: var(--rc-quiet); }
+
+    .o_rc_mm_scroll {
+        overflow-x: auto; border-radius: 16px;
+        border: 1px solid $border-color; background-color: $o-view-background-color;
+    }
+    .o_rc_mm_grid {
+        display: grid; gap: 3px; align-items: center; padding: .9rem; width: max-content;
+        transition: opacity .2s ease;
+        &.o_rc_mm_loading { opacity: .5; }
+    }
+    .o_rc_mm_monthbar { margin-bottom: 1rem; }
+    .o_rc_mm_day {
+        display: flex; flex-direction: column; align-items: center; line-height: 1.2;
+        padding: 3px 0; border-radius: 6px;
+        small { font-size: .75rem; color: var(--rc-quiet); white-space: nowrap; }
+        b { font-size: .88rem; }
+        &.o_rc_fri { background-color: $o-gray-100; color: var(--rc-quiet); }
+    }
+    // The calendar month over its days, and the line where the next one begins.
+    .o_rc_mm_month {
+        text-align: center; font-weight: 700; font-size: .82rem; padding: 4px 0;
+        color: var(--rc-plum-ink); background-color: color-mix(in srgb, var(--rc-plum) 10%, transparent); border-radius: 8px;
+    }
+    .o_rc_mm_month_rest { grid-column: span 4; }
+    .o_rc_mm_start { position: relative; }
+    .o_rc_mm_start::before {
+        content: ""; position: absolute; inset-inline-start: -3px; top: -3px; bottom: -3px;
+        width: 2px; border-radius: 2px; background-color: var(--rc-plum);
+    }
+    .o_rc_mm_sum_head { text-align: center; font-size: .75rem; font-weight: 800; color: var(--rc-quiet); }
+    .o_rc_mm_name {
+        position: sticky; inset-inline-start: 0; z-index: 1;
+        background-color: $o-view-background-color;
+        font-weight: 700; font-size: .85rem; padding-inline-end: .5rem;
+    }
+    .o_rc_mm_person {
+        border: 0; text-align: start; color: $o-main-text-color;
+        &:hover { color: $o-brand-primary; text-decoration: underline; }
+    }
+    .o_rc_mm_cell {
+        height: 1.75rem; border-radius: 6px; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: .72rem; font-weight: 800;
+        transition: transform .1s ease, opacity .15s ease;
+        &:hover { transform: scale(1.15); }
+        &.o_rc_dim { opacity: .12; }
+    }
+    .o_rc_mm_sum { text-align: center; font-weight: 800; font-size: .85rem; }
+    .o_rc_mm_kept { text-align: center; font-weight: 800; font-size: .9rem; }
+    .o_rc_mm_foot { text-align: center; font-weight: 800; font-size: .78rem; border-top: 1px dashed $border-color; padding-top: 4px; }
+    .o_rc_mm_foot_label { color: var(--rc-quiet); font-size: .78rem; border-top: 1px dashed $border-color; padding-top: 4px; }
+
+    .o_rc_t_present { background-color: var(--rc-ok-fill); }
+    .o_rc_t_late { background-color: var(--rc-warn-fill); }
+    // Kept, but left before the end: the kept green ringed with the lateness colour.
+    .o_rc_t_motammem { background-color: var(--rc-ok-fill); box-shadow: inset 0 0 0 2px var(--rc-warn-fill); }
+    .o_rc_t_absent { background-color: var(--rc-bad-fill); }
+    .o_rc_t_leave { background-color: var(--rc-info-fill); }
+    .o_rc_t_review { background-color: var(--rc-manual-fill); }
+    .o_rc_t_rest { background-color: rgba(108, 117, 125, .16); }
+    // A rest day past the month's fourth: shown to HR to decide.
+    .o_rc_t_rest_extra { background-color: rgba(108, 117, 125, .16); box-shadow: inset 0 0 0 2px var(--rc-warn, #f0ad4e); }
+    .o_rc_t_none { background-color: transparent; border: 1px dashed $border-color; }
+    .o_rc_mm_swatch {
+        width: 1.35rem; height: 1.35rem; border-radius: 5px; font-style: normal;
+        display: inline-flex; align-items: center; justify-content: center;
+        color: #fff; font-size: .65rem; font-weight: 800;
+    }
+}
+
+// The system's one look (ar_hr's rc_ui): the head a light card, titles and figures in Kufi.
+.o_rc_month_map {
+    .o_rc_mm_head {
+        padding: 14px 18px; background-color: $o-view-background-color; border: 1px solid $border-color;
+        border-radius: var(--rc-radius-lg); box-shadow: var(--rc-shadow);
+    }
+    .o_rc_mm_title { font-family: var(--rc-kufi); font-weight: 700; font-size: 1.7rem; }
+    .o_rc_mm_branch { border-radius: var(--rc-radius); box-shadow: var(--rc-shadow); }
+    // The ink said outright: a heading takes Odoo's $headings-color, which the dark palette leaves
+    // at its near-black $o-black, and a <button> (the cards, the legend keys) takes the browser's
+    // own text colour rather than the page's -- black on the dark surface, both of them.
+    .o_rc_mm_title, .o_rc_mm_branch, .o_rc_mm_key { color: $o-main-text-color; }
+    .o_rc_mm_branch.o_rc_on { color: #fff; border-color: transparent; background: var(--rc-lead); box-shadow: var(--rc-lead-shadow); * { color: #fff; } }
+}

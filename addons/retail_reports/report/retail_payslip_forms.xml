@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- HR's paper forms, in their own Arabic words, right to left, on the shared letterhead:
+         form 4, the payslip «شريط القبض» (change 16), and form 3, the salary receipt sheet
+         «كشف استلام الراتب» (change 23). The figures come from hr_payslip_form.py. -->
+    <template id="report_payslip_form">
+        <t t-call="web.html_container">
+            <t t-foreach="slips" t-as="slip">
+                <t t-set="report_title" t-value="'شريط القبض ' + slip['month']"/>
+                <t t-set="filters" t-value="[('وقت الطباعة', slip['printed'])] + ([('الحالة', 'مسودة')] if slip['draft'] else [])"/>
+                <t t-set="department_line" t-value="'الموارد البشرية - الرواتب'"/>
+                <t t-set="signatures" t-value="[]"/>
+                <t t-set="notes" t-value="[]"/>
+                <t t-set="ink" t-value="'bw'"/>
+                <t t-call="retail_reports.report_page">
+                    <div dir="rtl" style="text-align: right">
+                        <div class="rc-section">بيانات الموظف</div>
+                        <table class="rc-table">
+                            <tr>
+                                <th style="width: 14%">الفرع</th><td style="width: 36%" t-out="slip['branch']"/>
+                                <th style="width: 14%">نوع الصرف</th><td style="width: 36%" t-out="slip['payment']"/>
+                            </tr>
+                            <tr>
+                                <th>الإدارة</th><td t-out="slip['administration']"/>
+                                <th>الكود</th><td t-out="slip['code']"/>
+                            </tr>
+                            <tr>
+                                <th>القسم</th><td t-out="slip['section']"/>
+                                <th>الاسم</th><td t-out="slip['name']"/>
+                            </tr>
+                            <tr>
+                                <th>الشهر</th><td t-out="slip['month']"/>
+                                <th>الوظيفة</th><td t-out="slip['job']"/>
+                            </tr>
+                        </table>
+                        <!-- One table, as on HR's form, so the two totals share a row. -->
+                        <t t-set="variable_lines" t-value="slip['variable_lines']"/>
+                        <t t-set="deductions" t-value="slip['deductions']"/>
+                        <table class="rc-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 32%">الاستحقاق</th><th class="rc-num" style="width: 18%">القيمة</th>
+                                    <th style="width: 32%">الاستقطاع</th><th class="rc-num" style="width: 18%">القيمة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="range(max(2 + len(variable_lines), len(deductions)))" t-as="i">
+                                    <t t-if="i == 0">
+                                        <td>المرتب الشهري</td><td class="rc-num" t-out="'{:,.2f}'.format(slip['monthly'])"/>
+                                    </t>
+                                    <t t-elif="i == 1">
+                                        <td>مرتب متغير</td><td class="rc-num" t-out="'{:,.2f}'.format(slip['variable'])"/>
+                                    </t>
+                                    <!-- What the variable salary is made of, already inside it: «منها», beside the
+                                         label and not in the amounts column, so nobody adds it twice. -->
+                                    <t t-elif="i - 2 &lt; len(variable_lines)">
+                                        <td colspan="2" style="padding-right: 24px; font-size: 11px" t-out="'منها {}: {:,.2f}'.format(*variable_lines[i - 2])"/>
+                                    </t>
+                                    <t t-else=""><td>&#160;</td><td/></t>
+                                    <t t-if="i &lt; len(deductions)">
+                                        <td t-out="deductions[i][1]"/><td class="rc-num" t-out="'{:,.2f}'.format(deductions[i][2])"/>
+                                    </t>
+                                    <t t-else=""><td>&#160;</td><td/></t>
+                                </tr>
+                                <tr class="rc-total">
+                                    <td>الإجمالي</td><td class="rc-num" t-out="'{:,.2f}'.format(slip['gross'])"/>
+                                    <td>إجمالي الاستقطاعات</td><td class="rc-num" t-out="'{:,.2f}'.format(slip['deductions_total'])"/>
+                                </tr>
+                                <tr class="rc-net">
+                                    <td style="font-weight: bold; font-size: 15px">الصافي</td>
+                                    <td colspan="3" class="rc-num" style="font-weight: bold; font-size: 15px" t-out="'{:,.2f}'.format(slip['net'])"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_salary_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="sheet" t-value="sheets[o.id]"/>
+                <t t-set="department_line" t-value="sheet['department_line']"/>
+                <t t-set="printed_on" t-value="sheet['printed_on']"/>
+                <t t-set="prepared_by" t-value="sheet['prepared_by']"/>
+                <t t-set="notes" t-value="[]"/>
+                <t t-set="ink" t-value="o.ink"/>
+                <t t-if="not sheet['pages']">
+                    <t t-set="report_title" t-value="'كشف استلام الراتب'"/>
+                    <t t-set="filters" t-value="[('الشهر / السنة', sheet['month'])]"/>
+                    <t t-set="signatures" t-value="[]"/>
+                    <t t-call="retail_reports.report_page">
+                        <p class="rc-muted" t-out="sheet['empty']"/>
+                    </t>
+                </t>
+                <!-- One document for the whole sheet: the header counts the pages of a document, and each
+                     section starting one of its own read «1 / 1» on every page. -->
+                <t t-else="">
+                    <t t-set="report_title" t-value="False"/>
+                    <t t-set="filters" t-value="[]"/>
+                    <t t-set="signatures" t-value="sheet['signatures']"/>
+                    <t t-call="retail_reports.report_page">
+                        <!-- The preview has no paper to break: a gap and a rule part the sections there. -->
+                        <div t-foreach="sheet['pages']" t-as="page" t-att-style="None if page_first else 'margin-top: 56px; padding-top: 40px; border-top: 3px dashed #999999' if report_type == 'html' else 'page-break-before: always'">
+                            <t t-call="retail_reports.report_titlebar">
+                                <t t-set="report_title" t-value="'كشف استلام الراتب'"/>
+                                <t t-set="filters" t-value="[('الفرع', page['branch']), ('الإدارة', page['administration']), ('القسم', page['section']), ('الشهر / السنة', sheet['month']), ('تاريخ ووقت الطباعة', sheet['printed_at'])]"/>
+                            </t>
+                            <table dir="rtl" class="rc-table">
+                                <thead>
+                                    <tr>
+                                        <th class="rc-num" style="width: 4%">م</th>
+                                        <th style="width: 8%">الكود</th>
+                                        <th t-attf-style="width: {{ 14 if sheet['by_month'] else 20 }}%">الموظف</th>
+                                        <th t-attf-style="width: {{ 9 if sheet['by_month'] else 12 }}%">الوظيفة</th>
+                                        <th t-if="sheet['by_month']" style="width: 9%">الشهر</th>
+                                        <th class="rc-num" style="width: 10%">الاستحقاقات</th>
+                                        <th class="rc-num" style="width: 10%">الاستقطاعات</th>
+                                        <th class="rc-num" style="width: 10%">المرتب</th>
+                                        <th style="width: 14%">التوقيع</th>
+                                        <th style="width: 12%">ملاحظات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="page['rows']" t-as="row">
+                                        <td class="rc-num" t-out="row_index + 1"/>
+                                        <td style="white-space: nowrap" t-out="row['code']"/>
+                                        <td t-out="row['name']"/>
+                                        <td t-out="row['job']"/>
+                                        <td t-if="sheet['by_month']" t-out="row['month']"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(row['earnings'])"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(row['deductions'])"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(row['net'])"/>
+                                        <td style="height: 34px"/>
+                                        <td style="font-size: 10.5px" t-out="row['notes']"/>
+                                    </tr>
+                                    <tr class="rc-total">
+                                        <td/><td/><td>الإجمالي</td><td/><td t-if="sheet['by_month']"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(page['totals']['earnings'])"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(page['totals']['deductions'])"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(page['totals']['net'])"/>
+                                        <td/><td/>
+                                    </tr>
+                                    <tr t-if="page_last and len(sheet['pages']) &gt; 1" class="rc-total">
+                                        <td/><td/><td>إجمالي الكشف</td><td/><td t-if="sheet['by_month']"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(sheet['totals']['earnings'])"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(sheet['totals']['deductions'])"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(sheet['totals']['net'])"/>
+                                        <td/><td/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_payslip_form" model="ir.actions.report">
+        <field name="name">Payslip (HR Form)</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">retail_reports.report_payslip_form</field>
+        <field name="report_file">retail_reports.report_payslip_form</field>
+        <field name="print_report_name">'Payslip %s %s' % (object.employee_id.name, object.date_to)</field>
+        <field name="paperformat_id" ref="paperformat_report_portrait"/>
+        <field name="binding_model_id" ref="payroll.model_hr_payslip"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(6, 0, [ref('ar_payroll.group_payroll_officer'), ref('hr.group_hr_user'), ref('ar_hr.group_finance_manager'), ref('ar_hr.group_ceo'), ref('ar_hr.group_executive_viewer')])]"/>
+    </record>
+
+    <record id="action_report_salary_receipt" model="ir.actions.report">
+        <field name="name">Salary Receipt Sheet</field>
+        <field name="model">retail.report.salary.receipt</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">retail_reports.report_salary_receipt</field>
+        <field name="report_file">retail_reports.report_salary_receipt</field>
+        <field name="print_report_name">'Salary Receipt Sheet %s to %s' % (object.date_from, object.date_to)</field>
+        <field name="paperformat_id" ref="paperformat_report_portrait"/>
+        <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_user'), ref('ar_hr.group_finance_manager'), ref('ar_hr.group_ceo'), ref('ar_hr.group_executive_viewer'), ref('group_report_all')])]"/>
+    </record>
+
+    <record id="view_report_salary_receipt_form" model="ir.ui.view">
+        <field name="name">retail.report.salary.receipt.form</field>
+        <field name="model">retail.report.salary.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Salary Receipt Sheet">
+                <sheet>
+                    <div class="alert alert-info mb-3" role="status">
+                        The sheet each employee signs when paid: earnings, deductions and net from the payslips, a page per department and section.
+                    </div>
+                    <group>
+                        <group string="Period" name="period">
+                            <label for="date_from" string="From - To"/>
+                            <div class="o_row">
+                                <field name="date_from" class="oe_inline"/>
+                                <i class="oi oi-arrow-right mx-2 text-muted" title="to"/>
+                                <field name="date_to" class="oe_inline"/>
+                            </div>
+                            <div class="d-flex gap-2" colspan="2">
+                                <button name="action_previous_month" type="object"
+                                        string="Previous Month" class="btn-secondary btn-sm"
+                                        icon="fa-chevron-left"/>
+                                <button name="action_current_month" type="object"
+                                        string="Current Month" class="btn-secondary btn-sm"
+                                        icon="fa-calendar-check-o"/>
+                            </div>
+                            <field name="payslip_run_id" options="{'no_create': True}"/>
+                            <field name="status" widget="radio"/>
+                        </group>
+                        <group string="Branches and Departments" name="scope">
+                            <field name="branch_domain" invisible="1"/>
+                            <field name="department_ids" widget="many2many_tags"
+                                   options="{'no_create': True}" domain="branch_domain"
+                                   context="{'hierarchical_naming': False}"
+                                   placeholder="All branches"/>
+                            <field name="unit_domain" invisible="1"/>
+                            <field name="unit_ids" widget="many2many_tags"
+                                   options="{'no_create': True}" domain="unit_domain"
+                                   context="{'retail_with_branch': True}"
+                                   placeholder="Every department of the chosen branches"/>
+                            <field name="employee_domain" invisible="1"/>
+                            <field name="employee_ids" widget="many2many_tags"
+                                   groups="hr.group_hr_user,ar_hr.group_operations_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"
+                                   options="{'no_create': True}" domain="employee_domain"
+                                   placeholder="Every employee of the chosen branches"/>
+                        </group>
+                    </group>
+                    <group name="output">
+                        <field name="output_format" widget="radio" options="{'horizontal': true}"/>
+                        <field name="ink" widget="radio" options="{'horizontal': true}"
+                               invisible="output_format != 'pdf'"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary"
+                            icon="fa-print" data-hotkey="q"/>
+                    <button name="action_preview" type="object" string="Preview"
+                            class="btn-secondary" icon="fa-eye" invisible="output_format != 'pdf'"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_salary_receipt_report" model="ir.actions.act_window">
+        <field name="name">Salary Receipt Sheet</field>
+        <field name="res_model">retail.report.salary.receipt</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

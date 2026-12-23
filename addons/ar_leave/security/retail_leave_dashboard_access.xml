@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The dashboard's own "On leave today" card counts every employee's approved leave, but
+         Finance Manager and Operations Manager — both explicitly allowed to open the dashboard
+         (retail_dashboard's own menu groups) — imply nothing beyond base.group_user, whose
+         only hr.leave rule is "your own requests" (hr_holidays_security.xml). The card rendered
+         for them, but read almost always zero: not broken in a way that raised an error, just
+         wrong in a way nobody could see without comparing it to the real number.
+
+         Read-only, and read only — not hr_holidays.group_hr_holidays_user, which also grants
+         write on everyone's leave. These two roles view the figure; they do not decide leave. -->
+    <record id="hr_leave_rule_finance_manager_read" model="ir.rule">
+        <field name="name">Time Off: Finance Manager reads every employee's</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="groups" eval="[(4, ref('ar_hr.group_finance_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="hr_leave_rule_operations_manager_read" model="ir.rule">
+        <field name="name">Time Off: Operations Manager reads every employee's</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="groups" eval="[(4, ref('ar_hr.group_operations_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Any HR officer decides the leave of somebody whose requests go to HR, and anybody
+         else's too, a branch's included:. An HR officer is not a Time Off officer here and so
+         read no leave but their own. Read and write on everybody's leave but their own; what
+         HR may move it to is hr.leave's own _get_next_states_by_state, extended in
+         models/hr_leave.py, which never lets anybody decide their own. -->
+    <record id="hr_leave_rule_hr_decides" model="ir.rule">
+        <field name="name">Time Off: HR decides anybody's leave but its own</field>
+        <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="domain_force">['|', ('employee_id.user_id', '=', False), ('employee_id.user_id', '!=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

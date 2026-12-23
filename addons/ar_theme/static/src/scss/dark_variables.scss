@@ -1,0 +1,81 @@
+// The dark reading of Odoo's own colour variables. Loaded only inside web.assets_web_dark, and
+// before Odoo's primary_variables.scss, because those are declared with !default and the first
+// value given wins. WHY THE GREY SCALE IS INVERTED RATHER THAN REPLACED Every screen in Odoo, ours
+// included, says "gray-100" for the quietest surface and "gray-900" for the loudest text. Inverting
+// the scale keeps that sentence true in the dark, so a screen nobody has touched still reads
+// correctly. Replacing the scale with unrelated colours would mean editing every screen that uses
+// it. The four values below the scale are the ones Odoo itself derives everything else from, so a
+// component that was never given a dark file still lands on a dark surface with readable text.
+
+// Plain black, after a warm black with the brand's green that read muddy, with column titles and
+// small print too faint to read. Text is a soft white rather than pure white, so a page read all
+// day does not glare; the quiet grey that carries small print and column titles stays at 5:1 or
+// better; the accent is the system's one colour, Odoo's violet, lifted so white text on it still
+// reads.
+
+$o-white: #ededed;
+$o-black: #0a0a0a;
+
+$o-gray-100: #161616;  // quietest surface
+$o-gray-200: #1c1c1c;
+$o-gray-300: #262626;
+$o-gray-400: #3a3a3a;
+$o-gray-500: #8f8f8f;
+$o-gray-600: #a6a6a6;
+$o-gray-700: #c2c2c2;
+$o-gray-800: #dadada;
+$o-gray-900: #ededed;  // loudest text
+
+$o-main-text-color: #e4e4e4;
+$o-view-background-color: #121212;
+$o-webclient-background-color: #0e0e0e;
+$o-brand-lightsecondary: #1c1c1c;
+
+// The accent in the dark: Odoo's violet, deep enough for white text on a button (5.3:1); links and
+// accent text use the lighter reading in dark.scss. The top bar is near-black, not purple.
+$o-brand-odoo: #6f62a8;
+$o-brand-primary: #6f62a8;
+$o-navbar-background: #1a1a1a;
+
+// Bootstrap's own defaults are also !default and are read after this file, so the surfaces it
+// paints directly -- cards, inputs, dropdowns, modals, tables -- are set here too. Without them
+// half of every form stays white on a dark page.
+$body-bg: $o-webclient-background-color;
+$body-color: $o-main-text-color;
+// Headings and list column titles read $headings-color, which otherwise stays near-black on black.
+$headings-color: $o-main-text-color;
+$border-color: #33333380;
+$card-bg: $o-view-background-color;
+$card-border-color: #333333;
+$input-bg: #161616;
+$input-disabled-bg: #1a1a1a;
+$input-color: $o-main-text-color;
+$input-border-color: #3d3d3d;
+$input-placeholder-color: #8f8f8f;
+$dropdown-bg: #1e1e1e;
+$dropdown-link-color: $o-main-text-color;
+$dropdown-link-hover-bg: #2a2a2a;
+$dropdown-border-color: #333333;
+$modal-content-bg: $o-view-background-color;
+$modal-content-border-color: #333333;
+$popover-bg: #1e1e1e;
+$list-group-bg: $o-view-background-color;
+$list-group-border-color: #333333;
+$table-color: $o-main-text-color;
+$table-border-color: #333333;
+$table-striped-bg: #00000018;
+$table-hover-bg: #ffffff0d;
+$nav-tabs-link-active-bg: $o-view-background-color;
+$nav-tabs-link-active-color: $o-main-text-color;
+$nav-tabs-link-active-border-color: #333333 #333333 $o-view-background-color;
+$nav-tabs-border-color: #333333;
+$hr-color: #333333;
+$code-color: #ff9ecb;
+
+// The phone's side menus (the apps list and the user menu). Odoo paints them with $o-white and
+// writes on them in $o-gray-800 -- light on light here, since $o-white is the cream text colour of
+// this palette -- which left the app names barely readable.
+$o-burger-base-bg: $o-view-background-color;
+$o-burger-base-color: $o-main-text-color;
+$o-burger-topbar-bg: $o-navbar-background;
+$o-burger-topbar-color: $o-main-text-color;

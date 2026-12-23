@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- One client action per page; they all open the same screen on a different page. -->
+    <record id="action_smart_sales_owner" model="ir.actions.client">
+        <field name="name">Owner Dashboard</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'owner'}"/>
+    </record>
+    <!-- The advisor is "Zaki, the smart advisor", «زكي — المستشار الذكي»: fixed rules over the
+         figures, never called AI. -->
+    <record id="action_smart_sales_advisor" model="ir.actions.client">
+        <field name="name">Zaki, the smart advisor</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'advisor'}"/>
+    </record>
+    <record id="action_smart_sales_best" model="ir.actions.client">
+        <field name="name">The Best</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'best'}"/>
+    </record>
+    <record id="action_smart_sales_decisions" model="ir.actions.client">
+        <field name="name">Decisions</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'decisions'}"/>
+    </record>
+    <record id="action_smart_sales_departments" model="ir.actions.client">
+        <field name="name">Departments in Every Branch</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'departments'}"/>
+    </record>
+    <record id="action_smart_sales_hours" model="ir.actions.client">
+        <field name="name">Hours and Tills</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'hours'}"/>
+    </record>
+    <record id="action_smart_sales_items" model="ir.actions.client">
+        <field name="name">Items: Demand, More and Less</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'items'}"/>
+    </record>
+    <record id="action_smart_sales_spread" model="ir.actions.client">
+        <field name="name">Branch Differences</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'spread'}"/>
+    </record>
+    <record id="action_smart_sales_basket" model="ir.actions.client">
+        <field name="name">Basket</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'basket'}"/>
+    </record>
+    <!-- Our prices against the competitors', collected by market_agent beside the True5 agent
+         or dropped as sheets. -->
+    <record id="action_smart_sales_market" model="ir.actions.client">
+        <field name="name">Competitor Prices</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'market'}"/>
+    </record>
+    <record id="action_smart_sales_own" model="ir.actions.client">
+        <field name="name">Our Products</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'own'}"/>
+    </record>
+    <record id="action_smart_sales_receipts" model="ir.actions.client">
+        <field name="name">Receipts</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'receipts'}"/>
+    </record>
+    <record id="action_smart_sales_suppliers" model="ir.actions.client">
+        <field name="name">Suppliers</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'suppliers'}"/>
+    </record>
+    <record id="action_smart_sales_profit" model="ir.actions.client">
+        <field name="name">Profit and Margin</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'profit'}"/>
+    </record>
+    <record id="action_smart_sales_stock" model="ir.actions.client">
+        <field name="name">Stock</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'stock'}"/>
+    </record>
+    <record id="action_smart_sales_reorder" model="ir.actions.client">
+        <field name="name">Reorder</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'reorder'}"/>
+    </record>
+    <record id="action_smart_sales_stagnant" model="ir.actions.client">
+        <field name="name">Stagnant Stock</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'stagnant'}"/>
+    </record>
+    <record id="action_smart_sales_negatives" model="ir.actions.client">
+        <field name="name">Below Zero</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'negatives'}"/>
+    </record>
+    <record id="action_smart_sales_returns" model="ir.actions.client">
+        <field name="name">Returns and Cashiers</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'returns'}"/>
+    </record>
+    <!-- A page of its own again, not a tab of the returns: find a receipt in True5, the
+         biggest invoices of every branch, and where the WhatsApp side stands. -->
+    <record id="action_smart_sales_loyalty" model="ir.actions.client">
+        <field name="name">Loyalty</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'loyalty'}"/>
+    </record>
+    <record id="action_smart_sales_discounts" model="ir.actions.client">
+        <field name="name">Discounts and Offers</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'discounts'}"/>
+    </record>
+    <record id="action_smart_sales_odd" model="ir.actions.client">
+        <field name="name">Cost Errors and Odd Values</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'odd'}"/>
+    </record>
+    <record id="action_smart_sales_loss" model="ir.actions.client">
+        <field name="name">Till and Stock Differences</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'loss'}"/>
+    </record>
+    <record id="action_smart_sales_forecast" model="ir.actions.client">
+        <field name="name">Forecast and Early Warning</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'forecast'}"/>
+    </record>
+    <record id="action_smart_sales_match" model="ir.actions.client">
+        <field name="name">The Match with True5</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'match'}"/>
+    </record>
+
+    <record id="action_smart_sales_glossary" model="ir.actions.client">
+        <field name="name">What Every Figure Means</field>
+        <field name="tag">retail_smart_sales</field>
+        <field name="params" eval="{'page': 'glossary'}"/>
+    </record>
+
+    <record id="view_retail_sales_store_list" model="ir.ui.view">
+        <field name="name">retail.sales.store.list</field>
+        <field name="model">retail.sales.store</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="false" delete="false" class="o_gss_zaki_screen">
+                <header>
+                    <button name="action_refresh_from_mirror" type="object" string="Read the stores from True5"
+                            class="btn-primary" display="always"/>
+                </header>
+                <field name="sto_id"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="department_id" options="{'no_create': True}"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_retail_sales_store" model="ir.actions.act_window">
+        <field name="name">True5 Stores</field>
+        <field name="res_model">retail.sales.store</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No True5 store read yet</p>
+            <p>Press «Read the stores from True5»: each store is linked to the branch whose
+               name it carries.</p>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_brand_list" model="ir.ui.view">
+        <field name="name">retail.sales.brand.list</field>
+        <field name="model">retail.sales.brand</field>
+        <field name="arch" type="xml">
+            <!-- A brand is switched off, not deleted: the toggle can be undone, a deletion cannot. -->
+            <list editable="bottom" delete="false" class="o_gss_zaki_screen">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="keywords"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_retail_sales_brand" model="ir.actions.act_window">
+        <field name="name">Our Brands</field>
+        <field name="res_model">retail.sales.brand</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the brands that are ours</p>
+            <p>The brands we make or import ourselves: their items are followed on the «Our
+               products» page.</p>
+        </field>
+    </record>
+
+    <!-- The administrator, and the owners and senior management with him: not the Operations
+         Manager, not HR. Marketing sees the app with three pages in it: Items, whose movers it
+         sees, Discounts and Offers, whose offers it sees, and Our Products, as core/access.py's
+         PART_GROUPS says. The root's own action is the owner page, which marketing cannot open:
+         the screen then opens the first page it can. Six menus; the definitions are the «?» on
+         every page and the last item of Settings. A menu's groups are only ever added to on an
+         update, never taken away: every menu marketing opens names both. -->
+    <menuitem id="menu_smart_sales_root" name="Smart Sales" sequence="60" action="action_smart_sales_owner"
+              web_icon="retail_smart_sales,static/description/icon.png"
+              groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer,retail_smart_sales.group_marketing"/>
+    <menuitem id="menu_smart_sales_group_owner" name="Owner" parent="menu_smart_sales_root" sequence="10" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <!-- 25 pages became 19: the best is the owner dashboard's foot, decisions a tab of Zaki's,
+         receipts of the suppliers', loyalty of the cashiers', the till and stock differences
+         of the errors', and the match with True5 opens from every page's band. Their actions
+         stay: drills, notes and the printed reports still open them. -->
+    <menuitem id="menu_smart_sales_owner" name="Owner Dashboard" parent="menu_smart_sales_group_owner"
+              action="action_smart_sales_owner" sequence="10"/>
+    <menuitem id="menu_smart_sales_advisor" name="Zaki and Decisions" parent="menu_smart_sales_group_owner"
+              action="action_smart_sales_advisor" sequence="20"/>
+    <menuitem id="menu_smart_sales_group_sales" name="Sales" parent="menu_smart_sales_root" sequence="20"
+              groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer,retail_smart_sales.group_marketing"/>
+    <menuitem id="menu_smart_sales_departments" name="Departments in Every Branch" parent="menu_smart_sales_group_sales"
+              action="action_smart_sales_departments" sequence="10" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <menuitem id="menu_smart_sales_hours" name="Hours and Tills" parent="menu_smart_sales_group_sales"
+              action="action_smart_sales_hours" sequence="20" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <menuitem id="menu_smart_sales_items" name="Items: Demand, More and Less" parent="menu_smart_sales_group_sales"
+              action="action_smart_sales_items" sequence="30"
+              groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer,retail_smart_sales.group_marketing"/>
+    <menuitem id="menu_smart_sales_spread" name="Branch Differences" parent="menu_smart_sales_group_sales"
+              action="action_smart_sales_spread" sequence="40" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <menuitem id="menu_smart_sales_basket" name="Basket" parent="menu_smart_sales_group_sales"
+              action="action_smart_sales_basket" sequence="50" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <menuitem id="menu_smart_sales_own" name="Our Products" parent="menu_smart_sales_root"
+              action="action_smart_sales_own" sequence="30"
+              groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer,retail_smart_sales.group_marketing"/>
+    <menuitem id="menu_smart_sales_group_money" name="Money" parent="menu_smart_sales_root" sequence="40" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <menuitem id="menu_smart_sales_suppliers" name="Suppliers and Receipts" parent="menu_smart_sales_group_money"
+              action="action_smart_sales_suppliers" sequence="20"/>
+    <menuitem id="menu_smart_sales_profit" name="Profit and Margin" parent="menu_smart_sales_group_money"
+              action="action_smart_sales_profit" sequence="30"/>
+    <menuitem id="menu_smart_sales_group_stock" name="Stock" parent="menu_smart_sales_root" sequence="50" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <menuitem id="menu_smart_sales_stock" name="Stock" parent="menu_smart_sales_group_stock"
+              action="action_smart_sales_stock" sequence="10"/>
+    <menuitem id="menu_smart_sales_reorder" name="Reorder" parent="menu_smart_sales_group_stock"
+              action="action_smart_sales_reorder" sequence="20"/>
+    <menuitem id="menu_smart_sales_stagnant" name="Stagnant Stock" parent="menu_smart_sales_group_stock"
+              action="action_smart_sales_stagnant" sequence="30"/>
+    <menuitem id="menu_smart_sales_negatives" name="Below Zero" parent="menu_smart_sales_group_stock"
+              action="action_smart_sales_negatives" sequence="40"/>
+    <menuitem id="menu_smart_sales_group_control" name="Control and Forecast" parent="menu_smart_sales_root" sequence="60"
+              groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer,retail_smart_sales.group_marketing"/>
+    <menuitem id="menu_smart_sales_returns" name="Cashiers and Invoices" parent="menu_smart_sales_group_control"
+              action="action_smart_sales_returns" sequence="10" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <menuitem id="menu_smart_sales_discounts" name="Discounts and Offers" parent="menu_smart_sales_group_control"
+              action="action_smart_sales_discounts" sequence="20"
+              groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer,retail_smart_sales.group_marketing"/>
+    <menuitem id="menu_smart_sales_odd" name="Differences and Errors" parent="menu_smart_sales_group_control"
+              action="action_smart_sales_odd" sequence="30" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <menuitem id="menu_smart_sales_forecast" name="Forecast and Early Warning" parent="menu_smart_sales_group_control"
+              action="action_smart_sales_forecast" sequence="50" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+    <menuitem id="menu_smart_sales_settings" name="Settings" parent="menu_smart_sales_root" sequence="200" groups="base.group_system"/>
+    <menuitem id="menu_smart_sales_stores" name="True5 Stores" parent="menu_smart_sales_settings"
+              action="action_retail_sales_store" sequence="10"/>
+    <menuitem id="menu_smart_sales_brands" name="Our Brands" parent="menu_smart_sales_settings"
+              action="action_retail_sales_brand" sequence="20"/>
+    <menuitem id="menu_smart_sales_glossary" name="What Every Figure Means" parent="menu_smart_sales_settings"
+              action="action_smart_sales_glossary" sequence="90"/>
+
+</odoo>

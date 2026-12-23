@@ -1,0 +1,22 @@
+// The one palette. Five meanings, each one hue everywhere: a screen of ours, Odoo's own badges,
+// list colours and alerts, the website and the printed reports. Before this, 24 greens, 31 ambers
+// and 16 reds were spread over the modules, and Odoo's own yellow (#ffac00) could hardly be read on
+// white. Loaded before Odoo's primary_variables.scss, whose values are !default: the first one
+// given wins. palette_dark_variables.scss follows it in the dark bundle and overrides these. Fills
+// are calm rather than loud -- a sheet of green and red cells is read all day -- and each carries
+// white text or an icon at 3:1 or better; text in these hues uses the darker --gh-* reading in
+// rc_ui.scss (4.5:1 or better).
+
+$o-success: #2b8c53 !default;   // done, present, approved
+$o-warning: #c97f14 !default;   // waits on somebody, late
+$o-danger: #c94a3e !default;    // deducted, absent, refused
+$o-info: #4176c8 !default;      // leave, information, the company's share
+$rc-manual: #8060c2 !default;   // entered or decided by hand, permission, review
+
+// Faces and categories (avatars, shift families, chart series): one set, in this order. The first
+// is the system's violet.
+$rc-tones: (#71639e, #4176c8, #1f8c85, #c97f14, #2b8c53, #8060c2) !default;
+
+// The text face (fonts.scss), first in Odoo's own list so the backend, the website and the
+// reports all take it.
+$o-system-fonts: ("IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji") !default;

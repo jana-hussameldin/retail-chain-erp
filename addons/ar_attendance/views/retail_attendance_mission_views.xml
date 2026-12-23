@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_attendance_mission_list" model="ir.ui.view">
+        <field name="name">retail.attendance.mission.list</field>
+        <field name="model">retail.attendance.mission</field>
+        <field name="arch" type="xml">
+            <list string="Official Errands" js_class="retail_quick_list"
+                  decoration-muted="state == 'cancelled'" decoration-warning="state == 'requested'">
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="mission_type"/>
+                <field name="half_period" optional="show"/>
+                <field name="destination"/>
+                <field name="recorded_by" optional="show"/>
+                <field name="state" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_attendance_mission_form" model="ir.ui.view">
+        <field name="name">retail.attendance.mission.form</field>
+        <field name="model">retail.attendance.mission</field>
+        <field name="arch" type="xml">
+            <form string="Official Errand">
+                <header>
+                    <button name="action_approve_request" type="object" string="Approve"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="state != 'requested'"/>
+                    <button name="action_cancel" type="object" string="Refuse"
+                            groups="hr.group_hr_user" invisible="state != 'requested'"/>
+                    <button name="action_cancel" type="object" string="Cancel Errand"
+                            invisible="state != 'recorded' or not id"
+                            confirm="Cancel this errand? The days it covers are judged again without it."/>
+                    <field name="state" widget="statusbar" statusbar_visible="recorded,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="status" invisible="state != 'requested'">
+                        Asked for, and waiting for HR: it covers nothing until an HR officer
+                        approves it.
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="state != 'recorded'">
+                        Recorded, and already in effect: nobody has to approve it, so the day (or
+                        the half of it) this covers reflects it as soon as it is saved.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="mission_type"/>
+                            <field name="half_period" invisible="mission_type != 'half'"
+                                   required="mission_type == 'half'"/>
+                            <field name="recorded_by"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="destination"/>
+                    </group>
+                    <group string="Reason">
+                        <field name="reason" nolabel="1"
+                               placeholder="What the errand was for, in words somebody reviewing this months from now can act on."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_mission_search" model="ir.ui.view">
+        <field name="name">retail.attendance.mission.search</field>
+        <field name="model">retail.attendance.mission</field>
+        <field name="arch" type="xml">
+            <search string="Official Errands">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="destination"/>
+                <filter name="filter_requested" string="Waiting for HR"
+                        domain="[('state', '=', 'requested')]"/>
+                <separator/>
+                <filter name="filter_full_day" string="Full day"
+                        domain="[('mission_type', '=', 'full')]"/>
+                <filter name="filter_half_day" string="Half day"
+                        domain="[('mission_type', '=', 'half')]"/>
+                <separator/>
+                <!-- The old "My Permissions and Errands", on the team screen. -->
+                <filter name="filter_mine" string="Mine"
+                        domain="[('employee_id.user_id', '=', uid)]"/>
+                <filter name="filter_recorded_by_me" string="Recorded by me"
+                        domain="[('recorded_by', '=', uid)]"/>
+                <separator/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('date_from', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('date_from', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date_from', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Department"
+                            context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_attendance_mission" model="ir.actions.act_window">
+        <field name="name">Official Errands</field>
+        <field name="res_model">retail.attendance.mission</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_this_month': 1, 'retail_quick_months': 1,
+                               'retail_quick_filters': ['filter_full_day', 'filter_half_day', 'filter_mine'],
+                               'retail_quick_tones': {'filter_full_day': ['fa-briefcase', 'info'], 'filter_half_day': ['fa-adjust', 'info'], 'filter_mine': ['fa-user', 'plain']},
+                               'retail_quick_summary': 1,
+                               'retail_quick_switch': ['ar_attendance.action_attendance_permission', 'ar_attendance.action_attendance_mission'],
+                               'retail_quick_switch_current': 'ar_attendance.action_attendance_mission'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record an official errand</p>
+            <p>
+                HR saying an employee is out on the company's business, not at
+                their post. A full day needs no scan at all; a half day still expects one, on the
+                end of the day the employee was actually at work. Either way, nothing is deducted
+                for the day it covers.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_my_attendance_mission" model="ir.actions.act_window">
+        <field name="name">My Official Errands</field>
+        <field name="res_model">retail.attendance.mission</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+        <field name="context">{'retail_my_request': 1,
+                               'retail_quick_switch': ['ar_attendance.action_my_attendance_permission', 'ar_attendance.action_my_attendance_mission'],
+                               'retail_quick_switch_current': 'ar_attendance.action_my_attendance_mission'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ask for an official errand</p>
+            <p>
+                A day, or half of one, out on the company's business. Your request goes to HR, and
+                covers the day once an HR officer approves it.
+            </p>
+        </field>
+    </record>
+
+</odoo>

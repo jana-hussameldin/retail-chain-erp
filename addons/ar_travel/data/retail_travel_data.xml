@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The travel figures HR approved, as data. EVERY ONE OF THESE IS A MINIMUM, NOT A PRICE.
+        Confirmed by the user for all of them without exception: an approver may grant more
+        whenever the trip warrants it, and the request then records why. Nobody may grant less.
+        noupdate="1" for the reason the shift types carry it: once these exist they are HR's
+        records, and an upgrade must not rewrite a figure somebody adjusted from the interface.
+        Raising a figure is a NEW row sharing the same code with a later effective_date, never
+        an edit, so a trip settled last March still reconciles against the March rate.
+        effective_date is the day HR actually approved the policy, — not some safely-early
+        date. Before that day there was no approved policy, so a request dated earlier
+        genuinely has no figure to claim against, and saying so is more honest than back-dating
+        the rates to make old trips calculable. -->
+    <data noupdate="1">
+
+        <record id="rate_branch_transfer" model="retail.travel.rate">
+            <field name="name">Branch transfer allowance</field>
+            <field name="code">BRANCH_TRANSFER</field>
+            <field name="value_type">money</field>
+            <field name="amount">100.00</field>
+            <field name="effective_date">2026-08-26</field>
+            <field name="note">Moving between branches. The policy allows this to be raised when
+                the same move keeps repeating, so the request carries a repeat counter for the
+                approver to see.</field>
+        </record>
+
+        <record id="rate_branch_meal" model="retail.travel.rate">
+            <field name="name">Branch transfer meal allowance</field>
+            <field name="code">BRANCH_MEAL</field>
+            <field name="value_type">money</field>
+            <field name="amount">100.00</field>
+            <field name="effective_date">2026-08-26</field>
+        </record>
+
+        <record id="rate_gov_meal_daily" model="retail.travel.rate">
+            <field name="name">Meal allowance per day while travelling</field>
+            <field name="code">GOV_MEAL_DAILY</field>
+            <field name="value_type">money</field>
+            <field name="amount">100.00</field>
+            <field name="effective_date">2026-08-26</field>
+            <field name="note">Multiplied by the number of days on the request.</field>
+        </record>
+
+        <record id="rate_gov_overnight" model="retail.travel.rate">
+            <field name="name">Overnight allowance</field>
+            <field name="code">GOV_OVERNIGHT</field>
+            <field name="value_type">money</field>
+            <field name="amount">300.00</field>
+            <field name="effective_date">2026-08-26</field>
+            <field name="note">Added when the trip involves staying overnight. The policy words
+                this as a MINIMUM, and the user confirmed it is increasable like everything
+                else.</field>
+        </record>
+
+        <record id="rate_gov_transport" model="retail.travel.rate">
+            <field name="name">Transport allowance while travelling</field>
+            <field name="code">GOV_TRANSPORT</field>
+            <field name="value_type">money</field>
+            <field name="amount">300.00</field>
+            <field name="effective_date">2026-08-26</field>
+            <field name="note">The policy guides 300 to 500 and says it is estimated by whoever
+                approves it. Seeded at the bottom of that range because these figures are floors:
+                seeding 500 would make the ordinary case look like an exception, and seeding 400
+                would invent a number HR never said. The approver raises it with a reason.</field>
+        </record>
+
+        <record id="rate_gov_tariff_factor" model="retail.travel.rate">
+            <field name="name">Governorate tariff multiplier</field>
+            <field name="code">GOV_TARIFF_FACTOR</field>
+            <field name="value_type">factor</field>
+            <field name="amount">2.0</field>
+            <field name="effective_date">2026-08-26</field>
+            <field name="note">The policy is "the nearest governorate's tariff x2 per day". This
+                is the x2. It is a multiplier, not money, which is why value_type says so and no
+                currency is ever shown beside it.</field>
+        </record>
+
+    </data>
+
+    <!--
+        Renaming the seeded rates on databases that already have them.
+
+        Outside noupdate, as a function, for the reason recorded across this project: a record
+        inside noupdate is written once and never revisited. Odoo applies that to translations as
+        well, so a later rename in ar.po reaches a fresh install and never an existing one —
+        measured, not assumed: four of these six picked up the new wording and two did not.
+
+        Guarded to touch only a value still exactly as seeded, so a name HR has since edited from
+        the interface survives every upgrade.
+    -->
+    <function model="retail.travel.rate" name="_correct_seeded_effective_dates"/>
+    <function model="retail.travel.rate" name="_correct_seeded_arabic_names"/>
+
+    <!--
+        THE GOVERNORATE TARIFF TABLE IS DELIBERATELY EMPTY.
+
+        The policy derives the travel allowance from "تعريفة أقرب محافظة", a table of real
+        approved fares that only HR can supply and which has not reached us. No rows are seeded,
+        and none should be: a plausible-looking fare is indistinguishable from an approved one the
+        moment somebody opens the screen, and it would be paid in cash to a real person.
+
+        Instead the request refuses to be submitted for a governorate with no tariff, and says
+        which governorate is missing. Same choice as the blank national IDs on the imported staff:
+        a gap that announces itself beats a fabricated value that passes every check.
+    -->
+</odoo>

@@ -1,0 +1,11 @@
+// The five meanings in the dark (palette_variables.scss): the same hues, lifted so they read on the
+// warm black without glowing. A file of its own and not ar_theme's dark_variables.scss, which the
+// owner keeps as it is. No !default: these override the light ones.
+
+$o-success: #4cae76;
+$o-warning: #e0a03a;
+$o-danger: #e06a5e;
+$o-info: #6b9be0;
+$rc-manual: #a58ae0;
+// The categories lifted the same way, so a chart's first series is not violet-on-black at 2.4:1.
+$rc-tones: (#a99ad6, #6b9be0, #3fb3aa, #e0a03a, #4cae76, #c2aef0);

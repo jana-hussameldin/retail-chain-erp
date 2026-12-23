@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_staffing_request_list" model="ir.ui.view">
+        <field name="name">retail.staffing.request.list</field>
+        <field name="model">retail.staffing.request</field>
+        <field name="arch" type="xml">
+            <list js_class="retail_quick_list"
+                  decoration-warning="state == 'draft'" decoration-success="state == 'done'"
+                  decoration-muted="state == 'refused'">
+                <field name="request_date"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="quantity"/>
+                <field name="reason"/>
+                <field name="needed_by" optional="show"/>
+                <field name="progress"/>
+                <field name="state" widget="badge" decoration-warning="state in ('draft', 'approved')"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_staffing_request_form" model="ir.ui.view">
+        <field name="name">retail.staffing.request.form</field>
+        <field name="model">retail.staffing.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve and open the job"
+                            class="btn-primary" invisible="state != 'draft' or gm_state == 'pending'"
+                            groups="hr_recruitment.group_hr_recruitment_user"/>
+                    <!-- Management confirms: operations for a branch, the General Manager for
+                         head office. -->
+                    <button name="action_retail_gm_approve" type="object" string="Approve"
+                            class="btn-primary" groups="ar_hr.group_ceo,ar_hr.group_operations_manager"
+                            invisible="gm_state != 'pending'"/>
+                    <button name="action_retail_gm_refuse" type="object" string="Refuse"
+                            groups="ar_hr.group_ceo,ar_hr.group_operations_manager"
+                            invisible="gm_state != 'pending'"/>
+                    <field name="gm_state" widget="badge" invisible="not gm_state"
+                           decoration-warning="gm_state == 'pending'"
+                           decoration-success="gm_state == 'approved'"
+                           decoration-danger="gm_state == 'refused'"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            class="btn-secondary" invisible="state not in ('draft', 'approved')"
+                            groups="hr_recruitment.group_hr_recruitment_user"/>
+                    <button name="action_done" type="object" string="Mark as filled"
+                            class="btn-secondary" invisible="state != 'approved'"
+                            groups="hr_recruitment.group_hr_recruitment_user"/>
+                    <button name="action_reset" type="object" string="Back to draft"
+                            class="btn-link" invisible="state != 'refused'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_applicants" type="object" class="oe_stat_button"
+                                icon="fa-users" invisible="state == 'draft'">
+                            <field name="applicant_count" widget="statinfo" string="Candidates"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <div class="text-muted" invisible="state == 'draft'">
+                            <field name="progress" readonly="1"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_id" readonly="state != 'draft'"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   context="{'hierarchical_naming': False}"/>
+                            <field name="job_id" readonly="state != 'draft'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="quantity" readonly="state != 'draft'"/>
+                            <field name="job_url" widget="CopyClipboardChar"
+                                   invisible="state != 'approved'"/>
+                        </group>
+                        <group>
+                            <field name="reason" readonly="state != 'draft'"/>
+                            <field name="needed_by" readonly="state != 'draft'"/>
+                            <field name="request_date"/>
+                            <field name="requested_by"/>
+                            <field name="decided_by" invisible="not decided_by"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Anything to know: the shift, the section, experience needed..."
+                           readonly="state != 'draft'"/>
+                    <separator string="Job description"/>
+                    <field name="description" nolabel="1" readonly="state != 'draft'"
+                           placeholder="Filled in from the job. Change it to what this branch needs."/>
+                    <group string="Why it was refused" invisible="state == 'done'">
+                        <field name="refusal_reason" nolabel="1" readonly="state == 'refused'"
+                               groups="hr_recruitment.group_hr_recruitment_user"
+                               placeholder="Needed to refuse."/>
+                    </group>
+                    <div class="alert alert-info" role="status" invisible="state != 'draft'">
+                        Write what the branch needs, then press Approve and open the job. It
+                        opens on the website and every candidate for it appears here.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_staffing_request_search" model="ir.ui.view">
+        <field name="name">retail.staffing.request.search</field>
+        <field name="model">retail.staffing.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <filter name="draft" string="With HR" domain="[('state', '=', 'draft')]"/>
+                <filter name="approved" string="Hiring" domain="[('state', '=', 'approved')]"/>
+                <filter name="done" string="Filled" domain="[('state', '=', 'done')]"/>
+                <filter name="refused" string="Refused" domain="[('state', '=', 'refused')]"/>
+                <separator/>
+                <filter name="this_month" string="This financial month"
+                        domain="[('request_date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('request_date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('request_date', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_branch" string="Branch" context="{'group_by': 'department_id'}"/>
+                    <filter name="by_job" string="Job" context="{'group_by': 'job_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_staffing_request" model="ir.actions.act_window">
+        <field name="name">Staffing Requests</field>
+        <field name="res_model">retail.staffing.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_staffing_request_search"/>
+        <field name="context">{'retail_quick_months': 1,
+                               'retail_quick_filters': ['draft', 'approved', 'done', 'refused']}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record the people a branch needs</p>
+            <p>Which job, how many and why; once approved, the job opens on the website.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_staffing_request" name="Staffing Requests"
+              parent="ar_hr.menu_hr_hiring" action="action_staffing_request"
+              groups="hr_recruitment.group_hr_recruitment_user"
+              sequence="65"/>
+
+    <record id="hr_applicant_view_form_staffing" model="ir.ui.view">
+        <field name="name">hr.applicant.form.staffing</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <field name="job_id" position="after">
+                <field name="staffing_request_id" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

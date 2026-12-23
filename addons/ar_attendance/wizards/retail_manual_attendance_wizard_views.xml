@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_manual_attendance_wizard_form" model="ir.ui.view">
+        <field name="name">retail.manual.attendance.wizard.form</field>
+        <field name="model">retail.manual.attendance.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Confirm Attendance by Hand">
+                <group>
+                    <field name="punch_ids" invisible="1"/>
+                    <field name="employee_id"/>
+                    <field name="shift_day"/>
+                    <field name="summary" readonly="1"/>
+                </group>
+                <group string="The day, as you are recording it">
+                    <field name="check_in"/>
+                    <field name="check_out"/>
+                    <field name="counts_as_forgotten"/>
+                </group>
+                <group string="Why by hand">
+                    <field name="note" nolabel="1"
+                           placeholder="e.g. only one scan; the employee confirmed they worked the full day."/>
+                </group>
+                <div class="alert alert-warning" role="alert">
+                    <p>This is <b>not</b> pairing. Nothing is re-derived from the scans: the times
+                       below are recorded exactly as you enter them, and the resulting attendance
+                       is marked as <b>confirmed by hand</b> with your name against it.</p>
+                    <p>If you only want the system to try the automatic rule again — because a
+                       roster entry was filled in, or a shift was corrected — close this and use
+                       <b>Pair Again</b> instead.</p>
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm as Attendance"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

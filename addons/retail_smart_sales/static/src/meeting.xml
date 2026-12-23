@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_smart_sales.Meeting">
+        <!-- Meeting mode: the owner dashboard as slides, the whole screen. -->
+        <div t-if="meetingSlide" class="gss_meeting" role="dialog" aria-modal="true">
+            <button type="button" class="gss_meeting_close" aria-label="Close" t-on-click="() => this.closeMeeting()"><i class="fa fa-times"/></button>
+            <div class="gss_meeting_dots">
+                <i t-foreach="meetingSlides" t-as="s" t-key="s_index" t-att-class="{ gss_on: s_index === state.meeting }"
+                   t-on-click="() => (this.state.meeting = s_index)"/>
+            </div>
+            <div class="gss_meeting_slide">
+                <div class="gss_meeting_title" t-esc="meetingSlide.title"/>
+                <div class="gss_meeting_value" t-att-class="{ gss_meeting_small: meetingSlide.small }">
+                    <t t-esc="meetingSlide.value"/> <small t-if="meetingSlide.unit" t-esc="meetingSlide.unit"/>
+                </div>
+                <span t-if="meetingSlide.chip" class="gss_meeting_chip" t-att-class="meetingSlide.chip.up ? 'gss_up' : 'gss_down'" t-esc="meetingSlide.chip.text"/>
+                <ol t-if="meetingSlide.rows" class="gss_meeting_rows">
+                    <li t-foreach="meetingSlide.rows" t-as="r" t-key="r_index" t-att-class="'gss_tone_' + (r.tone or 'none')">
+                        <span t-esc="r.label"/><b t-esc="r.value"/>
+                    </li>
+                </ol>
+                <div t-if="meetingSlide.line" class="gss_meeting_line"><i class="fa fa-magic"/> <t t-esc="meetingSlide.line"/></div>
+            </div>
+            <button type="button" class="gss_meeting_step gss_meeting_prev" aria-label="Previous" t-on-click="() => this.stepMeeting(-1)"><i class="fa fa-angle-right"/></button>
+            <button type="button" class="gss_meeting_step gss_meeting_next" aria-label="Next" t-on-click="() => this.stepMeeting(1)"><i class="fa fa-angle-left"/></button>
+        </div>
+    </t>
+
+</templates>

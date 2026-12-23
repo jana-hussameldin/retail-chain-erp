@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The General Manager's final approval, and the payslips paid by it. -->
+
+    <record id="view_retail_payroll_run_form_final_approval" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.retail.final.approval</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_run_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="retail_unpaid_count" invisible="1"/>
+                <button name="action_retail_final_approval" type="object"
+                        string="Final Approval" class="btn-success" icon="fa-check-circle"
+                        groups="ar_hr.group_ceo" invisible="retail_unpaid_count == 0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_retail_payslip_form_paid" model="ir.ui.view">
+        <field name="name">hr.payslip.form.retail.paid</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="ar_payroll.hr_payslip_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_retail_unpay" type="object" string="Take the Payment Back"
+                        groups="ar_hr.group_ceo" invisible="not retail_paid_on"/>
+            </xpath>
+            <xpath expr="//field[@name='retail_missing_data']/.." position="before">
+                <div class="alert alert-success d-flex flex-wrap align-items-center gap-3 mb-0"
+                     role="status" invisible="not retail_paid_on">
+                    <b><i class="fa fa-money me-1"/>Paid</b>
+                    <field name="retail_paid_on" readonly="1"/>
+                    <field name="retail_paid_method" readonly="1"/>
+                    <span>Final approval by
+                        <field name="retail_paid_by_id" readonly="1" class="d-inline"
+                               options="{'no_open': True}"/></span>
+                    <field name="retail_paid_note" readonly="1"
+                           invisible="not retail_paid_note"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_retail_payslip_list_paid" model="ir.ui.view">
+        <field name="name">hr.payslip.list.retail.paid</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="ar_payroll.hr_payslip_view_tree_retail"/>
+        <field name="arch" type="xml">
+            <field name="retail_gm_state" position="after">
+                <field name="retail_pay_state" widget="badge" optional="show"
+                       decoration-success="retail_pay_state == 'paid'"
+                       decoration-warning="retail_pay_state == 'held'"
+                       decoration-muted="retail_pay_state == 'waiting'"/>
+                <field name="retail_paid_on" optional="show"/>
+                <field name="retail_paid_method" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_retail_payslip_search_paid" model="ir.ui.view">
+        <field name="name">hr.payslip.select.retail.paid</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="ar_payroll.hr_payslip_view_search_retail"/>
+        <field name="arch" type="xml">
+            <filter name="gm_pending" position="after">
+                <separator/>
+                <filter string="Paid" name="pay_paid" domain="[('retail_pay_state', '=', 'paid')]"/>
+                <filter string="Not Paid Yet" name="pay_waiting"
+                        domain="[('retail_pay_state', '=', 'waiting')]"/>
+                <filter string="Held" name="pay_held" domain="[('retail_pay_state', '=', 'held')]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

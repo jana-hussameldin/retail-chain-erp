@@ -1,0 +1,54 @@
+// A screen still loading shows the shape of what is coming, not a blank area or a lone spinner
+//. One look for every
+// module, which all depend on ar_hr. The dashboard keeps its own, older .rc_skeleton.
+//   <div class="o_rc_skel" role="status" aria-busy="true" aria-label="Loading">
+//       <div class="o_rc_skel_cards"><div class="o_rc_skel_card">...</div></div>
+//       <div class="o_rc_skel_row"/> ...
+//   </div>
+
+.o_rc_skel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 0;
+}
+
+.o_rc_skel_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 0.75rem;
+}
+
+.o_rc_skel_card {
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 0.75rem;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.o_rc_skel_line,
+.o_rc_skel_row,
+.o_rc_skel_figure {
+    border-radius: 0.4rem;
+    background: linear-gradient(90deg,
+        var(--o-rc-skel-base, rgba(127, 127, 127, 0.14)) 25%,
+        var(--o-rc-skel-shine, rgba(127, 127, 127, 0.26)) 50%,
+        var(--o-rc-skel-base, rgba(127, 127, 127, 0.14)) 75%);
+    background-size: 200% 100%;
+    animation: o_rc_skel_shimmer 1.2s ease-in-out infinite;
+}
+
+.o_rc_skel_line { height: 0.75rem; width: 60%; }
+.o_rc_skel_figure { height: 1.75rem; width: 75%; }
+.o_rc_skel_row { height: 2.25rem; width: 100%; }
+
+@keyframes o_rc_skel_shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_rc_skel_line, .o_rc_skel_row, .o_rc_skel_figure { animation: none; }
+}

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The jobs link is the only thing this website is: a candidate who opens it sees Retail
+         Chain and its jobs, nothing that leads into the HR system, no stock images, no
+         template phone numbers. The settings that are data (the site's name and logo, its one
+         language, its home page, its menu) are applied by website._retail_setup_jobs_site. -->
+
+    <!-- No "Sign in" in the header: it is how a candidate ended up at the system's login. -->
+    <record id="portal.user_sign_in" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- The stock side bar with its photograph, beside the job list. -->
+    <record id="website_hr_recruitment.job_right_side_bar" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- Odoo's template footer (a made-up phone, e-mail and social links). -->
+    <record id="website.footer_custom" model="ir.ui.view">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- A visitor who is not signed in gets no header and no copyright line: the header
+         carried the home page, a "Contact us" button and a phone number, and the copyright
+         line links to odoo.com. The jobs page names the company itself. Staff opening the jobs
+         link get the same page, without the button into the system; inside the Website app
+         they keep the header, which is what lets the site be edited. -->
+    <template id="jobs_site_nothing_but_the_jobs" inherit_id="website.layout" name="Retail Chain Jobs Only">
+        <xpath expr="//html" position="before">
+            <t t-set="rc_candidate_view" t-value="website._retail_candidate_view() if website else request.env.user._is_public()"/>
+            <t t-if="rc_candidate_view">
+                <t t-set="no_header" t-value="True"/>
+                <t t-set="no_copyright" t-value="True"/>
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_frontend_to_backend_nav')]" position="attributes">
+            <attribute name="t-if">not rc_candidate_view</attribute>
+        </xpath>
+    </template>
+
+    <!-- HR's number again at the very top: on a phone the footer is a long scroll away, and
+         the candidate has no header to look in. -->
+    <!-- The bar and the footer below belong to the candidates' site, and they extend
+         website.layout, which is EVERY page's layout: they were on /web/login too, offering
+         the staff a number to ring and a link to follow an application. The jobs pages are all
+         under /jobs, so that is the test; the sign-in page keeps its own plain look. -->
+    <template id="jobs_site_topbar" inherit_id="website.layout" name="Retail Chain Jobs Top Bar">
+        <xpath expr="//main" position="before">
+            <div class="rc-site-topbar" t-translation="off"
+                 t-if="request.httprequest.path.startswith('/jobs')">
+                <div class="container">
+                    <i class="fa fa-phone" aria-hidden="true"/>
+                    <span>للتواصل والاستفسار:</span>
+                    <a href="tel:+201000000001" dir="ltr">01000000001</a>
+                    <span class="rc-site-topbar-sep" aria-hidden="true">|</span>
+                    <a href="/jobs/status"><i class="fa fa-search" aria-hidden="true"/> تابع طلبك</a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- The stock header staff see inside the Website app, and the contact page it links to,
+         carried Odoo's made-up phone (+1 555-555-5556), address and e-mail. HR's number and
+         the head office's address instead, as HR keeps it on the Administration department. -->
+    <template id="jobs_site_header_contact" inherit_id="website.header_text_element" name="Retail Chain Header Contact">
+        <xpath expr="//li" position="replace">
+            <li t-attf-class="#{_item_class}" t-translation="off">
+                <div t-attf-class="s_text_block #{_div_class}">
+                    <a href="tel:+201000000001" class="nav-link o_nav-link_secondary p-2" dir="ltr">
+                        <i class="fa fa-1x fa-fw fa-phone me-1"/>
+                        <small>01000000001</small>
+                    </a>
+                </div>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="jobs_site_header_call_hr" inherit_id="website.header_call_to_action" name="Retail Chain Header Call HR">
+        <xpath expr="//a[hasclass('btn_cta')]" position="replace">
+            <a href="tel:+201000000001" class="oe_unremovable btn btn-primary btn_cta" t-translation="off">اتصل بالموارد البشرية</a>
+        </xpath>
+    </template>
+
+    <template id="jobs_site_contactus" inherit_id="website.contactus" name="Retail Chain Contact Details">
+        <!-- Anchored on the column's classes, never on its heading's text. View inheritance is
+             applied to the PARENT view's arch in the current language, and `//h5[text='My
+             Company']` matched nothing once that heading was translated: the whole view failed
+             to combine and /contactus answered 500 on the Arabic database, while a fresh
+             English one passed. -->
+        <xpath expr="//div[hasclass('col-lg-4') and hasclass('offset-lg-1')]" position="replace">
+            <div class="col-lg-4 offset-lg-1 mt-4 mt-lg-0" t-translation="off">
+                <h5>نخيل ماركت - الإدارة</h5>
+                <ul class="list-unstyled mb-0 ps-2">
+                    <t t-set="rc_head_office_address" t-value="website._retail_head_office_address()"/>
+                    <li t-if="rc_head_office_address"><i class="fa fa-map-marker fa-fw me-2"/><span t-out="rc_head_office_address"/></li>
+                    <t t-set="rc_head_office_location" t-value="website._retail_head_office_location()"/>
+                    <li t-if="rc_head_office_location"><i class="fa fa-map fa-fw me-2"/><a t-att-href="rc_head_office_location" target="_blank" rel="noopener">الموقع على الخريطة</a></li>
+                    <li><i class="fa fa-phone fa-fw me-2"/><a href="tel:+201000000001" dir="ltr">01000000001</a></li>
+                </ul>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="jobs_site_footer" inherit_id="website.layout" name="Retail Chain Jobs Footer">
+        <xpath expr="//div[@id='footer']" position="inside">
+            <section class="rc-site-footer" t-if="request.httprequest.path.startswith('/jobs')">
+                <div class="container">
+                    <img t-if="website.logo" t-att-src="website.image_url(website, 'logo')" alt="نخيل ماركت"
+                         class="rc-site-footer-logo"/>
+                    <p class="rc-site-footer-text">نخيل ماركت.. نكبر بكم ومعكم.</p>
+                    <!-- HR's number for candidates. In the footer so it is on the list, every
+                         job's page and the application form alike; a tel: link so a phone
+                         dials it. Kept out of translation: the site is Arabic only, and a
+                         number has nothing to translate. -->
+                    <p class="rc-site-footer-phone" t-translation="off">
+                        <i class="fa fa-phone" aria-hidden="true"/>
+                        <span>للتواصل والاستفسار:</span>
+                        <a href="tel:+201000000001" dir="ltr">01000000001</a>
+                    </p>
+                    <p class="rc-site-footer-copy">© <t t-out="datetime.date.today().year"/> نخيل ماركت</p>
+                </div>
+            </section>
+        </xpath>
+    </template>
+
+    <!-- Each job says where it is open: the branches that asked for it and those HR chose, or
+         every branch when nobody chose. -->
+    <template id="jobs_site_openings" inherit_id="website_hr_recruitment.index" name="Retail Chain Job Openings">
+        <xpath expr="//div[hasclass('o_job_infos')]" position="replace">
+            <div class="o_job_infos d-flex flex-column">
+                <t t-set="rc_job_branches" t-value="job._retail_chosen_branches()"/>
+                <div t-foreach="rc_job_branches" t-as="opening_branch"
+                     class="d-inline-flex align-items-center">
+                    <i class="fa fa-map-marker fa-fw" aria-hidden="true"/>
+                    <span class="fw-light" t-out="opening_branch.name"/>
+                </div>
+                <div t-if="not rc_job_branches" class="d-inline-flex align-items-center">
+                    <i class="fa fa-map-marker fa-fw" aria-hidden="true"/>
+                    <span class="fw-light">كل الفروع</span>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- The top of the jobs page: who we are, in our own words, instead of a stock banner. -->
+    <template id="jobs_site_hero" inherit_id="website_hr_recruitment.index" name="Retail Chain Jobs Hero">
+        <xpath expr="//div[@id='oe_structure_hr_recruitment_index_top']" position="replace">
+            <section class="rc-hero">
+                <div class="container">
+                    <img t-if="website.logo" t-att-src="website.image_url(website, 'logo')" alt="نخيل ماركت"
+                         class="rc-hero-logo"/>
+                    <h1 class="rc-hero-title">ابدأ مشوارك مع نخيل ماركت</h1>
+                    <p class="rc-hero-text">نحن لسنا مجرد هايبر ماركت.. نحن فريق يكبر كل يوم.
+                        إذا كانت لديك طاقة وحماس ورغبة في التعلم والتطور، فمكانك معنا.</p>
+                    <div class="rc-hero-points">
+                        <span><i class="fa fa-money" aria-hidden="true"/> راتب ثابت ومواعيد واضحة</span>
+                        <span><i class="fa fa-line-chart" aria-hidden="true"/> فرص تطوّر وترقّي في فروعنا</span>
+                        <span><i class="fa fa-users" aria-hidden="true"/> فريق يحترمك ويدعمك</span>
+                    </div>
+                    <a href="#jobs_grid" class="rc-apply-cta rc-hero-cta">
+                        <span>اعرض الوظائف المتاحة</span>
+                        <i class="fa fa-arrow-down" aria-hidden="true"/>
+                    </a>
+                </div>
+            </section>
+        </xpath>
+        <xpath expr="//h1[hasclass('me-auto')]" position="replace">
+            <h2 class="me-auto mb-0 h4">الوظائف المتاحة</h2>
+        </xpath>
+        <xpath expr="//img[@src='/website_hr_recruitment/static/src/img/job_not_found.svg']" position="replace">
+            <i class="fa fa-briefcase fa-4x text-muted d-block mb-3" aria-hidden="true"/>
+        </xpath>
+        <!-- Shown to HR outside the editor too, it pointed at a "+ New" button the jobs link does
+             not have. -->
+        <xpath expr="//div[@groups='hr_recruitment.group_hr_recruitment_manager']" position="attributes">
+            <attribute name="t-if">not website._retail_candidate_view()</attribute>
+        </xpath>
+        <xpath expr="//p[hasclass('fw-light')]" position="replace">
+            <p class="h5 fw-light text-muted pb24">
+                لا توجد وظائف متاحة الآن، لكن فرصتك قادمة قريبًا. تابعنا.
+            </p>
+        </xpath>
+    </template>
+
+    <!-- The job's own description (duties, requirements, hours, who it reports to) on its
+         page. Odoo's job page shows only the "website description", which here is the
+         company's general pitch, so a candidate read why to join and never what the job is. -->
+    <template id="jobs_site_job_description" inherit_id="website_hr_recruitment.detail" name="Retail Chain Job Description On The Page">
+        <xpath expr="//div[@t-field='job.website_description']" position="before">
+            <section t-if="job.description" class="rc-job-description pb32">
+                <div class="container" dir="rtl">
+                    <h3>تفاصيل الوظيفة</h3>
+                    <div t-field="job.description"/>
+                </div>
+            </section>
+            <!-- Where the job is: a candidate decides by the address. -->
+            <t t-set="rc_job_branches" t-value="job._retail_chosen_branches()"/>
+            <section t-if="rc_job_branches" class="rc-job-branches pb32">
+                <div class="container" dir="rtl">
+                    <h3 t-if="len(rc_job_branches) == 1">مكان العمل</h3>
+                    <h3 t-else="">الفروع المتاحة</h3>
+                    <ul class="list-unstyled mb-0">
+                        <li t-foreach="rc_job_branches" t-as="rc_branch" class="mb-2">
+                            <i class="fa fa-map-marker fa-fw" aria-hidden="true"/>
+                            <strong t-out="rc_branch.name"/>
+                            <div t-if="rc_branch.branch_address" class="text-muted ms-4"
+                                 t-out="rc_branch.branch_address"/>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </xpath>
+        <!-- The default "why work with us" of a job created before this template had a container
+             ran to the window's edge; the section now carries its own width wherever it sits. -->
+        <xpath expr="//div[@t-field='job.website_description']" position="attributes">
+            <attribute name="class" add="rc-job-website-description" separator=" "/>
+        </xpath>
+    </template>
+
+    <!-- The description a job page gets instead of Odoo's sample one with stock photographs. -->
+    <template id="jobs_site_default_description" name="Retail Chain Job Description">
+        <section class="rc-job-about">
+            <h3>لماذا تعمل معنا؟</h3>
+            <ul>
+                <li>راتب ثابت يصلك في موعده، ومواعيد عمل واضحة.</li>
+                <li>تدريب من أول يوم، وفرص ترقّي حقيقية في فروعنا.</li>
+                <li>فريق محترم وبيئة عمل نظيفة ومنظمة.</li>
+            </ul>
+            <p>قدّم الآن، وسيتواصل معك الفرع في أقرب وقت.</p>
+        </section>
+    </template>
+
+    <function model="website" name="_retail_setup_jobs_site"/>
+    <function model="hr.job" name="_retail_sync_all_openings"/>
+</odoo>

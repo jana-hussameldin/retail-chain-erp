@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- What the card and the wallets cost (owner's design, «طرق الدفع»): one rate a way of paying
+         from the day it applies, read by the owner page's ways of paying. -->
+    <record id="view_retail_sales_payment_fee_list" model="ir.ui.view">
+        <field name="name">retail.sales.payment.fee.list</field>
+        <field name="model">retail.sales.payment.fee</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" class="o_gss_zaki_screen">
+                <field name="method"/>
+                <field name="rate"/>
+                <field name="date_from"/>
+                <field name="note"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_retail_sales_payment_fee" model="ir.actions.act_window">
+        <field name="name">Payment Fees</field>
+        <field name="res_model">retail.sales.payment.fee</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">What the card and the wallets take</p>
+            <p>Add the bank's fee on the card and the wallets' fee, from the day each applies: the owner
+               page then says what they cost in the period.</p>
+        </field>
+    </record>
+
+    <!-- Each branch's target for a month (owner's design, «التارجت والدوري»). -->
+    <record id="view_retail_sales_target_list" model="ir.ui.view">
+        <field name="name">retail.sales.target.list</field>
+        <field name="model">retail.sales.target</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" class="o_gss_zaki_screen">
+                <field name="month"/>
+                <field name="store_id" options="{'no_create': True}"/>
+                <field name="amount"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_retail_sales_target" model="ir.actions.act_window">
+        <field name="name">Monthly Targets</field>
+        <field name="res_model">retail.sales.target</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No target set yet</p>
+            <p>Add each branch's net sales target for the month: the owner page shows how far each
+               branch has got.</p>
+        </field>
+    </record>
+
+    <!-- The bags, delivery fees and services left out of the items most asked for, the basket and
+         the lines an invoice. The button only suggests: the list decides. -->
+    <record id="view_retail_sales_excluded_item_list" model="ir.ui.view">
+        <field name="name">retail.sales.excluded.item.list</field>
+        <field name="model">retail.sales.excluded.item</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" class="o_gss_zaki_screen">
+                <header>
+                    <button name="action_suggest_from_names" type="object" string="Suggest from the names"
+                            class="btn-primary" display="always"/>
+                </header>
+                <field name="item_id"/>
+                <field name="name"/>
+                <field name="note"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_retail_sales_excluded_item_search" model="ir.ui.view">
+        <field name="name">retail.sales.excluded.item.search</field>
+        <field name="model">retail.sales.excluded.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="item_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_retail_sales_excluded_item" model="ir.actions.act_window">
+        <field name="name">Excluded Items</field>
+        <field name="res_model">retail.sales.excluded.item</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_retail_sales_excluded_item_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No item excluded yet</p>
+            <p>Bags, delivery fees and services are on most invoices: list them here and they are left out
+               of the items most asked for, the basket and the lines an invoice. The sales and every money
+               figure still count them. «Suggest from the names» adds the items whose names say so; take off
+               any that should still count.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_smart_sales_targets" name="Monthly Targets" parent="menu_smart_sales_settings"
+              action="action_retail_sales_target" sequence="30"/>
+    <menuitem id="menu_smart_sales_payment_fees" name="Payment Fees" parent="menu_smart_sales_settings"
+              action="action_retail_sales_payment_fee" sequence="40"/>
+    <menuitem id="menu_smart_sales_excluded_items" name="Excluded Items" parent="menu_smart_sales_settings"
+              action="action_retail_sales_excluded_item" sequence="45"/>
+
+</odoo>

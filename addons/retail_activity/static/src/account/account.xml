@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="retail_activity.Account">
+        <div class="rc_dash o_rc_activity">
+            <div class="rc_main">
+                <t t-call="retail_activity.PeriodBar"/>
+
+                <t t-if="!state.data">
+                    <div class="rc_panel"><div class="rc_sk_line rc_sk_tall"/></div>
+                </t>
+                <t t-else="">
+                    <t t-set="d" t-value="state.data"/>
+                    <div t-att-class="{ rc_refreshing: state.loading }">
+                        <div class="rc_hero">
+                            <div class="rc_ring" t-att-style="ring.style" title="أيام الدخول من أيام الفترة">
+                                <div class="rc_ring_inner">
+                                    <div class="rc_ring_value"><t t-esc="d.figures.days"/>/<t t-esc="d.period.days"/></div>
+                                    <div class="rc_ring_label">يوم دخل</div>
+                                </div>
+                            </div>
+                            <div class="rc_hero_figures">
+                                <div class="rc_hero_fig">
+                                    <span t-attf-class="av {{d.user.status}}" t-esc="initials(d.user.name)"/>
+                                    <div>
+                                        <span t-attf-class="o_rc_act_pill {{d.user.status}}" t-esc="statusLabel(d.user.status)"/>
+                                        <small class="o_rc_act_block" t-esc="d.user.where || '—'"/>
+                                    </div>
+                                </div>
+                                <div class="rc_hero_fig rc_fig_good">
+                                    <i class="fa fa-clock-o"/>
+                                    <div>
+                                        <strong t-esc="d.user.last_seen ? sinceWhen(d.user.last_seen) : '—'" class="o_rc_act_small_strong"/>
+                                        <small class="o_rc_act_block">آخر مرة فتح<t t-if="d.user.last_seen"> · <t t-esc="exactWhen(d.user.last_seen)"/></t></small>
+                                    </div>
+                                </div>
+                                <div class="rc_hero_fig">
+                                    <i class="fa fa-sign-in"/>
+                                    <div><strong t-esc="d.figures.logins"/> <small>مرة دخل</small></div>
+                                </div>
+                                <div class="rc_hero_fig">
+                                    <i class="fa fa-hourglass-half"/>
+                                    <div><strong t-esc="hours(d.figures.hours)"/> <small>ساعة عمل</small></div>
+                                </div>
+                                <div class="rc_hero_fig rc_fig_warn">
+                                    <i class="fa fa-pencil"/>
+                                    <div><strong t-esc="d.figures.changes"/> <small>سجل مُعدّل</small></div>
+                                </div>
+                                <div t-attf-class="rc_hero_fig {{ d.figures.deletions ? 'rc_fig_bad' : '' }}">
+                                    <i class="fa fa-trash"/>
+                                    <div><strong t-esc="d.figures.deletions"/> <small>سجل محذوف</small></div>
+                                </div>
+                                <div class="rc_hero_fig rc_fig_good">
+                                    <i class="fa fa-check-square-o"/>
+                                    <div><strong t-esc="d.figures.actions"/> <small>زر ضغطه (موافقة، رفض...)</small></div>
+                                </div>
+                                <div class="rc_hero_fig">
+                                    <i class="fa fa-paperclip"/>
+                                    <div><strong t-esc="d.figures.uploads"/> <small>ملف رفعه</small></div>
+                                </div>
+                                <div class="rc_hero_fig">
+                                    <i class="fa fa-eye"/>
+                                    <div><strong t-esc="d.figures.views"/> <small>شاشة وسجل فتحه</small></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_rc_act_panels">
+                            <div class="rc_panel">
+                                <div class="rc_panel_head">
+                                    <span class="rc_panel_title"><i class="fa fa-th-large"/> ما فعله في كل شاشة</span>
+                                    <span class="rc_muted">أضاف، عدّل، مسح، ضغط، رفع، فتح</span>
+                                </div>
+                                <t t-if="!d.did.length">
+                                    <div class="rc_muted o_rc_act_empty">لم يعمل على أي شاشة في هذه الفترة</div>
+                                </t>
+                                <div class="o_rc_act_did" t-foreach="d.did" t-as="row" t-key="row.model">
+                                    <div class="top">
+                                        <span class="nm" t-esc="row.screen"/>
+                                        <b t-esc="row.total"/>
+                                    </div>
+                                    <div class="bar"><i t-attf-style="width:{{ widthOf(row) }}%"/></div>
+                                    <div class="kinds">
+                                        <span t-if="row.create" class="create"><i class="fa fa-plus"/> أضاف <t t-esc="row.create"/></span>
+                                        <span t-if="row.write" class="write"><i class="fa fa-pencil"/> عدّل <t t-esc="row.write"/></span>
+                                        <span t-if="row.unlink" class="unlink"><i class="fa fa-trash"/> حذف <t t-esc="row.unlink"/></span>
+                                        <span t-if="row.action" class="action"><i class="fa fa-check-square-o"/> ضغط <t t-esc="row.action"/></span>
+                                        <span t-if="row.upload" class="upload"><i class="fa fa-paperclip"/> رفع <t t-esc="row.upload"/></span>
+                                        <span t-if="row.view" class="view"><i class="fa fa-eye"/> فتح <t t-esc="row.view"/></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="rc_panel">
+                                <div class="rc_panel_head">
+                                    <span class="rc_panel_title"><i class="fa fa-desktop"/> الجلسات</span>
+                                    <span class="rc_muted">متى دخل وكم بقي</span>
+                                </div>
+                                <t t-if="!d.sessions.length">
+                                    <div class="rc_muted o_rc_act_empty">لم يفتح النظام بهذه الفترة</div>
+                                </t>
+                                <div class="o_rc_act_session" t-foreach="d.sessions" t-as="s" t-key="s.id">
+                                    <div class="when">
+                                        <b t-esc="exactWhen(s.start)"/>
+                                        <small class="rc_muted">حتى <t t-esc="timeOnly(s.end)"/> · <t t-esc="device(s.device)"/></small>
+                                    </div>
+                                    <span class="n"><t t-esc="hours(s.hours)"/> <small class="rc_muted">ساعة</small></span>
+                                    <span class="n"><t t-esc="s.changes"/> <small class="rc_muted">تعديل</small></span>
+                                    <span t-attf-class="o_rc_act_pill {{ s.live ? 'online' : '' }}" t-esc="s.live ? 'نشط الآن' : 'انتهت'"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rc_panel">
+                            <div class="rc_panel_head">
+                                <span class="rc_panel_title"><i class="fa fa-history"/> كل ما فعله</span>
+                                <button class="rc_link_btn" t-on-click="openLog">في قائمة <i class="fa fa-angle-left"/></button>
+                            </div>
+                            <t t-if="!d.days.length">
+                                <div class="rc_muted o_rc_act_empty">لا نشاط في هذه الفترة</div>
+                            </t>
+                            <div class="o_rc_act_day" t-foreach="d.days" t-as="day" t-key="day.date">
+                                <div class="o_rc_act_day_title" t-esc="dayTitle(day.date)"/>
+                                <ol class="o_rc_act_feed">
+                                    <li t-foreach="day.items" t-as="e" t-key="e_index" t-attf-class="{{e.kind}}">
+                                        <span class="ic"><i t-attf-class="fa {{ kindIcon(e.kind) }}"/></span>
+                                        <div class="who"><div class="act" t-esc="e.summary"/></div>
+                                        <span class="tm" t-esc="timeOnly(e.time)"/>
+                                    </li>
+                                </ol>
+                            </div>
+                            <div t-if="d.truncated" class="rc_muted o_rc_act_empty">تظهر آخر 300 حركة · الباقي في القائمة</div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================ shift types -->
+    <record id="view_shift_type_list" model="ir.ui.view">
+        <field name="name">retail.shift.type.list</field>
+        <field name="model">retail.shift.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="shift_family"/>
+                <field name="hour_from" widget="float_time"/>
+                <field name="hour_to" widget="float_time"/>
+                <field name="duration_hours" widget="float_time"/>
+                <field name="crosses_midnight" widget="boolean_toggle" readonly="1"/>
+                <field name="effective_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shift_type_form" model="ir.ui.view">
+        <field name="name">retail.shift.type.form</field>
+        <field name="model">retail.shift.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="shift_family"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="hour_from" widget="float_time"/>
+                            <field name="hour_to" widget="float_time"/>
+                            <field name="duration_hours" widget="float_time"/>
+                            <field name="crosses_midnight"/>
+                            <field name="effective_date"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        A shift that runs past midnight is entered exactly as it reads on the wall:
+                        16:00 to 01:00. The end being smaller than the start is what tells the
+                        system it crosses midnight, so nothing else needs to be ticked.
+                        To change hours from a future date, such as Ramadan, leave this record
+                        alone and add a new one with the same code and a later effective date.
+                    </div>
+                    <group>
+                        <field name="note" placeholder="Anything a colleague would need to know."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shift_type" model="ir.actions.act_window">
+        <field name="name">Shift Types</field>
+        <field name="res_model">retail.shift.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define a shift</p>
+            <p>Every shift the company runs, with the hours it starts and ends.</p>
+        </field>
+    </record>
+
+    <!-- ============================================================ branch policy -->
+    <record id="view_branch_policy_list" model="ir.ui.view">
+        <field name="name">retail.branch.policy.list</field>
+        <field name="model">retail.branch.policy</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="department_id"/>
+                <field name="shift_policy"/>
+                <field name="fixed_shift_type_id"/>
+                <field name="grace_minutes"/>
+                <field name="permission_balance_minutes"/>
+                <field name="employee_count"/>
+                <field name="device_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_branch_policy_form" model="ir.ui.view">
+        <field name="name">retail.branch.policy.form</field>
+        <field name="model">retail.branch.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_employees" type="object"
+                                class="oe_stat_button" icon="fa-users">
+                            <field name="employee_count" widget="statinfo" string="Employees"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Branch">
+                            <field name="department_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Shifts">
+                            <field name="shift_policy" widget="radio"/>
+                            <field name="fixed_shift_type_id"
+                                   required="shift_policy == 'fixed'"
+                                   invisible="shift_policy != 'fixed'"/>
+                            <field name="rest_dayofweek" invisible="shift_policy != 'fixed'"/>
+                            <!-- Change 2: the scan picks among these. -->
+                            <field name="allowed_shift_type_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lateness and Permissions" name="lateness">
+                            <group>
+                                <group string="Allowances">
+                                    <field name="grace_minutes"/>
+                                    <field name="permission_balance_minutes"/>
+                                    <field name="permission_minutes_from"/>
+                                    <field name="permission_charge_minutes"/>
+                                    <field name="permission_two_in_one_day"/>
+                                </group>
+                                <group string="Awaiting confirmation from HR">
+                                    <field name="deduction_mode"/>
+                                    <field name="warning_reset"/>
+                                </group>
+                                <group string="Regulation dates">
+                                    <field name="quarter_day_only_from"/>
+                                    <field name="first_last_scan_from"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-warning" role="alert">
+                                The two settings on the right may still change with HR. They
+                                are here as settings rather than as fixed behaviour so that the
+                                answer, when it arrives, is a change to this record and not a
+                                change to the software.
+                            </div>
+                        </page>
+                        <page string="Terminals" name="terminals">
+                            <field name="device_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="serial_number"/>
+                                    <field name="department_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Pairing overrides" name="pairing">
+                            <div class="alert alert-info" role="alert">
+                                Leave every field here empty unless this branch genuinely needs to
+                                differ. Empty means the company setting applies, and the company
+                                setting is what nearly every branch should use.
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="duplicate_window_seconds"/>
+                                    <field name="open_punch_grace_hours"/>
+                                    <field name="shift_length_warning_hours"/>
+                                </group>
+                                <group>
+                                    <field name="early_arrival_margin_hours"/>
+                                    <field name="late_leave_margin_hours"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_branch_policy" model="ir.actions.act_window">
+        <field name="name">Branch Policies</field>
+        <field name="res_model">retail.branch.policy</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Set up a branch</p>
+            <p>One record per branch: how its shifts are decided, how much lateness it allows,
+               and which terminals report it. Opening a new branch is done here, not in code.</p>
+        </field>
+    </record>
+
+    <!-- ============================================================ roster -->
+    <record id="view_shift_roster_list" model="ir.ui.view">
+        <field name="name">retail.shift.roster.list</field>
+        <field name="model">retail.shift.roster</field>
+        <field name="arch" type="xml">
+            <!-- The month bar and the status cards on top, like every other list. -->
+            <list editable="bottom" decoration-warning="is_temporary" js_class="retail_quick_list">
+                <field name="date"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="retail_branch_id" optional="show" context="{'hierarchical_naming': False}"/>
+                <field name="department_id" optional="hide" context="{'hierarchical_naming': False}"/>
+                <field name="shift_type_id" readonly="is_rest" widget="badge"/>
+                <!-- Other shifts a day, as many as HR gives, the scans picking. -->
+                <field name="other_shift_type_ids" readonly="is_rest" widget="many2many_tags" optional="show"/>
+                <field name="is_rest" widget="boolean_toggle"/>
+                <field name="is_shift_supervisor" widget="boolean_toggle" invisible="is_rest"/>
+                <field name="is_temporary" widget="boolean_toggle" optional="show"
+                       help="Copied forward by the system because no roster was entered 24 hours before the week. Editing this row clears it."/>
+                <field name="retail_lock_override_reason" optional="show"
+                       placeholder="Required to change a day whose week has already started"/>
+                <field name="note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shift_roster_search" model="ir.ui.view">
+        <field name="name">retail.shift.roster.search</field>
+        <field name="model">retail.shift.roster</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="shift_type_id"/>
+                <filter name="rest" string="Rest days" domain="[('is_rest','=',True)]"/>
+                <filter name="working" string="Working days" domain="[('is_rest','=',False)]"/>
+                <filter name="supervisors" string="Shift supervisors"
+                        domain="[('is_shift_supervisor','=',True)]"/>
+                <filter name="temporary" string="Copied forward, not confirmed"
+                        domain="[('is_temporary','=',True)]"/>
+                <separator/>
+                <filter name="upcoming" string="Today and later"
+                        domain="[('date','&gt;=',context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_department" string="Branch"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="by_date" string="Date" context="{'group_by': 'date'}"/>
+                    <filter name="by_shift" string="Shift" context="{'group_by': 'shift_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_shift_roster" model="ir.actions.act_window">
+        <field name="name">Weekly Roster</field>
+        <field name="res_model">retail.shift.roster</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_shift_roster_search"/>
+        <field name="context">{'search_default_upcoming': 1,
+                               'retail_quick_months': 1,
+                               'retail_quick_filters': ['working', 'rest', 'supervisors', 'temporary'],
+                               'retail_quick_tones': {'working': ['fa-briefcase', 'ok'], 'rest': ['fa-bed', 'manual'], 'supervisors': ['fa-star', 'info'], 'temporary': ['fa-copy', 'warn']}}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing rostered yet</p>
+            <p>Use <b>Enter a Week</b> to fill a whole week for a branch at once, rather than
+               adding days one at a time.</p>
+        </field>
+    </record>
+
+    <!-- ============================================================ roster wizard -->
+    <record id="view_roster_wizard_form" model="ir.ui.view">
+        <field name="name">retail.roster.wizard.form</field>
+        <field name="model">retail.roster.wizard</field>
+        <field name="arch" type="xml">
+            <!-- The system's own look: the who and when as cards, the week as seven day cards
+                 (a day off greys its card) and the shifts by their own name, which already
+                 says the hours. -->
+            <form string="Enter a Week" class="o_rc_roster_week">
+                <field name="week_locked" invisible="1"/>
+                <field name="branch_employee_ids" invisible="1"/>
+                <div class="o_rc_rw_head">
+                    <div class="o_rc_rw_card">
+                        <label for="department_id"/>
+                        <field name="department_id" options="{'no_create': True, 'no_open': True}"
+                               context="{'hierarchical_naming': False}"/>
+                    </div>
+                    <div class="o_rc_rw_card">
+                        <label for="ordered_by_user_id"/>
+                        <field name="ordered_by_user_id" options="{'no_open': True}"/>
+                    </div>
+                    <div class="o_rc_rw_card">
+                        <label for="week_start"/>
+                        <field name="week_start"/>
+                        <field name="week_label" class="o_rc_rw_chip" readonly="1"/>
+                    </div>
+                </div>
+                <div class="o_rc_rw_card o_rc_rw_locked" invisible="not week_locked">
+                    <label for="lock_override_reason"/>
+                    <field name="lock_override_reason"/>
+                </div>
+                <div class="o_rc_rw_all">
+                    <i class="fa fa-magic" aria-hidden="true"/>
+                    <label for="all_days_shift_id"/>
+                    <field name="all_days_shift_id" context="{'retail_shift_short': True}"
+                           options="{'no_create': True, 'no_open': True}"/>
+                </div>
+                <div class="o_rc_rw_days">
+                    <div class="o_rc_rw_day">
+                        <div class="o_rc_rw_dayname">Sat</div>
+                        <field name="sat_shift_id" nolabel="1" readonly="sat_rest" placeholder="—"
+                               context="{'retail_shift_short': True}"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <div class="o_rc_rw_rest">
+                            <field name="sat_rest" nolabel="1" widget="boolean_toggle"/>
+                            <div>Day off</div>
+                        </div>
+                    </div>
+                    <div class="o_rc_rw_day">
+                        <div class="o_rc_rw_dayname">Sun</div>
+                        <field name="sun_shift_id" nolabel="1" readonly="sun_rest" placeholder="—"
+                               context="{'retail_shift_short': True}"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <div class="o_rc_rw_rest">
+                            <field name="sun_rest" nolabel="1" widget="boolean_toggle"/>
+                            <div>Day off</div>
+                        </div>
+                    </div>
+                    <div class="o_rc_rw_day">
+                        <div class="o_rc_rw_dayname">Mon</div>
+                        <field name="mon_shift_id" nolabel="1" readonly="mon_rest" placeholder="—"
+                               context="{'retail_shift_short': True}"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <div class="o_rc_rw_rest">
+                            <field name="mon_rest" nolabel="1" widget="boolean_toggle"/>
+                            <div>Day off</div>
+                        </div>
+                    </div>
+                    <div class="o_rc_rw_day">
+                        <div class="o_rc_rw_dayname">Tue</div>
+                        <field name="tue_shift_id" nolabel="1" readonly="tue_rest" placeholder="—"
+                               context="{'retail_shift_short': True}"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <div class="o_rc_rw_rest">
+                            <field name="tue_rest" nolabel="1" widget="boolean_toggle"/>
+                            <div>Day off</div>
+                        </div>
+                    </div>
+                    <div class="o_rc_rw_day">
+                        <div class="o_rc_rw_dayname">Wed</div>
+                        <field name="wed_shift_id" nolabel="1" readonly="wed_rest" placeholder="—"
+                               context="{'retail_shift_short': True}"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <div class="o_rc_rw_rest">
+                            <field name="wed_rest" nolabel="1" widget="boolean_toggle"/>
+                            <div>Day off</div>
+                        </div>
+                    </div>
+                    <div class="o_rc_rw_day">
+                        <div class="o_rc_rw_dayname">Thu</div>
+                        <field name="thu_shift_id" nolabel="1" readonly="thu_rest" placeholder="—"
+                               context="{'retail_shift_short': True}"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <div class="o_rc_rw_rest">
+                            <field name="thu_rest" nolabel="1" widget="boolean_toggle"/>
+                            <div>Day off</div>
+                        </div>
+                    </div>
+                    <div class="o_rc_rw_day">
+                        <div class="o_rc_rw_dayname">Fri</div>
+                        <field name="fri_shift_id" nolabel="1" readonly="fri_rest" placeholder="—"
+                               context="{'retail_shift_short': True}"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <div class="o_rc_rw_rest">
+                            <field name="fri_rest" nolabel="1" widget="boolean_toggle"/>
+                            <div>Day off</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="o_rc_rw_hint">Empty days are skipped, not cleared.</p>
+                <notebook>
+                    <page string="Employees" name="employees">
+                        <field name="employee_ids" widget="many2many_tags" nolabel="1"
+                               domain="[('id', 'in', branch_employee_ids)]"
+                               options="{'no_create': True}"/>
+                    </page>
+                    <page string="More options" name="options">
+                        <group>
+                            <group>
+                                <field name="repeat_until"/>
+                                <field name="overwrite"/>
+                            </group>
+                            <group>
+                                <field name="supervisor_ids" widget="many2many_tags"
+                                       domain="[('id', 'in', employee_ids)]"
+                                       options="{'no_create': True}"/>
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_apply" type="object" string="Save the week"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_roster_wizard" model="ir.actions.act_window">
+        <field name="name">Enter a Week</field>
+        <field name="res_model">retail.roster.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <!-- Seven day cards side by side want the wide dialog. -->
+        <field name="context">{'dialog_size': 'extra-large'}</field>
+    </record>
+
+    <!-- What the dashboard's "branches with no roster this week" card opens. Clicking a row goes
+         to that branch's missing week, not to the branch's settings form. A high priority number
+         keeps it from becoming the default list for hr.department everywhere else. -->
+    <record id="view_department_unrostered_list" model="ir.ui.view">
+        <field name="name">hr.department.list.unrostered</field>
+        <field name="model">hr.department</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list action="action_retail_enter_roster" type="object"
+                  create="0" delete="0">
+                <field name="name"/>
+                <field name="manager_id" widget="many2one_avatar_employee"/>
+                <button name="action_retail_enter_roster" type="object"
+                        string="Enter the roster" icon="fa-calendar-plus-o"
+                        class="btn-primary"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================================================ attendance days -->
+    <record id="view_attendance_day_list" model="ir.ui.view">
+        <field name="name">retail.attendance.day.list</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="arch" type="xml">
+            <!-- The state is coloured on its badge alone, not the whole row; a rest day is
+                 muted. Short headings that read whole. -->
+            <!-- Every day in order, oldest first: a day with nothing on it keeps its place,
+                 greyed. -->
+            <list decoration-muted="state in ('rest', 'none') or not active"
+                  default_order="date, employee_id"
+                  js_class="retail_quick_list">
+                <!-- A new employee's day, entered by hand. -->
+                <header>
+                    <button name="%(ar_attendance.action_new_hire_attendance)d" type="action"
+                            string="New entry" class="btn-primary" display="always"
+                            groups="hr.group_hr_user"/>
+                    <button name="action_export_xlsx" type="object" string="Export to Excel"
+                            icon="fa-file-excel-o" class="btn-secondary"
+                            groups="hr.group_hr_user,ar_hr.group_ceo"/>
+                </header>
+                <field name="active" column_invisible="1"/>
+                <field name="date" string="Day"/>
+                <field name="employee_id"/>
+                <field name="department_id" string="Branch" optional="show"
+                       context="{'hierarchical_naming': False}"/>
+                <field name="shift_type_id" string="Shift" optional="show"/>
+                <!-- In words, so a forgotten punch or an absence reads as what happened rather
+                     than as empty times and zeros. -->
+                <field name="day_summary"/>
+                <field name="missing_side" optional="show"/>
+                <!-- The scans, the hours and the day's permission and errand shown, as on the
+                     paper fingerprint report (change 18, form 2). -->
+                <field name="actual_check_in" string="In" optional="show"/>
+                <field name="actual_check_out" string="Out" optional="show"/>
+                <field name="worked_hours" widget="float_time" sum="Worked hours" optional="show"/>
+                <field name="late_minutes" string="Late (min)" sum="Late minutes" optional="show"/>
+                <!-- Shown with the lateness (HR change 18): the overtime, the time short of the
+                     shift and the permission, as HR's daily sheet has them. -->
+                <field name="overtime_minutes" optional="show"/>
+                <field name="early_leave_minutes" sum="Early leave minutes" optional="show"/>
+                <field name="excess_minutes" optional="hide"/>
+                <field name="motammem_minutes" sum="Time not worked" optional="show"/>
+                <field name="missing_punch" optional="hide"/>
+                <field name="job_position_missing" optional="hide"/>
+                <field name="permission_used" string="Permission" optional="show"/>
+                <field name="mission_id" string="Errand" optional="show"/>
+                <field name="roster_unapproved" widget="boolean_toggle" optional="hide"/>
+                <!-- The ladder: the balance spent and left, the warning, the deduction and
+                     why, on the row itself. -->
+                <field name="ladder_step" string="Step"/>
+                <field name="permission_balance_left" string="Allowance left" optional="show"/>
+                <field name="state" string="Status" widget="badge"
+                       decoration-danger="state in ('deduction', 'absent')"
+                       decoration-warning="state == 'warning'"
+                       decoration-info="state in ('review', 'awaiting_device', 'mission')"
+                       decoration-success="state == 'ok'"/>
+                <!-- What HR decided the day was, by hand. -->
+                <field name="hr_decision" string="HR decision" widget="badge"
+                       decoration-primary="hr_decision" optional="show"/>
+                <field name="by_hand_label" widget="badge" decoration-warning="by_hand_label"
+                       optional="show" width="150px"/>
+                <!-- What the day finally costs, a waived deduction off. -->
+                <field name="final_deduction_days" string="Deducted" sum="Days deducted"/>
+                <field name="deduction_days" string="Before the waiver" optional="hide"/>
+                <!-- What was spent against the shift, beside what it cost. -->
+                <field name="shift_time_summary" optional="hide"/>
+                <field name="is_closed" widget="boolean_toggle" optional="hide"/>
+                <field name="close_id" optional="hide"/>
+
+                <!-- The forgotten-punch queue's own button, now that the queue is a button on
+                     this list rather than a screen of its own. -->
+                <button name="action_confirm_by_hand" type="object" string="Confirm by Hand"
+                        icon="fa-check" invisible="is_closed or not missing_punch"
+                        groups="hr.group_hr_user"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- One person's month at a glance: every day in its colour. -->
+    <record id="view_attendance_day_calendar" model="ir.ui.view">
+        <field name="name">retail.attendance.day.calendar</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="arch" type="xml">
+            <calendar string="Attendance Calendar" date_start="date" mode="month"
+                      color="calendar_color" create="0" quick_create="0" event_open_popup="1">
+                <field name="employee_id" invisible="1"/>
+                <field name="state"/>
+                <field name="late_minutes" invisible="not late_minutes"/>
+                <field name="final_deduction_days" invisible="not final_deduction_days"/>
+                <field name="actual_check_in" invisible="not actual_check_in"/>
+                <field name="actual_check_out" invisible="not actual_check_out"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_attendance_day_form" model="ir.ui.view">
+        <field name="name">retail.attendance.day.form</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_rebuild" type="object" string="Recalculate"
+                            class="btn-secondary" invisible="is_closed"/>
+                    <!-- Only on a day with a forgotten scan, and only while the month is open.
+                         Recalculate first, Confirm by Hand second: the rule gets another chance
+                         before a person overrides it. -->
+                    <button name="action_confirm_by_hand" type="object" string="Confirm by Hand"
+                            class="btn-primary"
+                            invisible="is_closed or not missing_punch"
+                            groups="hr.group_hr_user"/>
+                    <!-- A day nobody planned whose scans reach a full shift: HR's call, by
+                         hand. -->
+                    <field name="full_day_confirmable" invisible="1"/>
+                    <button name="action_confirm_full_day" type="object"
+                            string="Confirm Full Day" class="btn-primary"
+                            invisible="not full_day_confirmable"
+                            groups="hr.group_hr_user"
+                            confirm="Confirm this day as a full day worked, with no lateness and no deduction?"/>
+                    <!-- «اعتماد يوم كامل» on any other day of an open month, rostered or not,
+                         a full shift worked included: HR's decision "present, full day". -->
+                    <button name="action_open_hr_decision" type="object"
+                            string="Confirm Full Day" class="btn-primary"
+                            context="{'retail_decision': 'present'}"
+                            invisible="is_closed or full_day_confirmable or hr_decision == 'present' or (state == 'ok' and not hr_decision)"
+                            groups="hr.group_hr_user"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="ok,permission,warning,deduction"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <div class="alert alert-secondary" role="status" invisible="active">
+                        Nothing was scanned or planned on this day, so nothing is deducted or
+                        counted for it. HR can decide it below: present, absent, leave or rest.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="1"/></h1>
+                        <h2><field name="date" readonly="1"/></h2>
+                    </div>
+                    <!-- The day's one final word, at the top: who decided it by hand, or
+                         waived its deduction, and why. -->
+                    <div class="alert alert-success d-flex align-items-center gap-2" role="status"
+                         invisible="not final_banner">
+                        <i class="fa fa-check-circle" title="Final"/>
+                        <field name="final_banner" nolabel="1" class="fw-bold"/>
+                    </div>
+                    <!-- Who it is before what happened. -->
+                    <group>
+                        <group>
+                            <field name="department_id"/>
+                            <field name="job_id"/>
+                        </group>
+                    </group>
+                    <!-- «قرار الـ HR (يدوي)»: the calculation stays automatic, and HR decides
+                         any day of an open month by hand, with a reason. The system's own
+                         calculation stays beside the decision, which holds through every
+                         recalculation until HR takes it back. Anybody else reads HR's decision
+                         in «Why» below. -->
+                    <div class="border rounded p-3 mb-3" name="hr_decision_box"
+                         groups="hr.group_hr_user" invisible="not hr_decision and is_closed">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <h5 class="mb-0">HR decision (by hand)</h5>
+                            <button name="action_hr_decision_revert" type="object"
+                                    string="Back to the automatic calculation" icon="fa-undo"
+                                    class="btn-secondary btn-sm"
+                                    invisible="not hr_decision or is_closed"
+                                    confirm="Take HR's decision off this day and go back to the system's own calculation?"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="hr_system_result"/>
+                                <field name="hr_decision" invisible="not hr_decision"/>
+                                <field name="hr_decision_days"
+                                       invisible="hr_decision != 'deduction'"/>
+                            </group>
+                            <group invisible="not hr_decision">
+                                <field name="hr_decision_reason"/>
+                                <field name="hr_decision_by"/>
+                                <field name="hr_decision_on"/>
+                            </group>
+                        </group>
+                        <div class="d-flex flex-wrap gap-2" name="hr_decision_choices"
+                             invisible="is_closed">
+                            <button name="action_open_hr_decision" type="object"
+                                    string="Present, full day" class="btn-outline-success btn-sm"
+                                    context="{'retail_decision': 'present'}"/>
+                            <button name="action_open_hr_decision" type="object"
+                                    string="Forgotten punch" class="btn-outline-warning btn-sm"
+                                    context="{'retail_decision': 'forgotten'}"/>
+                            <!-- ar_leave puts its leave choices around this one, by its class:
+                                 the string is translated before the views are combined. -->
+                            <button name="action_open_hr_decision" type="object"
+                                    string="Absent without permission"
+                                    class="btn-outline-danger btn-sm o_rc_decide_unexcused"
+                                    context="{'retail_decision': 'unexcused'}"/>
+                            <button name="action_open_hr_decision" type="object"
+                                    string="Rest day" class="btn-outline-secondary btn-sm"
+                                    context="{'retail_decision': 'rest'}"/>
+                            <button name="action_open_hr_decision" type="object"
+                                    string="Official errand" class="btn-outline-info btn-sm"
+                                    context="{'retail_decision': 'mission'}"/>
+                            <button name="action_open_hr_decision" type="object"
+                                    string="Manual deduction" class="btn-outline-danger btn-sm"
+                                    context="{'retail_decision': 'deduction'}"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group string="Expected">
+                            <field name="shift_type_id"/>
+                            <field name="shift_source"/>
+                            <field name="expected_start"/>
+                            <field name="expected_end"/>
+                            <field name="expected_hours" widget="float_time"/>
+                            <field name="policy_id"/>
+                        </group>
+                        <group string="Actual">
+                            <field name="actual_check_in"/>
+                            <field name="actual_check_out"/>
+                            <field name="worked_hours" widget="float_time"/>
+                            <field name="present_hours" widget="float_time"
+                                   invisible="not expected_hours and not actual_check_in"/>
+                            <field name="full_day_confirmed_by"
+                                   invisible="not full_day_confirmed_by"/>
+                            <field name="full_day_confirmed_on"
+                                   invisible="not full_day_confirmed_by"/>
+                            <field name="shift_presence_hours" widget="float_time"
+                                   invisible="not expected_hours"/>
+                            <field name="shift_time_summary"
+                                   invisible="not expected_hours or state not in ('warning', 'deduction', 'absent')"/>
+                            <field name="missing_punch"/>
+                            <field name="unpaired_scan_time" invisible="not missing_punch"/>
+                            <field name="unpaired_scan_count" invisible="not missing_punch"/>
+                            <field name="missing_punch_cause" invisible="not missing_punch"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Difference">
+                            <field name="late_minutes"/>
+                            <field name="early_leave_minutes"/>
+                            <field name="excess_minutes"/>
+                            <field name="motammem_minutes"/>
+                        </group>
+                        <group string="Outcome">
+                            <field name="ladder_step" invisible="not ladder_step"/>
+                            <field name="mission_id" invisible="not mission_id"/>
+                            <field name="roster_unapproved" invisible="not roster_unapproved"/>
+                            <field name="permission_used"/>
+                            <field name="permission_kind" invisible="not permission_used"/>
+                            <field name="permission_minutes_charged" invisible="not permission_used"/>
+                            <field name="permission_requested" invisible="not permission_used"/>
+                            <field name="permission_balance_left"/>
+                            <field name="violation_sequence"/>
+                            <!-- What the day finally costs, and the figure before a waiver beside
+                                 it only when one took it off. -->
+                            <field name="final_deduction_days"/>
+                            <field name="deduction_days" string="Before the waiver"
+                                   invisible="final_deduction_days == deduction_days"/>
+                            <field name="is_closed"/>
+                            <field name="close_id" invisible="not close_id"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="not is_closed">
+                        The month covering this day has been closed, so these figures no longer
+                        move. Recalculating skips it: the deduction has gone to payroll, and a
+                        corrected roster or a widened grace period must not change a number
+                        somebody has already been paid against.
+                    </div>
+                    <div class="alert alert-danger" role="alert"
+                         invisible="not job_position_missing">
+                        <field name="job_position_missing" invisible="1"/>
+                        <b>This employee has no job position on file.</b> Nothing on this screen
+                        depends on it, but the overtime rate does: without a job title the overtime
+                        class falls back to the standard nine paid hours a day, which is wrong for
+                        an accountant. Review once HR's staff list arrives.
+                    </div>
+                    <group string="Why">
+                        <field name="explanation" nolabel="1" readonly="1"/>
+                    </group>
+                    <!-- The evidence the sentence above is built from. Shown because it is now the
+                         thing that is actually stored: if the wording ever looks wrong, this is
+                         where the answer is, and the policy figures here are the ones this day was
+                         judged against rather than whatever the policy says today. -->
+                    <group string="What it was built from" invisible="state in ('rest', 'review')">
+                        <group>
+                            <field name="grace_minutes_applied"/>
+                            <field name="permission_balance_applied"/>
+                            <field name="permissions_allowed" invisible="not permissions_allowed"/>
+                            <field name="permission_limit_applied" invisible="not permission_limit_applied"/>
+                        </group>
+                        <group>
+                            <field name="permission_refusal"
+                                   invisible="not permission_refusal"/>
+                            <field name="deduction_step" invisible="not deduction_step"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <!-- The month up to and after this day, in order: the earlier rows are
+                             what put this one where it is on the ladder. -->
+                        <page string="This month's ladder" name="ladder"
+                              invisible="not month_ladder_ids">
+                            <field name="month_ladder_ids" readonly="1" nolabel="1">
+                                <list decoration-danger="state in ('deduction', 'absent')"
+                                      decoration-warning="state == 'warning'"
+                                      decoration-info="state == 'permission'">
+                                    <field name="date"/>
+                                    <field name="day_summary"/>
+                                    <field name="ladder_step"/>
+                                    <field name="permission_balance_left"
+                                           string="Balance left (min)"/>
+                                    <field name="state" column_invisible="1"/>
+                                    <field name="final_deduction_days" sum="Days deducted"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Attendance records" name="attendances">
+                            <field name="attendance_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_day_search" model="ir.ui.view">
+        <field name="name">retail.attendance.day.search</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date"/>
+                <!-- The late days and nothing else (LATE_DAY_DOMAIN in the model): it used to
+                     take every warning and deduction, so the forgotten punches showed under this
+                     tab as well as under their own. -->
+                <filter name="exceptions" string="Lateness and deductions"
+                        domain="[('missing_punch', '=', False), ('state', 'in', ('permission', 'warning', 'deduction'))]"/>
+                <filter name="deduction" string="Deductions"
+                        domain="[('state','=','deduction')]"/>
+                <filter name="absent" string="Absent" domain="[('state','=','absent')]"/>
+                <filter name="warning" string="Warnings" domain="[('state','=','warning')]"/>
+                <filter name="permission" string="On permission"
+                        domain="[('permission_used','=',True)]"/>
+                <filter name="missing" string="Forgotten punch"
+                        domain="[('missing_punch','=',True)]"/>
+                <filter name="cause_terminal" string="Probably the terminal"
+                        domain="[('missing_punch_cause','=','terminal')]"/>
+                <filter name="cause_person" string="Probably the person"
+                        domain="[('missing_punch_cause','=','person')]"/>
+                <separator/>
+                <filter name="month_open" string="Month still open"
+                        domain="[('is_closed','=',False)]"/>
+                <filter name="month_closed" string="Month closed"
+                        domain="[('is_closed','=',True)]"/>
+                <separator/>
+                <filter name="needs_review" string="Needs review"
+                        domain="[('state','=','review')]"/>
+                <!-- The days HR decided by hand. -->
+                <filter name="hr_decided" string="HR decision"
+                        domain="[('hr_decision', '!=', False)]"/>
+                <filter name="awaiting_device" string="Waiting for the terminal"
+                        domain="[('state','=','awaiting_device')]"/>
+                <filter name="not_rostered" string="Not rostered"
+                        domain="[('shift_source','=','unset')]"/>
+                <filter name="job_missing" string="No job position"
+                        domain="[('job_position_missing','=',True)]"/>
+                <separator/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_department" string="Branch"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="by_state" string="Outcome" context="{'group_by': 'state'}"/>
+                    <filter name="by_hr_decision" string="HR decision"
+                            context="{'group_by': 'hr_decision'}"/>
+                    <filter name="by_close" string="Monthly close"
+                            context="{'group_by': 'close_id'}"/>
+                    <filter name="by_date" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+                <!-- The branches always beside the list. -->
+                <searchpanel>
+                    <field name="department_id" string="Branches" icon="fa-building" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_attendance_day" model="ir.actions.act_window">
+        <field name="name">Attendance Days</field>
+        <field name="res_model">retail.attendance.day</field>
+        <field name="view_id" ref="view_attendance_day_list"/>
+        <field name="view_mode">list,calendar,form</field>
+        <!-- The days kept only to show the month in order are archived, out of every count and
+             total; this list, and only this one, shows them. -->
+        <field name="domain">[('active', 'in', [True, False])]</field>
+        <field name="context">{'search_default_this_month': 1, 'search_default_by_employee': 1,
+                               'retail_quick_months': 1,
+                               'retail_quick_filters': ['exceptions', 'missing', 'absent', 'permission', 'hr_decided'],
+                               'retail_quick_tones': {'exceptions': ['fa-exclamation-triangle', 'warn'], 'missing': ['fa-hand-paper-o', 'manual'], 'absent': ['fa-user-times', 'bad'], 'permission': ['fa-clock-o', 'info'], 'hr_decided': ['fa-gavel', 'manual']},
+                               'retail_quick_summary': 1}</field>
+        <field name="search_view_id" ref="view_attendance_day_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing calculated yet</p>
+            <p>One row per employee per working day, with what was expected, what happened,
+               and what it costs.</p>
+        </field>
+    </record>
+
+    <record id="action_attendance_day_exceptions" model="ir.actions.act_window">
+        <field name="name">Lateness and Deductions</field>
+        <field name="res_model">retail.attendance.day</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_attendance_day_search"/>
+        <field name="domain">[('missing_punch', '=', False), ('state', 'in', ('permission', 'warning', 'deduction'))]</field>
+        <field name="context">{'search_default_this_month': 1, 'search_default_by_employee': 1,
+                               'retail_quick_months': 1, 'retail_quick_summary': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing outstanding</p>
+            <p>Every late day: the ones the permission balance covered, then the warnings and
+               the deductions.</p>
+        </field>
+    </record>
+
+    <!-- ==================================================== the forgotten-punch queue
+
+         Separate from "Lateness and Deductions" for the reason Unknown Punches is separate from
+         Device Punches: a filter somebody has to remember to apply is not a queue. These are the
+         days that carry a deduction for a reason nobody chose: a reader that missed a scan, or
+         somebody who walked out without touching it. They are the ones HR has to work
+         through BEFORE the month is closed, because closing fixes the figure.
+
+         46 of the 597 days in the live database at the time of writing. -->
+    <record id="view_attendance_day_forgotten_list" model="ir.ui.view">
+        <field name="name">retail.attendance.day.forgotten.list</field>
+        <field name="model">retail.attendance.day</field>
+        <!-- Below the ordinary list: it was becoming the model's default and opening in place of
+             "Attendance and Deductions". It is reached through its own action only. -->
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <!-- No editable="bottom": nothing on this model is typed in, it is all calculated.
+                 The way to change a row is the button, which asks for a reason. -->
+            <list decoration-danger="final_deduction_days &gt; 0" decoration-muted="is_closed"
+                  js_class="retail_quick_list">
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="shift_type_id" optional="show"/>
+                <field name="expected_start" optional="hide"/>
+                <field name="expected_end" optional="hide"/>
+                <field name="day_summary"/>
+                <field name="unpaired_scan_time" optional="hide"/>
+                <field name="unpaired_scan_count" optional="hide"/>
+                <field name="missing_punch_cause" widget="badge"
+                       decoration-info="missing_punch_cause == 'terminal'"
+                       decoration-warning="missing_punch_cause == 'person'"/>
+                <field name="violation_sequence" optional="show"/>
+                <field name="state"/>
+                <field name="hr_decision" string="HR decision" optional="show"/>
+                <field name="final_deduction_days" sum="Days deducted"/>
+                <field name="is_closed" optional="show"/>
+                <field name="missing_punch" column_invisible="1"/>
+                <button name="action_confirm_by_hand" type="object" string="Confirm by Hand"
+                        icon="fa-check" invisible="is_closed" groups="hr.group_hr_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_attendance_day_forgotten" model="ir.actions.act_window">
+        <field name="name">Forgotten Punches</field>
+        <field name="res_model">retail.attendance.day</field>
+        <field name="view_id" ref="view_attendance_day_forgotten_list"/>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_attendance_day_search"/>
+        <field name="domain">[('missing_punch', '=', True), ('is_closed', '=', False)]</field>
+        <field name="context">{'search_default_by_employee': 1, 'retail_quick_months': 1,
+                               'retail_quick_summary': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing to review</p>
+            <p>
+                A day where somebody scanned once and never scanned out. There is no attendance
+                record to read, so the rules treat it as a forgotten punch and deduct for it.
+            </p><p>
+                Each day says its likely cause: when nobody else at the branch scanned around the
+                missing time, the terminal was probably off; when others did, it was probably the
+                person. A hint only -- the decision stays yours.
+            </p><p>
+                Where the day really was worked, confirm it by hand: say what the other end of it
+                was and why, and the record carries your name. Closed months are not listed —
+                those figures have gone to payroll and no longer move.
+            </p>
+        </field>
+    </record>
+
+</odoo>

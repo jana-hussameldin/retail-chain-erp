@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The pound as people here write it: «ج.م» after the figure on every list, form and
+         printed sheet, where Odoo's own symbol printed «LE» beside Arabic text and smart sales
+         wrote «ج». A <function>, not a <record id="base.EGP">: base seeds the currency
+         noupdate, so a record of ours with its id is skipped on every upgrade without a word
+         (docs/ENGINEERING.md, rule 4). Every upgrade writes it again. -->
+    <function model="res.currency" name="write">
+        <value eval="[ref('base.EGP')]"/>
+        <value eval="{'symbol': 'ج.م', 'position': 'after'}"/>
+    </function>
+</odoo>

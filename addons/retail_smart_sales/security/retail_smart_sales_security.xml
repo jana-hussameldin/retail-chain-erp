@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_groups_privilege_smart_sales" model="res.groups.privilege">
+        <field name="name">Smart Sales</field>
+        <field name="sequence">60</field>
+        <field name="category_id" ref="base.module_category_sales"/>
+    </record>
+
+    <!-- Marketing: our products, the offers and the movers, and nothing of cost, margin, stock
+         or control. The pages it opens are listed once, in models/core/access.py. Nobody is
+         put in it here: the owner gives it to an account himself. -->
+    <record id="group_marketing" model="res.groups">
+        <field name="name">Marketing — Smart Sales</field>
+        <field name="privilege_id" ref="res_groups_privilege_smart_sales"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Opens Our Products, Every Discount and Selling More and Less in Smart Sales,
+            without any cost, margin or stock figure.</field>
+    </record>
+
+</odoo>

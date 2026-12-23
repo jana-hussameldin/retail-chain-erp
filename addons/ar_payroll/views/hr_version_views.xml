@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Two audiences, two placements, and the split is deliberate. HR sets the pay and the contract
+dates, so they get editable fields. hr's own Payroll tab is hardcoded to hr.group_hr_manager
+inside hr.view_employee_form, and reaching into another module's tab by xpath is exactly the
+kind of coupling that breaks on an Odoo upgrade — so this is our own page instead. It opens to
+the payroll officer, which every HR officer is, not to hr.group_hr_manager: that group holds
+nobody but the administrator, so under it no HR officer could type a wage or a contract date,
+and the General Manager's hold on a wage change (which the administrator, an approver himself,
+skips) was never reached by anybody. FINANCE MANAGER reads it and never edits it, and already
+has the Financial Summary page built for precisely this reason in ar_hr: the field-level grant
+is not enough on its own, the field also needs somewhere in the interface to appear. Same
+lesson, third time. -->
+    <record id="view_employee_form_payroll" model="ir.ui.view">
+        <field name="name">hr.employee.form.retail.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="ar_hr.view_employee_form_retail"/>
+        <field name="arch" type="xml">
+
+            <page name="retail_financial_summary" position="inside">
+                <group string="Monthly pay">
+                    <field name="retail_transport_allowance" readonly="1"/>
+                    <field name="retail_daily_rate" readonly="1"/>
+                </group>
+            </page>
+
+            <page name="retail_financial_summary" position="after">
+                <page name="retail_payroll_setup" string="Payroll Setup"
+                      groups="ar_payroll.group_payroll_officer">
+                    <group>
+                        <group string="Monthly pay">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="wage"/>
+                            <field name="retail_transport_allowance"/>
+                            <field name="retail_daily_rate" readonly="1"/>
+                        </group>
+                        <group string="Contract">
+                            <field name="contract_date_start"/>
+                            <field name="contract_type_id"
+                                   options="{'no_create': True, 'no_create_edit': True}"/>
+                        </group>
+                        <group string="Social Insurance">
+                            <!-- Optional until insurance starts: required here, an empty
+                                 status stopped every button on the employee's form. -->
+                            <field name="retail_insurance_status"
+                                   placeholder="Not insured"/>
+                            <field name="retail_insurance_wage"
+                                   required="retail_insurance_status == 'insured'"
+                                   invisible="retail_insurance_status != 'insured'"/>
+                        </group>
+                        <group string="Payment">
+                            <field name="retail_payment_method"/>
+                            <field name="retail_bank_account_number"
+                                   required="retail_payment_method == 'bank_transfer'"
+                                   invisible="retail_payment_method != 'bank_transfer'"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        <p>The monthly salary is the <b>basic wage plus the transport allowance</b>,
+                           and nothing else. Travel and branch-transfer money is claimed per
+                           journey in <b>بدلات الانتقالات</b> and is not part of this figure.</p>
+                        <p>The <b>daily rate</b> is the basic wage divided by 30, in every
+                           financial month whatever its length. It is what a day of absence costs
+                           and what a deduction expressed in days converts at. The transport
+                           allowance is excluded from it on purpose: it reimburses getting to
+                           work, so it is not part of what a day of work is worth.</p>
+                    </div>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="contract_date_start">
+                        <b>No contract start date.</b> A payslip cannot be confirmed without one,
+                        and the overtime engine has no basis for expected hours either, so every
+                        hour worked counts as extra. This is the single field behind both problems.
+                    </div>
+                </page>
+            </page>
+
+        </field>
+    </record>
+
+</odoo>

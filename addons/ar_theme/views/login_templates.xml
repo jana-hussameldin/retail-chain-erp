@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The sign-in page: Retail Chain's own mark and name over a white card that rises in, on a deep purple ground with slow
+         drifting light. Only the frame is ours: the form and the account switcher are Odoo's own, moved into the card whole
+         (`<t>$0</t>`: Odoo only puts the node back where $0 is an element's whole text, otherwise it prints "$0" and drops the
+         form), so signing in, the CSRF token, the password reset and the error messages keep working as they are. body_classname
+         set inside the t-call reaches the layout (QWeb evaluates a t-call's body first), and the stylesheet is scoped to that
+         class, so no other page changes. Arabic and not translated, like the rest of the public site. -->
+    <template id="login_page" inherit_id="web.login" name="Retail Chain Sign-in">
+        <xpath expr="//div[@id='oe_structure_login_top']" position="before">
+            <t t-set="body_classname" t-value="'rc-login'"/>
+            <!-- Named here and not left to web.layout: with the careers site installed, the
+                 website layout titles this page "Login | <the site's name>". -->
+            <t t-set="title" t-value="'Retail'"/>
+            <div class="rc-login-glow" aria-hidden="true"><span/><span/><span/></div>
+            <div class="rc-login-brand" t-translation="off">
+                <span class="rc-login-logo">
+                    <img src="/ar_theme/static/img/icon-512.png" alt="Retail Chain"/>
+                </span>
+                <span class="rc-login-name" t-out="res_company.name if res_company else ''"/>
+                <span class="rc-login-sub">نظام الإدارة</span>
+            </div>
+        </xpath>
+        <xpath expr="//owl-component[@name='web.user_switch']" position="replace"/>
+        <xpath expr="//form[contains(@t-attf-class, 'oe_login_form')]" position="replace">
+            <div class="rc-login-card">
+                <h1 class="rc-login-title" t-translation="off">أهلًا بك</h1>
+                <owl-component t-if="not login" name="web.user_switch"/>
+                <t>$0</t>
+            </div>
+            <p class="rc-login-foot" t-translation="off">كل الفروع والإدارة · نظام واحد</p>
+        </xpath>
+    </template>
+</odoo>

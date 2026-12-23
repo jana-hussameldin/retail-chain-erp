@@ -1,0 +1,54 @@
+// The previous / next month buttons on the payroll run and the month close. Arrows that point the
+// way the month moves -- right for back, left for forward, the reading direction being right to
+// left (the right-to-left interface mirrors Font Awesome's chevrons, so back is fa-chevron-left and
+// forward fa-chevron-right in the views). The first version nudged 4px for a quarter of a second
+// every few seconds, and the owner saw no difference at all. Now each arrow runs out the way it
+// points three times as the page opens, then rests; on hover it keeps running and the button pulses
+// a plum ring. Still for anyone who asked their system for less motion.
+.o_rc_month_nav {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    transition: transform .15s ease, box-shadow .15s ease;
+
+    > .fa {
+        position: relative;
+        color: var(--rc-plum-ink);
+        animation: o_rc_nudge_back .7s ease-in-out .4s 3;
+    }
+    // Each arrow on the side it points to: Odoo lays the icon out before the words, which in
+    // these buttons lands it on the left, so the back button is the one turned round.
+    &.o_rc_month_back { flex-direction: row-reverse; }
+    &.o_rc_month_next > .fa { animation-name: o_rc_nudge_forward; }
+
+    &:hover, &:focus-visible {
+        transform: translateY(-1px);
+        animation: o_rc_month_ring 1.2s ease-out infinite;
+        > .fa { animation-duration: .8s; animation-delay: 0s; animation-iteration-count: infinite; }
+    }
+}
+
+// The distance is what the first version lacked: 4px under a 12px glyph read as a flicker.
+// Moved by its logical offset, not by transform: Odoo mirrors the chevrons for right to left
+// with a rotation on transform, which an animated transform replaced, so the arrow turned round
+// for as long as it moved. Back runs toward the line's start and forward toward its end, in
+// either direction of reading.
+@keyframes o_rc_nudge_back {
+    0%, 100% { inset-inline-start: 0; }
+    45% { inset-inline-start: -9px; }
+    70% { inset-inline-start: -2px; }
+}
+@keyframes o_rc_nudge_forward {
+    0%, 100% { inset-inline-start: 0; }
+    45% { inset-inline-start: 9px; }
+    70% { inset-inline-start: 2px; }
+}
+@keyframes o_rc_month_ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--rc-plum) 45%, transparent); }
+    100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--rc-plum) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_rc_month_nav, .o_rc_month_nav:hover, .o_rc_month_nav:focus-visible,
+    .o_rc_month_nav > .fa, .o_rc_month_nav:hover > .fa { animation: none; }
+}

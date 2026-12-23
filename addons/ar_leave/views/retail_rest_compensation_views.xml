@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- HR's choice on a rest day worked: a day off instead of its overtime, and back. -->
+    <record id="view_attendance_overtime_form_rest_compensation" model="ir.ui.view">
+        <field name="name">hr.attendance.overtime.form.rest.compensation</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_overtime_form"/>
+        <field name="arch" type="xml">
+            <button name="action_overtime_rest_day" position="after">
+                <button name="action_rest_compensation" type="object"
+                        string="Compensatory Rest Day Instead" class="btn-secondary" icon="fa-exchange"
+                        groups="hr.group_hr_user"
+                        confirm="The employee gets a paid day off for this rest day and its overtime is not paid. Continue?"
+                        invisible="retail_overtime_month_closed or not retail_overtime_rest_day or retail_overtime_state not in ('draft', 'proposed', 'approved')"/>
+                <button name="action_rest_compensation_undo" type="object"
+                        string="Back to Overtime" class="btn-secondary" icon="fa-undo"
+                        groups="hr.group_hr_user"
+                        invisible="retail_overtime_month_closed or retail_overtime_state != 'compensated'"/>
+            </button>
+        </field>
+    </record>
+
+    <record id="view_employee_form_retail_rest_balance" model="ir.ui.view">
+        <field name="name">hr.employee.form.retail.rest.balance</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="ar_leave.view_employee_form_retail_leave_balance"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='retail_annual_leave']/group" position="inside">
+                <group string="Compensatory rest this year">
+                    <field name="retail_rest_earned"/>
+                    <field name="retail_rest_used"/>
+                    <field name="retail_rest_balance" class="fw-bold"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

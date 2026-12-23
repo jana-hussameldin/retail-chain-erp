@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_governorate_list" model="ir.ui.view">
+        <field name="name">retail.governorate.tariff.list</field>
+        <field name="model">retail.governorate.tariff</field>
+        <field name="arch" type="xml">
+            <!-- Editable in place: HR fills these fares in themselves, one row at a time, and
+                 a form dialog per governorate would make a twenty-seven row job feel like one. -->
+            <list editable="bottom" decoration-warning="tariff_unknown">
+                <field name="name"/>
+                <field name="code" optional="hide"/>
+                <field name="tariff"/>
+                <!-- The mark and the fare are one decision: entering the approved figure means
+                     clearing this, and the constraint refuses any other combination. -->
+                <field name="tariff_unknown" widget="boolean_toggle"/>
+                <field name="effective_date"/>
+                <field name="note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_governorate" model="ir.actions.act_window">
+        <field name="name">Governorate Tariffs</field>
+        <field name="res_model">retail.governorate.tariff</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No governorate on file</p>
+            <p>The travel allowance is the governorate's approved fare multiplied by the policy
+               factor. All twenty-seven governorates are listed, and the ones still marked
+               <b>Awaiting HR tariff</b> carry no fare: those fares can only come from HR, and a
+               plausible-looking figure would be indistinguishable from an approved one while
+               being paid in cash to a real person.</p>
+            <p>Enter the approved fare and clear the mark. To raise a fare later, add a new row
+               for the same governorate with a later effective date rather than editing this one,
+               so trips already settled keep the fare they were calculated at.</p>
+        </field>
+    </record>
+</odoo>

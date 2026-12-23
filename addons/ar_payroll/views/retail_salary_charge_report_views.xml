@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_salary_charge_report_form" model="ir.ui.view">
+        <field name="name">retail.salary.charge.report.form</field>
+        <field name="model">retail.salary.charge.report</field>
+        <field name="arch" type="xml">
+            <form string="Monthly Report">
+                <sheet>
+                    <div class="alert alert-info mb-3" role="status">
+                        The confirmed payslips of the period, one row per employee with a total per
+                        branch and the company summary, then the deductions and advances sheet and
+                        the approvals of the accounts manager and the General Manager.
+                    </div>
+                    <group>
+                        <group string="Period" name="period">
+                            <field name="report_scope" widget="radio"/>
+                            <field name="layout" widget="radio" invisible="report_scope != 'full'"/>
+                            <label for="date_from" string="From - To"/>
+                            <div class="o_row" name="period_row">
+                                <field name="date_from" class="oe_inline"/>
+                                <i class="oi oi-arrow-right mx-2 text-muted" title="to"/>
+                                <field name="date_to" class="oe_inline"/>
+                            </div>
+                            <div class="d-flex gap-2" name="period_buttons" colspan="2">
+                                <button name="action_previous_month" type="object"
+                                        string="Previous Month" class="btn-secondary btn-sm"
+                                        icon="fa-chevron-left"/>
+                                <button name="action_current_month" type="object"
+                                        string="Current Month" class="btn-secondary btn-sm"
+                                        icon="fa-calendar-check-o"/>
+                            </div>
+                        </group>
+                        <group string="For" name="scope">
+                            <field name="scope_kind" widget="radio"/>
+                            <field name="branch_domain" invisible="1"/>
+                            <field name="employee_domain" invisible="1"/>
+                            <field name="department_ids" widget="many2many_tags"
+                                   options="{'no_create': True}" domain="branch_domain"
+                                   invisible="scope_kind != 'department'"
+                                   required="scope_kind == 'department'"
+                                   context="{'hierarchical_naming': False}"/>
+                            <!-- HR officers only: the branch accountant may not read employee
+                                 records at all, so a picker offered to them would fail on the first
+                                 person chosen. -->
+                            <field name="employee_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   invisible="scope_kind != 'employee'"
+                                   required="scope_kind == 'employee'"
+                                   groups="hr.group_hr_user"/>
+                        </group>
+                    </group>
+                    <!-- Before deducting: recalculate, then check against the cycle and the
+                         regulation. -->
+                    <div class="d-flex align-items-center gap-2 mt-2" groups="hr.group_hr_user,payroll.group_payroll_user">
+                        <button name="action_recalculate_and_check" type="object"
+                                string="Recalculate and check against the regulation"
+                                class="btn-warning" icon="fa-check-square-o"/>
+                    </div>
+                    <field name="check_html" nolabel="1" readonly="1" invisible="not check_html"/>
+                </sheet>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary"
+                            icon="fa-print" data-hotkey="q"/>
+                    <button name="action_preview" type="object" string="Preview"
+                            class="btn-secondary" icon="fa-eye"/>
+                    <!-- HR's own Excel template: HR, Finance and management; never the branch,
+                         it is everybody's pay. -->
+                    <button name="action_salary_sheet_xlsx" type="object"
+                            string="Payroll Sheet (Excel)" class="btn-secondary" icon="fa-file-excel-o"
+                            groups="hr.group_hr_user,payroll.group_payroll_user,ar_payroll.group_payroll_officer,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+                    <button name="action_view_pending" type="object" string="Awaiting approval"
+                            class="btn-secondary" icon="fa-hourglass-half"/>
+                    <button name="action_view_records" type="object" string="Records"
+                            class="btn-secondary" icon="fa-list"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- The payroll sheet, printed from the payslips list. It had a menu of its own, an Excel
+         file on the payroll bar; it is now where the payslips are, and prints the monthly
+         report first, the Excel and the two filing files beside it. The button is in
+         retail_reports, with the other print buttons on the payroll screens. -->
+    <record id="view_salary_sheet_form" model="ir.ui.view">
+        <field name="name">retail.salary.charge.report.sheet.form</field>
+        <field name="model">retail.salary.charge.report</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Payroll Sheet">
+                <sheet>
+                    <div class="alert alert-info mb-3" role="status">
+                        The payroll sheet for the period, from the confirmed payslips: printed as
+                        the monthly report, or in Excel the way HR has always laid it out.
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <label for="date_from" string="From - To"/>
+                            <div class="o_row">
+                                <field name="date_from" class="oe_inline"/>
+                                <i class="oi oi-arrow-right mx-2 text-muted" title="to"/>
+                                <field name="date_to" class="oe_inline"/>
+                            </div>
+                            <div class="d-flex gap-2" colspan="2">
+                                <button name="action_previous_month" type="object"
+                                        string="Previous Month" class="btn-secondary btn-sm"
+                                        icon="fa-chevron-left"/>
+                                <button name="action_current_month" type="object"
+                                        string="Current Month" class="btn-secondary btn-sm"
+                                        icon="fa-calendar-check-o"/>
+                            </div>
+                        </group>
+                        <group string="For">
+                            <field name="scope_kind" widget="radio"/>
+                            <field name="branch_domain" invisible="1"/>
+                            <field name="employee_domain" invisible="1"/>
+                            <field name="department_ids" widget="many2many_tags"
+                                   options="{'no_create': True}" domain="branch_domain"
+                                   invisible="scope_kind != 'department'"
+                                   required="scope_kind == 'department'"
+                                   context="{'hierarchical_naming': False}"/>
+                            <field name="employee_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   invisible="scope_kind != 'employee'"
+                                   required="scope_kind == 'employee'"
+                                   groups="hr.group_hr_user"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary"
+                            icon="fa-print" data-hotkey="q"/>
+                    <button name="action_salary_sheet_xlsx" type="object" string="Excel"
+                            class="btn-secondary" icon="fa-file-excel-o"/>
+                    <!-- The files Social Insurance and the Tax Authority take, from confirmed
+                         payslips only. -->
+                    <button name="action_insurance_file_xlsx" type="object"
+                            string="Social insurance" class="btn-secondary" icon="fa-shield"/>
+                    <button name="action_tax_file_xlsx" type="object" string="Salary tax"
+                            class="btn-secondary" icon="fa-percent"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_salary_sheet" model="ir.actions.act_window">
+        <field name="name">Payroll Sheet</field>
+        <field name="res_model">retail.salary.charge.report</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_salary_sheet_form"/>
+        <field name="target">new</field>
+        <field name="context">{'retail_salary_sheet': 1}</field>
+    </record>
+
+    <!-- The monthly report. It used to be a list of this month's approved charges grouped by
+         person, which is what people meant by "the report" but not what they wanted from a button
+         with that name: something to print and sign. Same record, so the menu did not change; the
+         old list is one click away as "Records". -->
+    <record id="action_salary_charge_monthly" model="ir.actions.act_window">
+        <field name="name">Monthly Deductions and Advances</field>
+        <field name="res_model">retail.salary.charge.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <!-- Cleared on purpose. An upgrade writes only the fields a record names, so the list this
+             action used to be would otherwise keep its state filter, its search defaults, its
+             search view (of another model) and its help text on the wizard. Found on a database
+             upgraded from the old version: all four survived. -->
+        <field name="domain" eval="False"/>
+        <field name="context">{}</field>
+        <field name="search_view_id" eval="False"/>
+        <field name="help" eval="False"/>
+    </record>
+
+</odoo>

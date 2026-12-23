@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_recruitment.JobsKanbanController" t-inherit="web.KanbanView" t-inherit-mode="primary">
+        <!-- The renderer sits in a row beside the search panel; the figures go above it, in a
+             column of their own with the cards underneath. An OWL xpath cannot wrap a node, so the
+             renderer is restated here exactly as web.KanbanView has it: after an Odoo update,
+             compare it with web/static/src/views/kanban/kanban_controller.xml. -->
+        <xpath expr="//t[@t-component='props.Renderer']" position="replace">
+            <div class="o_retail_jobs_main d-flex flex-column flex-grow-1 overflow-auto">
+                <RetailJobsBoard/>
+                <t t-component="props.Renderer" t-if="model.isReady"
+                    list="model.root"
+                    archInfo="props.archInfo"
+                    Compiler="props.Compiler"
+                    readonly="props.readonly"
+                    forceGlobalClick="props.forceGlobalClick"
+                    deleteRecord.bind="deleteRecord"
+                    openRecord.bind="openRecord"
+                    noContentHelp="props.info.noContentHelp"
+                    scrollTop.bind="scrollTop"
+                    canQuickCreate="canQuickCreate"
+                    quickCreateState="quickCreateState"
+                    progressBarState="progressBarState"
+                />
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="ar_recruitment.JobsBoard">
+        <div t-if="state.cards.length" class="o_retail_jobs_figures d-flex flex-wrap gap-2 px-3 pt-3">
+            <button t-foreach="state.cards" t-as="card" t-key="card.key" type="button"
+                    t-attf-class="btn o_retail_jobs_figure text-start rc-tone-{{ looks[card.key]?.tone or 'purple' }}"
+                    t-on-click="() => this.open(card)">
+                <span class="o_retail_jobs_figure_icon">
+                    <i t-attf-class="fa {{ looks[card.key]?.icon or 'fa-briefcase' }}" aria-hidden="true"/>
+                </span>
+                <span>
+                    <div class="o_retail_jobs_figure_value" t-esc="card.value"/>
+                    <div class="o_retail_jobs_figure_label" t-esc="card.label"/>
+                </span>
+            </button>
+        </div>
+        <div class="o_retail_jobs_tabs d-flex flex-wrap align-items-center gap-2 px-3 pt-3">
+            <button type="button" t-attf-class="btn {{ state.active ? '' : 'active' }}"
+                    t-on-click="() => this.selectTab(false)">
+                All <span class="o_retail_jobs_tab_count" t-esc="total"/>
+            </button>
+            <button t-foreach="state.tabs" t-as="tab" t-key="tab.key" type="button"
+                    t-attf-class="btn {{ state.active === tab.key ? 'active' : '' }}"
+                    t-on-click="() => this.selectTab(tab.key)">
+                <t t-esc="tab.label"/> <span class="o_retail_jobs_tab_count" t-esc="tab.count"/>
+            </button>
+            <span class="ms-auto d-flex flex-wrap align-items-center gap-2" t-if="state.siteUrl">
+                <RetailCopyLink url="state.siteUrl" icon="'fa-globe'" label.translate="Copy the jobs website link"/>
+                <a t-att-href="state.siteUrl" target="_blank" rel="noopener" class="o_rc_site_open"
+                   title="Open the jobs website">
+                    <i class="fa fa-external-link" aria-hidden="true"/>
+                </a>
+            </span>
+        </div>
+    </t>
+</templates>

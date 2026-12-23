@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_smart_sales.Zaki">
+        <!-- Zaki in the corner: alive, but he reads only the card the pointer rests on, and
+             never analyses on his own. -->
+        <div class="gss_zaki" t-ref="zaki" t-att-class="{ gss_zaki_talk: state.zaki.show, gss_zaki_spin: state.zaki.spin, gss_zaki_shy: state.zaki.shy, gss_zaki_wave: state.zaki.wave, gss_zaki_pinned: zakiPinned, gss_zaki_thinking: state.zaki.thinking, gss_zaki_worried: state.zaki.mood === 'worried', gss_zaki_glad: state.zaki.mood === 'happy' }">
+            <div t-if="state.zaki.show" class="gss_zaki_bubble" role="status" t-att-class="state.zaki.mood ? 'gss_zaki_mood_' + state.zaki.mood : ''">
+                <button t-if="zakiPinned" type="button" class="gss_zaki_close" aria-label="Close" t-on-click="() => this.zakiClose()"><i class="fa fa-times"/></button>
+                <b t-esc="state.zaki.title"/>
+                <span t-if="state.zaki.thinking" class="gss_zaki_dots"><i/><i/><i/></span>
+                <span t-if="state.zaki.text" class="gss_zaki_text" t-esc="readableText(state.zaki.text)"/>
+                <span t-if="state.zaki.question" class="gss_zaki_question" t-esc="state.zaki.question"/>
+                <!-- The card's steps add up to it; each opens its rows. -->
+                <table t-if="state.zaki.steps" class="gss_zaki_steps">
+                    <tr t-foreach="state.zaki.steps" t-as="step" t-key="step_index"
+                        t-att-class="{ gss_click: step.drill, gss_total: step.total }" t-on-click="() => this.zakiStep(step)">
+                        <td class="gss_sign" t-esc="step.sign"/>
+                        <td t-esc="step.label"/>
+                        <td class="gss_num" t-esc="format(step.value, 'money')"/>
+                    </tr>
+                </table>
+                <div t-if="state.zaki.actions.length" class="gss_zaki_actions">
+                    <button t-foreach="state.zaki.actions" t-as="act" t-key="act_index" type="button"
+                            class="btn btn-sm" t-att-class="act.kpi ? 'btn-primary' : 'btn-secondary'"
+                            t-on-click="() => this.zakiAnswer(act)" t-esc="act.label"/>
+                </div>
+            </div>
+            <svg class="gss_zaki_bot" viewBox="0 0 48 52" role="img" aria-label="Zaki" t-on-click="() => this.zakiChat()">
+                <circle class="gss_zaki_ant" cx="24" cy="6" r="3.2" fill="#C98A5A"/>
+                <path d="M24 9.2v5.3" stroke="#6E61A8" stroke-width="2.5" stroke-linecap="round"/>
+                <rect class="gss_zaki_arm_l" x="1.5" y="24" width="5" height="11" rx="2.5" fill="#6E61A8"/>
+                <rect class="gss_zaki_arm_r" x="41.5" y="24" width="5" height="11" rx="2.5" fill="#6E61A8"/>
+                <rect x="8" y="14.5" width="32" height="26" rx="10" fill="#6E61A8"/>
+                <rect x="12" y="19" width="24" height="16" rx="7" fill="#2A1F3D"/>
+                <g class="gss_zaki_eyes">
+                    <circle class="gss_zaki_eye" cx="19" cy="26" r="3.4" fill="#8FE3FF"/>
+                    <circle class="gss_zaki_eye" cx="29" cy="26" r="3.4" fill="#8FE3FF"/>
+                </g>
+                <g class="gss_zaki_happy"><path d="M16.5 27q2.5-3.5 5 0M26.5 27q2.5-3.5 5 0" stroke="#8FE3FF" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+                <circle class="gss_zaki_blush" cx="14.5" cy="31" r="1.6" fill="#FF8FB1"/>
+                <circle class="gss_zaki_blush" cx="33.5" cy="31" r="1.6" fill="#FF8FB1"/>
+                <path class="gss_zaki_smile" d="M20 31.5q4 2.6 8 0" stroke="#8FE3FF" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <path class="gss_zaki_frown" d="M20 33.2q4 -2.4 8 0" stroke="#8FE3FF" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <rect x="16" y="40.5" width="16" height="5" rx="2.5" fill="#5A4E92"/>
+            </svg>
+        </div>
+    </t>
+
+</templates>

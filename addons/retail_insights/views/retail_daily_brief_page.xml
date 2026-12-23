@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The brief as a page, in the system's cards: the attendance as the page's one block of
+         colour, the rest light cards, and a branch that fell against last week marked by a red
+         stripe at its start rather than a whole pink row, which read as an alarm on every
+         figure in it. Bootstrap's and rc_ui's colours only, so the dark mode of ar_theme reads
+         it as well as the light one. -->
+    <template id="daily_brief_page">
+        <div class="o_retail_brief" style="line-height: 1.7; max-width: 1100px;">
+
+            <div class="o_rc_brief_kpis mb-4">
+                <div class="o_rc_brief_kpi o_rc_brief_lead">
+                    <div class="o_rc_brief_kpi_label">Attendance</div>
+                    <div class="o_rc_brief_kpi_value">
+                        <t t-if="chain['rate'] is not None"><t t-out="chain['rate']"/>%</t>
+                        <t t-else="">—</t>
+                    </div>
+                    <div t-if="change is not None" class="o_rc_brief_kpi_sub">
+                        <span t-if="change &gt; 0" class="o_rc_brief_trend"><i class="fa fa-arrow-up"/> <t t-out="change"/></span>
+                        <span t-elif="change &lt; 0" class="o_rc_brief_trend"><i class="fa fa-arrow-down"/> <t t-out="-change"/></span>
+                        <span t-else="" class="o_rc_brief_trend">=</span>
+                        points against the same day last week (<t t-out="chain['rate_week_before']"/>%)
+                    </div>
+                </div>
+                <div class="o_rc_brief_kpi">
+                    <div class="o_rc_brief_kpi_label"><i class="fa fa-check-circle text-success"/> Present</div>
+                    <div class="o_rc_brief_kpi_value" t-out="chain['present']"/>
+                    <div class="o_rc_brief_kpi_sub"><t t-out="len(rows)"/> branches</div>
+                </div>
+                <div class="o_rc_brief_kpi">
+                    <div class="o_rc_brief_kpi_label"><i class="fa fa-user-times text-danger"/> Absent</div>
+                    <div class="o_rc_brief_kpi_value" t-out="chain['absent']"/>
+                    <div class="o_rc_brief_kpi_sub"><t t-out="chain.get('on_leave', 0)"/> on leave</div>
+                </div>
+                <div class="o_rc_brief_kpi">
+                    <div class="o_rc_brief_kpi_label"><i class="fa fa-clock-o text-warning"/> Late</div>
+                    <div class="o_rc_brief_kpi_value" t-out="chain['late']"/>
+                    <div class="o_rc_brief_kpi_sub"><t t-out="chain.get('late_minutes', 0)"/> minutes in all</div>
+                </div>
+            </div>
+
+            <div class="o_rc_brief_panel mb-4">
+                <h4 class="o_rc_brief_title">Branches</h4>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr class="text-muted small">
+                                <th>Branch</th>
+                                <th style="min-width: 180px;">Attendance</th>
+                                <th class="text-center">Present</th>
+                                <th class="text-center">Absent</th>
+                                <th class="text-center">Late</th>
+                                <th class="text-center">Same day last week</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="rows" t-as="row" t-att-class="'o_rc_brief_weak' if row['fell'] else None">
+                                <td class="fw-semibold" t-out="row['branch']"/>
+                                <td>
+                                    <div t-if="row['rate'] is not None" class="d-flex align-items-center gap-2">
+                                        <div class="progress flex-grow-1" style="height: 8px;">
+                                            <div t-attf-class="progress-bar bg-#{row['tone']}"
+                                                 t-attf-style="width: #{row['rate']}%;"/>
+                                        </div>
+                                        <span class="small fw-bold" style="min-width: 3em;"><t t-out="row['rate']"/>%</span>
+                                    </div>
+                                    <span t-else="" class="small text-muted">No roster to measure against</span>
+                                </td>
+                                <td class="text-center" t-out="row.get('present', 0)"/>
+                                <td class="text-center" t-out="row.get('absent', 0)"/>
+                                <td class="text-center" t-out="row.get('late', 0)"/>
+                                <td t-attf-class="text-center small #{'text-danger fw-bold' if row['fell'] else 'text-muted'}">
+                                    <t t-if="row.get('rate_week_before') is not None"><t t-out="row['rate_week_before']"/>%</t>
+                                    <t t-else="">—</t>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <h4 class="o_rc_brief_title">Worth a look</h4>
+            <div t-if="not anomalies" class="o_rc_brief_note o_rc_brief_note_good">
+                <i class="fa fa-check text-success"/> Nothing unusual: every branch was within its usual numbers
+            </div>
+            <div class="d-flex flex-column gap-2">
+                <div t-foreach="anomalies" t-as="anomaly"
+                     t-attf-class="o_rc_brief_note o_rc_brief_note_#{anomaly.severity} d-flex align-items-start gap-3">
+                    <i t-attf-class="fa #{icons.get(anomaly.kind, 'fa-info-circle')} fa-fw fs-5 mt-1 text-#{'danger' if anomaly.severity == 'high' else 'warning'}"/>
+                    <div class="flex-grow-1">
+                        <div class="small text-muted">
+                            <span t-field="anomaly.kind"/> ·
+                            <span t-attf-class="fw-semibold text-#{'danger' if anomaly.severity == 'high' else 'warning'}" t-field="anomaly.severity"/>
+                        </div>
+                        <div t-out="anomaly.note"/>
+                    </div>
+                </div>
+            </div>
+
+            <div t-if="brief.sent_at" class="small text-muted mt-4">
+                Sent <span t-field="brief.sent_at"/> to <t t-out="', '.join(brief.recipient_ids.mapped('name'))"/>
+            </div>
+        </div>
+    </template>
+
+</odoo>

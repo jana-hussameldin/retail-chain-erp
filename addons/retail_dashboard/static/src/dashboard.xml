@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_dashboard.Dashboard">
+        <div class="rc_dash">
+
+            <aside class="rc_rail" t-att-class="{ rc_rail_closed: !state.railOpen }">
+                <button class="rc_rail_toggle" t-on-click="() => this.toggleRail()"
+                        title="Collapse">
+                    <i class="fa" t-att-class="state.railOpen ? 'fa-angle-left' : 'fa-angle-right'"/>
+                </button>
+                <t t-foreach="tabs" t-as="tab" t-key="tab.id">
+                    <button class="rc_rail_item"
+                            t-att-class="{ rc_rail_active: state.tab === tab.id, rc_rail_blocked: tab.blocked }"
+                            t-on-click="() => this.selectTab(tab)">
+                        <i class="fa" t-att-class="tab.icon"/>
+                        <span class="rc_rail_label" t-esc="tab.label"/>
+                        <i t-if="tab.blocked" class="fa fa-lock rc_rail_lock"/>
+                    </button>
+                </t>
+            </aside>
+
+            <main class="rc_main">
+
+                <header class="rc_topbar">
+                    <div class="rc_title_row">
+                    <img class="rc_logo" src="/web/binary/company_logo" alt="Logo"/>
+                    <div class="rc_title_block">
+                        <h2 class="rc_page_title">Follow-up Board</h2>
+                        <div class="rc_page_sub" t-if="!monthCard">
+                            <i class="fa fa-calendar-o"/>
+                            <span t-esc="periodTitle"/>
+                            <span t-if="periodRange" class="rc_range" t-esc="periodRange"/>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="rc_topbar_right">
+                        <div class="rc_segmented">
+                            <t t-foreach="periods" t-as="period" t-key="period.id">
+                                <button class="rc_seg"
+                                        t-att-class="{ rc_seg_on: state.filters.period === period.id and !(period.id === 'custom' and state.monthOffset !== null) }"
+                                        t-on-click="() => this.setPeriod(period.id)"
+                                        t-esc="period.label"/>
+                            </t>
+                        </div>
+                        <!-- The custom range is chosen on the month card below. -->
+                        <span class="rc_updated">
+                            <i class="fa fa-history"/>
+                            <span t-esc="lastUpdated"/>
+                        </span>
+                        <button t-if="state.data and state.data.month_map" type="button" class="rc_link_btn"
+                                t-on-click="() => this.openMonthMap()">
+                            <i class="fa fa-th"/> <span>Month Map</span>
+                        </button>
+                        <button class="rc_icon_btn" t-on-click="() => this.load(true)" title="Refresh">
+                            <i class="fa fa-refresh" t-att-class="{ 'fa-spin': state.loading }"/>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="rc_monthbar" t-if="monthCard">
+                    <RetailMonthCard t-key="monthCard.custom ? 'custom' : 'month'"
+                                         name="monthCard.name" period="monthCard.period"
+                                         current="monthCard.current"
+                                         onStep="(delta) => this.stepMonth(delta)"
+                                         onCurrent="() => this.selectMonth(0)"
+                                         onCustom="(from, to) => this.setCustomRange(from, to)"
+                                         custom="monthCard.custom" customFrom="monthCard.from"
+                                         customTo="monthCard.to" customOpen="monthCard.open"/>
+                </div>
+
+                <!-- The rail is hidden on a phone, and it was the only way between tabs: the
+                     same tabs as a strip that scrolls sideways. -->
+                <nav class="rc_tabs_mobile">
+                    <t t-foreach="tabs" t-as="tab" t-key="tab.id">
+                        <button class="rc_seg" t-att-class="{ rc_seg_on: state.tab === tab.id }"
+                                t-on-click="() => this.selectTab(tab)">
+                            <i class="fa" t-att-class="tab.icon"/>
+                            <span t-esc="tab.label"/>
+                        </button>
+                    </t>
+                </nav>
+
+                <TasksBar tasks="state.tasks" zaki="zaki"/>
+
+                <section class="rc_filters">
+                    <div class="rc_branch_chips">
+                        <button class="rc_bchip" t-att-class="{ rc_bchip_on: allBranchesOn }"
+                                t-on-click="() => this.selectAllBranches()">
+                            <i class="fa fa-sitemap"/>
+                            <span>All branches</span>
+                        </button>
+                        <t t-foreach="state.branches" t-as="branch" t-key="branch.id">
+                            <button class="rc_bchip"
+                                    t-att-class="{ rc_bchip_on: state.filters.branch_ids.includes(branch.id) }"
+                                    t-on-click="() => this.toggleBranch(branch.id)">
+                                <span t-esc="branch.name"/>
+                                <span class="rc_bchip_count" t-esc="branch.employees"/>
+                            </button>
+                        </t>
+                    </div>
+                    <div class="rc_filter_actions">
+                        <button class="rc_link_btn" t-on-click="() => this.resetFilters()"
+                                t-att-disabled="filtersAreDefault">Reset</button>
+                        <button class="rc_link_btn" t-on-click="() => this.saveFilters()">Save as my default</button>
+                    </div>
+                </section>
+
+                <div t-if="state.failed and state.data" class="rc_stale_note" role="status">
+                    <i class="fa fa-exclamation-triangle" aria-hidden="true"/>
+                    <span>The latest figures did not come in. What you see is from the last time they loaded.</span>
+                    <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.load(true)">Try again</button>
+                </div>
+                <t t-if="state.loading and !state.data">
+                    <div class="rc_kpi_row">
+                        <t t-foreach="[1,2,3,4,5]" t-as="n" t-key="n">
+                            <div class="rc_kpi rc_skeleton">
+                                <div class="rc_sk_line rc_sk_short"/>
+                                <div class="rc_sk_line rc_sk_tall"/>
+                                <div class="rc_sk_line rc_sk_short"/>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+                <t t-elif="!state.data">
+                    <div class="rc_empty" role="alert">
+                        <i class="fa fa-exclamation-circle" aria-hidden="true"/>
+                        <p>The figures did not come in.</p>
+                        <button type="button" class="btn btn-primary" t-on-click="() => this.load(true)">Try again</button>
+                    </div>
+                </t>
+
+                <t t-elif="state.tab === 'overview'">
+                    <div t-att-class="{ rc_refreshing: state.loading }">
+                        <!-- Today at a glance: the ring answers "how many came" before anything else. -->
+                        <div t-if="todayHero" class="rc_hero">
+                            <div class="rc_ring rc_clickable" t-att-style="'background: ' + todayHero.ring"
+                                 role="button" title="Everybody expected at work by now"
+                                 t-on-click="() => this.zakiRing()">
+                                <div class="rc_ring_inner">
+                                    <div class="rc_ring_value"><t t-if="todayHero.rate !== null"><t t-esc="todayHero.rate"/>%</t><t t-else="">—</t></div>
+                                    <div class="rc_ring_label">attendance today</div>
+                                </div>
+                            </div>
+                            <div class="rc_hero_figures">
+                                <div class="rc_hero_fig rc_fig_good rc_clickable" role="button"
+                                     t-on-click="() => this.openCard(todayHero.cards.present_today)">
+                                    <i class="fa fa-check-circle"/>
+                                    <div><strong t-esc="todayHero.present"/> <small>present</small></div>
+                                </div>
+                                <div class="rc_hero_fig rc_fig_warn rc_clickable" role="button"
+                                     t-on-click="() => todayHero.cards.late_today and this.openCard(todayHero.cards.late_today)">
+                                    <i class="fa fa-clock-o"/>
+                                    <div><strong t-esc="todayHero.late"/> <small>arrived late</small></div>
+                                </div>
+                                <div class="rc_hero_fig rc_fig_bad rc_clickable" role="button"
+                                     t-on-click="() => todayHero.cards.not_in_today and this.openCard(todayHero.cards.not_in_today)">
+                                    <i class="fa fa-user-o"/>
+                                    <div><strong t-esc="todayHero.notIn"/> <small>not in yet</small></div>
+                                </div>
+                                <div class="rc_hero_fig rc_fig_bad rc_clickable" role="button"
+                                     t-on-click="() => todayHero.cards.absent_today and this.openCard(todayHero.cards.absent_today)">
+                                    <i class="fa fa-user-times"/>
+                                    <div><strong t-esc="todayHero.absent"/> <small>absent</small></div>
+                                </div>
+                                <div t-if="todayHero.pending" class="rc_hero_fig rc_fig_idle rc_clickable" role="button"
+                                     t-on-click="() => this.openCard(todayHero.cards.pending_today)">
+                                    <i class="fa fa-plug"/>
+                                    <div><strong t-esc="todayHero.pending"/> <small>waiting for the terminal</small></div>
+                                </div>
+                                <div t-if="todayHero.employees !== null" class="rc_hero_fig">
+                                    <i class="fa fa-users"/>
+                                    <div><strong t-esc="todayHero.employees"/> <small>employees</small></div>
+                                </div>
+                            </div>
+                            <div t-if="state.data.insight" class="rc_hero_insight">
+                                <i class="fa fa-lightbulb-o"/>
+                                <span t-esc="insightLine"/>
+                            </div>
+                        </div>
+                        <div t-elif="state.data.insight" class="rc_insight">
+                            <i class="fa fa-lightbulb-o"/>
+                            <span t-esc="insightLine"/>
+                        </div>
+
+                        <!-- The branches late with their roster, each with a button that asks
+                             HR for it. -->
+                        <div t-if="lateRosters.length" class="rc_panel rc_late_rosters">
+                            <div class="rc_panel_head">
+                                <span class="rc_panel_title"><i class="fa fa-calendar-times-o"/> Branches late with their roster</span>
+                                <span class="rc_muted">Missed the deadline, 24 hours before Saturday, with somebody's week not wholly entered</span>
+                            </div>
+                            <t t-foreach="lateRosters" t-as="row" t-key="row.id">
+                                <div class="rc_late_row" t-att-class="{ rc_late_locked: row.locked }">
+                                    <div class="rc_late_main">
+                                        <span class="rc_late_name" t-esc="row.name"/>
+                                        <span class="rc_muted" t-esc="row.week_line"/>
+                                    </div>
+                                    <span class="rc_late_status" t-esc="row.status"/>
+                                    <button t-if="row.last" class="rc_link_btn rc_late_last"
+                                            t-on-click="() => this.openNotices(row)" t-esc="row.last.line"/>
+                                    <button t-if="row.asks" class="o_ar_changes btn btn-sm btn-primary rc_late_notify"
+                                            t-att-disabled="!row.can_notify or state.notifying"
+                                            t-att-title="row.blocked_line or ''"
+                                            t-on-click="() => this.notifyRoster(row)">
+                                        <i class="fa fa-bell"/> <span>Ask HR</span>
+                                    </button>
+                                </div>
+                            </t>
+                        </div>
+
+                        <t t-foreach="sections" t-as="section" t-key="section.id">
+                            <h3 class="rc_section_title">
+                                <i class="fa" t-att-class="section.icon"/>
+                                <span t-esc="section.title"/>
+                            </h3>
+                            <div class="rc_kpi_row">
+                                <t t-foreach="shownCardsOf(section.id)" t-as="card" t-key="card.key">
+                                    <KpiCard card="card" onOpen.bind="openCard" onRest.bind="zakiRest" onLeave.bind="zakiLeave"
+                                         scanning="zaki.state.scan === card.key"/>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+                <t t-elif="state.tab === 'turnover'">
+                    <div t-if="!turnover" class="rc_empty">
+                        <i class="fa fa-sign-out"/>
+                        <p>Turnover figures are not visible to you.</p>
+                    </div>
+                    <div t-else="" class="rc_turnover" t-att-class="{ rc_refreshing: state.loading }">
+                        <h3 class="rc_section_title">
+                            <i class="fa fa-sign-out"/>
+                            <span>Resignations and turnover</span>
+                        </h3>
+                        <div class="rc_kpi_row rc_kpi_row_3">
+                            <t t-foreach="turnover.cards" t-as="card" t-key="card.key">
+                                <KpiCard card="card" onOpen.bind="openCard" onRest.bind="zakiRest" onLeave.bind="zakiLeave"
+                                         scanning="zaki.state.scan === card.key"/>
+                            </t>
+                        </div>
+                        <button t-if="turnover.undated" class="rc_insight rc_insight_alert"
+                                t-on-click="() => this.openLeavers(turnover.undated.label, turnover.undated.domain)">
+                            <i class="fa fa-calendar-times-o"/>
+                            <span t-esc="turnover.undated.line"/>
+                            <i class="fa fa-angle-right rc_insight_go"/>
+                        </button>
+                        <div t-if="turnover.insight" class="rc_insight">
+                            <i class="fa fa-lightbulb-o"/>
+                            <span t-esc="turnover.insight"/>
+                        </div>
+
+                        <div class="rc_panel">
+                            <div class="rc_panel_head">
+                                <span class="rc_panel_title">Who left, month by month</span>
+                                <span class="rc_muted">Financial months, 21st to 20th. The rate is out of the average head count.</span>
+                            </div>
+                            <div class="rc_months">
+                                <t t-foreach="turnover.months" t-as="month" t-key="month_index">
+                                    <button class="rc_month" t-att-title="month.range"
+                                            t-on-click="() => this.openLeavers(month.label, month.domain)">
+                                        <span class="rc_month_count" t-esc="month.left"/>
+                                        <span class="rc_month_track">
+                                            <span class="rc_month_fill" t-att-class="monthRateClass(month.rate)"
+                                                  t-att-style="'height: ' + barPercent(month.left, turnover.months, 'left') + '%'"/>
+                                        </span>
+                                        <span class="rc_month_rate" t-att-class="monthRateClass(month.rate)"><t t-esc="month.rate"/>%</span>
+                                        <span class="rc_month_label" t-esc="month.label"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="rc_turnover_grid">
+                            <div class="rc_panel">
+                                <div class="rc_panel_head">
+                                    <span class="rc_panel_title">Why they left</span>
+                                    <span class="rc_muted">Last 12 months</span>
+                                </div>
+                                <div t-if="!turnover.reasons.length" class="rc_muted">Nobody left in the last 12 months.</div>
+                                <t t-foreach="turnover.reasons" t-as="row" t-key="row_index">
+                                    <button class="rc_hbar" t-on-click="() => this.openLeavers(row.label, row.domain)">
+                                        <span class="rc_hbar_label" t-esc="row.label"/>
+                                        <span class="rc_hbar_track">
+                                            <span class="rc_hbar_fill rc_hbar_brand"
+                                                  t-att-style="'width: ' + barPercent(row.count, turnover.reasons, 'count') + '%'"/>
+                                        </span>
+                                        <span class="rc_hbar_value"><t t-esc="row.count"/> (<t t-esc="row.share"/>%)</span>
+                                    </button>
+                                </t>
+                            </div>
+
+                            <div class="rc_panel">
+                                <div class="rc_panel_head">
+                                    <span class="rc_panel_title">When they leave</span>
+                                    <span class="rc_muted">Time in the job, last 12 months</span>
+                                </div>
+                                <t t-foreach="turnover.tenure" t-as="row" t-key="row_index">
+                                    <button class="rc_hbar" t-on-click="() => this.openLeavers(row.label, row.domain)">
+                                        <span class="rc_hbar_label" t-esc="row.label"/>
+                                        <span class="rc_hbar_track">
+                                            <span class="rc_hbar_fill" t-att-class="row_index === 0 ? 'rc_hbar_bad' : 'rc_hbar_warn'"
+                                                  t-att-style="'width: ' + barPercent(row.count, turnover.tenure, 'count') + '%'"/>
+                                        </span>
+                                        <span class="rc_hbar_value"><t t-esc="row.count"/> (<t t-esc="row.share"/>%)</span>
+                                    </button>
+                                </t>
+                            </div>
+
+                            <div t-if="turnover.branches.length" class="rc_panel">
+                                <div class="rc_panel_head">
+                                    <span class="rc_panel_title">By branch</span>
+                                    <span class="rc_muted">Turnover in the last 12 months, highest first</span>
+                                </div>
+                                <t t-foreach="turnover.branches" t-as="row" t-key="row_index">
+                                    <button class="rc_hbar" t-on-click="() => this.openLeavers(row.label, row.domain)">
+                                        <span class="rc_hbar_label" t-esc="row.label"/>
+                                        <span class="rc_hbar_track">
+                                            <span class="rc_hbar_fill" t-att-class="yearRateClass(row.rate)"
+                                                  t-att-style="'width: ' + barPercent(row.rate, turnover.branches, 'rate') + '%'"/>
+                                        </span>
+                                        <span class="rc_hbar_value"><t t-esc="row.rate"/>% (<t t-esc="row.left"/>)</span>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <t t-elif="state.tab === 'leaves'">
+                    <div t-if="!state.data.leaves.length" class="rc_empty">
+                        <i class="fa fa-plane"/>
+                        <p>Leave figures are not visible to you.</p>
+                    </div>
+                    <div t-else="" class="rc_kpi_row" t-att-class="{ rc_refreshing: state.loading }">
+                        <t t-foreach="state.data.leaves" t-as="card" t-key="card.key">
+                            <KpiCard card="card" onOpen.bind="openCard" onRest.bind="zakiRest" onLeave.bind="zakiLeave"
+                                         scanning="zaki.state.scan === card.key"/>
+                        </t>
+                    </div>
+                </t>
+
+                <t t-elif="state.tab === 'recruitment'">
+                    <div t-if="!(state.data.recruitment or []).length" class="rc_empty">
+                        <i class="fa fa-user-plus"/>
+                        <p>Recruitment figures are not visible to you.</p>
+                    </div>
+                    <t t-else="">
+                        <h3 class="rc_section_title">
+                            <i class="fa fa-user-plus"/>
+                            <span>Recruitment</span>
+                        </h3>
+                        <div class="rc_kpi_row" t-att-class="{ rc_refreshing: state.loading }">
+                            <t t-foreach="state.data.recruitment" t-as="card" t-key="card.key">
+                                <KpiCard card="card" onOpen.bind="openCard" onRest.bind="zakiRest" onLeave.bind="zakiLeave"
+                                         scanning="zaki.state.scan === card.key"/>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+
+                <t t-elif="state.tab === 'branches'">
+                    <div t-if="!state.data.branches.length" class="rc_empty">
+                        <i class="fa fa-building-o"/>
+                        <p>No branch is visible to you.</p>
+                    </div>
+                    <div t-else="" class="rc_branch_grid" t-att-class="{ rc_refreshing: state.loading }">
+                        <t t-foreach="state.data.branches" t-as="branch" t-key="branch.id">
+                            <div class="rc_branch" t-att-class="'rc_branch_' + branch.status">
+                                <div class="rc_branch_head">
+                                    <span class="rc_dot"/>
+                                    <span class="rc_branch_name" t-esc="branch.name"/>
+                                    <span class="rc_branch_people">
+                                        <i class="fa fa-users"/> <t t-esc="branch.employees"/>
+                                    </span>
+                                </div>
+                                <div class="rc_branch_today"
+                                     t-att-class="branch.pending ? 'rc_branch_today_5' : 'rc_branch_today_4'">
+                                    <div class="rc_bt rc_fig_good rc_clickable" role="button"
+                                         t-on-click="() => this.openToday(branch.domains.present, branch.name)">
+                                        <strong t-esc="branch.present"/><small>present</small>
+                                    </div>
+                                    <div class="rc_bt rc_fig_warn rc_clickable" role="button"
+                                         t-on-click="() => this.openToday(branch.domains.late, branch.name)">
+                                        <strong t-esc="branch.late"/><small>came late</small>
+                                    </div>
+                                    <div class="rc_bt rc_fig_idle rc_clickable" role="button"
+                                         t-on-click="() => this.openToday(branch.domains.not_arrived, branch.name)">
+                                        <strong t-esc="branch.not_arrived"/><small>not arrived yet</small>
+                                    </div>
+                                    <div class="rc_bt rc_fig_bad rc_clickable" role="button"
+                                         t-on-click="() => this.openToday(branch.domains.absent, branch.name)">
+                                        <strong t-esc="branch.absent"/><small>absent</small>
+                                    </div>
+                                    <div t-if="branch.pending" class="rc_bt rc_fig_idle rc_clickable" role="button"
+                                         t-on-click="() => this.openToday(branch.domains.pending, branch.name)">
+                                        <strong t-esc="branch.pending"/><small>waiting for the terminal</small>
+                                    </div>
+                                </div>
+                                <div class="rc_rate_label">Attendance today so far</div>
+                                <div class="rc_rate rc_clickable" t-att-class="rateClass(branch.rate)" role="button"
+                                     t-on-click="() => this.openToday(branch.domains.rate, branch.name)"
+                                     title="Present, out of everybody expected at work by now: present + absent + late and not arrived yet.">
+                                    <div class="rc_rate_bar">
+                                        <div class="rc_rate_fill"
+                                             t-att-style="'width: ' + (branch.rate || 0) + '%'"/>
+                                    </div>
+                                    <span t-if="branch.rate !== null and branch.rate !== undefined">
+                                        <t t-esc="branch.rate"/>%
+                                    </span>
+                                    <span t-else="" class="rc_muted">no one expected yet</span>
+                                </div>
+                                <div class="rc_branch_meta">
+                                    <div t-if="branch.status === 'unknown'" class="rc_muted">terminals not visible to you</div>
+                                    <t t-else="">
+                                        <div><i class="fa fa-hdd-o"/> <t t-esc="terminalLine(branch)"/></div>
+                                        <div t-if="linkLine(branch)" t-att-title="lastSeenTitle(branch)">
+                                            <i class="fa fa-wifi"/> <t t-esc="linkLine(branch)"/>
+                                        </div>
+                                    </t>
+                                    <div t-if="branch.manager"><i class="fa fa-user"/> <t t-esc="branch.manager"/></div>
+                                    <div t-else="" class="rc_muted"><i class="fa fa-user"/> no manager set</div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+            </main>
+            <Zaki zaki="zaki"/>
+        </div>
+    </t>
+
+</templates>

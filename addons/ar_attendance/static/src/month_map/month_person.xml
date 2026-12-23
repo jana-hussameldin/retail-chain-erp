@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_attendance.MonthPersonDialog">
+        <Dialog size="'lg'" title="props.name" footer="false" contentClass="'o_rc_month_person'">
+            <div t-if="state.failed" class="o_rc_mp_empty" role="alert">
+                <p>The month could not be read.</p>
+                <button type="button" class="btn btn-secondary" t-on-click="() => this.load()">Try again</button>
+            </div>
+            <div t-elif="!state.data" class="o_rc_skel" role="status" aria-busy="true">
+                <div class="o_rc_skel_line"/>
+                <div class="o_rc_skel_cards">
+                    <div t-foreach="[1, 2, 3, 4]" t-as="n" t-key="n" class="o_rc_skel_card">
+                        <div class="o_rc_skel_line"/><div class="o_rc_skel_figure"/>
+                    </div>
+                </div>
+                <div t-foreach="[1, 2, 3, 4, 5]" t-as="n" t-key="n" class="o_rc_skel_row"/>
+            </div>
+            <t t-else="">
+                <p class="o_rc_mp_who">
+                    <span t-if="state.data.job" t-esc="state.data.job"/>
+                    <span t-if="state.data.branch" t-esc="state.data.branch"/>
+                    <span t-esc="state.data.label"/>
+                </p>
+                <t t-if="state.date" t-call="ar_attendance.MonthPersonDay"/>
+                <t t-else="" t-call="ar_attendance.MonthPersonMonth"/>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="ar_attendance.MonthPersonDay">
+        <div class="o_rc_mp_bar">
+            <button type="button" class="btn btn-secondary" t-on-click="() => this.show(false)">
+                <i class="fa fa-calendar" aria-hidden="true"/> The whole month
+            </button>
+            <t t-if="day">
+                <button type="button" class="btn btn-light" t-att-disabled="index === 0" t-on-click="() => this.step(-1)">Day before</button>
+                <button type="button" class="btn btn-light" t-att-disabled="index === state.data.days.length - 1" t-on-click="() => this.step(1)">Day after</button>
+            </t>
+        </div>
+        <div t-if="!day" class="o_rc_mp_empty">Nothing is recorded for this person on this day.</div>
+        <div t-else="" class="o_rc_mp_day">
+            <div class="o_rc_mp_day_head">
+                <h3 t-esc="day.date_label"/>
+                <span t-attf-class="o_rc_mp_state o_rc_mp_{{ day.tone }}" t-esc="day.state"/>
+                <span t-if="day.deducted" class="o_rc_mp_cost">Deducted: <b t-esc="daysText(day.deducted)"/></span>
+                <span t-if="day.closed" class="text-muted">Month closed</span>
+            </div>
+            <p t-if="day.hr" class="o_rc_mp_hr"><i class="fa fa-gavel" aria-hidden="true"/> <t t-esc="day.hr"/></p>
+            <p t-if="day.summary" class="o_rc_mp_summary" t-esc="day.summary"/>
+            <dl class="o_rc_mp_facts">
+                <div t-foreach="day.facts" t-as="fact" t-key="fact_index">
+                    <dt t-esc="fact.label"/><dd t-esc="fact.value"/>
+                </div>
+            </dl>
+            <t t-if="day.why or day.step">
+                <h4>How it was decided</h4>
+                <p t-if="day.step" class="fw-bold" t-esc="day.step"/>
+                <p t-if="day.why" t-esc="day.why"/>
+            </t>
+            <t t-if="day.law.length">
+                <h4>The rule</h4>
+                <p t-foreach="day.law" t-as="text" t-key="text_index" class="text-muted" t-esc="text"/>
+            </t>
+            <button type="button" class="btn btn-secondary" t-on-click="() => this.openForm()">Open the day's form</button>
+        </div>
+    </t>
+
+    <t t-name="ar_attendance.MonthPersonMonth">
+        <dl class="o_rc_mp_totals">
+            <div t-foreach="state.data.totals" t-as="line" t-key="line.key">
+                <dt t-esc="line.label"/><dd t-attf-class="o_rc_mp_v_{{ line.tone }}" t-esc="line.value"/>
+            </div>
+        </dl>
+        <div t-if="!state.data.days.length" class="o_rc_mp_empty">No attendance days in this month yet.</div>
+        <div t-else="" class="table-responsive">
+            <table class="o_rc_mp_table">
+                <thead>
+                    <tr><th>Day</th><th>What happened</th><th>How it was decided</th><th>Deducted</th><th>Total so far</th></tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="state.data.days" t-as="row" t-key="row.id" t-on-click="() => this.show(row.date)">
+                        <td><button type="button" class="o_rc_mp_open"><i t-attf-class="o_rc_mp_dot o_rc_mp_{{ row.tone }}" aria-hidden="true"/> <t t-esc="row.date_label"/></button></td>
+                        <td t-esc="row.summary or row.state"/>
+                        <td><t t-esc="row.step"/><div t-if="row.hr" class="text-muted" t-esc="row.hr"/></td>
+                        <td t-att-class="row.deducted ? 'o_rc_mp_v_danger' : ''" t-esc="row.deducted or ''"/>
+                        <td t-esc="row.deducted ? row.deducted_so_far : ''"/>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr><th colspan="3">Days deducted this month</th><td/><td t-esc="state.data.deducted"/></tr>
+                    <tr t-if="state.data.not_worked"><th colspan="3">Time not worked, deducted by the minute</th><td/><td t-esc="minutesText(state.data.not_worked)"/></tr>
+                </tfoot>
+            </table>
+        </div>
+    </t>
+</templates>

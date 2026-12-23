@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- The top bar and the month card, the board's own markup (retail_dashboard
+         dashboard.xml), shared by both usage screens. -->
+    <t t-name="retail_activity.PeriodBar">
+        <header class="rc_topbar">
+            <div class="rc_title_row">
+                <div class="rc_title_block">
+                    <h2 class="rc_page_title" t-esc="title"/>
+                    <div class="rc_page_sub">
+                        <i class="fa fa-calendar-o"/>
+                        <span t-esc="periodTitle"/>
+                        <span t-if="periodRange" class="rc_range" t-esc="periodRange"/>
+                    </div>
+                </div>
+            </div>
+            <div class="rc_topbar_right">
+                <div class="rc_segmented">
+                    <t t-foreach="periods" t-as="period" t-key="period.id">
+                        <button class="rc_seg"
+                                t-att-class="{ rc_seg_on: state.filters.period === period.id and !(period.id === 'custom' and state.monthOffset !== null) }"
+                                t-on-click="() => this.setPeriod(period.id)" t-esc="period.label"/>
+                    </t>
+                </div>
+                <span class="rc_updated"><i class="fa fa-history"/><span t-esc="lastUpdated"/></span>
+                <button class="rc_icon_btn" t-on-click="() => this.load()" title="تحديث">
+                    <i class="fa fa-refresh" t-att-class="{ 'fa-spin': state.loading }"/>
+                </button>
+            </div>
+        </header>
+        <div class="rc_monthbar" t-if="monthCard">
+            <RetailMonthCard t-key="monthCard.custom ? 'custom' : 'month'"
+                                 name="monthCard.name" period="monthCard.period"
+                                 current="monthCard.current"
+                                 onStep="(delta) => this.stepMonth(delta)"
+                                 onCurrent="() => this.selectMonth(0)"
+                                 onCustom="(from, to) => this.setCustomRange(from, to)"
+                                 custom="monthCard.custom" customFrom="monthCard.from"
+                                 customTo="monthCard.to" customOpen="monthCard.open"/>
+        </div>
+    </t>
+
+    <t t-name="retail_activity.Dashboard">
+        <div class="rc_dash o_rc_activity">
+            <div class="rc_main">
+                <t t-set="title" t-value="'متابعة استخدام النظام'"/>
+                <t t-call="retail_activity.PeriodBar"/>
+
+                <t t-if="!state.data">
+                    <div class="rc_kpi_row">
+                        <t t-foreach="[1,2,3,4]" t-as="n" t-key="n">
+                            <div class="rc_kpi rc_skeleton">
+                                <div class="rc_sk_line rc_sk_short"/>
+                                <div class="rc_sk_line rc_sk_tall"/>
+                                <div class="rc_sk_line rc_sk_short"/>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-else="">
+                    <t t-set="d" t-value="state.data"/>
+                    <div t-att-class="{ rc_refreshing: state.loading }">
+                        <!-- Who uses the system, at a glance: the ring answers it before anything else. -->
+                        <div class="rc_hero">
+                            <div class="rc_ring rc_clickable" t-att-style="'background: ' + ring" role="button"
+                                 title="الحسابات النشطة في الفترة" t-on-click="() => this.openAccounts('active')">
+                                <div class="rc_ring_inner">
+                                    <div class="rc_ring_value"><t t-esc="d.hero.rate"/>%</div>
+                                    <div class="rc_ring_label">نشطون</div>
+                                </div>
+                            </div>
+                            <div class="rc_hero_figures">
+                                <div class="rc_hero_fig rc_fig_good rc_clickable" role="button"
+                                     t-on-click="() => this.openAccounts('online')">
+                                    <i class="fa fa-circle o_rc_act_pulse"/>
+                                    <div><strong t-esc="d.hero.online"/> <small>متصل الآن</small></div>
+                                </div>
+                                <div class="rc_hero_fig rc_fig_good rc_clickable" role="button"
+                                     t-on-click="() => this.openAccounts('active')">
+                                    <i class="fa fa-check-circle"/>
+                                    <div><strong t-esc="d.hero.active"/> <small>نشطون</small></div>
+                                </div>
+                                <div class="rc_hero_fig rc_fig_warn rc_clickable" role="button"
+                                     t-on-click="() => this.openAccounts('rare')">
+                                    <i class="fa fa-adjust"/>
+                                    <div><strong t-esc="d.hero.rare"/> <small>قليلو الدخول</small></div>
+                                </div>
+                                <div class="rc_hero_fig rc_fig_bad rc_clickable" role="button"
+                                     t-on-click="() => this.openAccounts('never')">
+                                    <i class="fa fa-user-times"/>
+                                    <div><strong t-esc="d.hero.never"/> <small>لم يدخلوا</small></div>
+                                </div>
+                                <div class="rc_hero_fig rc_clickable" role="button"
+                                     t-on-click="() => this.openAccounts('all')">
+                                    <i class="fa fa-users"/>
+                                    <div><strong t-esc="d.hero.total"/> <small>حساب</small></div>
+                                </div>
+                            </div>
+                            <div t-if="d.since" class="rc_hero_insight">
+                                <i class="fa fa-lightbulb-o"/>
+                                <span>التسجيل بدأ <t t-esc="sinceWhen(d.since)"/>، فهذه الفترة ما زالت قيد التجميع: من يظهر أنه لم يدخل فمعناه أنه لم يدخل منذ بدء التسجيل.</span>
+                            </div>
+                        </div>
+
+                        <h3 class="rc_section_title"><i class="fa fa-bar-chart"/> الاستخدام في الفترة</h3>
+                        <div class="rc_kpi_row">
+                            <t t-foreach="d.cards" t-as="card" t-key="card.id">
+                                <KpiCard card="card" onOpen.bind="openCard"/>
+                            </t>
+                        </div>
+
+                        <div class="o_rc_act_panels">
+                            <div class="rc_panel">
+                                <div class="rc_panel_head">
+                                    <span class="rc_panel_title"><i class="fa fa-star-o"/> الإدارة العليا</span>
+                                    <span class="rc_muted">هل يتابعون النظام أم لا</span>
+                                </div>
+                                <t t-if="!d.management.length">
+                                    <div class="rc_muted o_rc_act_empty">لا يوجد أحد في مجموعة الإدارة العليا</div>
+                                </t>
+                                <div class="o_rc_act_row rc_clickable" role="button"
+                                     t-foreach="d.management" t-as="m" t-key="m.id"
+                                     t-on-click="() => this.openUser(m.id)">
+                                    <span t-attf-class="av {{m.status}}" t-esc="initials(m.name)"/>
+                                    <div class="who">
+                                        <div class="nm" t-esc="m.name"/>
+                                        <div class="rc_muted">آخر ظهور: <t t-esc="m.last_seen ? sinceWhen(m.last_seen) : 'لم يظهر بعد'"/></div>
+                                    </div>
+                                    <span t-attf-class="o_rc_act_pill {{m.status}}" t-esc="mgmtStatusLabel(m.status)"/>
+                                </div>
+                            </div>
+
+                            <div class="rc_panel">
+                                <div class="rc_panel_head">
+                                    <span class="rc_panel_title"><i class="fa fa-bolt"/> من فعل ماذا</span>
+                                    <button class="rc_link_btn" t-on-click="openEvents">السجل كامل <i class="fa fa-angle-left"/></button>
+                                </div>
+                                <t t-if="!d.live.length">
+                                    <div class="rc_muted o_rc_act_empty">لا نشاط في هذه الفترة</div>
+                                </t>
+                                <ol class="o_rc_act_feed">
+                                    <li t-foreach="d.live" t-as="e" t-key="e_index" t-attf-class="{{e.kind}} rc_clickable"
+                                        t-on-click="() => this.openUser(e.user_id)">
+                                        <span class="ic"><i t-attf-class="fa {{ kindIcon(e.kind) }}"/></span>
+                                        <div class="who">
+                                            <div><span class="nm" t-esc="e.user"/><span class="rc_muted" t-if="e.branch"> · <t t-esc="e.branch"/></span></div>
+                                            <div class="act" t-esc="e.summary"/>
+                                        </div>
+                                        <span class="tm" t-esc="timeOnly(e.time)"/>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

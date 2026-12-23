@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="retail_attendance_analytics.CoverageLine">
+        <section class="ga_panel ga_coverage">
+            <header class="ga_panel_head">
+                <h3 class="ga_panel_title">
+                    <i class="fa fa-database"/>
+                    <span t-esc="props.block.title"/>
+                </h3>
+            </header>
+            <div class="ga_coverage_items">
+                <button t-foreach="props.block.items" t-as="item" t-key="item.key" type="button"
+                        class="ga_coverage_item" t-att-class="'ga_tone_' + item.tone"
+                        t-on-click="() => this.open(item)" t-esc="item.label"/>
+            </div>
+            <p t-if="props.block.note" class="ga_coverage_note" t-esc="props.block.note"/>
+        </section>
+    </t>
+
+</templates>

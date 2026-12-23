@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_daily_attendance_list" model="ir.ui.view">
+        <field name="name">ar.daily.attendance.list</field>
+        <field name="model">ar.daily.attendance</field>
+        <field name="arch" type="xml">
+            <!-- Every column is read-only, and the model has no create or edit route at all.
+                 A row here is a reading taken off the terminals; typing over it would leave a
+                 number that looks measured and is not. Corrections belong on the scans. -->
+            <list string="Daily Check In / Out" create="false" edit="false" delete="false"
+                  js_class="retail_quick_list">
+                <!-- Approved design: the day once, the times alone, how long, and what the day
+                     is. -->
+                <field name="date" string="Day"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show" context="{'hierarchical_naming': False}"/>
+                <field name="retail_in_time"/>
+                <field name="retail_out_time"/>
+                <field name="retail_hours" widget="float_time" invisible="not retail_hours"/>
+                <field name="check_in" widget="datetime" optional="hide"/>
+                <field name="check_out" widget="datetime" optional="hide"/>
+                <field name="punch_count" string="Scans" sum="Scans" optional="show"/>
+                <field name="has_manual_attendance" column_invisible="1"/>
+                <field name="retail_day_state" widget="badge"
+                       decoration-success="retail_day_state == 'full'"
+                       decoration-warning="retail_day_state == 'single'"
+                       decoration-info="retail_day_state == 'manual'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_daily_attendance_form" model="ir.ui.view">
+        <field name="name">ar.daily.attendance.form</field>
+        <field name="model">ar.daily.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Daily Check In / Out" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="date"/>
+                            <field name="department_id"/>
+                        </group>
+                        <group>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                            <field name="punch_count"/>
+                        </group>
+                    </group>
+                    <div class="text-muted mt-3">
+                        Taken from the terminal scans and read against the shift: scans a few
+                        seconds apart count once, a scan in the first half of the shift is the
+                        arrival and one in the second half the departure, and a night shift stays
+                        on the day it started. It carries no lateness, overtime or deduction —
+                        those are worked out separately, from the same scans.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_daily_attendance_search" model="ir.ui.view">
+        <field name="name">ar.daily.attendance.search</field>
+        <field name="model">ar.daily.attendance</field>
+        <field name="arch" type="xml">
+            <search string="Daily Check In / Out">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date"/>
+                <!-- A day holding one scan is the open question in this data: roughly 18% of days
+                     have somebody arriving and never scanning out. Worth being able to list. -->
+                <filter name="today" string="Today"
+                        domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="single_scan" string="Check-out not scanned yet"
+                        domain="[('check_out', '=', False)]"/>
+                <!-- Where the manual attendances are listed now that their own screen, under
+                     Odoo's attendance app, is gone. -->
+                <filter name="manual" string="Entered by hand"
+                        domain="[('has_manual_attendance', '=', True)]"/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Branch"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="group_date" string="Day" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_daily_attendance" model="ir.actions.act_window">
+        <field name="name">Daily Check In / Out</field>
+        <field name="res_model">ar.daily.attendance</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_daily_attendance_search"/>
+        <field name="context">{'search_default_this_month': 1, 'retail_quick_months': 1,
+                               'retail_quick_filters': ['single_scan', 'manual'],
+                               'retail_quick_tones': {'single_scan': ['fa-sign-in', 'warn'], 'manual': ['fa-pencil', 'manual']},
+                               'retail_quick_summary': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No days recorded yet.</p>
+            <p>A row appears here for every employee on every day a terminal scanned them.
+               Rows are built from the scans themselves, so nothing has to be entered.</p>
+        </field>
+    </record>
+
+    <!-- The menu entry for this action lives in retail_attendance_menus.xml, not here. It is
+         grouped under "Attendance & Deductions", a section defined in that later-loading file, and
+         a menu cannot name a parent that does not exist yet — a brand-new xmlid has none of the
+         slack an already-installed one gets. The action is defined above, so the menus file
+         referring back to it is the safe direction. -->
+
+</odoo>

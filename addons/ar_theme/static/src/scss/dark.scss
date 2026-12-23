@@ -1,0 +1,90 @@
+// The few things a variable cannot carry, loaded at the end of the dark bundle.
+
+// Tells the browser the page is dark, which is what turns scrollbars, native form controls, the
+// date picker and autofilled fields dark. Without it those stay bright white on a dark screen.
+:root {
+    color-scheme: dark;
+}
+
+// Odoo paints these surfaces with a literal white rather than a variable, so they stay bright
+// until they are told otherwise. Each one is a surface, never text.
+.o_content,
+.o_form_view .o_form_sheet_bg,
+.o_list_renderer,
+.o_kanban_renderer,
+.o_searchview,
+.o_cp_searchview {
+    background-color: $o-view-background-color;
+}
+
+.o_form_view .o_form_sheet {
+    background-color: $o-gray-200;
+    border-color: $o-gray-300;
+}
+
+// Images and logos carrying their own white background: dimmed rather than inverted, because
+// inverting a photograph of a person is worse than a bright square.
+.o_web_client img.o_image_dim_on_dark {
+    filter: brightness(0.85);
+}
+
+// Bootstrap's "light" button keeps its name in the dark: near-white on near-white, which is how
+// Save, Cancel and the attachment buttons disappeared. Same for the subtle badges, whose pale
+// backgrounds are declared as literal colours rather than as variables.
+// Odoo 19 builds Bootstrap with an empty prefix, so a button reads --btn-bg, not --bs-btn-bg: the
+// --bs- names set here before did nothing, and every light button was cream with cream text.
+.btn-light,
+.btn-light:disabled,
+.btn-light.disabled {
+    --btn-bg: #{$o-gray-300};
+    --btn-color: #{$o-main-text-color};
+    --btn-border-color: #{$o-gray-400};
+    --btn-hover-bg: #{$o-gray-400};
+    --btn-hover-color: #{$o-main-text-color};
+    --btn-active-bg: #{$o-gray-400};
+    --btn-active-color: #{$o-main-text-color};
+}
+
+.alert-warning,
+.text-bg-warning {
+    color: $o-black !important;
+}
+// «light» is a dark surface here ($light follows the inverted greys), so its text is the light ink.
+.text-bg-light {
+    color: $o-main-text-color !important;
+}
+
+// A hairline under the near-black top bar: the bar is told apart from the page by its shade, not by
+// a coloured edge.
+.o_main_navbar {
+    border-bottom: 1px solid $o-gray-300;
+}
+
+// Links and focus in the lighter violet, 8:1 on the black.
+a:not(.btn):not(.dropdown-item):not(.nav-link):not(.o_menu_brand) {
+    color: #b3a6e6;
+}
+.form-control:focus,
+.o_input:focus {
+    border-color: #8f80cc !important;
+    box-shadow: 0 0 0 0.15rem rgba(143, 128, 204, 0.3);
+}
+
+// The app open now, in the phone's apps list: Bootstrap's pale "primary-subtle" is a literal light
+// tint, a bright bar on the dark menu. A tint of the violet marks it instead.
+.o_burger_menu .bg-primary-subtle,
+.o_app_menu_sidebar .bg-primary-subtle {
+    background-color: rgba(143, 128, 204, 0.2) !important;
+    color: $o-main-text-color;
+}
+
+// Column titles and every heading in the light ink: Odoo writes column titles in a faint grey and
+// headings in $headings-color, which this palette leaves near-black.
+.o_list_renderer .o_list_table thead th {
+    color: $o-gray-600 !important;
+}
+// :where keeps the specificity at a bare h1, so a screen that colours its own heading still wins.
+:where(.o_web_client) :is(h1, h2, h3, h4, h5, h6),
+.o_form_view .oe_title {
+    color: $o-main-text-color;
+}

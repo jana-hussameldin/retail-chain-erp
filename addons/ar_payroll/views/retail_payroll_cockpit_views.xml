@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The month's payroll at a glance (models/retail_payroll_cockpit.py). -->
+    <template id="payroll_run_cockpit">
+        <div class="o_rc_cockpit">
+            <ol class="o_rc_cockpit_steps">
+                <t t-foreach="steps" t-as="rc_step">
+                    <li t-attf-class="{{ 'o_rc_done' if rc_step[0] &lt; step else 'o_rc_current' if rc_step[0] == step else '' }}">
+                        <span class="o_rc_dot"><t t-if="rc_step[0] &lt; step">✓</t><t t-else="" t-out="rc_step[0]"/></span>
+                        <span t-out="rc_step[1]"/>
+                    </li>
+                </t>
+            </ol>
+            <t t-if="not empty">
+                <div class="o_rc_cockpit_kpis">
+                    <div t-foreach="kpis" t-as="kpi" t-attf-class="o_rc_kpi o_rc_kpi_{{ kpi[0] }}">
+                        <b t-out="kpi[2]"/>
+                        <span t-out="kpi[1]"/>
+                    </div>
+                </div>
+                <div class="o_rc_cockpit_body">
+                    <table class="o_rc_cockpit_branches">
+                        <thead>
+                            <tr><th>Branch</th><th>Payslips</th><th>Gross</th><th>Deductions</th><th>Net</th><th/></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="branches" t-as="row">
+                                <td><b t-out="row['name']"/></td>
+                                <td t-out="row['count']"/>
+                                <td t-out="row['gross']"/>
+                                <td class="o_rc_minus" t-out="row['deductions']"/>
+                                <td><b t-out="row['net']"/></td>
+                                <td><div class="o_rc_bar"><i t-attf-style="width: {{ row['share'] }}%"/></div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="o_rc_cockpit_checks">
+                        <div class="o_rc_checks_title">Before confirming</div>
+                        <div t-foreach="checks" t-as="check" t-attf-class="o_rc_check o_rc_check_{{ check[0] }}"
+                             t-out="check[1]"/>
+                    </div>
+                </div>
+            </t>
+            <div t-else="" class="o_rc_cockpit_empty">
+                No payslips yet: press "Generate the Month's Payslips" above.
+            </div>
+        </div>
+    </template>
+
+    <record id="view_retail_payroll_run_form_cockpit" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.retail.cockpit</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_run_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/h1" position="after">
+                <field name="retail_cockpit_html" nolabel="1" class="d-block mb-3"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

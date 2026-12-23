@@ -1,0 +1,178 @@
+// The «i» drawn like the bar's other icons: a white ring the icons' size around a white «i», where it
+// was a solid white disc that stood out.
+.o_main_navbar .o_retail_guide {
+    display: flex;
+    align-items: center;
+
+    .o_retail_guide_disc {
+        display: grid;
+        place-items: center;
+        width: 19px;
+        height: 19px;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1;
+        transition: transform .15s ease;
+    }
+
+    &:hover .o_retail_guide_disc {
+        transform: scale(1.1);
+    }
+
+    &:focus-visible {
+        outline: none;
+
+        .o_retail_guide_disc {
+            box-shadow: 0 0 0 3px var(--rc-orange, #F48935);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_main_navbar .o_retail_guide .o_retail_guide_disc { transition: none; }
+}
+
+// The disc as a button too, for everybody whose «i» opens the card: no button chrome of its own.
+.o_main_navbar button.o_retail_guide {
+    border: 0;
+    background: transparent;
+    height: 100%;
+}
+
+// The card under the «i»: who he is, what he can do, what is his. The system's own colours and
+// corners, light and dark alike.
+.o_retail_card_menu {
+    width: 340px;
+    max-width: calc(100vw - 16px);
+    border-radius: var(--rc-radius-lg, 16px);
+    overflow: hidden;
+}
+
+.o_retail_card {
+    .o_rc_card_head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 16px 16px;
+        color: #fff;
+        background: linear-gradient(135deg, var(--rc-plum), color-mix(in srgb, var(--rc-plum) 70%, #fff));
+    }
+
+    .o_rc_card_avatar {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .18);
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45);
+        font-weight: 700;
+        font-size: 17px;
+    }
+
+    .o_rc_card_who {
+        flex: 1;
+        min-width: 0;
+
+        b, span {
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        b { font-size: 16px; }
+        span { font-size: 13px; opacity: .85; }
+    }
+
+    .o_rc_card_role {
+        flex: none;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #3d2a1a;
+        background: #d9b46a;
+    }
+
+    .o_rc_card_label {
+        padding: 12px 16px 4px;
+        font-size: 12px;
+        font-weight: 700;
+        color: $text-muted;
+    }
+
+    .o_rc_card_perms {
+        list-style: none;
+        margin: 0;
+        padding: 0 16px 8px;
+
+        li {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 5px 0;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .fa {
+            flex: none;
+            width: 18px;
+            text-align: center;
+            color: var(--rc-ok, #2e7d4f);
+        }
+
+        .o_rc_card_no {
+            color: $text-muted;
+
+            .fa { color: $text-muted; }
+        }
+    }
+
+    .o_rc_card_apps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 4px 16px 10px;
+    }
+
+    .o_rc_card_app {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--rc-ok, #2e7d4f);
+        background: var(--rc-ok-soft, #e6f2ea);
+        text-decoration: none;
+    }
+
+    .o_rc_card_page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 4px 16px 16px;
+        padding: 10px;
+        border-radius: 12px;
+        font-weight: 700;
+        color: #fff;
+        background: var(--rc-plum);
+        text-decoration: none;
+
+        &:hover { filter: brightness(1.08); }
+    }
+
+    .o_rc_card_loading {
+        padding: 32px;
+        text-align: center;
+        color: $text-muted;
+    }
+}

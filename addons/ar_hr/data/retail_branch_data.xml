@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: HR will replace the placeholder branch managers below with real hires (see the
+         note on each employee), and a module upgrade must not silently revert that edit back to
+         the placeholder. The branch list itself (name/address/phones) is a starting point HR can
+         also retune from the interface, same as the grades in retail_grade_data.xml. -->
+    <data noupdate="1">
+
+        <!-- No company, and that is load-bearing rather than an omission.
+             Every branch below is its own company, and this is the node they all hang under.
+             Left to the default it belongs to the parent company, which nobody working at a
+             branch is allowed to read, and hr.department.complete_name is computed up the
+             tree, so the moment a branch manager opened any department dropdown Odoo tried to
+             read this row to build "الفروع / فرع المعادي" and refused with an access error.
+             A grouping node shared by several companies belongs to none of them. -->
+        <record id="branches_department" model="hr.department">
+            <field name="name">الفروع</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- ============================== Branch 1 - فيصل ============================== -->
+        <record id="branch_dept_1" model="hr.department">
+            <field name="name">فرع المعادي</field>
+            <field name="parent_id" ref="branches_department"/>
+            <field name="branch_address">٢. شارع الزهور - المعادي الرئيسي</field>
+            <field name="branch_phone_1">01000000002</field>
+            <field name="branch_phone_2">01000000003</field>
+        </record>
+        <record id="branch_manager_1" model="hr.employee">
+            <field name="name">مدير فرع 1</field>
+            <field name="department_id" ref="branch_dept_1"/>
+            <field name="private_phone">01099900001</field>
+            <field name="identification_id">29001018800001</field>
+            <field name="previous_experience">⚠️ بيانات تجريبية مؤقتة (placeholder) — أُنشئت فقط لتعيين مدير لهذا الفرع واختبار عزل صلاحيات مدير القسم بين الفروع. يجب استبدال هذا الموظف بمدير الفرع الفعلي عند توفر بياناته.</field>
+        </record>
+        <record id="branch_staff_1_1" model="hr.employee">
+            <field name="name">موظف 1 - فرع 1</field>
+            <field name="department_id" ref="branch_dept_1"/>
+            <field name="parent_id" ref="branch_manager_1"/>
+            <field name="private_phone">01099900002</field>
+            <field name="identification_id">29001018800002</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <record id="branch_staff_1_2" model="hr.employee">
+            <field name="name">موظف 2 - فرع 1</field>
+            <field name="department_id" ref="branch_dept_1"/>
+            <field name="parent_id" ref="branch_manager_1"/>
+            <field name="private_phone">01099900003</field>
+            <field name="identification_id">29001018800003</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <!-- ============================ Branch 2 - القاهرة ============================ -->
+        <record id="branch_dept_2" model="hr.department">
+            <field name="name">فرع مدينة نصر</field>
+            <field name="parent_id" ref="branches_department"/>
+            <field name="branch_address">٢١. شارع مكرم عبيد مدينة نصر القاهرة</field>
+            <field name="branch_phone_1">01000000004</field>
+            <field name="branch_phone_2">01000000005</field>
+        </record>
+        <record id="branch_manager_2" model="hr.employee">
+            <field name="name">مدير فرع 2</field>
+            <field name="department_id" ref="branch_dept_2"/>
+            <field name="private_phone">01099900004</field>
+            <field name="identification_id">29001018800004</field>
+            <field name="previous_experience">⚠️ بيانات تجريبية مؤقتة (placeholder) — أُنشئت فقط لتعيين مدير لهذا الفرع واختبار عزل صلاحيات مدير القسم بين الفروع. يجب استبدال هذا الموظف بمدير الفرع الفعلي عند توفر بياناته.</field>
+        </record>
+        <record id="branch_staff_2_1" model="hr.employee">
+            <field name="name">موظف 1 - فرع 2</field>
+            <field name="department_id" ref="branch_dept_2"/>
+            <field name="parent_id" ref="branch_manager_2"/>
+            <field name="private_phone">01099900005</field>
+            <field name="identification_id">29001018800005</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <record id="branch_staff_2_2" model="hr.employee">
+            <field name="name">موظف 2 - فرع 2</field>
+            <field name="department_id" ref="branch_dept_2"/>
+            <field name="parent_id" ref="branch_manager_2"/>
+            <field name="private_phone">01099900006</field>
+            <field name="identification_id">29001018800006</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <!-- ============================ Branch 3 - شبرا ============================ -->
+        <record id="branch_dept_3" model="hr.department">
+            <field name="name">فرع شبرا</field>
+            <field name="parent_id" ref="branches_department"/>
+            <field name="branch_address">١٥. شارع التحرير برج النيل بجوار المترو شبرا</field>
+            <field name="branch_phone_1">01000000006</field>
+            <field name="branch_phone_2">01000000007</field>
+        </record>
+        <record id="branch_manager_3" model="hr.employee">
+            <field name="name">مدير فرع 3</field>
+            <field name="department_id" ref="branch_dept_3"/>
+            <field name="private_phone">01099900007</field>
+            <field name="identification_id">29001018800007</field>
+            <field name="previous_experience">⚠️ بيانات تجريبية مؤقتة (placeholder) — أُنشئت فقط لتعيين مدير لهذا الفرع واختبار عزل صلاحيات مدير القسم بين الفروع. يجب استبدال هذا الموظف بمدير الفرع الفعلي عند توفر بياناته.</field>
+        </record>
+        <record id="branch_staff_3_1" model="hr.employee">
+            <field name="name">موظف 1 - فرع 3</field>
+            <field name="department_id" ref="branch_dept_3"/>
+            <field name="parent_id" ref="branch_manager_3"/>
+            <field name="private_phone">01099900008</field>
+            <field name="identification_id">29001018800008</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <record id="branch_staff_3_2" model="hr.employee">
+            <field name="name">موظف 2 - فرع 3</field>
+            <field name="department_id" ref="branch_dept_3"/>
+            <field name="parent_id" ref="branch_manager_3"/>
+            <field name="private_phone">01099900009</field>
+            <field name="identification_id">29001018800009</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <!-- ========================== Branch 4 - زايد الجديدة ========================== -->
+        <record id="branch_dept_4" model="hr.department">
+            <field name="name">فرع زايد الجديدة</field>
+            <field name="parent_id" ref="branches_department"/>
+            <field name="branch_address">٣١ شارع النصر - زايد الجديدة</field>
+            <field name="branch_phone_1">01000000008</field>
+            <field name="branch_phone_2">01000000009</field>
+        </record>
+        <record id="branch_manager_4" model="hr.employee">
+            <field name="name">مدير فرع 4</field>
+            <field name="department_id" ref="branch_dept_4"/>
+            <field name="private_phone">01099900010</field>
+            <field name="identification_id">29001018800010</field>
+            <field name="previous_experience">⚠️ بيانات تجريبية مؤقتة (placeholder) — أُنشئت فقط لتعيين مدير لهذا الفرع واختبار عزل صلاحيات مدير القسم بين الفروع. يجب استبدال هذا الموظف بمدير الفرع الفعلي عند توفر بياناته.</field>
+        </record>
+        <record id="branch_staff_4_1" model="hr.employee">
+            <field name="name">موظف 1 - فرع 4</field>
+            <field name="department_id" ref="branch_dept_4"/>
+            <field name="parent_id" ref="branch_manager_4"/>
+            <field name="private_phone">01099900011</field>
+            <field name="identification_id">29001018800011</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <record id="branch_staff_4_2" model="hr.employee">
+            <field name="name">موظف 2 - فرع 4</field>
+            <field name="department_id" ref="branch_dept_4"/>
+            <field name="parent_id" ref="branch_manager_4"/>
+            <field name="private_phone">01099900012</field>
+            <field name="identification_id">29001018800012</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <!-- ============================= Branch 5 - الكوربة ============================= -->
+        <record id="branch_dept_5" model="hr.department">
+            <field name="name">فرع الكوربة</field>
+            <field name="parent_id" ref="branches_department"/>
+            <field name="branch_address">٥٢. شارع الكوربة - الميدان بجوار المسجد</field>
+            <field name="branch_phone_1">01000000010</field>
+            <field name="branch_phone_2">01000000011</field>
+        </record>
+        <record id="branch_manager_5" model="hr.employee">
+            <field name="name">مدير فرع 5</field>
+            <field name="department_id" ref="branch_dept_5"/>
+            <field name="private_phone">01099900013</field>
+            <field name="identification_id">29001018800013</field>
+            <field name="previous_experience">⚠️ بيانات تجريبية مؤقتة (placeholder) — أُنشئت فقط لتعيين مدير لهذا الفرع واختبار عزل صلاحيات مدير القسم بين الفروع. يجب استبدال هذا الموظف بمدير الفرع الفعلي عند توفر بياناته.</field>
+        </record>
+        <record id="branch_staff_5_1" model="hr.employee">
+            <field name="name">موظف 1 - فرع 5</field>
+            <field name="department_id" ref="branch_dept_5"/>
+            <field name="parent_id" ref="branch_manager_5"/>
+            <field name="private_phone">01099900014</field>
+            <field name="identification_id">29001018800014</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <record id="branch_staff_5_2" model="hr.employee">
+            <field name="name">موظف 2 - فرع 5</field>
+            <field name="department_id" ref="branch_dept_5"/>
+            <field name="parent_id" ref="branch_manager_5"/>
+            <field name="private_phone">01099900015</field>
+            <field name="identification_id">29001018800015</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <!-- =========================== Branch 6 - الجيزة =========================== -->
+        <record id="branch_dept_6" model="hr.department">
+            <field name="name">فرع الجيزة</field>
+            <field name="parent_id" ref="branches_department"/>
+            <field name="branch_address">٩. شارع الثورة، منطقة الجيزة - الجيزة</field>
+            <field name="branch_phone_1">01000000012</field>
+            <field name="branch_phone_2">01000000013</field>
+        </record>
+        <record id="branch_manager_6" model="hr.employee">
+            <field name="name">مدير فرع 6</field>
+            <field name="department_id" ref="branch_dept_6"/>
+            <field name="private_phone">01099900016</field>
+            <field name="identification_id">29001018800016</field>
+            <field name="previous_experience">⚠️ بيانات تجريبية مؤقتة (placeholder) — أُنشئت فقط لتعيين مدير لهذا الفرع واختبار عزل صلاحيات مدير القسم بين الفروع. يجب استبدال هذا الموظف بمدير الفرع الفعلي عند توفر بياناته.</field>
+        </record>
+        <record id="branch_staff_6_1" model="hr.employee">
+            <field name="name">موظف 1 - فرع 6</field>
+            <field name="department_id" ref="branch_dept_6"/>
+            <field name="parent_id" ref="branch_manager_6"/>
+            <field name="private_phone">01099900017</field>
+            <field name="identification_id">29001018800017</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <record id="branch_staff_6_2" model="hr.employee">
+            <field name="name">موظف 2 - فرع 6</field>
+            <field name="department_id" ref="branch_dept_6"/>
+            <field name="parent_id" ref="branch_manager_6"/>
+            <field name="private_phone">01099900018</field>
+            <field name="identification_id">29001018800018</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <!-- =========================== Branch 7 - الدقي =========================== -->
+        <record id="branch_dept_7" model="hr.department">
+            <field name="name">فرع الدقي</field>
+            <field name="parent_id" ref="branches_department"/>
+            <field name="branch_address">١٥. شارع المساحة - الدقي</field>
+            <field name="branch_phone_1">01000000014</field>
+            <field name="branch_phone_2">01000000015</field>
+        </record>
+        <record id="branch_manager_7" model="hr.employee">
+            <field name="name">مدير فرع 7</field>
+            <field name="department_id" ref="branch_dept_7"/>
+            <field name="private_phone">01099900019</field>
+            <field name="identification_id">29001018800019</field>
+            <field name="previous_experience">⚠️ بيانات تجريبية مؤقتة (placeholder) — أُنشئت فقط لتعيين مدير لهذا الفرع واختبار عزل صلاحيات مدير القسم بين الفروع. يجب استبدال هذا الموظف بمدير الفرع الفعلي عند توفر بياناته.</field>
+        </record>
+        <record id="branch_staff_7_1" model="hr.employee">
+            <field name="name">موظف 1 - فرع 7</field>
+            <field name="department_id" ref="branch_dept_7"/>
+            <field name="parent_id" ref="branch_manager_7"/>
+            <field name="private_phone">01099900020</field>
+            <field name="identification_id">29001018800020</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+        <record id="branch_staff_7_2" model="hr.employee">
+            <field name="name">موظف 2 - فرع 7</field>
+            <field name="department_id" ref="branch_dept_7"/>
+            <field name="parent_id" ref="branch_manager_7"/>
+            <field name="private_phone">01099900021</field>
+            <field name="identification_id">29001018800021</field>
+            <field name="previous_experience">بيانات تجريبية مؤقتة لاختبار عزل الفروع.</field>
+        </record>
+
+        <!-- Opening within the next couple of months. Address and phones are left empty on
+             purpose: HR fills them in from the interface once each branch actually opens, and
+             the work location below follows automatically because it keys off the department
+             being a child of "الفروع", not off it having an address yet. No placeholder staff
+             either, since these have no employees to test record rules against. -->
+        <record id="branch_dept_8" model="hr.department">
+            <field name="name">فرع شيراتون</field>
+            <field name="parent_id" ref="branches_department"/>
+        </record>
+
+        <record id="branch_dept_9" model="hr.department">
+            <field name="name">فرع دار السعادة</field>
+            <field name="parent_id" ref="branches_department"/>
+        </record>
+
+    </data>
+
+    <!-- Deliberately not inside the noupdate block above: department.manager_id can't be set
+         inline on either the department or the employee record (circular xml_id reference), and
+         a follow-up noupdate <record> reassigning the same id is silently skipped on a plain `-u`
+         upgrade of an already-installed database, see the docstring on
+         hr.department._retail_assign_seeded_branch_managers for why. This plain (non-noupdate)
+         <function> call runs on every load, install or upgrade alike, and the method itself is
+         guarded to only fill in a manager_id that is still empty. -->
+    <function model="hr.department" name="_retail_assign_seeded_branch_managers"/>
+
+    <!-- Order matters between these two, and only in this direction. On an upgraded database the
+         seven original work locations still carry the OLD branch names, and this step adopts them
+         by matching on exactly that. Renaming first would break the match and leave every branch
+         with a second, duplicate location. Once adopted they are held by work_location_id, so the
+         correction below travels through hr.department.write and updates them by link, not by
+         name. -->
+    <function model="hr.department" name="_retail_create_branch_work_locations"/>
+
+    <function model="hr.department" name="_retail_correct_seeded_branches"/>
+    <!-- The head office's address and map link, where candidates are interviewed: only while
+         the Administration department has none. -->
+    <function model="hr.department" name="_retail_seed_head_office_contact"/>
+
+    <!-- The branch letters shown next to a device number ("L-32"). Same reason as the three calls
+         above: the department records live in the noupdate block and an upgrade never revisits
+         them, so an already-installed database would otherwise never receive a letter. Only fills
+         an empty one, so a letter HR changes later is never overwritten. -->
+    <function model="hr.department" name="_retail_seed_branch_codes"/>
+
+    <!-- The branch numbers the company's own employee codes are built from ("30011" is file 11 at
+         branch 3). Only the six branches HR's September roster covered are seeded; the rest are
+         left empty until somebody says what theirs are. Same guard as the letters. -->
+    <function model="hr.department" name="_retail_seed_branch_numbers"/>
+
+    <!-- Deleting an employee leaves their hr.version rows behind with a null employee, still
+         holding the national ID, so the seed above could not be reloaded: the uniqueness check
+         counted a row nobody can reach. Cleaned before anything else reads those IDs. -->
+    <function model="hr.employee" name="_retail_clean_orphan_versions"/>
+
+    <!-- noupdate protects the placeholders only while they exist. Deleting one takes its xmlid
+         with it, so the next upgrade sees nothing and creates it again — putting twenty-one
+         placeholder employees back into a database somebody had deliberately cleaned. The marker
+         is the only thing that can tell "never installed" from "thrown away on purpose". -->
+    <function model="hr.employee" name="_retail_forget_dismissed_placeholders"/>
+
+
+</odoo>

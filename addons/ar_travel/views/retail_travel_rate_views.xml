@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_travel_rate_list" model="ir.ui.view">
+        <field name="name">retail.travel.rate.list</field>
+        <field name="model">retail.travel.rate</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="value_type"/>
+                <field name="amount"/>
+                <field name="effective_date"/>
+                <field name="note" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_travel_rate_form" model="ir.ui.view">
+        <field name="name">retail.travel.rate.form</field>
+        <field name="model">retail.travel.rate</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="value_type"/>
+                            <field name="amount"/>
+                        </group>
+                        <group>
+                            <field name="effective_date"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert">
+                        <p>This figure is a <b>minimum the company guarantees</b>, not a fixed
+                           price and not a ceiling. An approver may grant more when a trip warrants
+                           it and records why; nobody may grant less.</p>
+                        <p>To change it, leave this record alone and add a new one with the
+                           <b>same code and a later effective date.</b> Editing this row would make
+                           every trip already settled at the old figure stop agreeing with the
+                           record that justified it.</p>
+                    </div>
+                    <group><field name="note" nolabel="1"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_travel_rate" model="ir.actions.act_window">
+        <field name="name">Travel Rates</field>
+        <field name="res_model">retail.travel.rate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a travel rate</p>
+            <p>What a journey is paid, so a travel request is worked out the same way for
+               everybody.</p>
+        </field>
+    </record>
+</odoo>

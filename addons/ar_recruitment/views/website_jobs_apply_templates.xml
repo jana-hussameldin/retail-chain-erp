@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="jobs_apply_form" name="Retail Chain Job Application">
+        <t t-call="website.layout">
+            <t t-set="additional_title">طلب التوظيف</t>
+            <div id="wrap" class="rc-apply-wrap" dir="rtl" lang="ar">
+                <div class="container py-4">
+
+                    <!-- The head and the three steps as icons: the job and where it is in
+                         large letters, and the step the candidate is on lit up, the ones done
+                         ticked. -->
+                    <div class="rc-apply-hero">
+                        <a href="/jobs" class="rc-apply-back"><i class="fa fa-arrow-left" aria-hidden="true"/> الوظائف</a>
+                        <h1 class="rc-apply-job" t-field="job.name"/>
+                        <div class="rc-apply-where">
+                            <i class="fa fa-map-marker" aria-hidden="true"/>
+                            <t t-if="len(opening_branches) == 1" t-out="opening_branches.name"/>
+                            <t t-else="">طلب التوظيف</t>
+                        </div>
+                    </div>
+                    <ol class="rc-stepper" aria-label="خطوات التقديم">
+                        <li class="rc-stepper-item" data-stepper="1">
+                            <span class="rc-stepper-dot"><i class="fa fa-user" aria-hidden="true"/><i class="fa fa-check" aria-hidden="true"/></span>
+                            <span class="rc-stepper-label">بياناتك</span>
+                        </li>
+                        <li class="rc-stepper-item" data-stepper="2">
+                            <span class="rc-stepper-dot"><i class="fa fa-briefcase" aria-hidden="true"/><i class="fa fa-check" aria-hidden="true"/></span>
+                            <span class="rc-stepper-label">خبرتك</span>
+                        </li>
+                        <li class="rc-stepper-item" data-stepper="3">
+                            <span class="rc-stepper-dot"><i class="fa fa-pencil" aria-hidden="true"/><i class="fa fa-check" aria-hidden="true"/></span>
+                            <span class="rc-stepper-label">الإقرار</span>
+                        </li>
+                    </ol>
+
+                    <div class="alert alert-danger d-none" id="rc_form_error" role="alert"/>
+
+                    <form id="rc_apply_form" t-att-data-job-id="job.id">
+
+                        <!-- Three steps: what HR needs to call the candidate and judge the
+                             application. The rest of the paper form (the ID's address, the
+                             family, the health declaration, references, the parent) HR
+                             completes at the interview, in the application's own tab. -->
+                        <!-- ============ STEP 1: ABOUT YOU ============ -->
+                        <section class="rc-step" data-step="1">
+                            <h2 class="rc-step-title">بياناتك</h2>
+                            <!-- Only the branches this job is open at: an application is
+                                 always to one of them. One branch is not asked about, only
+                                 shown with its address. -->
+                            <div t-if="len(opening_branches) == 1" class="rc-apply-branch mb-3">
+                                <input type="hidden" data-field="opening_branch_id"
+                                       t-att-value="opening_branches.id"/>
+                                <div class="fw-bold">
+                                    <i class="fa fa-map-marker fa-fw" aria-hidden="true"/>
+                                    مكان العمل: <span t-out="opening_branches.name"/>
+                                </div>
+                                <div t-if="opening_branches.branch_address" class="text-muted ms-4"
+                                     t-out="opening_branches.branch_address"/>
+                            </div>
+                            <div t-else="" class="mb-3">
+                                <label class="form-label">الفرع المتقدَّم له <span class="text-danger">*</span></label>
+                                <select class="form-select" required="" data-field="opening_branch_id">
+                                    <option value="">اختر الفرع</option>
+                                    <t t-foreach="opening_branches" t-as="opening_branch">
+                                        <option t-att-value="opening_branch.id"
+                                                t-att-data-address="opening_branch.branch_address or ''"
+                                                t-out="opening_branch.name"/>
+                                    </t>
+                                </select>
+                                <div class="invalid-feedback"/>
+                                <div class="text-muted small mt-1 d-none" id="rc_branch_address"/>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-12 col-md-4 text-center">
+                                    <label class="rc-photo-pick" for="rc_photo_input">
+                                        <span class="rc-photo-preview" id="rc_photo_preview">
+                                            <i class="fa fa-user fa-3x text-muted"/>
+                                        </span>
+                                        <span class="rc-photo-add"><i class="fa fa-camera" aria-hidden="true"/> صورتك الشخصية</span>
+                                    </label>
+                                    <input type="file" accept="image/*" class="visually-hidden"
+                                           id="rc_photo_input" data-field="photo"/>
+                                </div>
+                                <div class="col-12 col-md-8">
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label class="form-label" for="rc_partner_name">الاسم بالكامل <span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" required="" id="rc_partner_name"
+                                                   autocomplete="name" data-field="partner_name"/>
+                                            <div class="invalid-feedback"/>
+                                        </div>
+                                        <!-- The national ID first: the date of birth is read
+                                             from it, and typed only without one. -->
+                                        <div class="col-12 col-sm-6">
+                                            <label class="form-label" for="rc_id_card_number">الرقم القومي (14 خانة)</label>
+                                            <input type="text" class="form-control" inputmode="numeric" id="rc_id_card_number"
+                                                   maxlength="14" data-field="id_card_number"
+                                                   data-validate="national_id"/>
+                                            <div class="invalid-feedback"/>
+                                            <input type="hidden" data-field="birth_place" id="rc_birth_place"/>
+                                        </div>
+                                        <div class="col-12 rc-id-hint d-none" id="rc_id_hint" role="status">
+                                            <i class="fa fa-check-circle" aria-hidden="true"/>
+                                            <span id="rc_id_hint_text"/>
+                                        </div>
+                                        <div class="col-12 col-sm-6">
+                                            <label class="form-label" for="rc_birth_date">تاريخ الميلاد</label>
+                                            <input type="date" class="form-control" autocomplete="bday"
+                                                   data-field="birth_date" id="rc_birth_date"/>
+                                            <div class="form-text d-none" id="rc_birth_date_hint">محسوب من الرقم القومي</div>
+                                        </div>
+                                        <div class="col-12 col-sm-6">
+                                            <label class="form-label" for="rc_mobile_1">رقم الموبايل <span class="text-danger">*</span></label>
+                                            <input type="tel" class="form-control" required="" id="rc_mobile_1" autocomplete="tel-national"
+                                                   inputmode="numeric" maxlength="11"
+                                                   data-field="mobile_1" data-validate="mobile"/>
+                                            <div class="invalid-feedback"/>
+                                        </div>
+                                        <div class="col-12 col-sm-6">
+                                            <label class="form-label" for="rc_whatsapp_number">رقم واتساب (إن اختلف)</label>
+                                            <input type="tel" class="form-control" inputmode="numeric" id="rc_whatsapp_number"
+                                                   maxlength="11" data-field="whatsapp_number"/>
+                                        </div>
+                                        <div class="col-12 col-sm-8">
+                                            <label class="form-label" for="rc_current_address">العنوان الحالي</label>
+                                            <input type="text" class="form-control" id="rc_current_address"
+                                                   autocomplete="street-address" data-field="current_address"/>
+                                        </div>
+                                        <div class="col-12 col-sm-4">
+                                            <label class="form-label">المحافظة</label>
+                                            <select class="form-select" data-field="current_governorate"
+                                                    id="rc_governorate">
+                                                <option value="">اختر المحافظة</option>
+                                                <t t-foreach="governorates" t-as="governorate">
+                                                    <option t-att-value="governorate[1]" t-att-data-code="governorate[0]"
+                                                            t-out="governorate[1]"/>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-sm-6">
+                                            <label class="form-label">الخدمة العسكرية</label>
+                                            <select class="form-select" data-field="military_status">
+                                                <option value="">اختر</option>
+                                                <option value="served">أدى الخدمة</option>
+                                                <option value="exempted">معاف نهائي</option>
+                                                <option value="postponed">مؤجل</option>
+                                                <option value="underage">صغار السن</option>
+                                                <option value="medical">إعفاء طبي</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ============ STEP 2: EDUCATION AND WORK ============ -->
+                        <section class="rc-step d-none" data-step="2">
+                            <h2 class="rc-step-title">مؤهلك وخبرتك</h2>
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">المؤهل العلمي</label>
+                                    <input type="text" class="form-control"
+                                           data-field="qualification"/>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">التخصص</label>
+                                    <input type="text" class="form-control"
+                                           data-field="specialization"/>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label">متى يمكنك البدء؟</label>
+                                    <input type="date" class="form-control"
+                                           data-field="availability_start_date"/>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label" for="rc_expected_salary">الراتب المتوقع</label>
+                                    <input type="text" class="form-control" inputmode="numeric" id="rc_expected_salary"
+                                           data-field="expected_salary"/>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label">كيف عرفت بالوظيفة؟</label>
+                                    <input type="text" class="form-control"
+                                           placeholder="مثال: فيسبوك، معرفة شخصية، إلخ"
+                                           data-field="source_name"/>
+                                </div>
+                            </div>
+                            <h3 class="rc-substep-title mt-4">آخر وظائف عملت بها</h3>
+                            <!-- One card per job: a six-column table was unreadable on a
+                                 phone, where most candidates apply. -->
+                            <div class="rc-exp-list" id="rc_experience_list"/>
+                            <button type="button" class="rc-exp-add" data-add-row="experience">
+                                <i class="fa fa-plus" aria-hidden="true"/> أضف عملًا آخر
+                            </button>
+
+                            <div class="form-check form-switch mt-4">
+                                <input class="form-check-input" type="checkbox"
+                                       id="rc_worked_before" data-field="worked_before"/>
+                                <label class="form-check-label" for="rc_worked_before">
+                                    هل سبق لك العمل بالشركة؟
+                                </label>
+                            </div>
+                            <div class="row g-3 mt-1 d-none" id="rc_worked_before_wrap">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">الوظيفة</label>
+                                    <input type="text" class="form-control"
+                                           data-field="previous_job_title"/>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">الفرع</label>
+                                    <select class="form-select" data-field="previous_branch_id">
+                                        <option value="">اختر</option>
+                                        <t t-foreach="branches" t-as="branch">
+                                            <option t-att-value="branch.id">
+                                                <t t-esc="branch.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">تاريخ الانتهاء</label>
+                                    <input type="date" class="form-control"
+                                           data-field="previous_leave_date"/>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">سبب ترك العمل</label>
+                                    <input type="text" class="form-control"
+                                           data-field="previous_leave_reason"/>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ============ STEP 3: DECLARATION ============ -->
+                        <section class="rc-step d-none" data-step="3">
+                            <h2 class="rc-step-title">الإقرار والإرسال</h2>
+                            <div class="rc-declaration-box">
+                                أقر أنا الموقع أدناه بأن جميع البيانات المذكورة السابقة صحيحة
+                                وكاملة من جميع الجوانب، وإذا تبين أي إخلال بمراعاة الدقة أو وجود
+                                بيانات غير صحيحة يلغي أي التزام من الشركة ولا حق مترتب على هذا
+                                الطلب.
+                            </div>
+                            <!-- The consent, large and unmistakable: the whole card is the
+                                 click target, not a small box beside a line of text. -->
+                            <label class="rc-consent-card mt-3" for="rc_declaration_agreed">
+                                <input class="rc-consent-input" type="checkbox" required=""
+                                       id="rc_declaration_agreed" data-field="declaration_agreed"/>
+                                <span class="rc-consent-box" aria-hidden="true"/>
+                                <span class="rc-consent-text">
+                                    <strong>أوافق على الإقرار أعلاه</strong>
+                                    <small>وأقر بأن جميع البيانات التي كتبتها صحيحة</small>
+                                </span>
+                                <span class="text-danger rc-consent-required">*</span>
+                            </label>
+                            <div class="row g-3 mt-2">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">الاسم <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" required=""
+                                           data-field="declarant_name"/>
+                                    <div class="invalid-feedback"/>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="rc-nav d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-outline-secondary"
+                                    id="rc_btn_back">السابق</button>
+                            <button type="button" class="btn rc-btn-primary"
+                                    id="rc_btn_next">التالي</button>
+                            <button type="button" class="btn rc-btn-primary d-none"
+                                    id="rc_btn_submit">إرسال الطلب</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="jobs_apply_thank_you" name="Retail Chain Application Received">
+        <t t-call="website.layout">
+            <t t-set="additional_title">تم إرسال الطلب</t>
+            <div id="wrap" dir="rtl" lang="ar">
+                <div class="container py-5 text-center rc-thank-you">
+                    <i class="fa fa-check-circle fa-4x text-success mb-3"/>
+                    <h1 t-translation="off">طلبك وصل</h1>
+                    <p class="lead" t-translation="off">شكرًا لتقديمك. احتفظ برقم الطلب:</p>
+                    <div class="rc-thank-you-ref mx-auto mb-3" t-translation="off">
+                        <div class="rc-thank-you-ref-number" dir="ltr" t-esc="reference"/>
+                        <div class="text-muted small"><t t-if="job_name"><t t-esc="job_name"/>، </t>نخيل ماركت</div>
+                    </div>
+                    <!-- No hour is booked as the application arrives any more. HR reviews it
+                         first; once approved, the day, the address and the location are on
+                         «تابع طلبك» behind the national ID, and HR sends them on WhatsApp. -->
+                    <div class="rc-thank-you-next mx-auto" t-translation="off">
+                        <p class="fw-bold mb-1">التالي:</p>
+                        <ul class="rc-next-steps">
+                            <li><span class="rc-next-dot rc-next-done">✓</span> قدّمت أونلاين</li>
+                            <li><span class="rc-next-dot rc-next-now">٢</span> الموارد البشرية تراجع طلبك</li>
+                            <li><span class="rc-next-dot">٣</span> إذا قُبلت، ستجد موعد المقابلة والعنوان والموقع في «تابع طلبك» برقمك القومي، وسنرسله إليك أيضًا على واتساب</li>
+                        </ul>
+                        <p class="mb-2">
+                            <i class="fa fa-map-marker fa-fw" aria-hidden="true"/>
+                            المقابلات في مقر الشركة الرئيسي (الإدارة)<t t-if="head_office_address">: <span t-out="head_office_address"/></t>
+                        </p>
+                        <p t-if="head_office_location" class="mb-2">
+                            <i class="fa fa-map fa-fw" aria-hidden="true"/>
+                            <a t-att-href="head_office_location" target="_blank" rel="noopener">افتح الموقع على الخريطة</a>
+                        </p>
+                        <p class="mb-0">
+                            <i class="fa fa-phone fa-fw" aria-hidden="true"/>
+                            لأي استفسار: <a href="tel:+201000000001" dir="ltr">01000000001</a>
+                        </p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 justify-content-center mt-3" t-translation="off">
+                        <a href="/jobs/status" class="btn rc-btn-primary">تابع طلبك</a>
+                        <a href="/jobs" class="btn btn-outline-secondary">تصفح الوظائف الأخرى</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- The job page's two "Apply Now!" buttons: one clear call to action at the top, in the
+         brand's colours and in Arabic, and a closing card at the bottom instead of a second
+         identical button floating in empty space. -->
+    <template id="job_detail_apply_buttons" inherit_id="website_hr_recruitment.detail"
+              name="Retail Chain Apply Buttons">
+        <xpath expr="//section[hasclass('pb32')]//a[@role='button']" position="replace">
+            <a role="button" t-attf-href="/jobs/apply/#{slug(job)}" class="rc-apply-cta">
+                <span>قدّم الآن</span>
+                <i class="fa fa-arrow-right" aria-hidden="true"/>
+            </a>
+            <div class="rc-apply-cta-note">التقديم يستغرق دقائق</div>
+        </xpath>
+        <xpath expr="//section[hasclass('o_job_bottom_bar')]" position="replace">
+            <section class="o_job_bottom_bar mt24 mb48">
+                <div class="container">
+                    <div class="rc-apply-closing">
+                        <div>
+                            <h3 class="rc-apply-closing-title">هل تنضم لفريق نخيل ماركت؟</h3>
+                            <p class="rc-apply-closing-text">املأ طلب التوظيف وسنتواصل معك في أقرب وقت.</p>
+                        </div>
+                        <a role="button" t-attf-href="/jobs/apply/#{slug(job)}" class="rc-apply-cta">
+                            <span>قدّم الآن</span>
+                            <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </xpath>
+    </template>
+
+    <!-- Where an application stands: the national ID it was made with and the last four digits
+         of its mobile, then each application's own step. Arabic only, like the rest of the
+         jobs site. -->
+    <template id="jobs_status" name="Retail Chain Application Status">
+        <t t-call="website.layout">
+            <t t-set="additional_title">تابع طلبك</t>
+            <div id="wrap" class="rc-apply-wrap" dir="rtl" lang="ar" t-translation="off">
+                <div class="container py-5 rc-status">
+                    <h1 class="rc-apply-title mb-1">تابع طلبك</h1>
+                    <p class="text-muted mb-4">اكتب رقمك القومي وآخر 4 أرقام من الهاتف الذي قدّمت به، وستجد كل طلباتك بكل تفاصيلها.</p>
+
+                    <form method="post" action="/jobs/status" class="rc-status-form mb-4">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <div class="row g-3 align-items-end">
+                            <div class="col-12 col-sm-5">
+                                <label class="form-label" for="rc_status_national_id">الرقم القومي</label>
+                                <input type="text" class="form-control" id="rc_status_national_id" name="national_id"
+                                       inputmode="numeric" placeholder="14 رقم" required="" dir="ltr" maxlength="14"
+                                       autocomplete="off" t-att-value="national_id"/>
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <label class="form-label" for="rc_status_mobile_end">آخر 4 أرقام من موبايلك</label>
+                                <input type="text" class="form-control" id="rc_status_mobile_end" name="mobile_end"
+                                       inputmode="numeric" placeholder="4 أرقام" required="" dir="ltr"
+                                       maxlength="4" autocomplete="off"/>
+                            </div>
+                            <div class="col-12 col-sm-3">
+                                <button type="submit" class="btn rc-btn-primary w-100">اعرض</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div t-if="not_found" class="alert alert-warning" role="alert">
+                        لم نجد طلبًا بهذا الرقم القومي والهاتف. تأكد أن الرقم القومي 14 رقمًا، وأن آخر 4 أرقام
+                        من الهاتف نفسه الذي كتبته في الطلب، أو تواصل معنا على <a href="tel:+201000000001" dir="ltr">01000000001</a>.
+                    </div>
+
+                    <p t-if="len(statuses) &gt; 1" class="fw-bold mb-3">لديك <t t-out="len(statuses)"/> طلبات، الأحدث أولًا:</p>
+                    <div t-foreach="statuses" t-as="status" class="rc-status-card mb-4">
+                        <div class="rc-status-head d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <div class="text-muted small">طلب <span dir="ltr" t-out="status['reference']"/>
+                                    <t t-if="status.get('applied_on')"> · قُدّم يوم <span dir="ltr" t-out="status['applied_on']"/></t></div>
+                                <h2 class="h4 mb-0">أهلًا <t t-out="status['name']"/></h2>
+                                <div class="text-muted" t-if="status['job']">وظيفة <t t-out="status['job']"/></div>
+                            </div>
+                            <!-- Under review until HR approves, then the interview. -->
+                            <span t-if="status.get('pill')" t-attf-class="rc-pill rc-pill-#{status['pill']['kind']}"
+                                  t-out="status['pill']['label']"/>
+                        </div>
+                        <ol t-if="not status['closed']" class="rc-status-steps">
+                            <li t-foreach="status['steps']" t-as="rc_step" t-att-class="'rc-step-' + rc_step['state']">
+                                <span class="rc-step-dot"/>
+                                <span t-out="rc_step['label']"/>
+                            </li>
+                        </ol>
+                        <p t-if="not status['interview']" class="rc-status-message" t-out="status['message']"/>
+                        <div t-if="status['interview']" class="rc-thank-you-next">
+                            <p class="mb-2"><i class="fa fa-calendar fa-fw" aria-hidden="true"/>
+                                <b t-out="status['interview']['day']"/> الساعة <b t-out="status['interview']['hour']"/></p>
+                            <p class="mb-2"><i class="fa fa-map-marker fa-fw" aria-hidden="true"/>
+                                مقر الشركة الرئيسي (الإدارة)<t t-if="status['interview']['address']">: <t t-out="status['interview']['address']"/></t></p>
+                            <a t-if="status['interview']['location']" t-att-href="status['interview']['location']"
+                               target="_blank" rel="noopener" class="btn rc-btn-primary w-100 my-2">
+                                <i class="fa fa-map fa-fw" aria-hidden="true"/> افتح الموقع على الخريطة</a>
+                            <p class="rc-status-message mb-0 mt-2" t-out="status['message']"/>
+                        </div>
+                        <p class="text-muted small mt-3 mb-0">لأي استفسار: <a href="tel:+201000000001" dir="ltr">01000000001</a></p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

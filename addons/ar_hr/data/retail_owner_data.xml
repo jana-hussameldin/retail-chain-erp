@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="res.users" name="_retail_create_owner_account"/>
+    <function model="res.users" name="_retail_wire_management_chain"/>
+    <function model="res.users" name="_retail_mark_executives"/>
+    <function model="res.users" name="_retail_open_chat"/>
+    <function model="res.users" name="_retail_assign_general_manager"/>
+    <function model="res.users" name="_retail_open_chat_to_hr"/>
+</odoo>

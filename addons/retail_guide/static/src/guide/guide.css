@@ -1,0 +1,265 @@
+/* The handbook's look: the system's one look,
+   read like a page, in long lines, on a phone as often as a desktop. A fixed rail of sections on
+   wide screens, stacked on phones; one card per subject.
+   The page is served outside the web client, so ar_hr/static/src/ui/rc_ui.scss does not reach it:
+   its tokens are repeated here under the same names and values, and a test reads both files so the
+   two cannot drift apart. */
+
+/* Kufi for titles and figures, the same bundled files the web client loads. */
+@font-face{
+  font-family:"GH Kufi";font-weight:700;font-display:swap;
+  src:url("/ar_hr/static/fonts/noto-kufi-arabic/noto-kufi-arabic-arabic-700-normal.woff2") format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC;
+}
+@font-face{
+  font-family:"GH Kufi";font-weight:700;font-display:swap;
+  src:url("/ar_hr/static/fonts/noto-kufi-arabic/noto-kufi-arabic-latin-700-normal.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+2000-206F,U+2212;
+}
+
+:root{
+  /* rc_ui.scss */
+  --rc-plum:#71639e;
+  --rc-orange:#F48935;
+  --rc-kufi:"GH Kufi","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --rc-radius:16px;
+  --rc-radius-lg:18px;
+  --rc-shadow:0 1px 2px rgba(38, 33, 44, .05), 0 12px 30px -18px rgba(38, 33, 44, .28);
+  --rc-lead:radial-gradient(circle at 0% 120%, rgba(244, 137, 53, .4), transparent 50%), linear-gradient(135deg, #5a4f7e, #71639e);
+  --rc-lead-shadow:0 18px 36px -20px rgba(90, 79, 126, .9);
+  /* the page's own surfaces */
+  --rc-ink:#26212c;
+  --rc-ink-soft:#57505e;
+  --rc-ink-faint:#857d8c;
+  --rc-paper:#f6f4f5;
+  --rc-card:#ffffff;
+  --rc-line:#e8e3e7;
+  --rc-accent:var(--rc-plum);
+  --rc-accent-soft:#f4eef3;
+  --rc-warn:#915b0e;
+  --rc-warn-soft:#fbf1e0;
+  --rc-stop:#91352d;
+  --rc-stop-soft:#f9e9e9;
+  --rc-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  color-scheme:light;
+}
+/* Two selectors for the same palette, not one: the system's own switch writes data-theme on
+   <html>, and a person who never touched it still gets the dark page his phone is set to.
+   The plum stays the plum on fills; text and outlines on a dark card take a lighter plum, which
+   the dark plum would sink into. */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rc-ink:#ece8ee; --rc-ink-soft:#b8b0bc; --rc-ink-faint:#8c8492;
+  --rc-paper:#17141a; --rc-card:#211d24; --rc-line:#342e38;
+  --rc-accent:#cfa9c6; --rc-accent-soft:#33283a;
+  --rc-warn:#e6b15d; --rc-warn-soft:#2b2317;
+  --rc-stop:#e6857b; --rc-stop-soft:#2c1b1b;
+  --rc-shadow:0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px -18px rgba(0, 0, 0, .7);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rc-ink:#ece8ee; --rc-ink-soft:#b8b0bc; --rc-ink-faint:#8c8492;
+  --rc-paper:#17141a; --rc-card:#211d24; --rc-line:#342e38;
+  --rc-accent:#cfa9c6; --rc-accent-soft:#33283a;
+  --rc-warn:#e6b15d; --rc-warn-soft:#2b2317;
+  --rc-stop:#e6857b; --rc-stop-soft:#2c1b1b;
+  --rc-shadow:0 1px 2px rgba(0, 0, 0, .3), 0 12px 30px -18px rgba(0, 0, 0, .7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--rc-paper);color:var(--rc-ink);
+  font-family:var(--rc-body);font-size:15px;line-height:1.8;
+  direction:rtl;text-align:right;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+bdi{unicode-bidi:isolate}
+.rc-wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:20px 64px}
+
+/* ---------- masthead: a light card, not a dark strip ---------- */
+.rc-top{
+  background:var(--rc-card);border:1px solid var(--rc-line);border-radius:var(--rc-radius-lg);
+  box-shadow:var(--rc-shadow);padding:28px 30px 26px;margin-bottom:16px;position:relative;overflow:hidden
+}
+.rc-top::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:90px;pointer-events:none;
+  background:linear-gradient(180deg,var(--rc-accent-soft),transparent)
+}
+.rc-top > *{position:relative}
+.rc-eyebrow{font-size:12.5px;letter-spacing:.04em;color:var(--rc-accent);font-weight:700;margin:0 0 10px}
+.rc-wrap h1{
+  font-family:var(--rc-kufi);font-weight:700;font-size:clamp(26px,4.6vw,40px);
+  line-height:1.45;margin:0 0 10px;text-wrap:balance
+}
+.rc-lede{margin:0;color:var(--rc-ink-soft);max-width:64ch;font-size:16px}
+.rc-stamp{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--rc-ink-faint)}
+.rc-stamp span{background:var(--rc-paper);border:1px solid var(--rc-line);border-radius:999px;padding:3px 12px}
+.rc-mine{
+  display:inline-block;margin-top:14px;font-weight:600;font-size:14px;color:var(--rc-accent);
+  text-decoration:none;border-bottom:1px solid transparent
+}
+.rc-mine:hover,.rc-mine:focus-visible{border-bottom-color:currentColor;outline:none}
+
+/* ---------- the one block of colour: the example everybody follows ---------- */
+.rc-example-note{
+  background:var(--rc-lead);box-shadow:var(--rc-lead-shadow);color:#fff;
+  border-radius:var(--rc-radius-lg);padding:20px 26px;margin-bottom:22px;
+  display:flex;gap:18px 34px;align-items:center;justify-content:space-between;flex-wrap:wrap
+}
+.rc-example-text{max-width:56ch;font-size:14.5px;color:rgba(255,255,255,.88)}
+.rc-example-text b{display:block;font-weight:700;font-size:16px;color:#fff;margin-bottom:2px}
+.rc-example-figs{display:flex;gap:28px;flex-wrap:wrap}
+.rc-example-figs > div{display:flex;flex-direction:column}
+.rc-example-v{font-family:var(--rc-kufi);font-size:34px;line-height:1.25;font-variant-numeric:tabular-nums}
+.rc-example-k{font-size:12.5px;color:rgba(255,255,255,.82)}
+
+/* ---------- search ---------- */
+.rc-search{
+  position:sticky;top:0;z-index:20;background:var(--rc-paper);padding-block:10px;
+  margin-bottom:8px;border-bottom:1px solid transparent;transition:border-color .2s
+}
+.rc-search.rc-stuck{border-bottom-color:var(--rc-line)}
+.rc-search input{
+  width:100%;font:inherit;font-size:15px;color:var(--rc-ink);
+  background:var(--rc-card);border:1px solid var(--rc-line);border-radius:var(--rc-radius);
+  padding:12px 16px;box-shadow:var(--rc-shadow)
+}
+.rc-search input:focus{outline:2px solid var(--rc-accent);outline-offset:1px;border-color:transparent}
+.rc-search input::placeholder{color:var(--rc-ink-faint)}
+.rc-nohits{display:none;padding:28px 2px;color:var(--rc-ink-soft)}
+
+/* ---------- layout ---------- */
+.rc-cols{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start}
+.rc-rail{position:sticky;top:76px;min-width:0}
+.rc-rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rc-rail a{
+  display:block;padding:7px 12px;border-radius:10px;color:var(--rc-ink-soft);
+  text-decoration:none;font-size:14px;border:1px solid transparent
+}
+.rc-rail a:hover,.rc-rail a:focus-visible{background:var(--rc-accent-soft);color:var(--rc-accent);outline:none}
+.rc-main{min-width:0;display:flex;flex-direction:column;gap:40px}
+@media (max-width:860px){
+  .rc-cols{grid-template-columns:1fr;gap:20px}
+  .rc-rail{position:static}
+  .rc-rail ol{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .rc-rail a{border-color:var(--rc-line);background:var(--rc-card);font-size:13px;padding:4px 12px;border-radius:999px}
+}
+@media (max-width:560px){
+  .rc-top{padding:22px 18px 20px}
+  .rc-example-note{padding:18px}
+  .rc-example-v{font-size:28px}
+  .rc-card{padding:18px 16px}
+  .rc-calc{padding:14px 14px}
+}
+
+/* ---------- sections ---------- */
+.rc-main section{scroll-margin-top:84px}
+.rc-main h2{
+  font-family:var(--rc-kufi);font-weight:700;font-size:21px;line-height:1.5;margin:0 0 4px;
+  display:flex;align-items:center;gap:11px;text-wrap:balance
+}
+.rc-main h2 .rc-num{
+  font-size:13px;color:#fff;background:var(--rc-plum);border-radius:10px;
+  min-width:30px;height:30px;padding:0 8px;display:inline-grid;place-items:center;flex:none
+}
+.rc-sub{margin:0 0 16px;color:var(--rc-ink-faint);font-size:14px}
+.rc-card{
+  background:var(--rc-card);border:1px solid var(--rc-line);border-radius:var(--rc-radius);
+  box-shadow:var(--rc-shadow);padding:20px 22px;margin-bottom:14px
+}
+.rc-card h3{font-size:16px;font-weight:700;line-height:1.6;margin:0 0 10px;color:var(--rc-ink)}
+.rc-card p{margin:0 0 10px;color:var(--rc-ink-soft)}
+.rc-card p:last-child,.rc-card ul:last-child,.rc-card .rc-t:last-child{margin-bottom:0}
+ul.rc-steps{margin:0 0 10px;padding-inline-start:0;list-style:none;counter-reset:s}
+ul.rc-steps li{counter-increment:s;position:relative;padding-inline-start:32px;margin-bottom:8px;color:var(--rc-ink-soft)}
+ul.rc-steps li::before{
+  content:counter(s);position:absolute;inset-inline-start:0;top:3px;
+  width:22px;height:22px;border-radius:50%;background:var(--rc-accent-soft);
+  color:var(--rc-accent);font-size: 12px;
+  display:grid;place-items:center;font-family:var(--rc-kufi);line-height:1
+}
+ul.rc-plain{margin:0 0 10px;padding-inline-start:20px;color:var(--rc-ink-soft)}
+ul.rc-plain li{margin-bottom:6px}
+ul.rc-plain li::marker{color:var(--rc-accent)}
+.rc-t{overflow-x:auto;margin-bottom:10px}
+.rc-t table{border-collapse:collapse;width:100%;font-size:14px;min-width:340px}
+.rc-t th,.rc-t td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--rc-line);vertical-align:top}
+.rc-t th{font-weight:600;color:var(--rc-ink-faint);font-size:12.5px;white-space:nowrap}
+.rc-t td:first-child{color:var(--rc-ink);font-weight:600}
+.rc-t tbody tr:last-child td{border-bottom:0}
+.rc-n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rc-note,.rc-warn,.rc-stop{border-radius:12px;padding:13px 16px;font-size:14px;margin-bottom:10px;border-inline-start:3px solid}
+.rc-note{background:var(--rc-accent-soft);border-color:var(--rc-accent);color:var(--rc-ink-soft)}
+.rc-warn{background:var(--rc-warn-soft);border-color:var(--rc-warn);color:var(--rc-ink-soft)}
+.rc-stop{background:var(--rc-stop-soft);border-color:var(--rc-stop);color:var(--rc-ink-soft)}
+.rc-note b,.rc-warn b,.rc-stop b{color:var(--rc-ink)}
+/* A menu path wraps on a phone: the longest ones are wider than 390px kept on one line. */
+.rc-path{
+  font-size:13px;font-weight:600;background:var(--rc-paper);
+  border:1px solid var(--rc-line);border-radius:8px;padding:1px 8px;
+  color:var(--rc-ink);-webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+.rc-pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 10px;background:var(--rc-accent-soft);color:var(--rc-accent);font-weight:600}
+.rc-pill.rc-w{background:var(--rc-warn-soft);color:var(--rc-warn)}
+.rc-pill.rc-s{background:var(--rc-stop-soft);color:var(--rc-stop)}
+.rc-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.rc-mini{
+  background:var(--rc-card);border:1px solid var(--rc-line);border-radius:var(--rc-radius);
+  box-shadow:var(--rc-shadow);padding:14px 16px
+}
+.rc-mini .rc-k{font-size:12.5px;color:var(--rc-ink-faint);margin-bottom:2px}
+.rc-mini .rc-v{font-family:var(--rc-kufi);font-size:22px;color:var(--rc-ink);font-variant-numeric:tabular-nums;line-height:1.5}
+.rc-mini .rc-d{font-size:12.5px;color:var(--rc-ink-soft);margin-top:2px}
+.rc-foot{margin-top:48px;padding-top:22px;border-top:1px solid var(--rc-line);color:var(--rc-ink-faint);font-size:13px}
+@media (prefers-reduced-motion:no-preference){
+  .rc-main section{animation:rc-rise .5s ease both}
+  @keyframes rc-rise{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+/* ---------- the arithmetic ----------
+   A rule a person can recite is not enough to answer "why was I docked 57.69": the formula is
+   set apart from the prose so it can be found at a glance, and the worked example under it uses
+   the same employee all through the page. */
+.rc-tag{
+  display:inline-block;font-family:var(--rc-body);font-size: 12px;font-weight:700;line-height:1.7;
+  border-radius:999px;padding:0 9px;margin-inline-start:6px;vertical-align:middle;
+  background:var(--rc-plum);color:#fff
+}
+.rc-calc{
+  background:var(--rc-accent-soft);border:1px solid var(--rc-line);border-radius:var(--rc-radius);
+  padding:16px 20px;margin-bottom:14px
+}
+.rc-calc-inline{margin:10px 0 0;padding:12px 16px}
+.rc-calc-h{font-weight:700;font-size:13px;color:var(--rc-accent);margin-bottom:8px}
+.rc-f{font-size:17px;font-weight:600;color:var(--rc-ink);line-height:1.7;margin-bottom:4px}
+.rc-f small{font-size:12.5px;color:var(--rc-ink-faint);font-weight:400}
+.rc-eg{
+  background:var(--rc-card);border-radius:12px;padding:10px 14px;margin-top:10px;
+  font-size:14px;color:var(--rc-ink-soft);font-variant-numeric:tabular-nums
+}
+.rc-eg b.rc-n{color:var(--rc-ink)}
+.rc-calc-foot{margin-top:10px;font-size:13px;color:var(--rc-ink-soft)}
+.rc-calc .rc-t{margin:6px 0 0;background:var(--rc-card);border-radius:12px;padding:2px 6px}
+.rc-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 12px}
+.rc-flow span{
+  background:var(--rc-paper);border:1px solid var(--rc-line);border-radius:999px;
+  padding:4px 12px;font-size:13.5px;color:var(--rc-ink)
+}
+.rc-flow i{font-style:normal;color:var(--rc-ink-faint)}
+.rc-card a,.rc-note a{color:var(--rc-accent)}
+
+/* Last, so it wins over the table rules above: a table wider than the card scrolls inside it, and
+   on a phone that reads as cut-off text. */
+@media (max-width:560px){
+  .rc-t table{min-width:0;font-size:13.5px}
+  .rc-t th,.rc-t td{padding:8px 6px}
+}
+
+/* HR prints pages of this to hand out at a branch. */
+@media print{
+  .rc-search,.rc-rail,.rc-mine{display:none}
+  .rc-cols{grid-template-columns:1fr}
+  .rc-card,.rc-calc{break-inside:avoid;box-shadow:none}
+  .rc-example-note{background:none;color:inherit;border:1px solid #999;box-shadow:none}
+  .rc-example-text,.rc-example-text b,.rc-example-k{color:inherit}
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The routes are closed in controllers/kiosk_disabled.py. These are the doors in the UI
+         that lead to them, archived rather than deleted so an upgrade of hr_attendance restores
+         its own records without conflict and a future decision to re-enable is one flag away.
+
+         Outside noupdate: this has to reach databases that already exist, and it has to survive
+         hr_attendance being upgraded, which rewrites its own menu records. -->
+
+    <record id="hr_attendance.menu_action_open_form" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- The whole of Odoo's own Attendances app, for everybody, the administrator included.
+         The module itself stays: hr.attendance, which it owns, is where Biometric Attendance
+         writes every check-in and check-out pair. -->
+    <record id="hr_attendance.menu_hr_attendance_root" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- "Onboarding", which runs action_try_kiosk. Same destination, quieter name. -->
+    <record id="hr_attendance.menu_hr_attendance_onboarding" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>

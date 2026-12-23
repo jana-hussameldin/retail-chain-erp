@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_attendance.MonthPick">
+        <div class="o_rc_month_pick" t-if="state.data">
+            <div class="o_rc_mp_label">Month</div>
+            <div class="o_rc_mp_months">
+                <button type="button" t-foreach="state.data.months" t-as="m" t-key="m.key"
+                        t-att-class="'o_rc_mp_month' + (m.key === month ? ' o_rc_mp_on' : '')"
+                        t-on-click="() => this.pickMonth(m.key)">
+                    <span class="o_rc_mp_radio"/>
+                    <span class="o_rc_mp_kind" t-esc="m.kind"/>
+                    <span class="o_rc_mp_name" t-esc="m.name"/>
+                    <span class="o_rc_mp_range" t-esc="m.range"/>
+                    <span t-att-class="'o_rc_mp_chip o_rc_mp_' + statusOf(m).tone" t-esc="statusOf(m).text"/>
+                </button>
+            </div>
+            <div class="o_rc_mp_label">Branch</div>
+            <div class="o_rc_mp_branches">
+                <button type="button" t-foreach="state.data.branches" t-as="b" t-key="b.id"
+                        t-att-class="'o_rc_mp_branch' + (b.id === branchId ? ' o_rc_mp_on' : '')"
+                        t-on-click="() => this.pickBranch(b)" t-esc="b.name"/>
+            </div>
+            <div class="o_rc_mp_note">
+                <i class="fa fa-info-circle" aria-hidden="true"/>
+                <span t-esc="note"/>
+            </div>
+        </div>
+    </t>
+</templates>

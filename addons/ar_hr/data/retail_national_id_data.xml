@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- On every install and upgrade, for the people already on file: an empty date of birth or
+         sex is read from the national ID. Only empty fields; what HR entered stays. -->
+    <function model="hr.employee" name="_retail_fill_all_from_national_id"/>
+</odoo>

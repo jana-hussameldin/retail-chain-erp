@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_travel_request_list" model="ir.ui.view">
+        <field name="name">retail.travel.allowance.request.list</field>
+        <field name="model">retail.travel.allowance.request</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state in ('paid', 'approved')"
+                  decoration-warning="state == 'submitted'"
+                  decoration-danger="state == 'refused'"
+                  decoration-muted="state == 'draft'">
+                <field name="date_from"/>
+                <field name="date_to" optional="show"/>
+                <field name="days" optional="hide"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="travel_type"/>
+                <field name="to_department_id" optional="hide"/>
+                <field name="governorate_id" optional="hide"/>
+                <field name="attachment_count" string="Docs" optional="show"/>
+                <field name="documents_missing" optional="hide"/>
+                <field name="above_policy" optional="show"/>
+                <field name="total_amount" sum="Total"/>
+                <field name="state" widget="badge" decoration-warning="state == 'submitted'"
+                       decoration-success="state in ('approved', 'paid')"
+                       decoration-danger="state == 'refused'"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_travel_request_form" model="ir.ui.view">
+        <field name="name">retail.travel.allowance.request.form</field>
+        <field name="model">retail.travel.allowance.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-primary" invisible="state != 'submitted'"
+                            groups="hr.group_hr_user"/>
+                    <button name="action_open_refusal" type="object" string="Refuse"
+                            class="btn-secondary"
+                            invisible="state not in ('submitted', 'approved')"
+                            groups="hr.group_hr_user"/>
+                    <button name="action_mark_paid" type="object" string="Mark as Paid"
+                            class="btn-secondary" invisible="state != 'approved'"
+                            groups="hr.group_hr_user"
+                            confirm="This records the allowance as paid by hand, outside the normal route. Anything that would have carried it automatically will then skip it, so nobody is paid twice. If it is meant to be carried automatically, leave it approved and do nothing here."/>
+                    <button name="action_unpay" type="object" string="Reverse Payment"
+                            class="btn-secondary" invisible="state != 'paid'"
+                            groups="hr.group_hr_user"
+                            confirm="This puts the allowance back to approved. It only works while nothing was actually settled against the payment."/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft"
+                            class="btn-secondary"
+                            invisible="state in ('draft', 'paid')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,paid"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="alert" invisible="not approval_hint">
+                        <field name="approval_hint" nolabel="1" readonly="1"/>
+                    </div>
+                    <field name="figures_editable" invisible="1"/>
+                    <widget name="web_ribbon" title="Paid" bg_color="text-bg-success"
+                            invisible="state != 'paid'"/>
+                    <widget name="web_ribbon" title="Refused" bg_color="text-bg-danger"
+                            invisible="state != 'refused'"/>
+                    <!-- The title area draws a field without a label, which left the first thing
+                         on the form, the person the money is for, as an unexplained dropdown
+                         above a group of neatly labelled fields. The label is added the way the
+                         grade and terminal forms already do it. -->
+                    <div class="oe_title">
+                        <label for="employee_id"/>
+                        <h1><field name="employee_id" readonly="state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group string="The trip">
+                            <field name="travel_type" widget="radio"
+                                   readonly="state != 'draft'"/>
+                            <field name="date_from" readonly="not figures_editable"/>
+                            <field name="date_to" readonly="not figures_editable"/>
+                            <field name="days"/>
+                            <field name="department_id"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Between branches"
+                               invisible="travel_type != 'branch'">
+                            <field name="from_department_id"
+                                   required="travel_type == 'branch'"
+                                   readonly="not figures_editable"/>
+                            <!-- The domain is here rather than on the field because it has to
+                                 read from_department_id, which only exists on a record. It is the
+                                 field's own domain plus one term: a transfer to the branch you
+                                 are already in is not a transfer. ('id', '!=', False) matches
+                                 everything, so an empty origin narrows nothing. -->
+                            <field name="to_department_id"
+                                   domain="[('work_location_id', '!=', False),
+                                            ('id', '!=', from_department_id)]"
+                                   required="travel_type == 'branch'"
+                                   readonly="not figures_editable"/>
+                            <field name="repeat_count"
+                                   readonly="not figures_editable"/>
+                        </group>
+                        <group string="Between governorates"
+                               invisible="travel_type != 'governorate'">
+                            <field name="governorate_id"
+                                   required="travel_type == 'governorate'"
+                                   readonly="not figures_editable"/>
+                            <field name="governorate_tariff"/>
+                            <field name="governorate_factor"/>
+                            <field name="has_overnight"
+                                   readonly="not figures_editable"/>
+                        </group>
+                    </group>
+
+                    <div class="alert alert-danger" role="alert" invisible="not tariff_missing">
+                        <field name="tariff_missing" invisible="1"/>
+                        <b>There is no approved tariff on file for this governorate.</b>
+                        The travel allowance is the nearest governorate's tariff multiplied by the
+                        policy factor, so without that figure it has no basis and this request
+                        cannot be submitted. Ask HR to add the governorate to the tariff table.
+                    </div>
+
+                    <group string="What is being granted">
+                        <group invisible="travel_type != 'branch'">
+                            <field name="transfer_allowance"
+                                   readonly="not figures_editable"/>
+                            <field name="branch_meal_allowance"
+                                   readonly="not figures_editable"/>
+                        </group>
+                        <group invisible="travel_type != 'governorate'">
+                            <field name="travel_allowance"
+                                   readonly="not figures_editable"/>
+                            <field name="transport_allowance"
+                                   readonly="not figures_editable"/>
+                            <field name="meal_allowance"
+                                   readonly="not figures_editable"/>
+                            <field name="overnight_allowance"
+                                   invisible="not has_overnight"
+                                   readonly="not figures_editable"/>
+                            <field name="extra_transport"
+                                   readonly="not figures_editable"/>
+                        </group>
+                        <group>
+                            <field name="total_amount" class="oe_subtotal_footer_separator"/>
+                        </group>
+                    </group>
+
+                    <div class="alert alert-info" role="alert">
+                        <p>Every figure in the travel policy is a <b>minimum, not a price.</b>
+                           An approver may grant more whenever the trip warrants it; nobody may
+                           grant less than the approved figure.</p>
+                        <p>Granting more is allowed and expected from time to time — it only asks
+                           for the reason, so that the exception can be explained later.</p>
+                    </div>
+
+                    <!-- The figures as a table, not as sentences: the reader is here to hold
+                         the approved figure and the granted one side by side, and a paragraph is
+                         the one shape that does not let them. The plain-text version of the same
+                         calculation is still built, for the refusal dialog that cannot show
+                         markup. -->
+                    <group string="Policy versus granted">
+                        <field name="policy_table" nolabel="1" readonly="1"/>
+                    </group>
+
+                    <group string="Reason for granting above the policy"
+                           invisible="not above_policy">
+                        <field name="above_policy" invisible="1"/>
+                        <field name="increase_reason" nolabel="1"
+                               required="above_policy"
+                               readonly="not figures_editable"
+                               placeholder="Why more than the approved figure was granted for this trip."/>
+                    </group>
+
+                    <notebook>
+                        <page string="Purpose and documents" name="evidence">
+                            <group>
+                                <field name="purpose"
+                                       readonly="state not in ('draft', 'submitted')"
+                                       placeholder="Why the journey is being made."/>
+                            </group>
+                            <separator string="Supporting documents (tickets)"/>
+                            <div class="alert alert-warning" role="alert"
+                                 invisible="attachment_count > 0 or state != 'draft'">
+                                The policy asks for the tickets <b>with the request, before the
+                                journey.</b> You can still submit without them, and the request
+                                will be marked as having none so the approver knows.
+                            </div>
+                            <div class="alert alert-danger" role="alert"
+                                 invisible="attachment_count > 0 or state == 'draft'">
+                                <b>Nothing is attached to this request.</b> It can still be
+                                approved and paid, but there is no ticket behind the amount, so
+                                the payment cannot be reconciled against anything afterwards.
+                            </div>
+                            <field name="attachment_ids" widget="many2many_binary"
+                                   readonly="state not in ('draft', 'submitted')"/>
+                            <field name="attachment_count" invisible="1"/>
+                        </page>
+                        <page string="Trail" name="trail">
+                            <group>
+                                <group string="Submitted">
+                                    <field name="submitted_by"/>
+                                    <field name="submitted_on"/>
+                                </group>
+                                <group string="Decided">
+                                    <field name="approved_by"/>
+                                    <field name="approved_on"/>
+                                </group>
+                                <group string="Paid">
+                                    <field name="paid_by"/>
+                                    <field name="paid_on"/>
+                                    <field name="payment_reference"
+                                           readonly="state not in ('approved', 'paid')"/>
+                                </group>
+                            </group>
+                            <group string="Reason for refusal"
+                                   invisible="state not in ('submitted', 'approved', 'refused')">
+                                <field name="refusal_reason" nolabel="1"
+                                       readonly="state == 'refused'"
+                                       placeholder="Required before a request can be refused."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_travel_request_search" model="ir.ui.view">
+        <field name="name">retail.travel.allowance.request.search</field>
+        <field name="model">retail.travel.allowance.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="governorate_id"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="submitted" string="Awaiting approval"
+                        domain="[('state','=','submitted')]"/>
+                <filter name="approved" string="Approved, not yet paid"
+                        domain="[('state','=','approved')]"/>
+                <filter name="paid" string="Paid" domain="[('state','=','paid')]"/>
+                <separator/>
+                <filter name="branch" string="Between branches"
+                        domain="[('travel_type','=','branch')]"/>
+                <filter name="governorate" string="Between governorates"
+                        domain="[('travel_type','=','governorate')]"/>
+                <separator/>
+                <filter name="no_documents" string="No documents attached"
+                        domain="[('documents_missing','=',True)]"/>
+                <filter name="above_policy" string="Granted above policy"
+                        domain="[('above_policy','=',True)]"/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="this_month" string="This financial month"
+                        domain="[('date_from', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('date_from', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date_from', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="by_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_department" string="Branch"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="by_type" string="Type" context="{'group_by': 'travel_type'}"/>
+                    <filter name="by_month" string="Month"
+                            context="{'group_by': 'date_from:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_travel_request" model="ir.actions.act_window">
+        <field name="name">Travel Requests</field>
+        <field name="res_model">retail.travel.allowance.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_travel_request_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No travel requests yet</p>
+            <p>A trip is claimed here before it happens: the tickets are attached, the operations
+               manager approves, and HR records the payment.</p>
+        </field>
+    </record>
+
+    <record id="action_travel_pending" model="ir.actions.act_window">
+        <field name="name">Awaiting Approval</field>
+        <field name="res_model">retail.travel.allowance.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_travel_request_search"/>
+        <field name="domain">[('state', '=', 'submitted')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing waiting on you</p>
+            <p>Travel requests wait here, with their tickets attached, until they are approved
+               or refused. Nothing is paid before that.</p>
+            <p><a class="o_rc_nocontent_link" href="/odoo/action-ar_travel.action_travel_request">See every travel request</a></p>
+        </field>
+    </record>
+
+    <!-- The refusal reason is asked for here, not on the request: the General Manager decides
+         the Operations Manager's own trip and holds read access only. -->
+    <record id="view_travel_refusal_form" model="ir.ui.view">
+        <field name="name">retail.travel.refusal.form</field>
+        <field name="model">retail.travel.refusal</field>
+        <field name="arch" type="xml">
+            <form string="Refuse a Travel Request">
+                <field name="request_ids" invisible="1"/>
+                <group>
+                    <field name="reason" nolabel="1" placeholder="Why the allowance is refused"/>
+                </group>
+                <footer>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"
+                            data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The combined deductions-and-advances figure, shown where HR actually closes the month —
+         the same read the monthly report gives, so Finance never has to run a second screen to
+         see what this month is going to cost beyond the base payroll. -->
+    <record id="view_attendance_month_close_form_finance" model="ir.ui.view">
+        <field name="name">retail.attendance.month.close.form.finance</field>
+        <field name="model">retail.attendance.month.close</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_month_close_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <!-- The rows the figure adds up, to correct, rather than the monthly report's
+                     dialog. -->
+                <button name="action_view_charges" type="object" class="oe_stat_button"
+                        icon="fa-money">
+                    <field name="retail_charges_total" widget="statinfo"
+                           string="Deductions and Advances"/>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='retail_steps']" position="inside">
+                <div class="d-flex align-items-center gap-1">
+                    <i class="fa fa-circle-o text-danger"
+                       invisible="not charge_to_approve_count"/>
+                    <i class="fa fa-check-circle text-success"
+                       invisible="charge_to_approve_count"/>
+                    <button name="action_view_charges_to_approve" type="object"
+                            string="Deductions and advances not yet approved"
+                            class="btn btn-link p-0 text-danger fw-bold"
+                            invisible="not charge_to_approve_count"/>
+                    <button name="action_view_charges_to_approve" type="object"
+                            string="Deductions and advances not yet approved"
+                            class="btn btn-link p-0 text-success"
+                            invisible="charge_to_approve_count"/>
+                    <field name="charge_to_approve_count" class="fw-bold text-danger"
+                           invisible="not charge_to_approve_count"/>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                    <i class="fa fa-circle-o text-danger"
+                       invisible="not employee_not_ready_count"/>
+                    <i class="fa fa-check-circle text-success"
+                       invisible="employee_not_ready_count"/>
+                    <button name="action_view_employees_not_ready" type="object"
+                            string="Employees not ready for payroll"
+                            class="btn btn-link p-0 text-danger fw-bold"
+                            invisible="not employee_not_ready_count"/>
+                    <button name="action_view_employees_not_ready" type="object"
+                            string="Employees not ready for payroll"
+                            class="btn btn-link p-0 text-success"
+                            invisible="employee_not_ready_count"/>
+                    <field name="employee_not_ready_count" class="fw-bold text-danger"
+                           invisible="not employee_not_ready_count"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

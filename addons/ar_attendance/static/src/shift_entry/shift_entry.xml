@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_attendance.ShiftEntry">
+        <div class="o_rc_se o_action h-100 overflow-auto">
+            <t t-set="data" t-value="state.data"/>
+            <div t-if="data and !state.loading" class="o_rc_se_inner">
+                <div class="o_rc_se_head">
+                    <div class="flex-grow-1">
+                        <h2 class="o_rc_se_title">Enter shifts</h2>
+                        <div class="text-muted"><t t-esc="data.week_label"/> · <t t-esc="state.people.length"/> employees</div>
+                    </div>
+                    <select t-if="data.branches.length > 1" class="form-select o_rc_se_select" t-on-change="selectBranch">
+                        <t t-foreach="data.branches" t-as="branch" t-key="branch.id">
+                            <option t-att-value="branch.id" t-att-selected="branch.id === data.department_id" t-esc="branch.name"/>
+                        </t>
+                    </select>
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-light" t-on-click="() => this.shiftWeek(-7)" title="Previous week">
+                            <i class="fa fa-chevron-right" aria-hidden="true"/>
+                        </button>
+                        <button class="btn btn-light" t-on-click="() => this.shiftWeek(7)" title="Next week">
+                            <i class="fa fa-chevron-left" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-light" t-on-click="openGrid" title="Week Grid" aria-label="Week Grid">
+                            <i class="fa fa-th" aria-hidden="true"/>
+                        </button>
+                        <button class="btn btn-light" t-on-click="openList" title="As a list" aria-label="As a list">
+                            <i class="fa fa-list" aria-hidden="true"/>
+                        </button>
+                    </div>
+                    <label class="o_rc_se_field">
+                        For
+                        <select class="form-select form-select-sm" t-model="state.period">
+                            <option value="week">This week only</option>
+                            <option value="always">Permanent</option>
+                            <option value="2">2 weeks</option>
+                            <option value="4">4 weeks</option>
+                            <option value="until">Until a date</option>
+                        </select>
+                        <input t-if="state.period === 'until'" type="date" class="form-control form-control-sm" t-model="state.until"/>
+                    </label>
+                    <div t-if="data.ordered_by" class="o_rc_se_field">
+                        Ordered by
+                        <strong class="o_rc_se_ordered_by" t-esc="data.ordered_by"/>
+                    </div>
+                    <label t-if="data.locked and !data.writes_directly" class="o_rc_se_field">
+                        Why, after the deadline
+                        <input class="form-control form-control-sm" t-model="state.reason"/>
+                    </label>
+                </div>
+
+                <!-- HR on a started or past week: every change is on the roster at once. -->
+                <div t-if="data.writes_directly" class="o_rc_se_banner">
+                    <i class="fa fa-pencil" aria-hidden="true"/>
+                    This week has started: your changes go on the roster as you make them, with no approval.
+                    <b t-if="state.written"> Saved.</b>
+                </div>
+                <div t-if="data.repeats" class="o_rc_se_banner o_rc_se_ok o_rc_se_repeats">
+                    <i class="fa fa-refresh" aria-hidden="true"/>
+                    <span class="flex-grow-1">The roster repeats itself every week: each week is written from the one before it, until you change it.</span>
+                    <button t-if="data.can_edit" class="btn btn-sm btn-light" t-on-click="() => this.setRepeat(false)">Stop repeating</button>
+                </div>
+
+                <!-- A week nobody entered yet: one question first. -->
+                <div t-if="state.view === 'ask'" class="o_rc_se_ask">
+                    <div class="o_rc_se_ask_text">
+                        <b>Is this week the same as last week?</b>
+                        <span class="text-muted" t-esc="lastWeekSummary"/>
+                    </div>
+                    <button class="o_rc_se_big o_rc_se_yes" t-att-disabled="state.saving" t-on-click="() => this.start('same')">
+                        Yes, exactly as last week
+                        <small t-esc="sameCountText"/>
+                    </button>
+                    <button class="o_rc_se_big o_rc_se_no" t-att-disabled="state.saving" t-on-click="() => this.start('change')">
+                        No, it changes
+                        <small>Pick the shift, then the people</small>
+                    </button>
+                </div>
+
+                <t t-else="">
+                    <!-- Where the week stands: a draft nobody else sees yet, or approved and by whom. -->
+                    <div t-if="data.state === 'approved'" class="o_rc_se_stamp">
+                        <span class="o_rc_se_state o_rc_se_state_ok">Approved</span>
+                        <span class="flex-grow-1" t-esc="stampText"/>
+                        <span t-if="(data.draft or state.kept) and !data.writes_directly" class="o_rc_se_state o_rc_se_state_draft">Changes not approved yet</span>
+                    </div>
+                    <!-- Not for HR on a started week: nothing waits for an approval there. -->
+                    <div t-elif="data.can_edit and !data.writes_directly" class="o_rc_se_draft">
+                        <span class="o_rc_se_state o_rc_se_state_draft">Draft</span>
+                        <span class="flex-grow-1" t-esc="draftText"/>
+                    </div>
+
+                    <!-- What needs a look: one line, the cases folded under it. -->
+                    <div t-if="reviewing and review.exceptions.length" class="o_rc_se_look_bar">
+                        <button t-attf-class="o_rc_se_look_toggle {{ openCases.length ? 'o_rc_se_look_open' : '' }}" t-on-click="() => state.showCases = !state.showCases">
+                            <i t-attf-class="fa {{ openCases.length ? 'fa-eye' : 'fa-check' }}" aria-hidden="true"/>
+                            <b t-if="openCases.length" t-esc="casesTitle"/>
+                            <b t-else="">Nothing left to look at</b>
+                            <i t-attf-class="fa {{ state.showCases ? 'fa-chevron-up' : 'fa-chevron-down' }}" aria-hidden="true"/>
+                        </button>
+                        <div t-if="state.showCases" class="o_rc_se_cases">
+                            <div t-foreach="openCases" t-as="item" t-key="item.key" class="o_rc_se_case">
+                                <i t-att-class="caseIcon(item)" aria-hidden="true"/>
+                                <div class="flex-grow-1">
+                                    <b t-esc="item.title"/>
+                                    <div t-if="item.detail" class="text-muted" t-esc="item.detail"/>
+                                </div>
+                                <button t-if="actLabel(item)" class="btn btn-sm btn-light" t-on-click="() => this.act(item)" t-esc="actLabel(item)"/>
+                                <button t-if="item.can_ack" class="btn btn-sm btn-link" t-on-click="() => this.acknowledge(item)" t-esc="ackLabel(item)"/>
+                            </div>
+                            <details t-if="doneCases.length" class="o_rc_se_done_cases">
+                                <summary t-esc="doneTitle"/>
+                                <div t-foreach="doneCases" t-as="item" t-key="item.key" class="o_rc_se_case o_rc_se_case_done">
+                                    <div class="flex-grow-1" t-esc="item.title"/>
+                                    <button class="btn btn-sm btn-link" t-on-click="() => this.acknowledge(item, false)">Look again</button>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- Its own t-if: chained to the cases above, one case hid everybody. -->
+                    <div t-if="!state.people.length" class="o_rc_se_empty_branch">No employees in this branch.</div>
+                    <t t-else="">
+                        <div class="o_rc_se_bar" t-ref="people">
+                            <input class="form-control o_rc_se_search" placeholder="Search a name or a job…" t-model="state.search"/>
+                            <label t-if="!state.focus" class="o_rc_se_check">
+                                <input type="checkbox" class="form-check-input" t-model="state.onlyLook"/>
+                                <t t-esc="onlyLookText"/>
+                            </label>
+                            <span t-else="" class="o_rc_se_focus">
+                                <t t-esc="focusText"/>
+                                <button class="btn btn-sm btn-link" t-on-click="clearFocus">Show everybody</button>
+                            </span>
+                        </div>
+
+                        <!-- One line a person: the week's shift and the day off. -->
+                        <div t-attf-class="o_rc_se_list {{ state.loading ? 'o_rc_se_loading' : '' }}">
+                            <div t-foreach="shown" t-as="person" t-key="person.id"
+                                 t-attf-class="o_rc_se_row {{ missing(person) ? 'o_rc_se_row_missing' : '' }} {{ editable(person) ? '' : 'o_rc_se_locked' }}"
+                                 t-att-title="lockTitle(person)">
+                                <div class="o_rc_se_row_main">
+                                    <div class="o_rc_se_who">
+                                        <b>
+                                            <i t-if="!person.editable" class="fa fa-lock" aria-hidden="true"/>
+                                            <t t-esc="person.name"/>
+                                        </b>
+                                        <small class="text-muted">
+                                            <t t-esc="person.job"/>
+                                            <t t-if="lastTag(person)"> · <span class="o_rc_se_last" t-esc="lastTag(person)"/></t>
+                                        </small>
+                                    </div>
+                                    <div class="o_rc_se_lbl">
+                                        <span>Shift</span>
+                                        <div class="o_rc_se_with_x">
+                                        <select class="form-select o_rc_se_shift" aria-label="Shift" t-att-disabled="!editable(person)" t-on-change="(ev) => this.setShift(person, ev)">
+                                            <option value="" t-att-selected="!person.shift_id">Pick…</option>
+                                            <option t-if="hiddenShift(person.shift_id)" t-att-value="person.shift_id" selected="selected" t-esc="shiftName(person.shift_id)"/>
+                                            <optgroup t-foreach="families" t-as="family" t-key="family.label" t-att-label="family.label">
+                                                <option t-foreach="family.shifts" t-as="shift" t-key="shift.id" t-att-value="shift.id"
+                                                        t-att-selected="shift.id === person.shift_id" t-att-title="shift.title">
+                                                    <t t-esc="shift.label"/> <t t-esc="shift.hours"/>
+                                                </option>
+                                            </optgroup>
+                                        </select>
+                                        <!-- Taken off the days it is on; the day off stays. -->
+                                        <button t-if="canRemove(person) and person.shift_id" type="button" class="o_rc_se_x"
+                                                title="Remove this shift" aria-label="Remove this shift"
+                                                t-on-click="() => this.removeShift(person)">×</button>
+                                        </div>
+                                    </div>
+                                    <!-- Other shifts a day, as many as HR gives, the scans picking. -->
+                                    <label class="o_rc_se_lbl">
+                                        Or shifts
+                                        <select class="form-select o_rc_se_second" t-att-disabled="!editable(person) or !person.shift_id"
+                                                title="Other shifts this person may work instead: the day is judged on whichever the scans fit"
+                                                t-on-change="(ev) => this.addOther(person, ev)">
+                                            <option value="" selected="selected">Add…</option>
+                                            <t t-foreach="addable(person.shift_id, person.other_ids)" t-as="shift" t-key="shift.id">
+                                                <option t-att-value="shift.id"><t t-esc="shift.label"/> <t t-esc="shift.hours"/></option>
+                                            </t>
+                                        </select>
+                                    </label>
+                                    <div class="o_rc_se_lbl">
+                                        Day off
+                                        <div class="o_rc_se_rest" role="group">
+                                            <button t-foreach="data.days" t-as="day" t-key="day.key"
+                                                    t-attf-class="o_rc_se_rest_day {{ person.days[day_index][1] ? 'o_rc_se_rest_on' : '' }}"
+                                                    t-att-aria-pressed="person.days[day_index][1] ? 'true' : 'false'"
+                                                    t-att-title="day.date"
+                                                    t-att-disabled="!editable(person) or !person.employed[day_index]"
+                                                    t-on-click="() => this.setRest(person, day_index)" t-esc="day.name"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_rc_se_row_tools">
+                                        <button class="btn btn-link o_rc_se_other" t-on-click="() => this.toggleDays(person)" t-esc="otherLabel(person)"/>
+                                        <button class="btn btn-link o_rc_se_hist" title="Shifts over the year" t-on-click="() => this.openHistory(person)">
+                                            <i class="fa fa-calendar" aria-hidden="true"/>
+                                        </button>
+                                        <button t-if="canRemove(person) and hasAnything(person)" type="button"
+                                                class="btn o_rc_se_clear" t-on-click="() => this.clearWeek(person)">
+                                            <i class="fa fa-trash-o" aria-hidden="true"/> Cancel the shift
+                                        </button>
+                                    </div>
+                                </div>
+                                <div t-if="person.other_ids.length" class="o_rc_se_others">
+                                    <span class="text-muted">Or shifts:</span>
+                                    <span t-foreach="person.other_ids" t-as="other" t-key="other" class="o_rc_se_chip">
+                                        <t t-esc="shiftName(other)"/>
+                                        <button t-if="editable(person)" class="o_rc_se_chip_x" title="Remove"
+                                                t-on-click="() => this.removeOther(person, other)">×</button>
+                                    </span>
+                                </div>
+                                <div t-if="note(person)" t-attf-class="o_rc_se_note {{ missing(person) ? 'o_rc_se_note_missing' : '' }}" t-esc="note(person)"/>
+                                <!-- A day on its own, only when asked for. -->
+                                <div t-if="state.open[person.id]" class="o_rc_se_days">
+                                    <div t-foreach="data.days" t-as="day" t-key="day.key"
+                                         t-attf-class="o_rc_se_day {{ otherDays(person).includes(day_index) ? 'o_rc_se_day_other' : '' }}">
+                                        <span><t t-esc="day.name"/> <small t-esc="day.date"/></span>
+                                        <t t-set="value" t-value="dayValue(person, day_index)"/>
+                                        <select class="form-select form-select-sm" t-att-disabled="!editable(person) or !person.employed[day_index]"
+                                                t-att-aria-label="day.name" t-on-change="(ev) => this.setDay(person, day_index, ev)">
+                                            <option t-if="hiddenShift(person.days[day_index][0])" t-att-value="person.days[day_index][0]" selected="selected" t-esc="shiftName(person.days[day_index][0])"/>
+                                            <option t-foreach="data.shifts" t-as="shift" t-key="shift.id" t-att-value="shift.id"
+                                                    t-att-selected="value === 'shift' and person.days[day_index][0] === shift.id">
+                                                <t t-esc="shift.label"/> <t t-esc="shift.hours"/>
+                                            </option>
+                                            <option value="rest" t-att-selected="value === 'rest'">Day off</option>
+                                            <option value="none" t-att-selected="value === 'none'">Nothing</option>
+                                        </select>
+                                        <button t-if="canRemove(person) and value === 'shift'" type="button" class="o_rc_se_x o_rc_se_x_sm"
+                                                title="Remove this day's shift" aria-label="Remove this day's shift"
+                                                t-on-click="() => this.removeDayShift(person, day_index)">×</button>
+                                        <t t-if="value === 'shift'">
+                                            <span t-foreach="person.days[day_index][3]" t-as="other" t-key="other" class="o_rc_se_chip o_rc_se_chip_sm">
+                                                <t t-esc="shiftName(other)"/>
+                                                <button t-if="editable(person)" class="o_rc_se_chip_x" title="Remove"
+                                                        t-on-click="() => this.removeDayOther(person, day_index, other)">×</button>
+                                            </span>
+                                            <select t-if="editable(person)" class="form-select form-select-sm o_rc_se_day_second" title="Or shifts"
+                                                    t-on-change="(ev) => this.addDayOther(person, day_index, ev)">
+                                                <option value="" selected="selected">Or shifts: add…</option>
+                                                <t t-foreach="addable(person.days[day_index][0], person.days[day_index][3])" t-as="shift" t-key="shift.id">
+                                                    <option t-att-value="shift.id"><t t-esc="shift.label"/> <t t-esc="shift.hours"/></option>
+                                                </t>
+                                            </select>
+                                        </t>
+                                        <small t-if="!person.employed[day_index]" class="text-muted">Not employed</small>
+                                        <small t-elif="awayText(person, day_index)" class="o_rc_se_away"><i class="fa fa-plane" aria-hidden="true"/> <t t-esc="awayText(person, day_index)"/></small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div t-if="!shown.length" class="o_rc_se_none text-muted">Nobody here.</div>
+                        </div>
+                    </t>
+
+                    <!-- The week against the last one: folded until asked for. -->
+                    <details t-if="state.people.length and review.coverage.length" class="o_rc_se_compare">
+                        <summary t-esc="compareTitle"/>
+                        <div class="o_rc_se_compare_body">
+                            <div class="o_rc_se_coverage">
+                                <b>Each shift, day by day</b>
+                                <div class="text-muted">Who will be there, leave and errands left out, and the change from last week.</div>
+                                <table class="o_rc_se_cov">
+                                    <thead><tr><th>Shift</th><th t-foreach="data.days" t-as="day" t-key="day.key" t-esc="day.name"/></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="review.coverage" t-as="line" t-key="line.code">
+                                            <td><t t-esc="line.label"/> <small class="text-muted" t-esc="line.hours"/></td>
+                                            <td t-foreach="line.cells" t-as="cell" t-key="cell_index" t-attf-class="o_rc_se_cell o_rc_se_cell_{{ cell.state }}">
+                                                <b t-esc="cell.now"/><small t-esc="cellText(cell)"/>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div t-if="diffCount" class="o_rc_se_diff">
+                                <div t-foreach="diffGroups" t-as="group" t-key="group.key" class="o_rc_se_diff_group">
+                                    <div class="o_rc_se_diff_head"><span t-att-class="group.cls" t-esc="group.label"/><b t-esc="group.items.length"/></div>
+                                    <div t-foreach="group.items" t-as="item" t-key="item_index" t-esc="diffLine(item)"/>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div t-if="data.can_edit and state.people.length and !data.writes_directly" class="o_rc_se_savebar">
+                        <span t-attf-class="o_rc_se_waiting {{ missingPeople.length ? 'o_rc_se_waiting_on' : '' }}" t-esc="waitingText"/>
+                        <span class="flex-grow-1"/>
+                        <button class="btn btn-primary" t-att-disabled="state.saving or !planCount or !reviewing" t-on-click="approve">
+                            <i class="fa fa-check" aria-hidden="true"/> <t t-esc="approveText"/>
+                        </button>
+                    </div>
+                </t>
+            </div>
+            <div t-elif="state.failed" class="o_view_nocontent" role="alert">
+                <p>The shifts could not be read.</p>
+                <button type="button" class="btn btn-secondary" t-on-click="() => this.retry()">Try again</button>
+            </div>
+            <div t-else="" class="o_rc_se_inner o_rc_skel" role="status" aria-busy="true">
+                <div class="o_rc_skel_figure"/>
+                <div class="o_rc_skel_line"/>
+                <div class="o_rc_skel_cards">
+                    <div t-foreach="[1, 2, 3, 4, 5, 6]" t-as="n" t-key="n" class="o_rc_skel_card">
+                        <div class="o_rc_skel_line"/>
+                        <div class="o_rc_skel_row"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

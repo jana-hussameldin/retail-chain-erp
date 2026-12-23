@@ -1,0 +1,1796 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-06 19:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_001\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "  <- BELOW the approved figure"
+msgstr "← أقل من الرقم المعتمد"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "  <- above policy, reason required"
+msgstr "← أعلى من السياسة، والسبب مطلوب"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"%(employee)s already has %(other)s for these days. Add this trip to it "
+"instead of raising a second request."
+msgstr ""
+"لدى %(employee)s %(other)s لهذه الأيام بالفعل. أضف هذه الرحلة إليه بدلًا من "
+"إنشاء طلب آخر."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"%(fields)s are worked out from the request's figures and cannot be typed in."
+msgstr "تُحسب %(fields)s من أرقام الطلب ولا يمكن كتابتها يدويًا."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"%(gov)s is on the tariff table but its fare has not been approved yet, so "
+"the travel allowance has no basis. HR enters the fare on the governorate and"
+" clears the awaiting mark."
+msgstr ""
+"%(gov)s موجودة في جدول التعريفة لكن أجرتها لم تُعتمد بعد، فبدل السفر بلا "
+"أساس يُحسب عليه. تدخل الموارد البشرية الأجرة على المحافظة وتزيل علامة "
+"الانتظار."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"%(label)s is %(granted).2f, which is below the %(floor).2f that HR approved for it.\n"
+"\n"
+"The policy figures are a minimum, not a target: an approver may grant more when the trip warrants it, but nobody may grant less. Raise the amount, or correct the dates if the trip is shorter than entered."
+msgstr ""
+"%(label)s قيمته %(granted).2f، وهي أقل من %(floor).2f التي اعتمدتها الموارد البشرية له.\n"
+"\n"
+"أرقام السياسة أرضية لا سقف: يجوز للمعتمِد أن يمنح أكثر إذا استدعت الرحلة ذلك، لكن لا يجوز لأحد أن يمنح أقل. ارفع المبلغ، أو صحّح التواريخ إن كانت الرحلة أقصر مما أُدخل."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_governorate.py:0
+msgid "%(name)s (awaiting HR tariff)"
+msgstr "%(name)s (بانتظار تعريفة الموارد البشرية)"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"%(name)s has already been decided, so its dates and figures cannot change. "
+"Send it back to draft and through approval again."
+msgstr ""
+"%(name)s تم البت فيه، فلا تتغير تواريخه وأرقامه. أعده إلى المسودة ومرّره على"
+" الاعتماد من جديد."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"%(name)s has already been decided, so only %(approver)s or HR can send it "
+"back to draft."
+msgstr ""
+"صدر القرار في %(name)s، فلا يعيده إلى مسودة إلا %(approver)s أو الموارد "
+"البشرية."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"%(name)s has already been paid and cannot be edited. Raise a correcting "
+"request so both entries stay visible."
+msgstr ""
+"%(name)s صُرف بالفعل فلا يمكن تعديله. قدّم طلبًا تصحيحيًا حتى يبقى القيدان "
+"ظاهرين."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_governorate.py:0
+msgid ""
+"%(name)s is marked as awaiting an HR tariff, so it cannot carry a fare at "
+"the same time. Either enter the approved fare and clear the mark, or leave "
+"the fare at zero."
+msgstr ""
+"%(name)s معلَّمة بأنها بانتظار تعريفة من الموارد البشرية، فلا يمكن أن تحمل "
+"أجرة في الوقت نفسه. إما أن تُدخل الأجرة المعتمدة وتزيل العلامة، وإما أن تترك"
+" الأجرة صفرًا."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"%(name)s is waiting for approval, so its dates and figures cannot change. "
+"Send it back to draft to change it, then submit it again."
+msgstr ""
+"%(name)s بانتظار الموافقة، فلا يمكن تغيير تواريخه ولا مبالغه. أعده إلى مسودة"
+" لتعديله، ثم أرسله مرة أخرى."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "%(name)s is your own trip, so %(approver)s has to decide it."
+msgstr "%(name)s رحلتك أنت، فيقررها %(approver)s."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid ""
+"<b>Nothing is attached to this request.</b> It can still be\n"
+"                                approved and paid, but there is no ticket behind the amount, so\n"
+"                                the payment cannot be reconciled against anything afterwards."
+msgstr ""
+"<b>لا يوجد أي مستند مرفق بهذا الطلب.</b> يمكن اعتماده وصرفه، لكن لا توجد "
+"تذكرة وراء المبلغ، فلن يمكن مطابقة الصرف بأي شيء بعد ذلك."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid ""
+"<b>There is no approved tariff on file for this governorate.</b>\n"
+"                        The travel allowance is the nearest governorate's tariff multiplied by the\n"
+"                        policy factor, so without that figure it has no basis and this request\n"
+"                        cannot be submitted. Ask HR to add the governorate to the tariff table."
+msgstr ""
+"<b>لا توجد تعريفة معتمدة مسجَّلة لهذه المحافظة.</b> بدل الانتقال بين "
+"المحافظات هو تعريفة أقرب محافظة مضروبة في معامل السياسة، فبدون هذا الرقم لا "
+"أساس له ولا يمكن تقديم هذا الطلب. اطلب من الموارد البشرية إضافة المحافظة إلى"
+" جدول التعريفة."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_governorate.py:0
+msgid ""
+"A governorate tariff has to be more than zero. If the fare is genuinely not "
+"known yet, mark the row as awaiting an HR tariff rather than entering nil --"
+" a zero fare on an ordinary row would quietly pay nothing for a real "
+"journey."
+msgstr ""
+"تعريفة المحافظة يجب أن تكون أكبر من صفر. إذا كانت الأجرة غير معروفة فعلًا، "
+"فعلّم الصف بأنه بانتظار تعريفة من الموارد البشرية بدلًا من إدخال صفر — الصفر"
+" في صف عادي يدفع لا شيء عن رحلة حقيقية وفي صمت."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"A transfer between branches needs both the branch being left and the branch "
+"being visited."
+msgstr ""
+"الانتقال بين الفروع يحتاج الفرع المنتقَل منه والفرع المنتقَل إليه معًا."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_rate.py:0
+msgid "A travel rate cannot be negative."
+msgstr "لا يجوز أن تكون تعريفة السفر بالسالب."
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_travel_request
+msgid ""
+"A trip is claimed here before it happens: the tickets are attached, the operations\n"
+"               manager approves, and HR records the payment."
+msgstr ""
+"يُطلب الانتقال هنا قبل حدوثه: تُرفق التذاكر، ويعتمد مدير التشغيل، وتسجّل "
+"الموارد البشرية الصرف."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__above_policy
+msgid "Above Policy"
+msgstr "أعلى من السياسة"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Above policy, reason required"
+msgstr "فوق السياسة — السبب مطلوب"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_needaction
+msgid "Action Needed"
+msgstr "يتطلب إجراء"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__active
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_travel_rate
+msgid "Add a travel rate"
+msgstr "أضف قيمة بدل انتقال"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__extra_transport
+msgid ""
+"Additional fares the trip actually incurred, estimated at the time of the "
+"request. No policy minimum -- this one is entirely case by case."
+msgstr ""
+"أجرة انتقالات إضافية تكبّدها الانتقال فعليًا، تُقدَّر وقت الطلب. لا حد أدنى "
+"في السياسة لهذا البند — فهو تقدير لكل حالة على حدة."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: ar_travel
+#: model:ir.model.fields.selection,name:ar_travel.selection__retail_travel_rate__value_type__money
+msgid "Amount of money"
+msgstr "مبلغ"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "An allowance cannot be negative."
+msgstr "لا يجوز أن يكون البدل بالسالب."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__transport_allowance
+msgid ""
+"An estimate, set by the approver at the time. The policy guides 300 to 500, "
+"and more is allowed with a reason."
+msgstr ""
+"مبلغ تقديري يحدده المعتمِد وقت الطلب. والسياسة ترشد إلى 300 حتى 500، والأكثر"
+" مسموح مع ذكر السبب."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__approval_hint
+msgid "Approval Hint"
+msgstr "سبب عدم ظهور أزرار الاعتماد"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: ar_travel
+#: model:ir.model.fields.selection,name:ar_travel.selection__retail_travel_allowance_request__state__approved
+msgid "Approved"
+msgstr "تمت الموافقة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__approved_by
+msgid "Approved By"
+msgstr "اعتمده"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__approved_on
+msgid "Approved On"
+msgstr "تاريخ الاعتماد"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Approved, not yet paid"
+msgstr "معتمَد ولم يُصرف"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "As approved"
+msgstr "مطابق للمعتمد"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__attachment_count
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: ar_travel
+#: model:ir.actions.act_window,name:ar_travel.action_travel_pending
+#: model:ir.ui.menu,name:ar_travel.menu_travel_pending
+msgid "Awaiting Approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__tariff_unknown
+msgid "Awaiting HR tariff"
+msgstr "بانتظار تعريفة الموارد البشرية"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Awaiting approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Below the approved figure"
+msgstr "أقل من الرقم المعتمد"
+
+#. module: ar_travel
+#: model:ir.model.fields.selection,name:ar_travel.selection__retail_travel_allowance_request__travel_type__branch
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Between branches"
+msgstr "انتقال بين فروع"
+
+#. module: ar_travel
+#: model:ir.model.fields.selection,name:ar_travel.selection__retail_travel_allowance_request__travel_type__governorate
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Between governorates"
+msgstr "انتقال بين محافظات"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Branch"
+msgstr "الفرع"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__branch_meal_allowance
+msgid "Branch Meal Allowance"
+msgstr "بدل وجبة الانتقال"
+
+#. module: ar_travel
+#: model:retail.travel.rate,name:ar_travel.rate_branch_transfer
+msgid "Branch transfer allowance"
+msgstr "بدل الانتقال بين الفروع"
+
+#. module: ar_travel
+#: model:retail.travel.rate,name:ar_travel.rate_branch_meal
+msgid "Branch transfer meal allowance"
+msgstr "بدل وجبة الانتقال بين الفروع"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_refusal_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__code
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__code
+msgid "Code"
+msgstr "الكود"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: ar_travel
+#: model:ir.ui.menu,name:ar_travel.menu_travel_config
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__create_uid
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__create_uid
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__create_uid
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_refusal__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__create_date
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__create_date
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__create_date
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_refusal__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__date_from
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__date_to
+msgid "Date To"
+msgstr "إلى تاريخ"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__days
+msgid "Days"
+msgstr "عدد الأيام"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Decided"
+msgstr "القرار"
+
+#. module: ar_travel
+#: model:ir.model,name:ar_travel.model_hr_department
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__department_id
+msgid "Department"
+msgstr "القسم"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__display_name
+#: model:ir.model.fields,field_description:ar_travel.field_retail_task_board__display_name
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__display_name
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__display_name
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_refusal__display_name
+#: model:ir.model.fields,field_description:ar_travel.field_hr_department__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_list
+msgid "Docs"
+msgstr "مستندات"
+
+#. module: ar_travel
+#: model:ir.model.fields.selection,name:ar_travel.selection__retail_travel_allowance_request__state__draft
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__policy_table
+msgid ""
+"Each approved figure beside what this request grants, and the difference."
+msgstr "كل رقم معتمد بجوار ما يمنحه هذا الطلب، والفرق بينهما."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__effective_date
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__effective_date
+msgid "Effective Date"
+msgstr "تاريخ السريان"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__employee_id
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Employee"
+msgstr "الموظف"
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_governorate
+msgid ""
+"Enter the approved fare and clear the mark. To raise a fare later, add a new row\n"
+"               for the same governorate with a later effective date rather than editing this one,\n"
+"               so trips already settled keep the fare they were calculated at."
+msgstr ""
+"أدخل الأجرة المعتمدة وأزل العلامة. لرفع الأجرة لاحقًا أضف صفًا جديدًا لنفس "
+"المحافظة بتاريخ سريان أحدث بدل تعديل هذا الصف، حتى تبقى الأجرة القديمة مسجلة"
+" لكل رحلة سابقة."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid ""
+"Every figure in the travel policy is a <b>minimum, not a price.</b>\n"
+"                           An approver may grant more whenever the trip warrants it; nobody may\n"
+"                           grant less than the approved figure."
+msgstr ""
+"كل رقم في سياسة الانتقالات <b>حد أدنى، لا سعر.</b> للمعتمِد أن يمنح أكثر "
+"كلما استدعى الانتقال ذلك؛ ولا يجوز لأحد أن يمنح أقل من الرقم المعتمد."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__extra_transport
+msgid "Extra Transport"
+msgstr "مصاريف انتقال إضافية"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__figures_editable
+msgid "Figures Editable"
+msgstr "المبالغ قابلة للتعديل"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_governorate_tariff__effective_date
+msgid ""
+"First day this fare applies. Raise a fare by adding a new row with the same "
+"governorate and a later date, so trips already settled keep the fare they "
+"were calculated at."
+msgstr ""
+"أول يوم تسري فيه هذه الأجرة. ولزيادة أجرة أضف صفًا جديدًا بالمحافظة نفسها "
+"وتاريخ لاحق، حتى تحتفظ الانتقالات المسوّاة بالأجرة التي حُسبت بها."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_rate__effective_date
+msgid ""
+"First day this version of the rate applies. To change a figure, leave this "
+"row alone and add a new one with the same code and a later date."
+msgstr ""
+"أول يوم تسري فيه هذه النسخة من القيمة. ولتغيير رقم، اترك هذا الصف كما هو "
+"وأضف صفًا جديدًا بالكود نفسه وتاريخ لاحق."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "أيقونة Font Awesome مثل fa-tasks"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__from_department_id
+msgid "From Branch"
+msgstr "من فرع"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__governorate_id
+msgid "Governorate"
+msgstr "المحافظة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__governorate_factor
+msgid "Governorate Factor"
+msgstr "معامل التعريفة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__governorate_tariff
+msgid "Governorate Tariff"
+msgstr "تعريفة المحافظة"
+
+#. module: ar_travel
+#: model:ir.actions.act_window,name:ar_travel.action_governorate
+#: model:ir.ui.menu,name:ar_travel.menu_travel_governorate
+msgid "Governorate Tariffs"
+msgstr "تعريفات المحافظات"
+
+#. module: ar_travel
+#: model:ir.model,name:ar_travel.model_retail_governorate_tariff
+msgid "Governorate Travel Tariff"
+msgstr "تعريفة انتقال المحافظة"
+
+#. module: ar_travel
+#: model:retail.travel.rate,name:ar_travel.rate_gov_tariff_factor
+msgid "Governorate tariff multiplier"
+msgstr "معامل ضرب تعريفة المحافظة"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Granted"
+msgstr "الممنوح"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Granted above policy"
+msgstr "ممنوح أعلى من السياسة"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid ""
+"Granting more is allowed and expected from time to time — it only asks\n"
+"                           for the reason, so that the exception can be explained later."
+msgstr ""
+"المنح بأكثر مسموح ومتوقَّع من وقت لآخر — كل المطلوب ذكر السبب، حتى يمكن "
+"تفسير الاستثناء لاحقًا."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__has_message
+msgid "Has Message"
+msgstr "به رسالة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__has_overnight
+msgid "Has Overnight"
+msgstr "به مبيت"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__repeat_count
+msgid ""
+"How many times this same move has already happened. The policy allows the "
+"transfer allowance to be raised when it repeats; this is here so the "
+"approver can see it."
+msgstr ""
+"كم مرة تكرر هذا الانتقال نفسه من قبل. والسياسة تجيز زيادة بدل الانتقال عند "
+"تكراره؛ وهذا الحقل موجود ليراه المعتمِد."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__id
+#: model:ir.model.fields,field_description:ar_travel.field_retail_task_board__id
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__id
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__id
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_refusal__id
+#: model:ir.model.fields,field_description:ar_travel.field_hr_department__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تدل على نشاط استثنائي."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج لاهتمامك."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__message_has_error
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__increase_reason
+msgid "Increase Reason"
+msgstr "سبب الزيادة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Item"
+msgstr "البند"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__write_uid
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__write_uid
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__write_uid
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_refusal__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__write_date
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__write_date
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__write_date
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_refusal__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Mark as Paid"
+msgstr "تسجيل كمصروف"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__meal_allowance
+msgid "Meal Allowance"
+msgstr "بدل الوجبة"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Meal allowance"
+msgstr "بدل وجبة"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Meal allowance (%(days)s days)"
+msgstr "بدل وجبة (%(days)s أيام)"
+
+#. module: ar_travel
+#: model:retail.travel.rate,name:ar_travel.rate_gov_meal_daily
+msgid "Meal allowance per day while travelling"
+msgstr "بدل الوجبة اليومي أثناء الانتقال"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_rate__value_type
+msgid ""
+"Most rates are amounts. The governorate multiplier is not -- it multiplies "
+"the tariff rather than being added to it, so it is marked separately and "
+"never shown with a currency."
+msgstr ""
+"معظم القيم مبالغ. أما معامل المحافظة فلا — هو يضرب في التعريفة لا يُضاف "
+"إليها، ولذلك يُميَّز على حدة ولا تظهر معه عملة أبدًا."
+
+#. module: ar_travel
+#: model:ir.model.fields.selection,name:ar_travel.selection__retail_travel_rate__value_type__factor
+msgid "Multiplier"
+msgstr "معامل ضرب"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "موعد نشاطي النهائي"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__name
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__name
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__documents_missing
+msgid "No Documents Attached"
+msgstr "بدون مستندات مرفقة"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "No documents attached"
+msgstr "بدون مستندات مرفقة"
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_governorate
+msgid "No governorate on file"
+msgstr "لا توجد محافظة مسجّلة"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "No policy figure"
+msgstr "لا يوجد رقم سياسة"
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_travel_request
+msgid "No travel requests yet"
+msgstr "لا توجد طلبات انتقال بعد"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__note
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_travel_pending
+msgid "Nothing waiting on you"
+msgstr "لا شيء بانتظارك"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Only HR can record a travel allowance as paid."
+msgstr "الموارد البشرية وحدها تسجّل بدل الانتقال مدفوعًا."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Only HR can reverse a payment."
+msgstr "الموارد البشرية وحدها تعكس الدفع."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Only a draft request can be submitted."
+msgstr "لا يُقدَّم إلا الطلب الذي ما زال مسودة."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Only a paid request can have its payment reversed."
+msgstr "لا يُعكس الصرف إلا لطلب مصروف بالفعل."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Only a submitted or approved request can be refused."
+msgstr "لا يُرفض إلا الطلب المقدَّم أو المعتمد."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Only a submitted request can be approved."
+msgstr "لا يُعتمد إلا الطلب المقدَّم."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"Only an approved request can be paid. The policy is explicit that approval "
+"comes before the money."
+msgstr "لا يُصرف إلا الطلب المعتمد. السياسة صريحة في أن الاعتماد يسبق الصرف."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_tasks.py:0
+msgid "Open each one: who, where to, which days and the amount."
+msgstr "افتح كل طلب: من الموظف، وإلى أين، وأي أيام، والمبلغ."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_governorate_tariff__code
+msgid "Optional short code, if HR uses one."
+msgstr "كود مختصر اختياري، إن كانت الموارد البشرية تستخدم واحدًا."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__overnight_allowance
+msgid "Overnight Allowance"
+msgstr "بدل المبيت"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+#: model:retail.travel.rate,name:ar_travel.rate_gov_overnight
+msgid "Overnight allowance"
+msgstr "بدل المبيت"
+
+#. module: ar_travel
+#: model:ir.model.fields.selection,name:ar_travel.selection__retail_travel_allowance_request__state__paid
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Paid"
+msgstr "مصروف"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__paid_by
+msgid "Paid By"
+msgstr "صرفه"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__paid_on
+msgid "Paid On"
+msgstr "تاريخ الصرف"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__payment_reference
+msgid "Payment Reference"
+msgstr "مرجع الصرف"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"Payment reversed by %(who)s. It had been marked paid by %(was)s with nothing"
+" recorded against it, so nothing had actually been settled."
+msgstr ""
+"عكس الصرف %(who)s. كان مسجَّلًا كمصروف بواسطة %(was)s ولا شيء مسجَّل مقابله،"
+" فلم تتم أي تسوية فعلية."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Policy"
+msgstr "السياسة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__policy_summary
+msgid "Policy Summary"
+msgstr "مقارنة بالسياسة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__policy_table
+msgid "Policy Table"
+msgstr "جدول السياسة"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Policy versus granted"
+msgstr "السياسة مقابل الممنوح"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_tasks.py:0
+msgid "Press “Approve”, or “Refuse” with the reason."
+msgstr "اضغط «اعتماد»، أو «رفض» بالسبب."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Previous financial month"
+msgstr "الشهر المالي السابق"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__purpose
+msgid "Purpose"
+msgstr "الغرض"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Purpose and documents"
+msgstr "الغرض والمستندات"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_refusal__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Reason for granting above the policy"
+msgstr "سبب المنح أعلى من السياسة"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Reason for refusal"
+msgstr "سبب الرفض"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__refusal_reason
+msgid "Refusal Reason"
+msgstr "سبب الرفض"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_refusal_form
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Refuse"
+msgstr "رفض"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+#: model:ir.model,name:ar_travel.model_retail_travel_refusal
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_refusal_form
+msgid "Refuse a Travel Request"
+msgstr "رفض طلب انتقال"
+
+#. module: ar_travel
+#: model:ir.model.fields.selection,name:ar_travel.selection__retail_travel_allowance_request__state__refused
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_refusal__request_ids
+msgid "Request"
+msgstr "الطلب"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Required before a request can be refused."
+msgstr "مطلوب قبل أن يُرفض الطلب."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__increase_reason
+msgid ""
+"Required whenever any figure is granted above the approved policy rate. This"
+" is the record of the exception, and it is what makes a generous approval "
+"auditable."
+msgstr ""
+"مطلوب كلما مُنح أي رقم أعلى من القيمة المعتمدة في السياسة. وهذا هو سجل "
+"الاستثناء، وهو ما يجعل الاعتماد السخي قابلًا للمراجعة."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Reset to Draft"
+msgstr "إرجاع لمسودة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Reverse Payment"
+msgstr "عكس الصرف"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_travel_pending
+msgid "See every travel request"
+msgstr "اعرض كل طلبات الانتقال ←"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_rate__code
+msgid ""
+"Stable identifier the engine looks this rate up by. Two rows sharing a code "
+"are the same rate at different points in time."
+msgstr ""
+"معرّف ثابت يبحث به المحرك عن هذه القيمة. والصفّان اللذان يشتركان في الكود "
+"هما القيمة نفسها في وقتين مختلفين."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة حسب الأنشطة\n"
+"متأخر: فات موعده\n"
+"اليوم: موعد النشاط اليوم\n"
+"مخطط: أنشطة قادمة."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Submit"
+msgstr "تقديم"
+
+#. module: ar_travel
+#: model:ir.model.fields.selection,name:ar_travel.selection__retail_travel_allowance_request__state__submitted
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Submitted"
+msgstr "مقدَّم"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__submitted_by
+msgid "Submitted By"
+msgstr "قدّمه"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__submitted_on
+msgid "Submitted On"
+msgstr "تاريخ التقديم"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__attachment_ids
+msgid "Supporting Documents"
+msgstr "المستندات الداعمة"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Supporting documents (tickets)"
+msgstr "المستندات الداعمة (التذاكر)"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_governorate_tariff__tariff
+msgid "Tariff"
+msgstr "التعريفة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__tariff_missing
+msgid "Tariff Missing"
+msgstr "التعريفة ناقصة"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__department_id
+msgid ""
+"The branch the employee belonged to on this record's own date, not the one "
+"they are in today: a transfer leaves the past where it happened."
+msgstr ""
+"الفرع الذي كان فيه الموظف في تاريخ هذا السجل، لا فرعه اليوم: النقل يترك "
+"الماضي في مكانه."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__from_department_id
+msgid "The branch the employee normally works at."
+msgstr "الفرع الذي يعمل فيه الموظف عادةً."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__to_department_id
+msgid ""
+"The branch they are going to. This is a temporary assignment for pay "
+"purposes and changes nothing about where the employee belongs."
+msgstr ""
+"الفرع الذاهب إليه. وهذه مأمورية مؤقتة لأغراض الصرف فقط، ولا تغيّر شيئًا في "
+"تبعية الموظف."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__meal_allowance
+msgid "The daily meal allowance multiplied by the number of days."
+msgstr "بدل الوجبة اليومي مضروبًا في عدد الأيام."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_governorate_tariff__tariff_unknown
+msgid ""
+"The fare for this governorate has not been approved yet. The governorate can"
+" be picked on a request, but the request cannot be submitted until HR enters"
+" the fare and clears this."
+msgstr ""
+"أجرة هذه المحافظة لم تُعتمد بعد. يمكن اختيار المحافظة في الطلب، لكن الطلب لا"
+" يُقدَّم حتى تُدخل الموارد البشرية الأجرة وتزيل هذه العلامة."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_governorate_tariff__name
+msgid "The governorate, as HR names it on the approved tariff sheet."
+msgstr ""
+"المحافظة، بالاسم الذي تكتبه به الموارد البشرية في كشف التعريفة المعتمد."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_rate__amount
+msgid ""
+"The minimum the policy guarantees. An approver may grant more, with a "
+"reason; nobody may grant less."
+msgstr ""
+"الحد الأدنى الذي تضمنه السياسة. للمعتمِد أن يمنح أكثر مع ذكر السبب؛ ولا يجوز"
+" لأحد أن يمنح أقل."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__travel_allowance
+msgid ""
+"The nearest governorate's approved tariff multiplied by the policy factor, "
+"for each day of the trip. Computed when the tariff table has the "
+"governorate; may be raised."
+msgstr ""
+"تعريفة أقرب محافظة المعتمدة مضروبة في معامل السياسة، عن كل يوم. تُحسب عندما "
+"تكون المحافظة موجودة في جدول التعريفة، ويجوز رفعها."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_governorate_tariff__tariff
+msgid ""
+"The one-way fare HR approved for this governorate. The travel allowance is "
+"this figure multiplied by the policy factor (currently 2) for each day of "
+"the trip."
+msgstr ""
+"أجرة الذهاب المعتمدة من الموارد البشرية لهذه المحافظة. وبدل الانتقال بين "
+"المحافظات هو هذا الرقم مضروبًا في معامل السياسة (2 حاليًا) عن كل يوم."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid ""
+"The policy asks for the tickets <b>with the request, before the\n"
+"                                journey.</b> You can still submit without them, and the request\n"
+"                                will be marked as having none so the approver knows."
+msgstr ""
+"السياسة تطلب التذاكر <b>مع الطلب، قبل الرحلة.</b> ويمكنك التقديم بدونها، "
+"وسيُوسَم الطلب بأنه بلا مستندات حتى يعلم المعتمِد."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "The return date cannot be before the departure date."
+msgstr "لا يجوز أن يسبق تاريخ العودة تاريخ المغادرة."
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_governorate
+msgid ""
+"The travel allowance is the governorate's approved fare multiplied by the policy\n"
+"               factor. All twenty-seven governorates are listed, and the ones still marked\n"
+"               <b>Awaiting HR tariff</b> carry no fare: those fares can only come from HR, and a\n"
+"               plausible-looking figure would be indistinguishable from an approved one while\n"
+"               being paid in cash to a real person."
+msgstr ""
+"بدل السفر هو الأجرة المعتمدة للمحافظة مضروبة في معامل السياسة. المحافظات "
+"السبع والعشرون كلها مدرجة، والمعلَّم منها <b>بانتظار تعريفة الموارد "
+"البشرية</b> ليس لها أجرة: هذه الأجرة لا تأتي إلا من الموارد البشرية، ورقم "
+"يبدو معقولًا لن يمكن تمييزه عن رقم معتمد بينما يُصرف نقدًا لشخص حقيقي."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "The trip"
+msgstr "الانتقال"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "The two branches are the same, so nothing is being travelled between."
+msgstr "الفرعان متطابقان، فلا يوجد انتقال بينهما."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"There is no approved tariff on file for %(gov)s, so the travel allowance has"
+" no basis. Ask HR to add that governorate to the tariff table first."
+msgstr ""
+"لا توجد تعريفة معتمدة مسجّلة لـ%(gov)s، فلا أساس لبدل السفر. اطلب من الموارد"
+" البشرية إضافة هذه المحافظة إلى جدول التعريفة أولًا."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"This allowance has already been paid, so it cannot be reopened. If it was "
+"marked paid by mistake and nothing was actually settled, use Reverse "
+"Payment. Otherwise raise a correcting request, so both the payment and the "
+"correction stay on the record."
+msgstr ""
+"هذا البدل صُرف بالفعل فلا يمكن إعادة فتحه. فإن كان قد سُجّل كمصروف بالخطأ "
+"ولم تتم أي تسوية فعلية، فاستخدم «عكس الصرف». وإلا فقدّم طلبًا تصحيحيًا، حتى "
+"يبقى الصرف والتصحيح كلاهما في السجل."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_rate_form
+msgid ""
+"This figure is a <b>minimum the company guarantees</b>, not a fixed\n"
+"                           price and not a ceiling. An approver may grant more when a trip warrants\n"
+"                           it and records why; nobody may grant less."
+msgstr ""
+"هذا الرقم <b>حد أدنى تضمنه الشركة</b>، لا سعر ثابت ولا سقف. للمعتمِد أن يمنح"
+" أكثر حين يستدعي الانتقال ذلك مع تسجيل السبب؛ ولا يجوز لأحد أن يمنح أقل."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "This financial month"
+msgstr "الشهر المالي الحالي"
+
+#. module: ar_travel
+#: model:ir.model.constraint,message:ar_travel.constraint_retail_governorate_tariff_name_date_unique
+msgid "This governorate already has a tariff starting on that date."
+msgstr "لهذه المحافظة تعريفة تبدأ في هذا التاريخ بالفعل."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"This is approved by %(approver)s, so the Approve and Refuse buttons are not "
+"shown to you. The branch sends the employee; somebody else decides the "
+"money."
+msgstr ""
+"يعتمد هذا الطلب %(approver)s، لذلك لا يظهر لك زرا الاعتماد والرفض. الفرع "
+"يرسل الموظف، وشخص آخر يقرر المال."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"This payment has a reference (%(ref)s), so something was actually settled "
+"against it. Raise a correcting request instead, so both the payment and the "
+"correction stay on the record."
+msgstr ""
+"لهذا الصرف مرجع (%(ref)s)، أي أن شيئًا سُوِّي فعلًا مقابله. قدّم طلبًا "
+"تصحيحيًا بدلًا من ذلك، حتى يبقى الصرف والتصحيح كلاهما في السجل."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid ""
+"This puts the allowance back to approved. It only works while nothing was "
+"actually settled against the payment."
+msgstr ""
+"يعيد هذا الإجراء البدل إلى حالة «معتمَد». ولا يعمل إلا إذا لم يُسوَّ أي شيء "
+"فعليًا مقابل الصرف."
+
+#. module: ar_travel
+#: model:ir.model.constraint,message:ar_travel.constraint_retail_travel_rate_code_date_unique
+msgid "This rate already has a version starting on that date."
+msgstr "لهذه القيمة نسخة تبدأ في هذا التاريخ بالفعل."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid ""
+"This records the allowance as paid by hand, outside the normal route. "
+"Anything that would have carried it automatically will then skip it, so "
+"nobody is paid twice. If it is meant to be carried automatically, leave it "
+"approved and do nothing here."
+msgstr ""
+"يسجّل هذا الإجراء البدل كأنه صُرف يدويًا، خارج المسار العادي. وكل ما كان "
+"سيحمله تلقائيًا سيتخطاه بعد ذلك، فلا يُصرف لأحد مرتين. وإذا كان يجب أن "
+"يُحمَّل تلقائيًا، فاتركه «معتمَد» ولا تفعل شيئًا هنا."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"This request grants more than the approved policy figure, which is allowed -- but the reason has to be written down.\n"
+"\n"
+"%(summary)s"
+msgstr ""
+"هذا الطلب يمنح أكثر من الرقم المعتمد في السياسة، وهو مسموح — لكن لا بد من "
+"كتابة السبب. %(summary)s"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__attachment_ids
+msgid ""
+"Tickets and anything else supporting the claim. Asked for with the request, "
+"but no longer required to submit it."
+msgstr ""
+"التذاكر وأي مستند آخر يدعم الطلب. تُطلب مع الطلب، لكنها لم تعد شرطًا "
+"لتقديمه."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__repeat_count
+msgid "Times Repeated"
+msgstr "عدد مرات التكرار"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__to_department_id
+msgid "To Branch"
+msgstr "إلى فرع"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_rate_form
+msgid ""
+"To change it, leave this record alone and add a new one with the\n"
+"                           <b>same code and a later effective date.</b> Editing this row would make\n"
+"                           every trip already settled at the old figure stop agreeing with the\n"
+"                           record that justified it."
+msgstr ""
+"لتغييره، اترك هذا السجل كما هو وأضف سجلًا جديدًا <b>بالكود نفسه وتاريخ سريان"
+" لاحق.</b> فتعديل هذا الصف سيجعل كل انتقال سُوّي بالرقم القديم يتوقف عن "
+"مطابقة السجل الذي برره."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__total_amount
+msgid "Total Amount"
+msgstr "الإجمالي"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Trail"
+msgstr "سجل التتبع"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__transfer_allowance
+msgid "Transfer Allowance"
+msgstr "بدل الانتقال بين الفروع"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Transfer allowance"
+msgstr "بدل انتقال"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__transport_allowance
+msgid "Transport Allowance"
+msgstr "بدل المواصلات"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Transport allowance"
+msgstr "بدل مواصلات"
+
+#. module: ar_travel
+#: model:retail.travel.rate,name:ar_travel.rate_gov_transport
+msgid "Transport allowance while travelling"
+msgstr "بدل المواصلات أثناء الانتقال"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__travel_allowance
+msgid "Travel Allowance"
+msgstr "بدل الانتقال بين المحافظات"
+
+#. module: ar_travel
+#: model:ir.model,name:ar_travel.model_retail_travel_rate
+msgid "Travel Allowance Rate"
+msgstr "قيمة بدل الانتقال"
+
+#. module: ar_travel
+#: model:ir.model,name:ar_travel.model_retail_travel_allowance_request
+msgid "Travel Allowance Request"
+msgstr "طلب بدل انتقال"
+
+#. module: ar_travel
+#: model:ir.ui.menu,name:ar_travel.menu_travel_root
+msgid "Travel Allowances"
+msgstr "بدلات الانتقالات"
+
+#. module: ar_travel
+#: model:ir.actions.act_window,name:ar_travel.action_travel_rate
+#: model:ir.ui.menu,name:ar_travel.menu_travel_rate
+msgid "Travel Rates"
+msgstr "قيم بدلات الانتقالات"
+
+#. module: ar_travel
+#: model:ir.actions.act_window,name:ar_travel.action_travel_request
+#: model:ir.ui.menu,name:ar_travel.menu_travel_requests
+msgid "Travel Requests"
+msgstr "طلبات الانتقالات"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__travel_type
+msgid "Travel Type"
+msgstr "نوع الانتقال"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Travel allowance (tariff x%(factor)g x %(days)s days)"
+msgstr "بدل سفر (التعريفة × %(factor)g × %(days)s أيام)"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_tasks.py:0
+msgid ""
+"Travel allowance requests, waiting for your approval before they are paid."
+msgstr "طلبات بدل سفر تنتظر موافقتك قبل الصرف."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "Travel between governorates needs the governorate being travelled to."
+msgstr "السفر بين المحافظات يحتاج تحديد المحافظة المسافَر إليها."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"Travel is approved by %(approver)s.\n"
+"\n"
+"The branch is the one sending the employee, so approving its own request would be approving its own decision."
+msgstr ""
+"الانتقالات يعتمدها %(approver)s.\n"
+"\n"
+"الفرع هو من يرسل الموظف، فاعتماده لطلبه اعتماد لقراره هو."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_tasks.py:0
+msgid "Travel requests to approve"
+msgstr "طلبات سفر للاعتماد"
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_travel_pending
+msgid ""
+"Travel requests wait here, with their tickets attached, until they are approved\n"
+"               or refused. Nothing is paid before that."
+msgstr ""
+"تنتظر طلبات الانتقال هنا بتذاكرها المرفقة حتى تُعتمد أو تُرفض. ولا يُصرف شيء"
+" قبل ذلك."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__documents_missing
+msgid ""
+"True when nothing has been attached. The request can still be submitted and "
+"approved; this is here so nobody approves it without knowing."
+msgstr ""
+"تكون صحيحة عندما لا يُرفق أي مستند. الطلب يظل قابلًا للتقديم والاعتماد؛ وهذا"
+" الحقل موجود حتى لا يعتمده أحد وهو لا يعلم."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_rate__value_type
+msgid "Value Type"
+msgstr "نوع القيمة"
+
+#. module: ar_travel
+#: model:ir.model.fields,field_description:ar_travel.field_retail_travel_allowance_request__website_message_ids
+msgid "Website Messages"
+msgstr "رسائل الموقع"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__website_message_ids
+msgid "Website communication history"
+msgstr "سجل تواصل الموقع"
+
+#. module: ar_travel
+#: model_terms:ir.actions.act_window,help:ar_travel.action_travel_rate
+msgid ""
+"What a journey is paid, so a travel request is worked out the same way for\n"
+"               everybody."
+msgstr "قيمة الرحلة، كي يُحسب كل طلب انتقال بالطريقة نفسها للجميع."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "What is being granted"
+msgstr "المبالغ الممنوحة"
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__policy_summary
+msgid ""
+"What the approved policy guarantees for this trip, next to what is being "
+"granted."
+msgstr "ما تضمنه السياسة المعتمدة لهذا الانتقال، بجوار ما يُمنح فعلًا."
+
+#. module: ar_travel
+#: model:ir.model,name:ar_travel.model_retail_task_board
+msgid "What waits on the current user"
+msgstr "المهام المنتظرة للمستخدم"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Why more than the approved figure was granted for this trip."
+msgstr "لماذا مُنح أكثر من الرقم المعتمد في هذا الانتقال."
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_refusal_form
+msgid "Why the allowance is refused"
+msgstr "سبب رفض البدل"
+
+#. module: ar_travel
+#: model_terms:ir.ui.view,arch_db:ar_travel.view_travel_request_form
+msgid "Why the journey is being made."
+msgstr "سبب القيام بالانتقال."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__purpose
+msgid ""
+"Why the journey is being made. Read by whoever approves it, and by anybody "
+"reviewing the payment afterwards."
+msgstr "سبب القيام بالانتقال. يقرأه من يعتمده، ومن يراجع الصرف بعد ذلك."
+
+#. module: ar_travel
+#: model:ir.model.fields,help:ar_travel.field_retail_travel_allowance_request__refusal_reason
+msgid ""
+"Why the request was refused. Mandatory on refusal: the requester is going to"
+" ask, and 'refused' with nothing beside it is not an answer anybody can act "
+"on."
+msgstr ""
+"سبب رفض الطلب. إلزامي عند الرفض: مقدّم الطلب سيسأل، و«مرفوض» بلا شيء بجوارها"
+" ليست إجابة يستطيع أحد أن يتصرف بناءً عليها."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"Write the reason for refusing before refusing.\n"
+"\n"
+"The employee has already been told they are travelling, so somebody has to be able to tell them why the allowance was not granted."
+msgstr ""
+"اكتب سبب الرفض قبل الرفض. الموظف عَلِم بالفعل أنه مسافر، فلا بد أن يستطيع "
+"أحد أن يخبره لماذا لم يُمنح البدل."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "You submitted %(name)s yourself, so %(approver)s has to decide it."
+msgstr "أنت من قدّم %(name)s، فيقرره %(approver)s."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"You submitted this request, so it is waiting for %(approver)s to approve it."
+" Nobody approves their own request."
+msgstr ""
+"أنت من قدّم هذا الطلب، فهو في انتظار اعتماد %(approver)s. لا أحد يعتمد طلبه."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "granted"
+msgstr "الممنوح"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "policy"
+msgstr "السياسة"
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_aswan
+msgid "أسوان"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_asyut
+msgid "أسيوط"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_luxor
+msgid "الأقصر"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_alexandria
+msgid "الإسكندرية"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_ismailia
+msgid "الإسماعيلية"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_red_sea
+msgid "البحر الأحمر"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_beheira
+msgid "البحيرة"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_giza
+msgid "الجيزة"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_dakahlia
+msgid "الدقهلية"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_suez
+msgid "السويس"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_sharqia
+msgid "الشرقية"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_gharbia
+msgid "الغربية"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_faiyum
+msgid "الفيوم"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_cairo
+msgid "القاهرة"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_qalyubia
+msgid "القليوبية"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_monufia
+msgid "المنوفية"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_minya
+msgid "المنيا"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_new_valley
+msgid "الوادي الجديد"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_beni_suef
+msgid "بني سويف"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_port_said
+msgid "بورسعيد"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_south_sinai
+msgid "جنوب سيناء"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_damietta
+msgid "دمياط"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_sohag
+msgid "سوهاج"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_north_sinai
+msgid "شمال سيناء"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_qena
+msgid "قنا"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_kafr_el_sheikh
+msgid "كفر الشيخ"
+msgstr ""
+
+#. module: ar_travel
+#: model:retail.governorate.tariff,name:ar_travel.gov_matrouh
+msgid "مطروح"
+msgstr ""
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid ""
+"The payment reference of %(name)s shows the money was settled, so it can be "
+"corrected but not emptied. Ask HR if it should be removed."
+msgstr ""
+"مرجع الدفع للطلب %(name)s يثبت أن المبلغ قد سُوّي، لذا يمكن تصحيحه دون "
+"إفراغه. اطلب من الموارد البشرية حذفه إذا لزم الأمر."
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_travel_request.py:0
+msgid "HR"
+msgstr "الـHR"
+
+#. module: ar_travel
+#. odoo-python
+#: code:addons/ar_travel/models/retail_tasks.py:0
+msgid "id"
+msgstr ""
+
+#~ msgid "the General Manager"
+#~ msgstr "المدير العام"
+
+#~ msgid "the Operations Manager"
+#~ msgstr "مدير التشغيل"

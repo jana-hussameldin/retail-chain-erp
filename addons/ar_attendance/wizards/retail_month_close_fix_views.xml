@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- «حلّ مشاكل قفل الشهر». Red holds the close, amber holds the month's payslips, grey
+         only warns. Each module adds the chip and the page of its own step: absences
+         (ar_leave), deductions and violations (ar_payroll). -->
+    <record id="view_month_close_fix_form" model="ir.ui.view">
+        <field name="name">retail.month.close.fix.form</field>
+        <field name="model">retail.month.close.fix</field>
+        <field name="arch" type="xml">
+            <form string="Settle what holds the month" class="o_rc_close_fix">
+                <field name="close_id" invisible="1"/>
+                <field name="close_state" invisible="1"/>
+                <field name="user_closes" invisible="1"/>
+                <field name="month_over" invisible="1"/>
+                <field name="blocking_count" invisible="1"/>
+                <div class="o_rc_fix_heading"><field name="heading" nolabel="1"/></div>
+
+                <div class="o_rc_fix_chips" name="chips">
+                    <div name="chip_overtime">
+                        <div class="o_rc_fix_chip o_rc_fix_block" invisible="not overtime_count">
+                            <div>
+                                <div class="o_rc_fix_title">Overtime waiting for a decision</div>
+                                <div class="o_rc_fix_tag">Holds the close</div>
+                            </div>
+                            <field name="overtime_count" class="o_rc_fix_figure"/>
+                        </div>
+                        <div class="o_rc_fix_chip o_rc_fix_done" invisible="overtime_count">
+                            <div>
+                                <div class="o_rc_fix_title">Overtime waiting for a decision</div>
+                                <div class="o_rc_fix_tag">Done ✓</div>
+                            </div>
+                            <span class="o_rc_fix_figure" t-translation="off">0</span>
+                        </div>
+                    </div>
+                    <div name="chip_unmatched">
+                        <div class="o_rc_fix_chip o_rc_fix_warn" invisible="not unmatched_count">
+                            <div>
+                                <div class="o_rc_fix_title">Punches with no employee</div>
+                                <div class="o_rc_fix_tag">A warning only</div>
+                            </div>
+                            <field name="unmatched_count" class="o_rc_fix_figure"/>
+                        </div>
+                        <div class="o_rc_fix_chip o_rc_fix_done" invisible="unmatched_count">
+                            <div>
+                                <div class="o_rc_fix_title">Punches with no employee</div>
+                                <div class="o_rc_fix_tag">Done ✓</div>
+                            </div>
+                            <span class="o_rc_fix_figure" t-translation="off">0</span>
+                        </div>
+                    </div>
+                    <div name="chip_forgotten">
+                        <div class="o_rc_fix_chip o_rc_fix_warn" invisible="not forgotten_count">
+                            <div>
+                                <div class="o_rc_fix_title">Forgotten punches</div>
+                                <div class="o_rc_fix_tag">A warning only</div>
+                            </div>
+                            <field name="forgotten_count" class="o_rc_fix_figure"/>
+                        </div>
+                        <div class="o_rc_fix_chip o_rc_fix_done" invisible="forgotten_count">
+                            <div>
+                                <div class="o_rc_fix_title">Forgotten punches</div>
+                                <div class="o_rc_fix_tag">Done ✓</div>
+                            </div>
+                            <span class="o_rc_fix_figure" t-translation="off">0</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="o_rc_fix_legend">Red holds the close. Amber does not, but it holds the month's payslips. Grey only warns.</p>
+
+                <div class="alert alert-info o_rc_fix_notice" role="status" invisible="not notice">
+                    <field name="notice" nolabel="1"/>
+                </div>
+                <div class="alert alert-success" role="status" invisible="blocking_count">
+                    Nothing holds the close any more.
+                </div>
+
+                <notebook>
+                    <page string="Overtime" name="overtime" invisible="not overtime_count">
+                        <div class="o_rc_fix_bar">
+                            <div class="o_rc_fix_all">
+                                <field name="overtime_select_all" nolabel="1"/>
+                                <label for="overtime_select_all" string="Select all"/>
+                            </div>
+                            <field name="overtime_reason" nolabel="1" class="o_rc_fix_reason"
+                                   placeholder="Reason for refusing (needed to refuse)"/>
+                            <button name="action_fix_approve" type="object" string="Approve the ticked"
+                                    class="btn btn-sm o_rc_fix_ok" context="{'retail_fix_kind': 'overtime'}"/>
+                            <button name="action_fix_refuse" type="object" string="Refuse the ticked"
+                                    class="btn btn-sm o_rc_fix_no" context="{'retail_fix_kind': 'overtime'}"/>
+                            <button name="action_fix_remind" type="object" string="Remind the others"
+                                    icon="fa-bell-o" class="btn btn-sm btn-link"
+                                    context="{'retail_fix_kind': 'overtime'}"/>
+                        </div>
+                        <field name="overtime_line_ids" nolabel="1" class="o_rc_fix_rows">
+                            <list editable="bottom" create="0" delete="0" no_open="1"
+                                  decoration-muted="not decide">
+                                <field name="attendance_id" column_invisible="1"/>
+                                <field name="decide" column_invisible="1"/>
+                                <field name="may_refuse" column_invisible="1"/>
+                                <field name="selected" nolabel="1" readonly="not decide" width="32px"/>
+                                <field name="employee_id" readonly="1" options="{'no_open': True}"/>
+                                <field name="day" readonly="1"/>
+                                <field name="hours" readonly="1"/>
+                                <field name="amount" readonly="1"/>
+                                <field name="holder" readonly="1" widget="badge"/>
+                                <field name="note" readonly="1"/>
+                                <button name="action_fix_line_approve" type="object" string="Approve"
+                                        class="btn-sm o_rc_fix_ok" invisible="not decide"/>
+                                <button name="action_fix_line_refuse" type="object" string="Refuse"
+                                        class="btn-sm o_rc_fix_no" invisible="not may_refuse"/>
+                                <button name="action_fix_line_remind" type="object" string="Remind"
+                                        icon="fa-bell-o" class="btn-sm btn-link" invisible="decide"/>
+                            </list>
+                        </field>
+                        <p class="o_rc_fix_rules">Decided by the system's own rules: a refusal needs its reason, and nobody decides their own hours or hours they put forward. A row that is not yours is grey, with a reminder for whoever holds it.</p>
+                    </page>
+                    <page string="Punches with no employee" name="unmatched" invisible="not unmatched_count">
+                        <div class="alert alert-light mb-0" role="status">
+                            <p>Scans the terminal could not tie to anybody. A warning only: the month closes over them, but the day they belong to is judged without them.</p>
+                            <button name="action_fix_open_unmatched" type="object" string="Open them to link"
+                                    class="btn btn-secondary"/>
+                        </div>
+                    </page>
+                    <page string="Forgotten punches" name="forgotten" invisible="not forgotten_count">
+                        <div class="alert alert-light mb-0" role="status">
+                            <p>Days where somebody scanned once and never scanned out. A warning only: the month closes over them, but each is charged on its own escalation, so look at them first.</p>
+                            <button name="action_fix_open_forgotten" type="object" string="Open them to correct"
+                                    class="btn btn-secondary"/>
+                        </div>
+                    </page>
+                </notebook>
+
+                <footer>
+                    <field name="blocking_label" class="o_rc_fix_left" invisible="not blocking_count"/>
+                    <span class="o_rc_fix_spacer"/>
+                    <button name="action_fix_close_month" type="object" string="Close the Month"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="blocking_count or close_state != 'open' or not month_over or not user_closes"
+                            confirm="This recalculates the period one last time and then fixes it. After this the lateness figures stop moving, and payroll can rely on them."/>
+                    <button name="action_fix_close_month" type="object" string="Send to the GM to close"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="blocking_count or close_state != 'open' or not month_over or user_closes"
+                            confirm="Some things in this month are still waiting (listed on the form). The General Manager will be closing it without them, and the overtime nobody approved is refused. Send anyway?"/>
+                    <button name="action_fix_close_month" type="object" string="Approve and Close"
+                            class="btn-primary" groups="ar_hr.group_ceo"
+                            invisible="blocking_count or close_state != 'to_approve' or not user_closes"/>
+                    <!-- Locked while red rows remain, as on the close itself: pressed, it says what
+                         still holds the month, with the button back here. -->
+                    <button name="action_fix_close_month" type="object" string="Close the Month"
+                            icon="fa-lock" class="btn-secondary o_rc_close_locked"
+                            groups="hr.group_hr_user" invisible="not blocking_count"/>
+                    <button name="action_fix_refresh" type="object" string="Refresh" icon="fa-refresh"
+                            class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- The close error's «Settle the problems now»: makes the screen when pressed, since the
+         refused close rolls back anything made while refusing it. Its people only: without groups
+         a server action demands write access on the model. -->
+    <record id="action_month_close_fix_open" model="ir.actions.server">
+        <field name="name">Settle what holds the month</field>
+        <field name="model_id" ref="model_retail_month_close_fix"/>
+        <field name="state">code</field>
+        <field name="code">action = model._retail_fix_open_asked()</field>
+        <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_user'), ref('ar_hr.group_ceo'),
+            ref('ar_hr.group_operations_manager')])]"/>
+    </record>
+
+</odoo>

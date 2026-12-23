@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate is load-bearing here, not a convention. Without it, every `-u` upgrade would
+         re-apply number_next=1 and the sequence would start handing out GH-0001 again, colliding
+         with the codes already assigned. -->
+    <data noupdate="1">
+
+        <record id="seq_employee_code" model="ir.sequence">
+            <field name="name">Retail Chain Employee Code</field>
+            <field name="code">retail.employee.code</field>
+            <field name="prefix">GH-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="implementation">standard</field>
+            <!-- Global rather than per-company: Retail Chain is a single company, and a
+                 company-scoped sequence would silently hand out a second GH-0001 if a second
+                 company were ever created. -->
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+
+    <!-- Outside the noupdate block on purpose, so it runs on a fresh install and on every upgrade
+         alike. Employees seeded before this feature existed (and any created while the module was
+         at an older version) have no code, and the method is a no-op once they all do. Same
+         reasoning as _retail_assign_seeded_branch_managers in retail_branch_data.xml. -->
+    <function model="hr.employee" name="_retail_backfill_employee_codes"/>
+
+    <!-- Same reasoning: the national ID became mandatory after these placeholders were seeded, and
+         their records live in a noupdate block an upgrade never revisits. -->
+    <function model="hr.employee" name="_retail_backfill_seeded_national_ids"/>
+
+</odoo>

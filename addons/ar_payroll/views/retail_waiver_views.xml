@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Deductions HR waived. They apply at once and the General Manager is told; another HR
+         officer, or he, refuses one here to put the deduction back. -->
+    <record id="view_deduction_waiver_list" model="ir.ui.view">
+        <field name="name">retail.deduction.waiver.list</field>
+        <field name="model">retail.deduction.waiver</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-warning="state == 'pending'" decoration-muted="state == 'refused'">
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="days_waived"/>
+                <field name="reason"/>
+                <field name="waived_by"/>
+                <field name="waived_on"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'"
+                       decoration-success="state == 'confirmed'" decoration-danger="state == 'refused'"/>
+                <button name="action_confirm" type="object" string="Confirm" icon="fa-check"
+                        invisible="state != 'pending'" groups="hr.group_hr_user,ar_hr.group_ceo"/>
+                <!-- A waiver applies from the moment it is made, so Refuse is what puts the
+                     deduction back; it stays available until the month's payslip is confirmed. -->
+                <button name="action_refuse" type="object" string="Refuse" icon="fa-times"
+                        invisible="state == 'refused'" groups="hr.group_hr_user,ar_hr.group_ceo"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_deduction_waiver_search" model="ir.ui.view">
+        <field name="name">retail.deduction.waiver.search</field>
+        <field name="model">retail.deduction.waiver</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="pending" string="Waiting for approval" domain="[('state', '=', 'pending')]"/>
+                <filter name="standing" string="Off the payslip" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="put_back" string="Back on the payslip" domain="[('state', '=', 'refused')]"/>
+                <group>
+                    <filter name="by_branch" string="Branch" context="{'group_by': 'department_id'}"/>
+                    <filter name="by_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+                <!-- The branches always beside the list. -->
+                <searchpanel>
+                    <field name="department_id" string="Branches" icon="fa-building" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_deduction_waiver_pending" model="ir.actions.act_window">
+        <field name="name">Deductions Waived by HR</field>
+        <field name="res_model">retail.deduction.waiver</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_deduction_waiver_search"/>
+        <!-- No default filter: the General Manager's notification opens this action, and a
+             waiver he has just been told about is already confirmed. My Tasks passes the
+             pending filter itself, for the ones still waiting from when he was asked first. -->
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No deduction waived</p>
+            <p>Attendance deductions are worked out by the rules. A deduction HR waives comes off
+               the payslip at once and is listed here; refusing one puts it back.</p>
+        </field>
+    </record>
+
+    <!-- Payslips waiting for approval: the General Manager's, HR's, when HR's own Confirm
+         stopped waiting at all. -->
+    <record id="action_payslip_gm_pending" model="ir.actions.act_window">
+        <field name="name">Payslips to Approve</field>
+        <field name="res_model">hr.payslip</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('retail_gm_state', '=', 'pending')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing to approve</p>
+            <p>Payslips sent for approval wait here until HR approves them.</p>
+        </field>
+    </record>
+
+    <!-- Wage changes waiting for approval: the General Manager's, HR's, when HR's own change
+         stopped waiting at all. -->
+    <record id="view_retail_wage_change_list" model="ir.ui.view">
+        <field name="name">retail.wage.change.list</field>
+        <field name="model">retail.wage.change</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-warning="gm_state == 'pending'" decoration-muted="gm_state == 'refused'">
+                <field name="create_date" string="Asked on"/>
+                <field name="employee_id"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="field_name"/>
+                <field name="old_wage"/>
+                <field name="new_wage"/>
+                <field name="gm_requested_by_id"/>
+                <field name="gm_state" widget="badge" decoration-warning="gm_state == 'pending'"
+                       decoration-success="gm_state == 'approved'" decoration-danger="gm_state == 'refused'"/>
+                <field name="gm_note" optional="show"/>
+                <button name="action_retail_gm_approve" type="object" string="Approve" icon="fa-check"
+                        invisible="gm_state != 'pending'" groups="hr.group_hr_user,ar_hr.group_ceo"/>
+                <button name="action_retail_gm_refuse" type="object" string="Refuse" icon="fa-times"
+                        invisible="gm_state != 'pending'" groups="hr.group_hr_user,ar_hr.group_ceo"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_retail_wage_change" model="ir.actions.act_window">
+        <field name="name">Wage Changes</field>
+        <field name="res_model">retail.wage.change</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No wage change</p>
+            <p>Every change to a wage, with who made it. HR's own applies at once; one made by
+               anybody else waits here until HR approves it, and the payslip keeps the old wage
+               until then.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_retail_wage_change" name="Wage Changes"
+              parent="payroll.payroll_menu_root" action="action_retail_wage_change"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer"
+              sequence="35"/>
+
+    <!-- On the attendance day itself: a deducted late or early day whose presence covered the
+         whole shift offers HR the waiver, its reason already filled in. The same waiver as
+         everywhere else: in effect at once, the General Manager told. -->
+    <record id="view_attendance_day_form_full_shift_waiver" model="ir.ui.view">
+        <field name="name">retail.attendance.day.form.full.shift.waiver</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_day_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <field name="full_shift_worked" invisible="1"/>
+                <field name="retail_waived" invisible="1"/>
+                <button name="action_retail_waive_full_shift" type="object"
+                        string="Waive the deduction (full shift worked)" class="btn-primary"
+                        invisible="retail_waived or not full_shift_worked"
+                        groups="hr.group_hr_user"/>
+                <!-- Any late, early or forgotten-punch deduction, with the reason HR writes.
+                     Never an absence. -->
+                <field name="retail_waivable" invisible="1"/>
+                <button name="action_retail_waive" type="object"
+                        string="Waive the deduction" class="btn-secondary"
+                        invisible="not retail_waivable or full_shift_worked"
+                        groups="hr.group_hr_user"/>
+            </xpath>
+            <xpath expr="//field[@name='deduction_days']" position="after">
+                <field name="retail_waiver_id" invisible="not retail_waived"
+                       groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+                <field name="retail_waiver_note" invisible="not retail_waived"
+                       decoration-info="retail_waived"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_attendance_day_list_full_shift_waiver" model="ir.ui.view">
+        <field name="name">retail.attendance.day.list.full.shift.waiver</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_day_list"/>
+        <field name="arch" type="xml">
+            <!-- A waived deduction in its own colour, with who took it off and why; a standing
+                 one stays red. -->
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="decoration-danger">state in ('deduction', 'absent') and not retail_waived</attribute>
+                <attribute name="decoration-info">retail_waived or state in ('review', 'awaiting_device', 'mission')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='deduction_days']" position="after">
+                <field name="full_shift_worked" column_invisible="1"/>
+                <field name="retail_waived" optional="hide"/>
+                <field name="retail_waiver_note" optional="show" decoration-info="retail_waived"/>
+                <button name="action_retail_waive_full_shift" type="object"
+                        string="Full shift worked · waive the deduction" class="btn-sm btn-outline-success"
+                        invisible="retail_waived or not full_shift_worked"
+                        groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

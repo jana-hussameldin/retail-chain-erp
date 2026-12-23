@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A branch evaluates the candidates sent to it, and only those; HR sees all of them.
+         Rewritten on every upgrade, like every other boundary in this project. -->
+    <data noupdate="0">
+        <record id="evaluation_rule_hr" model="ir.rule">
+            <field name="name">Candidate evaluations: HR sees all</field>
+            <field name="model_id" ref="model_retail_applicant_evaluation"/>
+            <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user')), (4, ref('ar_hr.group_ceo')), (4, ref('ar_hr.group_executive_viewer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- The scores and trial days under an evaluation: with no rule of their own, a branch
+             read and rewrote every other branch's through RPC. -->
+        <record id="evaluation_line_rule_hr" model="ir.rule">
+            <field name="name">Candidate evaluation scores: HR sees all</field>
+            <field name="model_id" ref="model_retail_applicant_evaluation_line"/>
+            <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user')), (4, ref('ar_hr.group_ceo')), (4, ref('ar_hr.group_executive_viewer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+        <record id="evaluation_attendance_rule_hr" model="ir.rule">
+            <field name="name">Candidate trial attendance: HR sees all</field>
+            <field name="model_id" ref="model_retail_applicant_evaluation_attendance"/>
+            <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user')), (4, ref('ar_hr.group_ceo')), (4, ref('ar_hr.group_executive_viewer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Staffing requests: HR's; management reads them. -->
+        <record id="staffing_request_rule_hr" model="ir.rule">
+            <field name="name">Staffing requests: HR sees all</field>
+            <field name="model_id" ref="model_retail_staffing_request"/>
+            <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user')),
+                                        (4, ref('ar_hr.group_ceo')),
+                                        (4, ref('ar_hr.group_operations_manager')),
+                                        (4, ref('ar_hr.group_executive_viewer'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- End of probation reviews: HR's alone. -->
+        <record id="probation_review_rule_hr" model="ir.rule">
+            <field name="name">Probation reviews: HR sees all</field>
+            <field name="model_id" ref="model_retail_probation_review"/>
+            <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+        <record id="probation_review_line_rule_hr" model="ir.rule">
+            <field name="name">Probation review scores: HR sees all</field>
+            <field name="model_id" ref="model_retail_probation_review_line"/>
+            <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>

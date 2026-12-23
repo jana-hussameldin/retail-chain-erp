@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Both lists in the system's own form (ar_theme quick_list): the everyday filters as
+         buttons above the list, the state as a coloured badge, and the two lists as tabs of one
+         screen, since sessions and the log are one subject. -->
+
+    <!-- Sessions: who opened the system and how long they stayed. -->
+    <record id="view_activity_session_list" model="ir.ui.view">
+        <field name="name">retail.activity.session.list</field>
+        <field name="model">retail.activity.session</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" default_order="date_start desc"
+                  js_class="retail_quick_list">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="branch_id" optional="show" context="{'hierarchical_naming': False}"/>
+                <field name="date_start" string="Signed in"/>
+                <field name="last_seen" string="Last seen"/>
+                <field name="duration_hours" string="Duration" widget="float_time" sum="Total"/>
+                <field name="change_count" string="Changes"/>
+                <field name="event_count" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'live'" decoration-muted="state == 'done'"/>
+                <field name="device" optional="hide"/>
+                <field name="ip_address" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_activity_session_search" model="ir.ui.view">
+        <field name="name">retail.activity.session.search</field>
+        <field name="model">retail.activity.session</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="branch_id"/>
+                <filter name="today" string="Today"
+                        domain="[('date_start', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                <filter name="this_week" string="Last 7 days"
+                        domain="[('date_start', '&gt;=', datetime.datetime.combine(context_today() - relativedelta(days=7), datetime.time(0,0,0)))]"/>
+                <filter name="live" string="Online now" domain="[('is_live', '=', True)]"/>
+                <group>
+                    <filter name="g_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="g_day" string="Day" context="{'group_by': 'date_start:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_activity_session_pivot" model="ir.ui.view">
+        <field name="name">retail.activity.session.pivot</field>
+        <field name="model">retail.activity.session</field>
+        <field name="arch" type="xml">
+            <pivot string="Usage">
+                <field name="user_id" type="row"/>
+                <field name="date_start" interval="day" type="col"/>
+                <field name="duration_hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_activity_session" model="ir.actions.act_window">
+        <field name="name">Sessions</field>
+        <field name="res_model">retail.activity.session</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="search_view_id" ref="view_activity_session_search"/>
+        <field name="context">{'retail_quick_filters': ['today', 'this_week', 'live'],
+                               'retail_quick_tones': {'today': ['fa-calendar', 'info'], 'this_week': ['fa-calendar-o', 'plain'], 'live': ['fa-circle', 'ok']},
+                               'retail_quick_switch': ['retail_activity.action_activity_session', 'retail_activity.action_activity_event'],
+                               'retail_quick_switch_current': 'retail_activity.action_activity_session'}</field>
+    </record>
+
+    <!-- Events: who did what. -->
+    <record id="view_activity_event_list" model="ir.ui.view">
+        <field name="name">retail.activity.event.list</field>
+        <field name="model">retail.activity.event</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" default_order="create_date desc"
+                  js_class="retail_quick_list">
+                <field name="create_date" string="When"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="kind" widget="badge"
+                       decoration-info="kind == 'login'" decoration-success="kind == 'create'"
+                       decoration-warning="kind == 'write'" decoration-danger="kind == 'unlink'"/>
+                <field name="model_id" string="Screen" options="{'no_open': True}"/>
+                <field name="res_count" string="Records"/>
+                <field name="summary" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_activity_event_search" model="ir.ui.view">
+        <field name="name">retail.activity.event.search</field>
+        <field name="model">retail.activity.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="model_id" string="Screen"/>
+                <filter name="today" string="Today"
+                        domain="[('create_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                <filter name="changes" string="Changes only" domain="[('is_change', '=', True)]"/>
+                <filter name="logins" string="Sign-ins" domain="[('kind', '=', 'login')]"/>
+                <filter name="deletions" string="Deletions" domain="[('kind', '=', 'unlink')]"/>
+                <group>
+                    <filter name="eg_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="eg_kind" string="Kind" context="{'group_by': 'kind'}"/>
+                    <filter name="eg_model" string="Screen" context="{'group_by': 'model_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_activity_event" model="ir.actions.act_window">
+        <field name="name">Activity log</field>
+        <field name="res_model">retail.activity.event</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_activity_event_search"/>
+        <field name="context">{'retail_quick_filters': ['today', 'changes', 'logins', 'deletions'],
+                               'retail_quick_tones': {'today': ['fa-calendar', 'info'], 'changes': ['fa-pencil', 'warn'], 'logins': ['fa-sign-in', 'plain'], 'deletions': ['fa-trash', 'bad']},
+                               'retail_quick_switch': ['retail_activity.action_activity_session', 'retail_activity.action_activity_event'],
+                               'retail_quick_switch_current': 'retail_activity.action_activity_event'}</field>
+    </record>
+
+</odoo>

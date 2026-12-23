@@ -1,0 +1,6 @@
+# Reading True5 on SQL Server through the Microsoft ODBC driver (17 or 18 installed separately).
+pyodbc>=5.2
+
+# Writing retail_sales on PostgreSQL. Pure Python on purpose: psycopg2's compiled DLL was
+# refused by Windows Application Control on the first machine this ran on.
+pg8000>=1.31

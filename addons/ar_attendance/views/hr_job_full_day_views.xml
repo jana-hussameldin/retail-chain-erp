@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- How long a full day is for this job when nobody rostered the day: nine hours, eight
+         for the accountants. -->
+    <record id="view_hr_job_form_full_day" model="ir.ui.view">
+        <field name="name">hr.job.form.retail.full.day</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="(//field[@name='department_id'])[1]" position="after">
+                <field name="retail_full_day_hours" widget="float_time" groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

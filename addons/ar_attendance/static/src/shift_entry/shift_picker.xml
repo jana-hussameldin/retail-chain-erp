@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ar_attendance.ShiftPickerDialog">
+        <Dialog size="'md'" title.translate="Pick a shift">
+            <div class="o_rc_sp">
+                <label t-if="props.people.length > 1" class="o_rc_sp_person o_rc_sp_all">
+                    <input type="checkbox" class="form-check-input" t-att-checked="everybody" t-on-change="toggleAll"/>
+                    Everybody without a shift
+                </label>
+                <div class="o_rc_sp_people">
+                    <label t-foreach="props.people" t-as="person" t-key="person.id" class="o_rc_sp_person">
+                        <input type="checkbox" class="form-check-input" t-att-checked="state.picked.includes(person.id)"
+                               t-on-change="() => this.toggle(person.id)"/>
+                        <span><b t-esc="person.name"/> <small class="text-muted" t-esc="person.job"/></span>
+                    </label>
+                </div>
+                <label class="o_rc_sp_field">
+                    Shift
+                    <select class="form-select o_rc_sp_shift" t-model="state.shift">
+                        <option value="">Pick…</option>
+                        <optgroup t-foreach="props.families" t-as="family" t-key="family.label" t-att-label="family.label">
+                            <option t-foreach="family.shifts" t-as="shift" t-key="shift.id" t-att-value="shift.id">
+                                <t t-esc="shift.label"/> <t t-esc="shift.hours"/>
+                            </option>
+                        </optgroup>
+                    </select>
+                </label>
+                <div class="o_rc_sp_field">
+                    Day off
+                    <div class="o_rc_sp_rest" role="group">
+                        <button t-foreach="props.days" t-as="day" t-key="day.key" type="button"
+                                t-attf-class="o_rc_sp_day {{ state.rest === day_index ? 'o_rc_sp_day_on' : '' }}"
+                                t-att-aria-pressed="state.rest === day_index ? 'true' : 'false'" t-att-title="day.date"
+                                t-on-click="() => this.setRest(day_index)" t-esc="day.name"/>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary o_rc_sp_save" t-att-disabled="state.saving or !state.shift or !state.picked.length"
+                        t-on-click="save" t-esc="saveText"/>
+                <button class="btn btn-secondary" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

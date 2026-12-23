@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- One client action per page rather than one per tag: the five pages share the filters, the
+         cards and the chart grid, and differ only in which figures the server sends back. -->
+    <record id="action_analytics_overview" model="ir.actions.client">
+        <field name="name">Analytics Overview</field>
+        <field name="tag">retail_attendance_analytics</field>
+        <field name="params" eval="{'page': 'overview'}"/>
+    </record>
+
+    <record id="action_analytics_punches" model="ir.actions.client">
+        <field name="name">Punch Analytics</field>
+        <field name="tag">retail_attendance_analytics</field>
+        <field name="params" eval="{'page': 'punches'}"/>
+    </record>
+
+    <record id="action_analytics_attendance" model="ir.actions.client">
+        <field name="name">Attendance Analytics</field>
+        <field name="tag">retail_attendance_analytics</field>
+        <field name="params" eval="{'page': 'attendance'}"/>
+    </record>
+
+    <record id="action_analytics_overtime" model="ir.actions.client">
+        <field name="name">Overtime Analytics</field>
+        <field name="tag">retail_attendance_analytics</field>
+        <field name="params" eval="{'page': 'overtime'}"/>
+    </record>
+
+    <record id="action_analytics_shifts" model="ir.actions.client">
+        <field name="name">Shift Analytics</field>
+        <field name="tag">retail_attendance_analytics</field>
+        <field name="params" eval="{'page': 'shifts'}"/>
+    </record>
+
+    <record id="action_analytics_leave" model="ir.actions.client">
+        <field name="name">Leave Analytics</field>
+        <field name="tag">retail_attendance_analytics</field>
+        <field name="params" eval="{'page': 'leave'}"/>
+    </record>
+
+    <record id="action_analytics_people" model="ir.actions.client">
+        <field name="name">Turnover</field>
+        <field name="tag">retail_attendance_analytics</field>
+        <field name="params" eval="{'page': 'people'}"/>
+    </record>
+
+    <record id="action_analytics_recruitment" model="ir.actions.client">
+        <field name="name">Recruitment</field>
+        <field name="tag">retail_attendance_analytics</field>
+        <field name="params" eval="{'page': 'recruitment'}"/>
+    </record>
+
+    <record id="action_analytics_commitment" model="ir.actions.client">
+        <field name="name">Commitment</field>
+        <field name="tag">retail_attendance_analytics</field>
+        <field name="params" eval="{'page': 'commitment'}"/>
+    </record>
+
+    <!-- An application of its own, not a dropdown inside Biometric Attendance. The figures here
+         reach past attendance (salary deductions, overtime pay, rosters), and the people who
+         read them (the CEO, finance, operations) had to open the attendance app to find them.
+
+         No action and no groups on the root, deliberately. Without an action it is shown only
+         when one of its entries is visible to the person looking, and the icon opens the first of
+         those, the overview. An action here would put the icon in front of every employee,
+         opening onto a page with nothing they may read. -->
+    <!-- Inside the dashboard's application (owner): one app for figures, with the follow-up
+         board first and these pages under "Analytics", instead of two apps whose names people
+         mixed up. -->
+    <menuitem id="menu_analytics_root"
+              name="Analytics"
+              parent="retail_dashboard.menu_retail_dashboard_root"
+              sequence="20"/>
+
+    <!-- The supervisory roles the main dashboard is open to. A page whose figures the viewer
+         may not read is not hidden by the menu; its cards are left off by the server instead.
+         A branch (its team leaders) reads the commitment page and nothing else here. The minus
+         signs are what take the two branch groups off an upgraded database: menuitem groups
+         are otherwise only ever added there, and the pages would have stayed. -->
+    <menuitem id="menu_analytics_overview"
+              name="Overview"
+              parent="menu_analytics_root"
+              action="action_analytics_overview"
+              groups="-ar_hr.group_team_leader,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,ar_hr.group_operations_manager"
+              sequence="10"/>
+
+    <!-- The best branch and its most committed people, to reward them. Open to every role the
+         app is open to, with no right of its own: the figures are read as the viewer, so a
+         team leader is ranked against nobody but his own team. -->
+    <menuitem id="menu_analytics_commitment"
+              name="Commitment"
+              parent="menu_analytics_root"
+              action="action_analytics_commitment"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,ar_hr.group_operations_manager,ar_hr.group_team_leader"
+              sequence="15"/>
+
+    <!-- Not finance: it reads no punches, and the page quietly opened the overview instead.
+         The minus sign takes it off an upgraded database, where menuitem groups are otherwise
+         only ever added. The Operations Manager reads them. -->
+    <menuitem id="menu_analytics_punches"
+              name="Punches"
+              parent="menu_analytics_root"
+              action="action_analytics_punches"
+              groups="-ar_hr.group_team_leader,-ar_hr.group_finance_manager,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"
+              sequence="20"/>
+
+    <menuitem id="menu_analytics_attendance"
+              name="Attendance &amp; Deductions"
+              parent="menu_analytics_root"
+              action="action_analytics_attendance"
+              groups="-ar_hr.group_team_leader,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,ar_hr.group_operations_manager"
+              sequence="30"/>
+
+    <menuitem id="menu_analytics_overtime"
+              name="Overtime"
+              parent="menu_analytics_root"
+              action="action_analytics_overtime"
+              groups="-ar_hr.group_team_leader,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,ar_hr.group_operations_manager"
+              sequence="40"/>
+
+    <menuitem id="menu_analytics_shifts"
+              name="Shifts"
+              parent="menu_analytics_root"
+              action="action_analytics_shifts"
+              groups="-ar_hr.group_team_leader,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,ar_hr.group_operations_manager"
+              sequence="50"/>
+
+    <menuitem id="menu_analytics_leave"
+              name="Leave"
+              parent="menu_analytics_root"
+              action="action_analytics_leave"
+              groups="-ar_hr.group_team_leader,hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_finance_manager,ar_hr.group_operations_manager"
+              sequence="60"/>
+
+    <!-- Who left and why is HR's and the management's reading, not a branch's. -->
+    <menuitem id="menu_analytics_people"
+              name="Turnover"
+              parent="menu_analytics_root"
+              action="action_analytics_people"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,-ar_hr.group_finance_manager"
+              sequence="70"/>
+
+    <!-- How recruitment is going, for whoever reads the applications. -->
+    <menuitem id="menu_analytics_recruitment"
+              name="Recruitment"
+              parent="menu_analytics_root"
+              action="action_analytics_recruitment"
+              groups="hr.group_hr_user,hr_recruitment.group_hr_recruitment_user,ar_hr.group_ceo,ar_hr.group_executive_viewer"
+              sequence="75"/>
+
+</odoo>

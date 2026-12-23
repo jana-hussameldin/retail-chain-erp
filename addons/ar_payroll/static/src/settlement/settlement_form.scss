@@ -1,0 +1,63 @@
+// The end-of-service settlement in the system's own look: who is leaving and the total at a glance,
+// each part of the money as a card, and what HR enters by hand apart. Tokens from ar_hr's
+// rc_ui.scss; the punch form's hero is the model.
+.o_rc_settlement {
+    label { margin: 0; font-size: .8rem; font-weight: 600; color: $text-muted; }
+    .o_rc_st_hero {
+        display: flex; align-items: stretch; justify-content: space-between; gap: 1rem;
+        padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid $border-color;
+    }
+    .o_rc_st_who {
+        display: flex; flex-direction: column; justify-content: center; gap: .15rem;
+        h2 { margin: 0; font-weight: 700; }
+        .o_rc_st_ref { color: $text-muted; letter-spacing: .02em; }
+    }
+    // The one block of colour on the page: what is paid.
+    .o_rc_st_total {
+        display: flex; flex-direction: column; justify-content: center; align-items: flex-end;
+        min-width: 220px; padding: .9rem 1.25rem; border-radius: var(--rc-radius-lg, 18px);
+        background: var(--rc-lead); box-shadow: var(--rc-lead-shadow); color: #fff;
+        label { color: rgba(255, 255, 255, .8); }
+        b, b span { font-family: var(--rc-kufi); font-size: 1.9rem; font-weight: 700;
+                    font-variant-numeric: tabular-nums; color: #fff; }
+    }
+    .o_rc_st_ask {
+        display: flex; gap: .6rem; align-items: center; padding: .7rem 1rem; margin-bottom: .75rem;
+        border-radius: 12px; color: var(--rc-warn); background: var(--rc-warn-soft);
+    }
+    .o_rc_st_row, .o_rc_st_hand {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem;
+        margin-bottom: .75rem;
+    }
+    .o_rc_st_card, .o_rc_st_figure {
+        display: flex; flex-direction: column; gap: .35rem; padding: .8rem 1rem;
+        border: 1px solid $border-color; border-radius: 14px; background: $o-view-background-color;
+    }
+    .o_rc_st_fix {
+        padding: .8rem 1rem .1rem; margin-bottom: .75rem; border-radius: 14px;
+        border: 1px dashed var(--rc-manual-fill); background: var(--rc-manual-soft);
+        .o_rc_st_fix_head { display: flex; gap: .6rem; align-items: center; margin-bottom: .6rem;
+                            color: var(--rc-manual); }
+    }
+    .o_rc_st_title {
+        margin: 1.1rem 0 .6rem; font-size: 1rem; font-weight: 700;
+    }
+    .o_rc_st_figures {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .75rem;
+    }
+    .o_rc_st_figure {
+        border-top: 3px solid var(--rc-ok-fill);
+        > b, > b span { font-family: var(--rc-kufi); font-size: 1.35rem; font-weight: 700;
+                        font-variant-numeric: tabular-nums; }
+        &.o_rc_st_minus { border-top-color: var(--rc-bad-fill);
+                          > b, > b span { color: var(--rc-bad); } }
+    }
+    .o_rc_st_sub { display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; }
+    .o_rc_st_note { font-size: .8rem; color: $text-muted; }
+    .o_rc_st_link { font-size: .85rem; }
+    .o_rc_st_pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    @include media-breakpoint-down(md) {
+        .o_rc_st_hero { flex-direction: column; }
+        .o_rc_st_total { align-items: flex-start; }
+    }
+}

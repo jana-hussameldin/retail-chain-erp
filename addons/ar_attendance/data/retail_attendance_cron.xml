@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The three thresholds pairing depends on, as parameters rather than constants.
+
+         HR has not given us the shift rules yet, so every one of these is a defensible guess that
+         will need changing once they do. Putting them in the code would mean a deploy each time;
+         here they are editable at Settings > Technical > System Parameters.
+
+         noupdate so that a value HR has tuned is not overwritten on the next upgrade. -->
+    <data noupdate="1">
+
+        <record id="param_duplicate_window_seconds" model="ir.config_parameter">
+            <field name="key">ar_attendance.duplicate_window_seconds</field>
+            <field name="value">90</field>
+        </record>
+
+        <!-- Shift length is a WARNING, not a rule.
+
+             It used to be a maximum that refused to pair anything longer, and that was the wrong
+             axis: length is not what makes a pair wrong. The day boundary is. A pair that belongs
+             to one working day is legitimate however long it ran; a pair spanning two days is
+             wrong however short it was. Length now only asks somebody to glance at the result. -->
+        <record id="param_shift_length_warning_hours" model="ir.config_parameter">
+            <field name="key">ar_attendance.shift_length_warning_hours</field>
+            <field name="value">12</field>
+        </record>
+
+        <!-- The two night shift parameters that used to live here are gone.
+
+             They encoded "a pair may cross midnight only if it opens after 18:00 and runs no more
+             than 10 hours", which was measured against the real roster and failed: three of the
+             eight shift patterns HR runs cross midnight from a start BEFORE 18:00, so all three
+             were refused. The expected shift now supplies its own end, which lands past midnight
+             by itself when the shift runs that way, and no hour threshold is consulted anywhere.
+
+             The rows are left alone in databases that already have them. Nothing reads them, and
+             removing a parameter is not worth a migration. -->
+
+        <!-- The wall clock the employees read. Punch times are stored UTC; the day boundary that
+             decides pairing is a local one, and getting this wrong would move midnight. -->
+        <record id="param_timezone" model="ir.config_parameter">
+            <field name="key">ar_attendance.timezone</field>
+            <field name="value">Africa/Cairo</field>
+        </record>
+
+        <record id="param_open_punch_grace_hours" model="ir.config_parameter">
+            <field name="key">ar_attendance.open_punch_grace_hours</field>
+            <field name="value">20</field>
+        </record>
+
+    </data>
+
+    <!-- Outside noupdate on purpose: if the pairing code changes in a way that needs a different
+         cadence, that has to reach databases that already exist. The interval itself is editable
+         in the UI and an upgrade will reset it, which is the trade we want while the rules are
+         still settling. -->
+    <record id="ir_cron_build_attendances" model="ir.cron">
+        <field name="name">Retail Chain: Build Attendance From Device Punches</field>
+        <field name="model_id" ref="model_retail_attendance_punch"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_build_attendances()</field>
+        <!-- Matched to the branch agent, which collects every 15 minutes. An hourly cron behind a
+             quarter-hourly collector makes the cron the bottleneck: a punch would sit as a raw
+             row for up to an hour after it had already reached the server. Worst case now is one
+             agent interval plus one cron interval, so about half an hour from finger to hours. -->
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Turning attendance into a judgement: expected shift versus what happened, then the
+         lateness, permission and deduction rules. Separate from the pairing cron because it is a
+         separate question, and because it has to run AFTER pairing rather than beside it. Only
+         what changed since the last run (see retail_attendance_rejudge.py). -->
+    <record id="ir_cron_build_attendance_days" model="ir.cron">
+        <field name="name">Retail Chain: Evaluate Attendance Days</field>
+        <field name="model_id" ref="model_retail_attendance_day"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_rejudge()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Once a day, everybody is marked from the start of the previous financial month, so a
+         change nothing marked (a policy edited, a leave approved) is judged by the next hour. -->
+    <record id="ir_cron_mark_live_window" model="ir.cron">
+        <field name="name">Retail Chain: Re-judge the Previous and Current Month</field>
+        <field name="model_id" ref="model_retail_attendance_day"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_mark_live_window()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Overtime runs after the attendance days for the same reason the days run after pairing:
+         it depends on their inputs. Pairing supplies the check-out, and the shift day it stamps is
+         what the expected shift is looked up against, so a run that overtook either would measure
+         against a shift that had not been resolved yet.
+
+         The cron only ever touches records nobody has decided on. An approved or refused figure is
+         in somebody's pay and is never silently recomputed — reopening one is an HR action with a
+         name attached. -->
+    <record id="ir_cron_calculate_overtime" model="ir.cron">
+        <field name="name">Retail Chain: Calculate Overtime</field>
+        <field name="model_id" ref="model_hr_attendance"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_calculate_overtime_live()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Every upgrade of this module brings unpaid overtime onto the multiplier as it stands, by
+         queueing the run above, which re-stamps first. Not run here: while this file loads,
+         ar_payroll's exclusion of overtime a payslip already paid is not loaded yet. -->
+    <function model="hr.attendance" name="_retail_queue_overtime_restamp"/>
+
+    <!-- And every day of the live window is judged again by the rules as they now stand: a
+         rule changed in code would otherwise wait for the nightly net. Only marked here; the
+         hourly run does the judging. -->
+    <function model="retail.attendance.day" name="_cron_mark_live_window"/>
+
+    <!-- Owner's rule: next week's roster is due 24 hours before the current one ends. Hourly,
+         like the two crons above it depends on — the copy-forward it triggers has to run
+         before the day-evaluation cron above it does, or a branch's first day back would be
+         judged against no shift at all for up to an hour. -->
+    <record id="ir_cron_roster_deadlines" model="ir.cron">
+        <field name="name">Retail Chain: Check Roster Deadlines</field>
+        <field name="model_id" ref="hr.model_hr_department"/>
+        <field name="state">code</field>
+        <field name="code">model._retail_check_roster_deadlines()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

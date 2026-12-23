@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizards are records like any other: without a rule anyone holding the model's access
+         reads, edits or prints a colleague's wizard by id, together with what it stored (the
+         regulation check, the files it generated). Global, so it holds for every role. -->
+    <record id="rule_salary_charge_report_own" model="ir.rule">
+        <field name="name">Deductions and advances report: own wizards only</field>
+        <field name="model_id" ref="model_retail_salary_charge_report"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_payslip_line_detail_own" model="ir.rule">
+        <field name="name">Payslip line detail: own wizards only</field>
+        <field name="model_id" ref="model_retail_payslip_line_detail"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_payslip_gm_approve_wizard_own" model="ir.rule">
+        <field name="name">Payslip approval with a note: own wizards only</field>
+        <field name="model_id" ref="model_retail_payslip_gm_approve_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_final_approval_wizard_own" model="ir.rule">
+        <field name="name">Final approval: own wizards only</field>
+        <field name="model_id" ref="model_retail_final_approval_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+    <record id="rule_payment_takeback_wizard_own" model="ir.rule">
+        <field name="name">Take a payment back: own wizards only</field>
+        <field name="model_id" ref="model_retail_payment_takeback_wizard"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    </record>
+</odoo>

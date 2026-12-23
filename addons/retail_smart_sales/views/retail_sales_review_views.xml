@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The review board: the control and reorder alerts as cards, moved by hand from Needs
+         review to Reviewed to Closed. The sync fills them and never moves one. -->
+    <record id="view_retail_sales_review_kanban" model="ir.ui.view">
+        <field name="name">retail.sales.review.kanban</field>
+        <field name="model">retail.sales.review</field>
+        <field name="arch" type="xml">
+            <!-- The system's cards: a stripe on the side in the alert's severity, the money at
+                 stake large, and who holds the card and since when. -->
+            <kanban default_group_by="state" create="false" quick_create="false" group_create="false"
+                    group_delete="false" group_edit="false" class="o_gss_review o_gss_zaki_screen">
+                <header>
+                    <button name="action_refresh_reviews" type="object" string="Refresh from the latest backup"
+                            class="btn-primary" display="always"/>
+                </header>
+                <field name="kind"/>
+                <field name="state"/>
+                <field name="still_open"/>
+                <field name="reviewed_by"/>
+                <field name="closed_by"/>
+                <templates>
+                    <t t-name="card" class="p-0">
+                        <div t-attf-class="o_gss_review_card o_gss_sev_{{ ['returns', 'returns_rate', 'discount_spike', 'sales_drop', 'loss'].includes(record.kind.raw_value) ? 'bad' : ['discount', 'odd'].includes(record.kind.raw_value) ? 'warn' : 'info' }}">
+                            <div class="o_gss_review_top">
+                                <field name="kind" class="o_gss_review_kind"/>
+                                <span t-if="!record.still_open.raw_value" class="o_gss_review_gone">No longer raised</span>
+                            </div>
+                            <div class="o_gss_review_amount">
+                                <field name="amount"/> <small>EGP</small>
+                            </div>
+                            <field name="name" class="o_gss_review_text"/>
+                            <div class="o_gss_review_branch"><i class="fa fa-map-marker" title="Branch"/> <field name="branch"/></div>
+                            <div class="o_gss_review_foot">
+                                <t t-if="record.closed_by.raw_value">
+                                    <field name="closed_by" class="o_gss_review_who"/>
+                                    <span>Closed <field name="closed_on" widget="date"/></span>
+                                </t>
+                                <t t-elif="record.reviewed_by.raw_value">
+                                    <field name="reviewed_by" class="o_gss_review_who"/>
+                                    <span>Reviewed <field name="reviewed_on" widget="date"/></span>
+                                </t>
+                                <t t-else="">
+                                    <span class="o_gss_review_nobody"><i class="fa fa-user-o" title="Nobody yet"/> Nobody yet</span>
+                                    <span>Raised <field name="first_seen"/></span>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_review_list" model="ir.ui.view">
+        <field name="name">retail.sales.review.list</field>
+        <field name="model">retail.sales.review</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-muted="not still_open" class="o_gss_zaki_screen">
+                <header>
+                    <button name="action_refresh_reviews" type="object" string="Refresh from the latest backup"
+                            class="btn-primary" display="always"/>
+                </header>
+                <field name="kind"/>
+                <field name="name"/>
+                <field name="branch"/>
+                <field name="amount" sum="Total"/>
+                <field name="first_seen" optional="hide"/>
+                <field name="last_seen"/>
+                <field name="still_open"/>
+                <field name="state" widget="badge" decoration-warning="state == 'todo'"
+                       decoration-info="state == 'reviewed'" decoration-success="state == 'closed'"/>
+                <field name="reviewed_by" optional="show"/>
+                <field name="closed_by" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_review_form" model="ir.ui.view">
+        <field name="name">retail.sales.review.form</field>
+        <field name="model">retail.sales.review</field>
+        <field name="arch" type="xml">
+            <form create="false" class="o_gss_zaki_screen">
+                <header>
+                    <button name="action_mark_reviewed" type="object" string="Mark reviewed" class="btn-primary"
+                            invisible="state != 'todo'"/>
+                    <button name="action_close" type="object" string="Close" class="btn-primary"
+                            invisible="state == 'closed'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'closed'"/>
+                    <button name="action_open_rows" type="object" string="Open the rows" icon="fa-list"
+                            class="btn-secondary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <field name="kind" widget="badge"/>
+                        <h2><field name="name"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="subject"/>
+                            <field name="branch"/>
+                            <field name="amount"/>
+                            <field name="window"/>
+                        </group>
+                        <group>
+                            <field name="first_seen"/>
+                            <field name="last_seen"/>
+                            <field name="still_open"/>
+                        </group>
+                        <group>
+                            <field name="reviewed_by"/>
+                            <field name="reviewed_on"/>
+                        </group>
+                        <group>
+                            <field name="closed_by"/>
+                            <field name="closed_on"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="What was found, and what was done about it"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_retail_sales_review_search" model="ir.ui.view">
+        <field name="name">retail.sales.review.search</field>
+        <field name="model">retail.sales.review</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="subject"/>
+                <field name="branch"/>
+                <filter name="reorder" string="Reorder" domain="[('kind', '=', 'reorder')]"/>
+                <filter name="returns" string="Cashier returns" domain="[('kind', '=', 'returns')]"/>
+                <filter name="returns_rate" string="Branch returns above normal" domain="[('kind', '=', 'returns_rate')]"/>
+                <filter name="discount_spike" string="Cashier's discounts above normal" domain="[('kind', '=', 'discount_spike')]"/>
+                <filter name="sales_drop" string="Branch sales far under normal" domain="[('kind', '=', 'sales_drop')]"/>
+                <filter name="discount" string="Cashier's own discounts" domain="[('kind', '=', 'discount')]"/>
+                <filter name="odd" string="Odd values" domain="[('kind', '=', 'odd')]"/>
+                <filter name="loss" string="Cash short" domain="[('kind', '=', 'loss')]"/>
+                <separator/>
+                <filter name="still_open" string="Still raised" domain="[('still_open', '=', True)]"/>
+                <filter name="gone" string="No longer raised" domain="[('still_open', '=', False)]"/>
+                <separator/>
+                <filter name="mine" string="Reviewed or closed by me"
+                        domain="['|', ('reviewed_by', '=', uid), ('closed_by', '=', uid)]"/>
+                <group>
+                    <filter name="group_kind" string="Kind" context="{'group_by': 'kind'}"/>
+                    <filter name="group_branch" string="Branch" context="{'group_by': 'branch'}"/>
+                    <filter name="group_state" string="Stage" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_retail_sales_review" model="ir.actions.act_window">
+        <field name="name">Review Board</field>
+        <field name="res_model">retail.sales.review</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_retail_sales_review_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing needs a look</p>
+            <p>What the latest backup finds that needs a look appears here as a card: an
+               item running out, a cashier's discounts above normal, a branch's sales
+               dropping.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_smart_sales_review" name="Review Board" parent="menu_smart_sales_root"
+              action="action_retail_sales_review" sequence="85" groups="base.group_system,ar_hr.group_ceo,ar_hr.group_executive_viewer"/>
+
+</odoo>

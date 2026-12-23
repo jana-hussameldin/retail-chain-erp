@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- My Tasks → "Branches that missed the roster deadline": each branch with how many of
+         its people have no full week, the last reminder, and the button that asks HR for it. -->
+    <record id="view_late_roster_branches_list" model="ir.ui.view">
+        <field name="name">hr.department.late.roster.list</field>
+        <field name="model">hr.department</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0"
+                  action="action_retail_roster_missing_people" type="object">
+                <field name="name" string="Branch"/>
+                <field name="manager_id"/>
+                <field name="retail_roster_missing_count"/>
+                <field name="retail_roster_last_notice"/>
+                <button name="action_retail_remind_roster" type="object"
+                        string="Ask HR" icon="fa-bullhorn" class="btn-primary"
+                        groups="!hr.group_hr_user"/>
+                <button name="action_retail_enter_roster" type="object"
+                        string="Enter Roster" icon="fa-calendar-plus-o"
+                        groups="hr.group_hr_user,ar_hr.group_operations_manager"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_roster_missing_people_list" model="ir.ui.view">
+        <field name="name">hr.employee.roster.missing.list</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" edit="0">
+                <field name="name"/>
+                <field name="employee_code"/>
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <field name="retail_employment_status" widget="badge"
+                       decoration-success="retail_employment_status == 'working'"
+                       decoration-warning="retail_employment_status == 'leaving'"
+                       decoration-danger="retail_employment_status == 'left'"/>
+                <field name="departure_date" groups="hr.group_hr_user" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_late_roster_branches" model="ir.actions.act_window">
+        <field name="name">Branches That Missed the Roster Deadline</field>
+        <field name="res_model">hr.department</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_late_roster_branches_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Every branch's roster was entered on time</p>
+            <p>A branch that misses the roster deadline appears here.</p>
+        </field>
+    </record>
+</odoo>

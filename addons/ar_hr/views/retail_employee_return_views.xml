@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The leaver's status on their file, for HR and the General Manager. -->
+    <record id="view_employee_form_rc_status" model="ir.ui.view">
+        <field name="name">hr.employee.form.gh.status</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="rc_status" widget="badge" readonly="1" invisible="not id"
+                       groups="hr.group_hr_user,ar_hr.group_ceo"
+                       decoration-success="rc_status == 'working'"
+                       decoration-warning="rc_status == 'resigned'"
+                       decoration-danger="rc_status == 'absconded'"/>
+                <button name="action_open_return_to_work" type="object"
+                        string="Return to work" class="btn-primary" groups="hr.group_hr_user"
+                        invisible="rc_status in (False, 'working')"/>
+                <button name="action_open_correct_leaving_date" type="object"
+                        string="Correct leaving date" groups="hr.group_hr_user"
+                        invisible="rc_status in (False, 'working')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_leaving_date_correct_form" model="ir.ui.view">
+        <field name="name">retail.leaving.date.correct.form</field>
+        <field name="model">retail.leaving.date.correct</field>
+        <field name="arch" type="xml">
+            <form string="Correct leaving date">
+                <group>
+                    <field name="employee_id"/>
+                    <field name="old_date"/>
+                    <field name="new_date"/>
+                    <field name="reason" placeholder="Why the date on file is wrong"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Correct" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_return_to_work_form" model="ir.ui.view">
+        <field name="name">retail.return.to.work.form</field>
+        <field name="model">retail.return.to.work</field>
+        <field name="arch" type="xml">
+            <form string="Return to work">
+                <p class="text-muted">They are back under the same code, on a new contract from
+                    this date. Their terminal numbers come back with them.</p>
+                <group>
+                    <field name="employee_id"/>
+                    <field name="left_date"/>
+                    <field name="return_date"/>
+                    <field name="note" placeholder="Optional"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Return to work" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Former employees: everybody archived, with how and when they left. -->
+    <record id="view_employee_list_former" model="ir.ui.view">
+        <field name="name">hr.employee.list.former</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0">
+                <field name="employee_code"/>
+                <field name="name"/>
+                <field name="department_id" string="Branch" context="{'hierarchical_naming': False}"/>
+                <field name="job_id"/>
+                <field name="rc_status" widget="badge"
+                       decoration-warning="rc_status == 'resigned'"
+                       decoration-danger="rc_status == 'absconded'"/>
+                <field name="rc_status_date"/>
+                <field name="rc_status_reason_id"/>
+                <button name="action_open_return_to_work" type="object" string="Return to work"
+                        class="btn-secondary" groups="hr.group_hr_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_employee_search_former" model="ir.ui.view">
+        <field name="name">hr.employee.search.former</field>
+        <field name="model">hr.employee</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('employee_code', 'ilike', self)]"/>
+                <field name="department_id" string="Branch"/>
+                <filter name="rc_resigned" string="Resigned" domain="[('rc_status', '=', 'resigned')]"/>
+                <filter name="rc_absconded" string="Stopped coming" domain="[('rc_status', '=', 'absconded')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_employee_former" model="ir.actions.act_window">
+        <field name="name">Former Employees</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('active', '=', False)]</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="search_view_id" ref="view_employee_search_former"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_employee_list_former')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('hr.view_employee_form')})]"/>
+    </record>
+
+    <menuitem id="menu_employee_former" name="Former Employees" parent="menu_hr_employment"
+              action="action_employee_former"
+              groups="hr.group_hr_user,ar_hr.group_ceo" sequence="62"/>
+
+    <!-- Coming back: HR alone; the General Manager only reads it. -->
+    <record id="view_employee_return_list" model="ir.ui.view">
+        <field name="name">retail.employee.return.list</field>
+        <field name="model">retail.employee.return</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'refused'">
+                <field name="employee_code"/>
+                <field name="employee_id"/>
+                <field name="left_status" widget="badge"
+                       decoration-warning="left_status == 'resigned'"
+                       decoration-danger="left_status == 'absconded'"/>
+                <field name="left_date"/>
+                <field name="return_date"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'hr_approved'"
+                       decoration-success="state == 'approved'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_employee_return_form" model="ir.ui.view">
+        <field name="name">retail.employee.return.form</field>
+        <field name="model">retail.employee.return</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_hr_approve" type="object" string="Return to work"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="state not in ('draft', 'hr_approved')"
+                            confirm="The employee comes back to work on the return date, on a new contract. Go on?"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            class="btn-secondary" groups="hr.group_hr_user"
+                            invisible="state not in ('draft', 'hr_approved')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="state != 'draft'"
+                                   options="{'no_create': True}" placeholder="Employee who left"/></h1>
+                    </div>
+                    <group>
+                        <group string="Coming back">
+                            <field name="employee_code"/>
+                            <field name="return_date" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="When they left">
+                            <field name="left_status" widget="badge"/>
+                            <field name="left_date"/>
+                            <field name="left_reason_id"/>
+                            <field name="branch_id" context="{'hierarchical_naming': False}"/>
+                            <field name="job_id"/>
+                        </group>
+                    </group>
+                    <group string="Approval">
+                        <field name="hr_approved_by"/>
+                        <field name="hr_approved_on"/>
+                    </group>
+                    <group string="Refusal" invisible="state == 'approved'">
+                        <field name="refuse_reason" nolabel="1" colspan="2"
+                               readonly="state not in ('draft', 'hr_approved')"
+                               placeholder="Required to refuse: why the return is refused"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_employee_return" model="ir.actions.act_window">
+        <field name="name">Employee Returns</field>
+        <field name="res_model">retail.employee.return</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No return requested</p>
+            <p>HR brings somebody back with “Return to work”, on their file or on the Former
+               Employees list. Every return is kept here.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_employee_return" name="Employee Returns" parent="menu_hr_employment"
+              action="action_employee_return"
+              groups="hr.group_hr_user,ar_hr.group_ceo" sequence="63"/>
+</odoo>

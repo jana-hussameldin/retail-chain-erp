@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Without a matching rule here, hr.version stays wide open to anyone holding our
+             model-level read grant: hr's own rules on hr.version only filter by company (a
+             no-op in this single-company project) and by hr.group_hr_manager, neither of which
+             narrows a Team Leader to their own reports. A Team Leader could
+             then call env['hr.version'].search([]) directly and read every employee's name,
+             department and job company-wide, sidestepping the hierarchy restriction entirely,
+             including whatever hr.employee-level rule this step adds next, since hr.employee
+             delegates several of those same fields from hr.version. -->
+
+        <!-- `in ...ids` rather than `= ...id`, and the difference is not cosmetic. A user who
+             holds this group but is not linked to an employee record yields employee_id = empty,
+             and `= False` then matches every employee who has no manager, nine of them on the
+             current database. `in []` matches nobody, which is the only correct answer for a team
+             leader with no team. -->
+
+        <record id="hr_version_rule_team_leader" model="ir.rule">
+            <field name="name">Retail Chain: Team Leader sees the contract data of direct reports only</field>
+            <field name="model_id" ref="hr.model_hr_version"/>
+            <field name="groups" eval="[(4, ref('group_team_leader'))]"/>
+            <field name="domain_force">[('employee_id.parent_id', 'in', user.employee_id.ids)]</field>
+        </record>
+
+        <!-- The other half of the same boundary: hr's own hr_employee_comp_rule is a global rule
+             (no groups=) that only filters by company, which is a no-op in this single-company
+             project. Without a rule of our own, a Team Leader would see every
+             employee company-wide through hr.employee itself, which is exactly the door the two
+             rules above were written to close on hr.version. HR Manager, Finance Manager and CEO
+             get no rule here, matching the matrix: they read every employee, restricted only by
+             which fields their group can see. -->
+
+        <record id="hr_employee_rule_team_leader" model="ir.rule">
+            <field name="name">Retail Chain: Team Leader sees direct reports only</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="groups" eval="[(4, ref('group_team_leader'))]"/>
+            <field name="domain_force">[('parent_id', 'in', user.employee_id.ids)]</field>
+        </record>
+
+
+    </data>
+
+    <!-- Both rules live in the noupdate block above, so an already-installed database would
+         otherwise keep the narrower domain, and its team leaders would quietly go on seeing
+         by the old rule. This restates them
+         outside noupdate. Security rules are the one kind of record where re-applying on every
+         upgrade is the behaviour we want. -->
+    <function model="hr.employee" name="_retail_refresh_team_leader_rules"/>
+    <!-- "HR Manager, Finance Manager and CEO get no rule here" held only while nobody held one of
+         them together with a supervision role. Odoo ORs the rules of a user's own groups, and a
+         group with no rule on the model opens nothing, so the moment the same person was also a
+         team leader they were cut down to that tree — the administrator, who
+         holds every role, read 0 employees of 198. Outside noupdate, like every rule after it. -->
+    <record id="hr_employee_rule_readers" model="ir.rule">
+        <field name="name">Retail Chain: HR, the finance manager and the CEO see every employee</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'),
+                                            ref('group_finance_manager'),
+                                            ref('group_ceo'),
+                                            ref('group_executive_viewer'),
+                                            ref('group_operations_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <!-- The operations manager reads the whole file too, and routinely also runs a branch:
+         without him here that branch rule cut him down to it. -->
+    <!-- The same gap on the contract data behind every employee. Salary fields stay hidden by
+         their own field groups; this only stops a combined role from narrowing the rows. -->
+    <record id="hr_version_rule_readers" model="ir.rule">
+        <field name="name">Retail Chain: HR, the finance manager and the CEO see every contract</field>
+        <field name="model_id" ref="hr.model_hr_version"/>
+        <field name="groups" eval="[(6, 0, [ref('hr.group_hr_user'),
+                                            ref('group_finance_manager'),
+                                            ref('group_ceo'),
+                                            ref('group_executive_viewer'),
+                                            ref('group_operations_manager')])]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Work regulation clauses 25 and 27: HR records the resignations and sees them all. -->
+    <record id="resignation_rule_hr_all" model="ir.rule">
+        <field name="name">Resignations: HR sees all</field>
+        <field name="model_id" ref="model_retail_resignation"/>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user')), (4, ref('group_ceo')), (4, ref('group_executive_viewer')), (4, ref('group_operations_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <!-- The custody lines need their own pair: a parent's rule does not reach its lines, and with
+         none here a branch account read, ticked and deleted every branch's custody. -->
+    <record id="resignation_custody_rule_hr_all" model="ir.rule">
+        <field name="name">Resignation custody: HR sees all</field>
+        <field name="model_id" ref="model_retail_resignation_custody"/>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user')), (4, ref('group_ceo')), (4, ref('group_executive_viewer')), (4, ref('group_operations_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Assigned tasks: the one given it and the one who gave it, nobody else. Who may give a
+         task to whom is the chat rule, checked in the model. -->
+    <record id="assigned_task_rule_own" model="ir.rule">
+        <field name="name">Assigned tasks: given to me or by me</field>
+        <field name="model_id" ref="model_retail_assigned_task"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">['|', ('user_id', '=', user.id), ('assigned_by_id', '=', user.id)]</field>
+    </record>
+
+    <!-- Employee returns: HR and the General Manager see every branch, within their companies. -->
+    <record id="employee_return_rule_company" model="ir.rule">
+        <field name="name">Employee returns: allowed companies</field>
+        <field name="model_id" ref="model_retail_employee_return"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

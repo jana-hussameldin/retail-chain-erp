@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Portrait: the sheet is filed and signed like any other paper. The wide fourteen-column
+         table it used to carry now lives on each employee's own page; the totals page keeps to
+         the columns a portrait page holds. margin_top leaves room for the letterhead, which is
+         repeated on every page. -->
+    <record id="paperformat_salary_charge_monthly" model="report.paperformat">
+        <field name="name">Deductions and Advances Sheet</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">34</field>
+        <field name="margin_bottom">18</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">28</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- Not bound to any model's Print menu: it makes sense only through the wizard that fixes the
+         period and the branches. -->
+    <record id="action_report_salary_charge_monthly" model="ir.actions.report">
+        <field name="name">Monthly Deductions and Advances</field>
+        <field name="model">retail.salary.charge.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ar_payroll.report_salary_charge_monthly</field>
+        <field name="report_file">ar_payroll.report_salary_charge_monthly</field>
+        <field name="print_report_name">'Deductions and Advances %s to %s' % (object.date_from, object.date_to)</field>
+        <field name="paperformat_id" ref="paperformat_salary_charge_monthly"/>
+    </record>
+
+    <!-- The sign-off boxes, the same on the totals page and at the end of the deductions sheet.
+         The accounts manager and the General Manager approve the month in the system (the expense
+         request raised when the month is closed), so their boxes carry that approval. -->
+    <template id="report_salary_charge_signatures">
+        <table class="rc-sign">
+            <tr>
+                <td class="rc-role">Prepared by</td>
+                <td class="rc-role">HR Manager</td>
+                <td class="rc-role">Accounts Manager</td>
+                <td class="rc-role">General Manager</td>
+            </tr>
+            <tr>
+                <td class="rc-box">
+                    <div t-out="sheet['prepared_by']"/>
+                    <div class="rc-muted" t-out="sheet['printed_on']" t-options="{'widget': 'date'}"/>
+                </td>
+                <td class="rc-box">
+                    <div class="rc-muted">Signature and date</div>
+                </td>
+                <td class="rc-box">
+                    <t t-if="approval['finance']">
+                        <div class="rc-ok">Approved</div>
+                        <div t-out="approval['finance']"/>
+                        <div class="rc-muted" t-out="approval['finance_on']" t-options="{'widget': 'date'}"/>
+                    </t>
+                    <div t-else="" class="rc-wait">Not approved yet</div>
+                </td>
+                <td class="rc-box">
+                    <t t-if="approval['gm']">
+                        <div class="rc-ok">Approved</div>
+                        <div t-out="approval['gm']"/>
+                        <div class="rc-muted" t-out="approval['gm_on']" t-options="{'widget': 'date'}"/>
+                    </t>
+                    <div t-else="" class="rc-wait">Not approved yet</div>
+                </td>
+            </tr>
+        </table>
+        <p t-if="approval['refused_by']" class="rc-muted" style="margin-top: 6px">
+            <span>Refused by</span> <strong t-out="approval['refused_by']"/>.
+        </p>
+        <p t-if="approval['state'] == 'not_raised'" class="rc-muted" style="margin-top: 6px">
+            The approval request is raised when HR closes the month. Until then this sheet is a
+            draft for review.
+        </p>
+    </template>
+
+    <!-- The salary statement an employee signs when paid: their own pay and nothing of the
+         company's: no income tax (the company bears it), no employer insurance share, no cost,
+         no internal check. Laid out by the caller's page; this is one employee. -->
+    <template id="report_salary_statement">
+        <table class="rc-titlebar">
+            <tr>
+                <td style="vertical-align: bottom">
+                    <p class="rc-title">Salary Statement</p>
+                    <div class="rc-sub">
+                        <strong t-out="st['company']"/> |
+                        <span>Period</span>:
+                        <strong t-out="st['date_from']" t-options="{'widget': 'date'}"/>
+                        -
+                        <strong t-out="st['date_to']" t-options="{'widget': 'date'}"/>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <table class="rc-person">
+            <tr>
+                <td>
+                    <div class="rc-name" t-out="st['name']"/>
+                    <div class="rc-meta">
+                        <span>Code</span>: <span t-out="st['code']"/>
+                        | <span>Branch</span>: <span t-out="st['branch']"/>
+                        <t t-if="st['job']"> | <span>Job</span>: <span t-out="st['job']"/></t>
+                    </div>
+                </td>
+                <td class="rc-meta" style="width: 35%">
+                    <div>
+                        <span>Days paid</span>:
+                        <strong t-out="st['paid_days']"/> / <t t-out="st['working_days']"/>
+                    </div>
+                    <div>
+                        <span>Daily wage</span>:
+                        <strong t-out="'{:,.2f}'.format(st['daily_rate'])"/>
+                    </div>
+                    <t t-if="st['split_balance']">
+                        <div>
+                            <span>Lateness balance used</span>:
+                            <strong t-out="st['late_used']"/> / <t t-out="st['permission_balance'] // 2"/>
+                            <span>min</span>, <span>left</span>
+                            <strong t-out="st['late_left']"/>
+                        </div>
+                        <div>
+                            <span>Requested permissions used</span>:
+                            <strong t-out="st['requested_used']"/> / <t t-out="st['permission_balance'] // 2"/>
+                            <span>min</span>, <span>left</span>
+                            <strong t-out="st['requested_left']"/>
+                        </div>
+                    </t>
+                    <div t-else="">
+                        <span>Permission used</span>:
+                        <strong t-out="st['permission_used']"/> / <t t-out="st['permission_balance']"/>
+                        <span>min</span>, <span>left</span>
+                        <strong t-out="st['permission_left']"/>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <table class="rc-table">
+            <thead>
+                <tr>
+                    <th style="width: 26%">Earnings</th>
+                    <th>Details</th>
+                    <th class="rc-num" style="width: 14%">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="st['earnings']" t-as="item" style="page-break-inside: avoid">
+                    <td><strong t-out="item['label']"/></td>
+                    <td><div t-foreach="item['details']" t-as="detail" t-out="detail"/></td>
+                    <td class="rc-num" t-out="'{:,.2f}'.format(item['amount'])"/>
+                </tr>
+                <tr class="rc-subtotal">
+                    <td colspan="2">Gross salary</td>
+                    <td class="rc-num" t-out="'{:,.2f}'.format(st['gross'])"/>
+                </tr>
+            </tbody>
+        </table>
+        <table class="rc-table">
+            <thead>
+                <tr>
+                    <th style="width: 26%">Deductions</th>
+                    <th>Details and legal basis</th>
+                    <th class="rc-num" style="width: 14%">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-if="not st['deductions']">
+                    <td colspan="3" class="text-center rc-muted">Nothing deducted this month.</td>
+                </tr>
+                <tr t-foreach="st['deductions']" t-as="item" style="page-break-inside: avoid">
+                    <td><strong t-out="item['label']"/></td>
+                    <td>
+                        <div t-foreach="item['details']" t-as="detail" t-out="detail"/>
+                        <div class="rc-muted" style="font-size: 8.5px" t-out="item['law']"/>
+                    </td>
+                    <td class="rc-num" t-out="'{:,.2f}'.format(item['amount'])"/>
+                </tr>
+                <tr class="rc-subtotal">
+                    <td colspan="2">Total deductions</td>
+                    <td class="rc-num" t-out="'{:,.2f}'.format(st['deductions_total'])"/>
+                </tr>
+            </tbody>
+        </table>
+        <table class="rc-net" style="page-break-inside: avoid">
+            <tr>
+                <td>Net paid</td>
+                <td class="rc-num" t-out="'{:,.2f}'.format(st['net'])"/>
+            </tr>
+            <t t-if="st['corrections']">
+                <tr>
+                    <td>Payroll corrections</td>
+                    <td class="rc-num" t-out="'{:,.2f}'.format(st['corrections'])"/>
+                </tr>
+                <tr>
+                    <td>Paid with the corrections</td>
+                    <td class="rc-num" t-out="'{:,.2f}'.format(st['paid'])"/>
+                </tr>
+            </t>
+        </table>
+        <p class="rc-muted" style="font-size: 9.5px">
+            I have received the net amount above, and read each deduction with the days, the
+            minutes and the reason behind it.
+        </p>
+        <table class="rc-sign" style="width: 70%">
+            <tr>
+                <td class="rc-role">Employee's signature</td>
+                <td class="rc-role">Date</td>
+            </tr>
+            <tr>
+                <td class="rc-box"/>
+                <td class="rc-box"/>
+            </tr>
+        </table>
+    </template>
+
+    <!-- web.basic_layout plus a letterhead of its own, rather than web.internal_layout: the
+         internal header is a line of small text with a thumbnail logo, and this is the one
+         document the company signs every month. The header and footer divs are lifted out by the
+         PDF engine and repeated on every page, the same mechanism the stock layouts use.
+
+         Tables, not flexbox, for every row of boxes: the PDF engine's WebKit predates flexbox. -->
+    <template id="report_salary_charge_monthly">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <t t-set="sheet" t-value="sheets[doc.id]"/>
+                    <t t-set="company" t-value="env.company"/>
+                    <t t-set="currency" t-value="company.currency_id"/>
+                    <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': currency}"/>
+                    <t t-set="approval" t-value="sheet['approval']"/>
+                    <t t-set="payroll" t-value="sheet['payroll']"/>
+
+                    <style>
+                        .rc-report { font-size: 10.5px; color: #232935; }
+                        .rc-title { font-size: 20px; font-weight: bold; color: #394152; margin: 0 0 2px 0; }
+                        .rc-sub { color: #6b7385; font-size: 10.5px; }
+                        .rc-sub strong { color: #232935; }
+                        .rc-titlebar { width: 100%; margin-bottom: 10px; border-bottom: 2px solid #7cb342;
+                                       padding-bottom: 6px; }
+                        .rc-stamp { display: inline-block; padding: 4px 12px; border-radius: 12px;
+                                    font-weight: bold; font-size: 10px; border: 1px solid; }
+                        .rc-stamp-approved { color: #1f653c; border-color: #1f653c; background: #e8f5ee; }
+                        .rc-stamp-to_approve { color: #915b0e; border-color: #c97f14; background: #fff7e0; }
+                        .rc-stamp-refused { color: #91352d; border-color: #91352d; background: #fdecea; }
+                        .rc-stamp-not_raised { color: #6b7385; border-color: #aab1bf; background: #f2f5f9; }
+                        .rc-cards { width: 100%; border-collapse: separate; border-spacing: 6px 6px; margin: 0 0 8px 0; }
+                        .rc-card { background: #f6f8fb; border: 1px solid #dde3ec; border-top: 3px solid #394152;
+                                   padding: 8px; text-align: center; width: 33%; }
+                        .rc-card-green { border-top-color: #7cb342; }
+                        .rc-card-red { border-top-color: #91352d; }
+                        .rc-card .rc-label { color: #6b7385; font-size: 9.5px; }
+                        .rc-card .rc-value { font-size: 15px; font-weight: bold; color: #232935; margin-top: 2px; }
+                        .rc-section { font-size: 13px; font-weight: bold; color: #394152;
+                                      border-bottom: 2px solid #dde3ec; padding-bottom: 3px; margin: 14px 0 6px 0; }
+                        .rc-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+                        .rc-table th { background: #394152; color: #ffffff; padding: 5px 6px; border: 1px solid #394152;
+                                       font-weight: bold; }
+                        .rc-table td { padding: 4px 6px; border: 1px solid #e3e8ef; }
+                        .rc-table tr.rc-branch td { background: #eef3e6; font-weight: bold; color: #2f4a1a;
+                                                    border-top: 2px solid #7cb342; }
+                        .rc-table tr.rc-subtotal td { background: #f5f7fa; font-weight: bold; }
+                        .rc-table tr.rc-total td { background: #394152; color: #ffffff; font-weight: bold; }
+                        .rc-table tr.rc-zebra td { background: #fbfcfd; }
+                        .rc-table tr.rc-note td { border-top: 0; color: #6b7385; font-size: 9px; padding-top: 0; }
+                        .rc-num { text-align: right; white-space: nowrap; }
+                        .rc-sign { width: 100%; border-collapse: collapse; margin-top: 18px; page-break-inside: avoid; }
+                        .rc-sign td { border: 1px solid #dde3ec; text-align: center; vertical-align: top;
+                                      padding: 6px; width: 25%; }
+                        .rc-sign .rc-role { background: #394152; color: #ffffff; font-weight: bold; }
+                        .rc-sign .rc-box { height: 66px; vertical-align: bottom; }
+                        .rc-ok { color: #1f653c; font-weight: bold; }
+                        .rc-wait { color: #915b0e; }
+                        .rc-muted { color: #6b7385; }
+                        .rc-person { width: 100%; background: #394152; color: #ffffff; margin-bottom: 10px; }
+                        .rc-person td { padding: 10px 12px; vertical-align: middle; }
+                        .rc-person .rc-name { font-size: 18px; font-weight: bold; }
+                        .rc-person .rc-meta { font-size: 10.5px; color: #dfe5ee; }
+                        .rc-net { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; }
+                        .rc-net td { padding: 10px 12px; background: #eef3e6; border: 1px solid #7cb342;
+                                     font-size: 15px; font-weight: bold; color: #2f4a1a; }
+                        .rc-split { width: 100%; border-collapse: separate; border-spacing: 8px 0; }
+                        .rc-split > tbody > tr > td { width: 50%; vertical-align: top; padding: 0; }
+                        .rc-alert { background: #fff7e0; border: 1px solid #c97f14; color: #6b4a00;
+                                    padding: 6px 8px; margin: 6px 0; font-size: 10px; }
+                    </style>
+
+                    <!-- The letterhead, repeated on every page. Inline styles only in the header
+                         and the footer: the PDF engine renders them as separate documents, where
+                         the style block above does not reach. -->
+                    <div class="header">
+                        <table style="width: 100%; border-bottom: 3px solid #394152; font-size: 10px; color: #6b7385">
+                            <tr>
+                                <td style="width: 30%; vertical-align: middle; padding-bottom: 6px">
+                                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                                         style="max-height: 60px; max-width: 190px;"/>
+                                </td>
+                                <td style="width: 40%; vertical-align: middle; text-align: center; padding-bottom: 6px">
+                                    <div style="font-size: 15px; font-weight: bold; color: #394152"
+                                         t-out="company.name"/>
+                                    <div>Human Resources - Payroll</div>
+                                </td>
+                                <td class="text-end" style="width: 30%; vertical-align: middle; padding-bottom: 6px">
+                                    <div>
+                                        <span>Printed</span>
+                                        <span t-out="sheet['printed_on']" t-options="{'widget': 'date'}"/>
+                                    </div>
+                                    <div>
+                                        <span>Page</span> <span class="page"/> / <span class="topage"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="footer">
+                        <div style="border-top: 1px solid #dde3ec; padding-top: 3px; text-align: center; font-size: 9px; color: #6b7385">
+                            <span t-out="company.name"/>
+                            <span> - </span>
+                            <span>Confidential: salary data. For the people who sign it.</span>
+                        </div>
+                    </div>
+
+                    <!-- ============================================ the salary statements One
+                         page per employee, signed when paid. Printed in Arabic and right to
+                         left whatever the printer's own language: it is the employee's copy. -->
+                    <div t-if="doc.report_scope == 'statements'" class="page rc-report"
+                         t-att-dir="'rtl' if sheet['statement_lang'] else None">
+                        <p t-if="not sheet['statements']" class="rc-muted text-center" style="margin-top: 40px">
+                            No payslip is confirmed for this period yet.
+                        </p>
+                        <t t-foreach="sheet['statements']" t-as="st">
+                            <div t-if="not st_first" style="page-break-before: always"/>
+                            <t t-call="ar_payroll.report_salary_statement" t-lang="sheet['statement_lang']"/>
+                        </t>
+                    </div>
+
+                    <div t-if="doc.report_scope != 'statements'" class="page rc-report">
+                        <!-- ============================================ the totals page -->
+                        <table class="rc-titlebar">
+                            <tr>
+                                <td style="vertical-align: bottom">
+                                    <p class="rc-title" t-if="payroll">Monthly Payroll and Deductions Report</p>
+                                    <p class="rc-title" t-else="">Monthly Deductions and Advances</p>
+                                    <div class="rc-sub">
+                                        <span>Period</span>:
+                                        <strong t-out="doc.date_from" t-options="{'widget': 'date'}"/>
+                                        -
+                                        <strong t-out="doc.date_to" t-options="{'widget': 'date'}"/>
+                                    </div>
+                                    <div class="rc-sub">
+                                        <span>Scope</span>: <strong t-out="sheet['scope']"/>
+                                    </div>
+                                </td>
+                                <td class="text-end" style="vertical-align: bottom; width: 32%">
+                                    <div class="rc-sub" style="margin-bottom: 3px">Approval of the accounts manager and the General Manager</div>
+                                    <span t-attf-class="rc-stamp rc-stamp-#{approval['state']}" t-out="approval['label']"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="rc-cards">
+                            <t t-if="payroll">
+                                <tr>
+                                    <td class="rc-card">
+                                        <div class="rc-label">Employees paid</div>
+                                        <div class="rc-value" t-out="payroll['employee_count']"/>
+                                    </td>
+                                    <td class="rc-card">
+                                        <div class="rc-label">Total salaries (gross)</div>
+                                        <div class="rc-value" t-out="payroll['totals']['gross']" t-options="money"/>
+                                    </td>
+                                    <td class="rc-card rc-card-red">
+                                        <div class="rc-label">Total deductions</div>
+                                        <div class="rc-value" t-out="payroll['totals']['deductions']" t-options="money"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="rc-card rc-card-green">
+                                        <div class="rc-label">Net paid</div>
+                                        <div class="rc-value" t-out="payroll['totals']['net']" t-options="money"/>
+                                    </td>
+                                    <td class="rc-card">
+                                        <div class="rc-label">Total cost to the company</div>
+                                        <div class="rc-value" t-out="payroll['totals']['cost']" t-options="money"/>
+                                    </td>
+                                    <td class="rc-card">
+                                        <div class="rc-label">Advances</div>
+                                        <div class="rc-value" t-out="sheet['advance']" t-options="money"/>
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr t-else="">
+                                <td class="rc-card">
+                                    <div class="rc-label">Advances</div>
+                                    <div class="rc-value" t-out="sheet['advance']" t-options="money"/>
+                                </td>
+                                <td class="rc-card rc-card-red">
+                                    <div class="rc-label">Deductions</div>
+                                    <div class="rc-value" t-out="sheet['deduction']" t-options="money"/>
+                                </td>
+                                <td class="rc-card">
+                                    <div class="rc-label">Total</div>
+                                    <div class="rc-value" t-out="sheet['total']" t-options="money"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <t t-if="payroll">
+                            <!-- One line per branch: the page the General Manager reads first. -->
+                            <div class="rc-section">Summary by branch</div>
+                            <table class="rc-table">
+                                <thead>
+                                    <tr>
+                                        <th>Branch</th>
+                                        <th class="rc-num">Employees</th>
+                                        <th class="rc-num">Gross</th>
+                                        <th class="rc-num">Deductions</th>
+                                        <th class="rc-num">Net</th>
+                                        <th class="rc-num">Cost to the company</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-if="not payroll['branches']">
+                                        <td colspan="6" class="text-center rc-muted">No confirmed payslips in this period.</td>
+                                    </tr>
+                                    <tr t-foreach="payroll['branches']" t-as="branch"
+                                        t-att-class="'rc-zebra' if branch_index % 2 else None">
+                                        <td t-out="branch['name']"/>
+                                        <td class="rc-num" t-out="branch['count']"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(branch['gross'] or 0.0)"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(branch['deductions'] or 0.0)"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(branch['net'] or 0.0)"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(branch['cost'] or 0.0)"/>
+                                    </tr>
+                                    <tr class="rc-total" t-if="payroll['branches']">
+                                        <td>All branches</td>
+                                        <td class="rc-num" t-out="payroll['employee_count']"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['gross'] or 0.0)"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['deductions'] or 0.0)"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['net'] or 0.0)"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['cost'] or 0.0)"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <!-- What the deductions are made of, and what the month costs Retail Chain,
+                                 side by side. -->
+                            <t t-set="spending" t-value="sheet['spending']"/>
+                            <table class="rc-split" style="page-break-inside: avoid">
+                                <tr>
+                                    <td>
+                                        <table class="rc-table">
+                                            <thead><tr><th colspan="2">What was deducted</th></tr></thead>
+                                            <tbody>
+                                                <tr><td>Absence and Leave</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['absence'] or 0.0)"/></tr>
+                                                <tr><td>Lateness and Time Not Worked</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['lateness'] or 0.0)"/></tr>
+                                                <tr><td>Forgotten Punches</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['missing_punch'] or 0.0)"/></tr>
+                                                <tr><td>Manual deduction on attendance days</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['manual_day'] or 0.0)"/></tr>
+                                                <tr><td>Penalties</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['penalties'] or 0.0)"/></tr>
+                                                <tr><td>Other recorded deductions</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['recorded_deductions'] or 0.0)"/></tr>
+                                                <tr><td>Manual</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['manual_deductions'] or 0.0)"/></tr>
+                                                <tr><td>Insurance (employee's share)</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['insurance'] or 0.0)"/></tr>
+                                                <tr><td>Advances</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['advances'] or 0.0)"/></tr>
+                                                <tr class="rc-total"><td>Total deductions</td><td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['deductions'] or 0.0)"/></tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                    <td>
+                                        <table class="rc-table" t-if="spending">
+                                            <!-- Not a second "cost": the card above is the cost, on
+                                                 net pay; this is the spending on gross salaries,
+                                                 and both read as the company's cost. -->
+                                            <thead><tr><th colspan="2">The month's spending, on gross salaries</th></tr></thead>
+                                            <tbody>
+                                                <tr t-foreach="spending['rows']" t-as="row">
+                                                    <td t-out="row[0]"/>
+                                                    <td class="rc-num" t-out="'{:,.2f}'.format(row[1] or 0.0)"/>
+                                                </tr>
+                                                <tr class="rc-total">
+                                                    <td>Total spending</td>
+                                                    <td class="rc-num" t-out="'{:,.2f}'.format(spending['total'] or 0.0)"/>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="rc-muted" style="font-size: 9px">
+                                            <div>The total cost to the company above is on net pay.</div>
+                                            Salaries are gross. Income tax is borne by the company and is
+                                            never taken from the employee; the employee's insurance share
+                                            is deducted only from an insured employee.
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- ======================================== the employees -->
+                            <t t-if="doc.layout == 'summary' and payroll['branches']">
+                                <div style="page-break-before: always"/>
+                                <div class="rc-section" style="margin-top: 0">Employees</div>
+                                <table class="rc-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 5%">#</th>
+                                            <th style="width: 10%">Code</th>
+                                            <th>Employee</th>
+                                            <th class="rc-num" style="width: 14%">Gross</th>
+                                            <th class="rc-num" style="width: 14%">Deductions</th>
+                                            <th class="rc-num" style="width: 14%">Net</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="payroll['branches']" t-as="branch">
+                                            <tr class="rc-branch">
+                                                <td colspan="6">
+                                                    <span t-out="branch['name']"/>
+                                                    <span class="rc-muted"> - </span>
+                                                    <span t-out="branch['count']"/> <span>employees</span>
+                                                </td>
+                                            </tr>
+                                            <tr t-foreach="branch['people']" t-as="person"
+                                                t-att-class="'rc-zebra' if person_index % 2 else None"
+                                                style="page-break-inside: avoid">
+                                                <td t-out="person_index + 1"/>
+                                                <td t-out="person['code']"/>
+                                                <td>
+                                                    <span t-out="person['name']"/>
+                                                    <span t-if="person['job']" class="rc-muted"> - <t t-out="person['job']"/></span>
+                                                </td>
+                                                <td class="rc-num" t-out="'{:,.2f}'.format(person['gross'] or 0.0)"/>
+                                                <td class="rc-num" t-out="'{:,.2f}'.format(person['deductions'] or 0.0)"/>
+                                                <td class="rc-num"><strong t-out="'{:,.2f}'.format(person['net'] or 0.0)"/></td>
+                                            </tr>
+                                            <tr class="rc-subtotal">
+                                                <td colspan="3">Branch total</td>
+                                                <td class="rc-num" t-out="'{:,.2f}'.format(branch['gross'] or 0.0)"/>
+                                                <td class="rc-num" t-out="'{:,.2f}'.format(branch['deductions'] or 0.0)"/>
+                                                <td class="rc-num" t-out="'{:,.2f}'.format(branch['net'] or 0.0)"/>
+                                            </tr>
+                                        </t>
+                                        <tr class="rc-total">
+                                            <td colspan="3">All branches</td>
+                                            <td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['gross'] or 0.0)"/>
+                                            <td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['deductions'] or 0.0)"/>
+                                            <td class="rc-num" t-out="'{:,.2f}'.format(payroll['totals']['net'] or 0.0)"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+
+                            <!-- One page per employee, after the totals page. -->
+                            <t t-if="doc.layout == 'per_employee'">
+                                <t t-foreach="payroll['branches']" t-as="branch">
+                                    <t t-foreach="branch['people']" t-as="person">
+                                        <div style="page-break-before: always"/>
+                                        <table class="rc-person">
+                                            <tr>
+                                                <td>
+                                                    <div class="rc-name" t-out="person['name']"/>
+                                                    <div class="rc-meta">
+                                                        <span t-out="person['code']"/>
+                                                        <t t-if="person['job']"> | <span t-out="person['job']"/></t>
+                                                        | <span t-out="person['branch']"/>
+                                                    </div>
+                                                </td>
+                                                <td class="text-end rc-meta" style="width: 35%">
+                                                    <div>
+                                                        <span t-out="doc.date_from" t-options="{'widget': 'date'}"/>
+                                                        -
+                                                        <span t-out="doc.date_to" t-options="{'widget': 'date'}"/>
+                                                    </div>
+                                                    <div t-if="person['insured']">Insured</div>
+                                                    <div t-else="">Not insured</div>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <table class="rc-split">
+                                            <tr>
+                                                <td>
+                                                    <table class="rc-table">
+                                                        <thead><tr><th colspan="2">Earnings</th></tr></thead>
+                                                        <tbody>
+                                                            <tr><td>Basic</td><td class="rc-num" t-out="'{:,.2f}'.format(person['basic'] or 0.0)"/></tr>
+                                                            <tr><td>Allowances</td><td class="rc-num" t-out="'{:,.2f}'.format(person['allowances'] or 0.0)"/></tr>
+                                                            <tr><td>Overtime</td><td class="rc-num" t-out="'{:,.2f}'.format(person['overtime'] or 0.0)"/></tr>
+                                                            <tr class="rc-total"><td>Gross</td><td class="rc-num" t-out="'{:,.2f}'.format(person['gross'] or 0.0)"/></tr>
+                                                        </tbody>
+                                                    </table>
+                                                    <table class="rc-table">
+                                                        <thead><tr><th colspan="2">On the company, not deducted</th></tr></thead>
+                                                        <tbody>
+                                                            <tr><td>Income tax borne by the company</td><td class="rc-num" t-out="'{:,.2f}'.format(person['tax'] or 0.0)"/></tr>
+                                                            <tr><td>Employer's insurance share</td><td class="rc-num" t-out="'{:,.2f}'.format(person['employer_insurance'] or 0.0)"/></tr>
+                                                            <tr class="rc-subtotal"><td>Cost to the company</td><td class="rc-num" t-out="'{:,.2f}'.format(person['cost'] or 0.0)"/></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                                <td>
+                                                    <table class="rc-table">
+                                                        <thead><tr><th colspan="2">Deductions</th></tr></thead>
+                                                        <tbody>
+                                                            <tr><td>Absence and Leave</td><td class="rc-num" t-out="'{:,.2f}'.format(person['absence'] or 0.0)"/></tr>
+                                                            <tr><td>Lateness and Time Not Worked</td><td class="rc-num" t-out="'{:,.2f}'.format(person['lateness'] or 0.0)"/></tr>
+                                                            <tr><td>Forgotten Punches</td><td class="rc-num" t-out="'{:,.2f}'.format(person['missing_punch'] or 0.0)"/></tr>
+                                                            <tr><td>Manual deduction on attendance days</td><td class="rc-num" t-out="'{:,.2f}'.format(person['manual_day'] or 0.0)"/></tr>
+                                                            <tr><td>Penalties</td><td class="rc-num" t-out="'{:,.2f}'.format(person['penalties'] or 0.0)"/></tr>
+                                                            <tr><td>Other recorded deductions</td><td class="rc-num" t-out="'{:,.2f}'.format(person['recorded_deductions'] or 0.0)"/></tr>
+                                                            <tr><td>Manual</td><td class="rc-num" t-out="'{:,.2f}'.format(person['manual_deductions'] or 0.0)"/></tr>
+                                                            <tr><td>Insurance (employee's share)</td><td class="rc-num" t-out="'{:,.2f}'.format(person['insurance'] or 0.0)"/></tr>
+                                                            <tr><td>Advances</td><td class="rc-num" t-out="'{:,.2f}'.format(person['advances'] or 0.0)"/></tr>
+                                                            <tr class="rc-total"><td>Total deductions</td><td class="rc-num" t-out="'{:,.2f}'.format(person['deductions'] or 0.0)"/></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <table class="rc-net">
+                                            <tr>
+                                                <td>Net paid</td>
+                                                <td class="rc-num" t-out="person['net']" t-options="money"/>
+                                            </tr>
+                                        </table>
+                                        <div t-if="person['insurance_excluded']" class="rc-alert">
+                                            The employee's insurance share was excluded by hand on this
+                                            payslip, so it is not deducted this month although the
+                                            employee is insured.
+                                        </div>
+                                        <t t-set="notes" t-value="sheet['notes_by_code'].get(person['code']) or []"/>
+                                        <t t-if="notes">
+                                            <div class="rc-section">Recorded deductions and advances</div>
+                                            <table class="rc-table">
+                                                <tr t-foreach="notes" t-as="note">
+                                                    <td style="width: 22%" t-out="note['kind']"/>
+                                                    <td class="rc-num" style="width: 18%" t-out="'{:,.2f}'.format(note['amount'] or 0.0)"/>
+                                                    <td class="rc-muted" t-out="note['reason']"/>
+                                                </tr>
+                                            </table>
+                                        </t>
+                                        <table class="rc-sign" style="width: 60%">
+                                            <tr>
+                                                <td class="rc-role">Employee</td>
+                                                <td class="rc-role">HR</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="rc-box"><div class="rc-muted">Signature</div></td>
+                                                <td class="rc-box"><div class="rc-muted">Signature and date</div></td>
+                                            </tr>
+                                        </table>
+                                    </t>
+                                </t>
+                            </t>
+                            <div style="page-break-after: always"/>
+                        </t>
+
+                        <!-- ============================================ deductions and advances -->
+                        <div class="rc-section" t-att-style="'margin-top: 0' if payroll else None">Deductions and advances</div>
+                        <table class="rc-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%">#</th>
+                                    <th style="width: 10%">Code</th>
+                                    <th>Employee</th>
+                                    <th class="rc-num" style="width: 14%">Advances</th>
+                                    <th class="rc-num" style="width: 14%">Deductions</th>
+                                    <th class="rc-num" style="width: 14%">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-if="not sheet['branches']">
+                                    <td colspan="6" class="text-center rc-muted">No approved deductions or advances in this period.</td>
+                                </tr>
+                                <t t-foreach="sheet['branches']" t-as="branch">
+                                    <tr class="rc-branch">
+                                        <td colspan="6" t-out="branch['name']"/>
+                                    </tr>
+                                    <t t-foreach="branch['people']" t-as="person">
+                                        <tr style="page-break-inside: avoid">
+                                            <td t-out="person_index + 1"/>
+                                            <td t-out="person['code']"/>
+                                            <td><strong t-out="person['name']"/></td>
+                                            <td class="rc-num" t-out="'{:,.2f}'.format(person['advance'] or 0.0)"/>
+                                            <td class="rc-num" t-out="'{:,.2f}'.format(person['deduction'] or 0.0)"/>
+                                            <td class="rc-num"><strong t-out="'{:,.2f}'.format(person['total'] or 0.0)"/></td>
+                                        </tr>
+                                        <!-- What each line is for, under the person rather than in
+                                             a wide column beside them. -->
+                                        <tr class="rc-note" t-if="person['notes']">
+                                            <td colspan="2"/>
+                                            <td colspan="4">
+                                                <t t-foreach="person['notes']" t-as="note">
+                                                    <span t-out="note['kind']"/>
+                                                    <span t-out="'{:,.2f}'.format(note['amount'] or 0.0)"/>
+                                                    <t t-if="note['reason']"> (<span t-out="note['reason']"/>)</t>
+                                                    <t t-if="not note_last"> | </t>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <tr class="rc-subtotal">
+                                        <td colspan="3">Branch total</td>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(branch['advance'] or 0.0)"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(branch['deduction'] or 0.0)"/>
+                                        <td class="rc-num" t-out="'{:,.2f}'.format(branch['total'] or 0.0)"/>
+                                    </tr>
+                                </t>
+                                <tr class="rc-total" t-if="sheet['branches']">
+                                    <td colspan="3">Grand total</td>
+                                    <td class="rc-num" t-out="'{:,.2f}'.format(sheet['advance'] or 0.0)"/>
+                                    <td class="rc-num" t-out="'{:,.2f}'.format(sheet['deduction'] or 0.0)"/>
+                                    <td class="rc-num" t-out="'{:,.2f}'.format(sheet['total'] or 0.0)"/>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- What the payslip has taken and what it still will. One label per cell,
+                             never a label stitched to a figure, which cannot be translated. -->
+                        <table t-if="sheet['branches']" class="rc-table" style="width: 50%">
+                            <tr>
+                                <td class="rc-muted">In payslips</td>
+                                <td class="rc-num" t-out="sheet['carried']" t-options="money"/>
+                            </tr>
+                            <tr>
+                                <td class="rc-muted">Not in a payslip yet</td>
+                                <td class="rc-num" t-out="sheet['to_carry']" t-options="money"/>
+                            </tr>
+                            <tr t-if="sheet['refused']">
+                                <td class="rc-muted">Refused, and not counted</td>
+                                <td class="rc-num" t-out="sheet['refused']"/>
+                            </tr>
+                        </table>
+
+                        <!-- What is not counted yet, and which approval it is waiting for -->
+                        <div t-if="sheet['pending']" style="page-break-inside: avoid">
+                            <div class="rc-section">Awaiting approval - not in the totals above</div>
+                            <table class="rc-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Employee</th>
+                                        <th>Type</th>
+                                        <th class="rc-num">Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="sheet['pending']" t-as="line"
+                                        style="page-break-inside: avoid">
+                                        <td t-out="line['date']" t-options="{'widget': 'date'}"/>
+                                        <td>
+                                            <div t-out="line['employee']"/>
+                                            <div class="rc-muted" t-out="line['branch']"/>
+                                        </td>
+                                        <td>
+                                            <div t-out="line['kind']"/>
+                                            <div class="rc-muted" t-out="line['reason']"/>
+                                        </td>
+                                        <td class="rc-num" t-out="line['amount']" t-options="money"/>
+                                        <td>
+                                            <div t-out="line['state']"/>
+                                            <div t-foreach="line['signatures']" t-as="signature" class="rc-muted">
+                                                <span t-out="signature[0]"/>:
+                                                <span t-if="signature[1]" class="rc-ok" t-out="signature[1]" t-options="{'widget': 'date'}"/>
+                                                <span t-else="" class="rc-wait">Waiting</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Once, at the very end: it used to follow the totals page, so the
+                             employees, the deductions sheet and what is awaiting approval all
+                             printed under the signatures that were taken to cover them. -->
+                        <t t-call="ar_payroll.report_salary_charge_signatures"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

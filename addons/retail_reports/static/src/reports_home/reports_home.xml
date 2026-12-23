@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="retail_reports.ReportsHome">
+        <div class="o_rc_reports_home o_action h-100 overflow-auto">
+            <div class="o_rc_reports_head">
+                <h1>Reports</h1>
+                <p>Choose the report to print.</p>
+            </div>
+            <p t-if="!sections.length" class="text-muted">There is no report for your account yet.</p>
+            <section t-foreach="sections" t-as="section" t-key="section.id" class="o_rc_reports_section">
+                <h2 t-if="section.name" t-esc="section.name"/>
+                <div class="o_rc_reports_grid">
+                    <button t-foreach="section.items" t-as="item" t-key="item.id" type="button"
+                            class="o_rc_reports_card" t-on-click="() => this.open(item)">
+                        <i class="fa fa-file-text-o" aria-hidden="true"/>
+                        <span t-esc="item.name"/>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </t>
+</templates>

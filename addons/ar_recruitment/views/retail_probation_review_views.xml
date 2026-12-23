@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_probation_review_list" model="ir.ui.view">
+        <field name="name">retail.probation.review.list</field>
+        <field name="model">retail.probation.review</field>
+        <field name="arch" type="xml">
+            <list js_class="retail_quick_list" create="false"
+                  decoration-warning="state == 'draft'"
+                  decoration-danger="state == 'done' and verdict == 'end'">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="job_name" optional="show"/>
+                <field name="probation_end"/>
+                <field name="total_score"/>
+                <field name="verdict"/>
+                <field name="state" widget="badge" decoration-warning="state == 'draft'"
+                       decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_probation_review_form" model="ir.ui.view">
+        <field name="name">retail.probation.review.form</field>
+        <field name="model">retail.probation.review</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_decide" type="object" string="Approve"
+                            class="btn-primary" invisible="state != 'draft'"
+                            groups="hr.group_hr_user"/>
+                    <button name="action_reopen" type="object" string="Reopen"
+                            class="btn-secondary" invisible="state == 'draft'"
+                            groups="hr.group_hr_user"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="employee_id" readonly="1" options="{'no_open': True}"/></h1>
+                        <div class="text-muted">
+                            <field name="job_name" class="oe_inline" readonly="1"/>
+                            <span class="mx-2">|</span>
+                            <field name="department_id" class="oe_inline" readonly="1"
+                                   options="{'no_open': True}"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="hire_date"/>
+                            <field name="probation_end"/>
+                        </group>
+                        <group>
+                            <field name="verdict" widget="radio" readonly="state != 'draft'"/>
+                            <field name="total_score"/>
+                        </group>
+                    </group>
+                    <separator string="Attendance during probation"/>
+                    <field name="attendance_html" readonly="1" nolabel="1"/>
+                    <separator string="Evaluation"/>
+                    <field name="line_ids" readonly="state != 'draft'">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="name" readonly="1"/>
+                            <field name="score" widget="selection_badge"/>
+                        </list>
+                    </field>
+                    <group string="Notes">
+                        <field name="feedback" nolabel="1" readonly="state == 'done'"
+                               placeholder="What went well, what did not"/>
+                    </group>
+                    <div class="alert alert-info" role="status">
+                        Keeping the employee on needs nothing more: the contract becomes annual by
+                        itself when probation ends. Ending the service must be done before the last
+                        day of probation, so HR gets a task for it when approving.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_probation_review_search" model="ir.ui.view">
+        <field name="name">retail.probation.review.search</field>
+        <field name="model">retail.probation.review</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter name="draft" string="With HR" domain="[('state', '=', 'draft')]"/>
+                <filter name="done" string="Decided" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="this_month" string="This financial month"
+                        domain="[('probation_end', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="this_month_previous" string="Previous financial month"
+                        domain="[('probation_end', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('probation_end', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_probation_review" model="ir.actions.act_window">
+        <field name="name">End of Probation Reviews</field>
+        <field name="res_model">retail.probation.review</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_probation_review_search"/>
+        <field name="context">{'retail_quick_months': 1,
+                               'retail_quick_filters': ['draft', 'done']}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">No probation ending soon</p>
+            <p>Ten days before an employee's probation ends, HR decides here, with the branch,
+               whether to keep them on.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_probation_review" name="End of Probation Reviews"
+              parent="ar_hr.menu_hr_hiring" action="action_probation_review"
+              groups="hr.group_hr_user" sequence="68"/>
+
+    <record id="cron_probation_reviews" model="ir.cron">
+        <field name="name">Retail Chain: end of probation reviews</field>
+        <field name="model_id" ref="model_retail_probation_review"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_retail_probation_reviews()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Outside noupdate on purpose, so it runs on every upgrade: leave_manager_id is stored,
+         and a change to the routing rules or to who holds a role reaches nobody already routed
+         until it is recomputed. Cheap, and idempotent. -->
+    <function model="hr.employee" name="_retail_reroute_leave"/>
+</odoo>

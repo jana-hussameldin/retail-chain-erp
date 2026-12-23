@@ -1,0 +1,24 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_leave_carryover_hr_user,unused leave decision HR officer,model_retail_leave_carryover,hr.group_hr_user,1,1,0,0
+access_leave_carryover_hr_manager,unused leave decision HR manager,model_retail_leave_carryover,hr.group_hr_manager,1,1,1,1
+access_absence_review_hr_user,absence review HR officer,model_retail_absence_review,hr.group_hr_user,1,1,1,0
+access_absence_review_hr_manager,absence review HR manager,model_retail_absence_review,hr.group_hr_manager,1,1,1,1
+access_absence_review_ceo,absence review general manager,model_retail_absence_review,ar_hr.group_ceo,1,0,0,0
+access_absence_review_executive_viewer,absence review senior management viewer,model_retail_absence_review,ar_hr.group_executive_viewer,1,0,0,0
+access_absence_review_operations,absence review operations manager,model_retail_absence_review,ar_hr.group_operations_manager,1,0,0,0
+access_absence_errand_refusal_ceo,errand refusal general manager,model_retail_absence_errand_refusal,ar_hr.group_ceo,1,1,1,0
+access_absence_errand_refusal_executive_viewer,errand refusal senior management viewer,model_retail_absence_errand_refusal,ar_hr.group_executive_viewer,1,0,0,0
+access_absence_errand_refusal_operations,errand refusal operations manager,model_retail_absence_errand_refusal,ar_hr.group_operations_manager,1,1,1,0
+access_absence_streak_hr_user,consecutive absences HR officer,model_retail_absence_streak,hr.group_hr_user,1,1,0,0
+access_absence_streak_hr_manager,consecutive absences HR manager,model_retail_absence_streak,hr.group_hr_manager,1,1,1,1
+access_absence_streak_wizard_hr_user,consecutive absences wizard HR officer,model_retail_absence_streak_wizard,hr.group_hr_user,1,1,1,1
+access_leave_carryover_ceo,unused leave decision general manager,model_retail_leave_carryover,ar_hr.group_ceo,1,0,0,0
+access_leave_carryover_executive_viewer,unused leave decision senior management viewer,model_retail_leave_carryover,ar_hr.group_executive_viewer,1,0,0,0
+access_public_holiday_user,official holidays read,model_retail_public_holiday,base.group_user,1,0,0,0
+access_public_holiday_hr,official holidays HR,model_retail_public_holiday,hr.group_hr_user,1,1,1,1
+access_leave_adjustment_hr_user,leave balance adjustment HR officer,model_retail_leave_adjustment,hr.group_hr_user,1,0,1,0
+access_leave_adjustment_ceo,leave balance adjustment general manager,model_retail_leave_adjustment,ar_hr.group_ceo,1,0,0,0
+access_leave_adjustment_executive_viewer,leave balance adjustment senior management viewer,model_retail_leave_adjustment,ar_hr.group_executive_viewer,1,0,0,0
+access_month_close_fix_absence_hr_user,settle the month close absences HR officer,model_retail_month_close_fix_absence,hr.group_hr_user,1,1,1,0
+access_month_close_fix_absence_ceo,settle the month close absences general manager,model_retail_month_close_fix_absence,ar_hr.group_ceo,1,1,1,0
+access_month_close_fix_absence_operations,settle the month close absences operations manager,model_retail_month_close_fix_absence,ar_hr.group_operations_manager,1,1,1,0

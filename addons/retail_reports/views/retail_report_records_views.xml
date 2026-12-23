@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- «Print on the Letterhead» in the Action menu of every screen that has no report of its
+         own. The rows chosen print with the list's own columns; see
+         wizards/retail_report_records.py for who reads what. -->
+
+    <record id="view_report_records_form" model="ir.ui.view">
+        <field name="name">retail.report.records.form</field>
+        <field name="model">retail.report.records</field>
+        <field name="arch" type="xml">
+            <form string="Print on the Letterhead">
+                <sheet>
+                    <div class="alert alert-info mb-3" role="status">
+                        The rows chosen print with the columns the list shows you, on the company letterhead, grouped by branch with a total for each.
+                    </div>
+                    <group>
+                        <field name="res_model" invisible="1"/>
+                        <field name="title"/>
+                        <field name="row_count"/>
+                        <field name="output_format" widget="radio" options="{'horizontal': true}"/>
+                        <field name="ink" widget="radio" options="{'horizontal': true}"
+                               invisible="output_format != 'pdf'"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary"
+                            icon="fa-print" data-hotkey="q"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_report_records" model="ir.actions.report">
+        <field name="name">Printed List</field>
+        <field name="model">retail.report.records</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">retail_reports.report_records</field>
+        <field name="report_file">retail_reports.report_records</field>
+        <field name="print_report_name">object.title</field>
+        <field name="paperformat_id" ref="paperformat_report_portrait"/>
+    </record>
+
+    <record id="action_print_records_retail_attendance_permission" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_attendance.model_retail_attendance_permission"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_attendance_mission" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_attendance.model_retail_attendance_mission"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_shift_roster" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_attendance.model_retail_shift_roster"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_manual_attendance_request" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_attendance.model_retail_manual_attendance_request"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_attendance_punch" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_attendance.model_retail_attendance_punch"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_overtime_exception" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_attendance.model_retail_overtime_exception"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_employee_transfer" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_hr.model_retail_employee_transfer"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_resignation" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_hr.model_retail_resignation"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_absence_review" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_leave.model_retail_absence_review"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_absence_streak" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_leave.model_retail_absence_streak"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_leave_adjustment" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_leave.model_retail_leave_adjustment"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_leave_carryover" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_leave.model_retail_leave_carryover"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_public_holiday" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_leave.model_retail_public_holiday"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_directive" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_payroll.model_retail_directive"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_final_settlement" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_payroll.model_retail_final_settlement"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_holiday_cash_request" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_payroll.model_retail_holiday_cash_request"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_sick_refund" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_payroll.model_retail_sick_refund"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_wage_change" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_payroll.model_retail_wage_change"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_expense_approval" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_expense_approval.model_retail_expense_approval"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_staffing_request" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_recruitment.model_retail_staffing_request"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_applicant_evaluation" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_recruitment.model_retail_applicant_evaluation"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_probation_review" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_recruitment.model_retail_probation_review"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_retail_applicant_decision" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="ar_recruitment.model_retail_applicant_decision"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_print_records_hr_applicant" model="ir.actions.act_window">
+        <field name="name">Print on the Letterhead</field>
+        <field name="res_model">retail.report.records</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>

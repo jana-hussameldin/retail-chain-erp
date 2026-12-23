@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_shift_assignment_wizard_form" model="ir.ui.view">
+        <field name="name">retail.shift.assignment.wizard.form</field>
+        <field name="model">retail.shift.assignment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assign Shifts by Group">
+                <field name="week_locked" invisible="1"/>
+                <field name="branch_employee_ids" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="department_id" options="{'no_create': True, 'no_open': True}"
+                               context="{'hierarchical_naming': False}"/>
+                        <field name="ordered_by_user_id" options="{'no_open': True}"/>
+                    </group>
+                    <group>
+                        <label for="week_start"/>
+                        <div class="o_row">
+                            <field name="week_start"/>
+                            <field name="week_label" class="text-muted" readonly="1"/>
+                        </div>
+                        <field name="lock_override_reason" invisible="not week_locked"/>
+                    </group>
+                </group>
+                <div class="alert alert-light border mb-2" role="status" invisible="department_id">
+                    Choose the branch: its employees appear below, grouped by the shift and day off
+                    they already have.
+                </div>
+                <field name="line_ids" nolabel="1" invisible="not department_id">
+                    <list editable="bottom" decoration-warning="not shift_type_id">
+                        <field name="sequence" widget="handle"/>
+                        <field name="shift_type_id" placeholder="No shift yet"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="rest_day"/>
+                        <field name="employee_count" string="#" width="50px"/>
+                        <field name="employee_ids" widget="many2many_tags"
+                               domain="[('id', 'in', parent.branch_employee_ids)]"
+                               options="{'no_create': True}"/>
+                    </list>
+                </field>
+                <p class="text-muted small" invisible="not department_id">
+                    Everyone appears in exactly one row. A row without a shift stays unscheduled.
+                </p>
+                <div class="alert alert-warning" role="alert" invisible="not pending_note">
+                    <field name="pending_note" readonly="1" nolabel="1"/>
+                </div>
+                <notebook invisible="not department_id">
+                    <page string="More options" name="options">
+                        <group>
+                            <group>
+                                <field name="repeat_until"/>
+                                <field name="overwrite"/>
+                            </group>
+                            <group>
+                                <field name="supervisor_ids" widget="many2many_tags"
+                                       domain="[('id', 'in', branch_employee_ids)]"
+                                       options="{'no_create': True}"/>
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_apply" type="object" string="Save the assignment"
+                            class="btn-primary"/>
+                    <!-- One press for a week like the last. -->
+                    <button name="action_copy_previous_week" type="object"
+                            string="Copy last week as it is" class="btn-secondary"
+                            icon="fa-clone" invisible="not department_id"
+                            confirm="Copy every day of last week onto this week for the whole branch?"/>
+                    <!-- HR's alone: operations reach this screen too, but the day-by-day one
+                         writes the roster as its user, without the sudo this one runs under. -->
+                    <button name="action_open_day_by_day" type="object"
+                            string="Day by day" class="btn-link" icon="fa-th" groups="hr.group_hr_user"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_shift_assignment_wizard" model="ir.actions.act_window">
+        <field name="name">Assign Shifts</field>
+        <field name="res_model">retail.shift.assignment.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

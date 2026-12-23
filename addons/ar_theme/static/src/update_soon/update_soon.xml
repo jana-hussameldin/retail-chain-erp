@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ar_theme.UpdateSoonBanner">
+        <div t-if="notice.id" class="rc-update-soon" role="status" t-ref="bar">
+            <span class="rc-update-soon__icon" aria-hidden="true"><i class="fa fa-wrench"/></span>
+            <span class="rc-update-soon__text" t-esc="message"/>
+            <span t-if="left > 0" class="rc-update-soon__left" t-esc="countdown"/>
+            <button type="button" class="rc-update-soon__ok" t-on-click="dismiss">Got it</button>
+        </div>
+    </t>
+
+</templates>

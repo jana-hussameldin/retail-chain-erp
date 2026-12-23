@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_attendance_report_form" model="ir.ui.view">
+        <field name="name">retail.attendance.report.form</field>
+        <field name="model">retail.attendance.report</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Report">
+                <sheet>
+                    <div class="alert alert-info mb-3" role="status">
+                        Presence, absence, lateness, forgotten punches, permissions and the days
+                        deducted, per employee and per branch, for the financial month (21st to
+                        20th) -- the same figures payroll takes its attendance deductions from.
+                    </div>
+                    <group>
+                        <group string="Period" name="period">
+                            <label for="date_from" string="From - To"/>
+                            <div class="o_row" name="period_row">
+                                <field name="date_from" class="oe_inline"/>
+                                <i class="oi oi-arrow-right mx-2 text-muted" title="to"/>
+                                <field name="date_to" class="oe_inline"/>
+                            </div>
+                            <div class="d-flex gap-2" name="period_buttons" colspan="2">
+                                <button name="action_previous_month" type="object"
+                                        string="Previous Month" class="btn-secondary btn-sm"
+                                        icon="fa-chevron-left"/>
+                                <button name="action_current_month" type="object"
+                                        string="Current Month" class="btn-secondary btn-sm"
+                                        icon="fa-calendar-check-o"/>
+                            </div>
+                            <field name="detail" widget="radio"/>
+                        </group>
+                        <group string="Branches and Employees" name="scope">
+                            <field name="branch_domain" invisible="1"/>
+                            <field name="employee_domain" invisible="1"/>
+                            <field name="department_ids" widget="many2many_tags"
+                                   options="{'no_create': True}" domain="branch_domain"
+                                   context="{'hierarchical_naming': False}"
+                                   placeholder="All branches"/>
+                            <field name="employee_ids" widget="many2many_tags"
+                                   options="{'no_create': True}" domain="employee_domain"
+                                   placeholder="Every employee of the chosen branches"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary"
+                            icon="fa-print" data-hotkey="q"/>
+                    <button name="action_preview" type="object" string="Preview"
+                            class="btn-secondary" icon="fa-eye"/>
+                    <button name="action_view_days" type="object" string="Attendance Days"
+                            class="btn-secondary" icon="fa-list"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_attendance_report" model="ir.actions.act_window">
+        <field name="name">Attendance Report</field>
+        <field name="res_model">retail.attendance.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="paperformat_attendance_monthly" model="report.paperformat">
+        <field name="name">Attendance Report</field>
+        <field name="format">A4</field>
+        <!-- Landscape for the branch closing summary's sixteen columns (T31). -->
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">32</field>
+        <field name="margin_bottom">16</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">26</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_attendance_monthly" model="ir.actions.report">
+        <field name="name">Attendance Report</field>
+        <field name="model">retail.attendance.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ar_attendance.report_attendance_monthly</field>
+        <field name="report_file">ar_attendance.report_attendance_monthly</field>
+        <field name="print_report_name">'Attendance %s to %s' % (object.date_from, object.date_to)</field>
+        <field name="paperformat_id" ref="paperformat_attendance_monthly"/>
+    </record>
+
+    <!-- The figures of one row (an employee, a branch or the whole report), a dash for nothing. -->
+    <template id="report_attendance_monthly_figures">
+        <td class="text-center" t-out="row['workdays']"/>
+        <td t-att-class="'text-center' if row['rest'] else 'text-center rc-muted'"
+            t-out="row['rest'] or '-'"/>
+        <td class="text-center" t-out="row['present']"/>
+        <td t-att-class="'text-center rc-bad' if row['absent'] else 'text-center rc-muted'"
+            t-out="row['absent'] or '-'"/>
+        <td t-att-class="'text-center rc-bad' if row['unexcused'] else 'text-center rc-muted'"
+            t-out="row['unexcused'] or '-'"/>
+        <td t-att-class="'text-center rc-warn' if row['no_roster'] else 'text-center rc-muted'"
+            t-out="row['no_roster'] or '-'"/>
+        <td t-att-class="'text-center' if row['away'] else 'text-center rc-muted'"
+            t-out="row['away'] or '-'"/>
+        <td t-att-class="'text-center rc-warn' if row['late'] else 'text-center rc-muted'">
+            <t t-if="row['late']">
+                <span t-out="row['late']"/>
+                <div class="rc-muted" style="font-size: 8px"><t t-out="row['late_minutes']"/> <span>min</span></div>
+            </t>
+            <t t-else="">-</t>
+        </td>
+        <td t-att-class="'text-center rc-warn' if row['missing'] else 'text-center rc-muted'"
+            t-out="row['missing'] or '-'"/>
+        <td t-att-class="'text-center' if row['overtime'] else 'text-center rc-muted'"
+            t-out="'%g' % round(row['overtime'], 2) if row['overtime'] else '-'"/>
+        <td t-att-class="'text-center rc-bad' if row['deduction_days'] else 'text-center rc-muted'"
+            t-out="'%g' % round(row['deduction_days'], 2) if row['deduction_days'] else '-'"/>
+        <td t-att-class="'text-center rc-bad' if row['workdays'] and row['rate'] &lt; 80 else 'text-center'">
+            <t t-if="row['workdays']"><t t-out="row['rate']"/>%</t>
+            <t t-else="">-</t>
+        </td>
+    </template>
+
+    <template id="report_attendance_monthly">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <t t-set="sheet" t-value="sheets[doc.id]"/>
+                    <t t-set="company" t-value="env.company"/>
+                    <t t-set="printed_on" t-value="sheet['printed_on']"/>
+                    <t t-set="department_line">Human Resources - Attendance</t>
+                    <t t-call="ar_hr.retail_report_letterhead"/>
+                    <t t-set="totals" t-value="sheet['totals']"/>
+                    <div class="page rc-report">
+                        <p class="rc-title">Monthly Attendance Report</p>
+                        <div class="rc-sub" style="margin-bottom: 4px">
+                            <span>Period</span>:
+                            <strong t-out="doc.date_from" t-options="{'widget': 'date'}"/> -
+                            <strong t-out="doc.date_to" t-options="{'widget': 'date'}"/>
+                            <span> | </span><span>Scope</span>: <strong t-out="sheet['scope']"/>
+                        </div>
+
+                        <table class="rc-cards">
+                            <tr>
+                                <td class="rc-card"><div class="rc-label">Employees</div>
+                                    <div class="rc-value" t-out="totals['employees']"/></td>
+                                <td class="rc-card"><div class="rc-label">Attendance rate</div>
+                                    <div class="rc-value"><t t-out="totals['rate']"/>%</div></td>
+                                <td class="rc-card"><div class="rc-label">Days absent</div>
+                                    <div class="rc-value rc-bad" t-out="totals['absent']"/></td>
+                                <td class="rc-card"><div class="rc-label">Times late</div>
+                                    <div class="rc-value rc-warn" t-out="totals['late']"/></td>
+                                <td class="rc-card"><div class="rc-label">Forgotten punches</div>
+                                    <div class="rc-value rc-warn" t-out="totals['missing']"/></td>
+                                <td class="rc-card"><div class="rc-label">Days of pay deducted</div>
+                                    <div class="rc-value rc-bad" t-out="'%g' % round(totals['deduction_days'], 2)"/></td>
+                            </tr>
+                        </table>
+
+                        <p class="rc-muted" t-if="totals['no_roster']" style="margin: 2px 0 6px">
+                            <t t-out="totals['no_roster']"/> <span>work days had no punch and no roster entry, so they were not judged as absences and nothing was deducted for them. They become absences once HR enters the branch's roster.</span>
+                        </p>
+
+                        <table class="rc-table" style="font-size: 10px">
+                            <thead>
+                                <tr>
+                                    <th t-if="doc.detail == 'employees'" style="width: 4%">#</th>
+                                    <th t-if="doc.detail == 'employees'" style="width: 9%">Code</th>
+                                    <th><t t-if="doc.detail == 'employees'">Employee</t><t t-else="">Branch</t></th>
+                                    <th t-if="doc.detail == 'employees'">Job</th>
+                                    <th class="text-center">Work Days</th>
+                                    <th class="text-center">Rest days</th>
+                                    <th class="text-center">Present</th>
+                                    <th class="text-center">Absent</th>
+                                    <th class="text-center">Absent Without Permission</th>
+                                    <th class="text-center">No Roster</th>
+                                    <th class="text-center">Leave &amp; Errands</th>
+                                    <th class="text-center">Late</th>
+                                    <th class="text-center">Forgotten Punches</th>
+                                    <th class="text-center">Overtime Hours</th>
+                                    <th class="text-center">Days Deducted</th>
+                                    <th class="text-center">Attendance %</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-if="not sheet['branches']">
+                                    <td colspan="16" class="text-center rc-muted">No attendance days in this period.</td>
+                                </tr>
+                                <t t-foreach="sheet['branches']" t-as="branch">
+                                    <t t-if="doc.detail == 'employees'">
+                                        <tr class="rc-branch"><td colspan="16" t-out="branch['name']"/></tr>
+                                        <tr t-foreach="branch['people']" t-as="person"
+                                            t-att-class="'rc-zebra' if person_index % 2 else None"
+                                            style="page-break-inside: avoid">
+                                            <td t-out="person_index + 1"/>
+                                            <td t-out="person['code']"/>
+                                            <td t-out="person['name']"/>
+                                            <td t-out="person['job']"/>
+                                            <t t-call="ar_attendance.report_attendance_monthly_figures">
+                                                <t t-set="row" t-value="person"/>
+                                            </t>
+                                        </tr>
+                                    </t>
+                                    <tr class="rc-subtotal">
+                                        <td t-att-colspan="4 if doc.detail == 'employees' else 1">
+                                            <t t-if="doc.detail == 'employees'">Branch total</t>
+                                            <t t-else="" t-out="branch['name']"/>
+                                        </td>
+                                        <t t-call="ar_attendance.report_attendance_monthly_figures">
+                                            <t t-set="row" t-value="branch"/>
+                                        </t>
+                                    </tr>
+                                </t>
+                                <tr class="rc-total" t-if="sheet['branches']">
+                                    <td t-att-colspan="4 if doc.detail == 'employees' else 1">All branches</td>
+                                    <t t-call="ar_attendance.report_attendance_monthly_figures">
+                                        <t t-set="row" t-value="totals"/>
+                                    </t>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p class="rc-muted" style="margin-top: 6px">
+                            Work days are every day of the period up to today, less the weekly rest
+                            day (the roster's, or the branch's when nothing was rostered) and approved
+                            leave and errands, inside each person's employment; the attendance rate is
+                            the days present out of them. Late counts arrivals after the shift's grace
+                            period, with the minutes beneath. Absent without permission are the absences
+                            HR did not accept as excused, whoever recorded them. Overtime
+                            is the hours put forward or approved. Days deducted are what the month's
+                            payslip takes for absence, lateness and forgotten
+                            punches. Reviewed by HR, then approved by the General Manager.
+                        </p>
+                        <!-- The three boxes as the other reports print them: the two managers
+                             sign by hand, so their boxes say where, rather than stand empty
+                             and read as two names that failed to load. -->
+                        <table style="width: 100%; margin-top: 14px; border-collapse: collapse; page-break-inside: avoid">
+                            <tr>
+                                <td style="border: 1px solid #000000; text-align: center; padding: 6px; width: 33%; background: #d9d9d9; font-weight: bold">Prepared by</td>
+                                <td style="border: 1px solid #000000; text-align: center; padding: 6px; width: 33%; background: #d9d9d9; font-weight: bold">HR Manager</td>
+                                <td style="border: 1px solid #000000; text-align: center; padding: 6px; width: 33%; background: #d9d9d9; font-weight: bold">General Manager</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid #000000; text-align: center; padding: 6px; width: 33%; height: 60px; vertical-align: bottom">
+                                    <div t-out="sheet['prepared_by']"/>
+                                    <div class="rc-muted" t-out="sheet['printed_on']" t-options="{'widget': 'date'}"/>
+                                </td>
+                                <td style="border: 1px solid #000000; text-align: center; padding: 6px; width: 33%; height: 60px; vertical-align: bottom">
+                                    <div class="rc-muted">Signature and date</div>
+                                </td>
+                                <td style="border: 1px solid #000000; text-align: center; padding: 6px; width: 33%; height: 60px; vertical-align: bottom">
+                                    <div class="rc-muted">Signature and date</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- A button on the attendance screens rather than a menu entry: for the operations
+         manager the menu was the only entry of its dropdown. On the screens each of them
+         already works from (HR's days and check in / out, the branch's Today and Days tabs,
+         the overtime list operations decides), and the report itself still narrows every
+         branch to the reader's own. -->
+    <menuitem id="menu_attendance_report" name="Attendance Report"
+              parent="ar_attendance.menu_attendance_group" action="action_attendance_report"
+              groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"
+              active="0"
+              sequence="7"/>
+
+    <record id="view_daily_attendance_list_report_button" model="ir.ui.view">
+        <field name="name">ar.daily.attendance.list.report.button</field>
+        <field name="model">ar.daily.attendance</field>
+        <field name="inherit_id" ref="ar_attendance.view_daily_attendance_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="%(ar_attendance.action_attendance_report)d" type="action"
+                            string="Attendance Report" icon="fa-print" class="btn-secondary"
+                            display="always"
+                            groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_attendance_day_list_report_button" model="ir.ui.view">
+        <field name="name">retail.attendance.day.list.report.button</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_day_list"/>
+        <field name="arch" type="xml">
+            <!-- Into the list's own header: a second <header> hid the first, and with it «New»
+                 for a new employee's day. -->
+            <xpath expr="//list/header" position="inside">
+                <button name="%(ar_attendance.action_attendance_report)d" type="action"
+                        string="Attendance Report" icon="fa-print" class="btn-secondary"
+                        display="always"
+                        groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The branch closing summary (change 14), on the close itself: HR reviews it, then the
+         General Manager. Here rather than on the close's own view, which loads before the
+         report's action exists. -->
+    <record id="view_attendance_month_close_form_summary_button" model="ir.ui.view">
+        <field name="name">retail.attendance.month.close.form.summary.button</field>
+        <field name="model">retail.attendance.month.close</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_month_close_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_reopen']" position="before">
+                <button name="%(ar_attendance.action_attendance_report)d" type="action"
+                        string="Branch Summary" icon="fa-print" class="btn-secondary"
+                        groups="hr.group_hr_user,ar_hr.group_ceo"
+                        context="{'default_date_from': date_from, 'default_date_to': date_to, 'default_department_ids': [department_id] if department_id else []}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_attendance_overtime_list_report_button" model="ir.ui.view">
+        <field name="name">hr.attendance.overtime.list.report.button</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="ar_attendance.view_attendance_overtime_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/header" position="inside">
+                <button name="%(ar_attendance.action_attendance_report)d" type="action"
+                        string="Attendance Report" icon="fa-print" class="btn-secondary"
+                        display="always"
+                        groups="hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

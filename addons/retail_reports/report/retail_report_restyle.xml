@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- The two reports that were printing before this module existed, moved onto the shared
+         layout from here (by inheritance, so the modules that own them do not depend on this
+         one). Their figures and their own tables are untouched: only the stylesheet, the
+         letterhead and the footer become the shared ones. -->
+
+    <!-- ar_hr's letterhead, called by the attendance report (and whatever calls it next). -->
+    <template id="letterhead_shared" inherit_id="ar_hr.retail_report_letterhead">
+        <xpath expr="//style" position="replace">
+            <t t-call="retail_reports.report_styles"/>
+        </xpath>
+        <xpath expr="//div[hasclass('header')]" position="replace">
+            <t t-call="retail_reports.report_letterhead"/>
+        </xpath>
+        <xpath expr="//div[hasclass('footer')]" position="replace"/>
+    </template>
+
+    <!-- The monthly payroll, deductions and advances report carried a copy of the letterhead
+         and a stylesheet of its own. The shared styles come after it, so the black and white
+         they print in wins over its own colours; its layout stays its own. -->
+    <template id="salary_charge_shared" inherit_id="ar_payroll.report_salary_charge_monthly">
+        <xpath expr="//style" position="after">
+            <t t-call="retail_reports.report_styles"/>
+        </xpath>
+        <xpath expr="//div[hasclass('header')]" position="replace">
+            <t t-set="printed_on" t-value="sheet['printed_on']"/>
+            <t t-set="department_line">Human Resources - Payroll</t>
+            <t t-set="confidential">Confidential: salary data. For the people who sign it.</t>
+            <t t-call="retail_reports.report_letterhead"/>
+        </xpath>
+        <xpath expr="//div[hasclass('footer')]" position="replace"/>
+    </template>
+
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sick_refund_list" model="ir.ui.view">
+        <field name="name">retail.sick.refund.list</field>
+        <field name="model">retail.sick.refund</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-warning="state == 'due'" decoration-muted="state == 'received'">
+                <field name="employee_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount" sum="Total"/>
+                <field name="state" widget="badge" decoration-warning="state == 'due'"
+                       decoration-success="state == 'received'"/>
+                <field name="received_on" optional="show"/>
+                <field name="note" optional="show"/>
+                <button name="action_received" type="object" string="Received" icon="fa-check"
+                        invisible="state != 'due'" groups="hr.group_hr_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sick_refund" model="ir.actions.act_window">
+        <field name="name">Sick Pay to Recover</field>
+        <field name="res_model">retail.sick.refund</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_due': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_rc_done">Nothing to recover</p>
+            <p>When the company pays an insured employee in full through sick leave (Company &gt;
+               Payroll), what social insurance will compensate is listed here until the employee
+               hands it back.</p>
+        </field>
+    </record>
+
+    <record id="view_sick_refund_search" model="ir.ui.view">
+        <field name="name">retail.sick.refund.search</field>
+        <field name="model">retail.sick.refund</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <filter name="due" string="Owed" domain="[('state', '=', 'due')]"/>
+                <filter name="received" string="Received" domain="[('state', '=', 'received')]"/>
+            </search>
+        </field>
+    </record>
+
+    <menuitem id="menu_sick_refund" name="Sick Pay to Recover"
+              parent="payroll.payroll_menu_root" action="action_sick_refund"
+              groups="hr.group_hr_user,ar_hr.group_finance_manager" sequence="45"/>
+
+    <!-- The switch, on the company: off until the company insures its people. -->
+    <record id="view_company_form_sick_full_pay" model="ir.ui.view">
+        <field name="name">res.company.form.sick.full.pay</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <!-- On the group's root company only: payroll reads these from there, and the
+                     same boxes on a branch company changed nothing. -->
+                <page string="Payroll" name="retail_payroll" invisible="parent_id">
+                    <group>
+                        <field name="retail_sick_full_pay_insured"/>
+                    </group>
+                    <group string="Attendance Month">
+                        <field name="retail_require_closed_month"/>
+                        <div class="text-muted" colspan="2">
+                            Off: a payslip may be confirmed while its attendance month is still
+                            open, and is permanently stamped as having been, so the accountant
+                            can tell which settled months rested on figures that could still
+                            have moved. On: confirming is refused instead. Turn it on once
+                            closing the attendance month every month is part of the routine.
+                        </div>
+                    </group>
+                    <group string="Income Tax the Company Bears">
+                        <field name="retail_tax_gross_up"/>
+                        <div class="text-muted" colspan="2">
+                            Law 91/2005 counts a tax the company pays on an employee's behalf as
+                            part of that employee's taxable income, so strictly the tax is
+                            computed on the pay plus the tax itself. This changes only what the
+                            company declares and remits; the employee's net is the same either
+                            way. Off until the accountant confirms which treatment to use.
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

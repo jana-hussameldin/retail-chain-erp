@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_attendance_permission_list" model="ir.ui.view">
+        <field name="name">retail.attendance.permission.list</field>
+        <field name="model">retail.attendance.permission</field>
+        <field name="arch" type="xml">
+            <list string="Permissions" decoration-muted="state == 'refused'" js_class="retail_quick_list"
+                  decoration-success="state == 'approved'">
+                <!-- On the rows ticked: one click for a day's queue, not open, approve, back for each. -->
+                <header>
+                    <button name="action_approve_request" type="object" string="Approve" class="btn-primary"
+                            groups="hr.group_hr_user"/>
+                </header>
+                <field name="date"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="kind"/>
+                <field name="minutes" optional="hide"/>
+                <field name="reason" optional="hide"/>
+                <field name="approved_by" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'requested'"
+                       decoration-success="state == 'approved'"
+                       decoration-danger="state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_attendance_permission_form" model="ir.ui.view">
+        <field name="name">retail.attendance.permission.form</field>
+        <field name="model">retail.attendance.permission</field>
+        <field name="arch" type="xml">
+            <form string="Permission">
+                <header>
+                    <button name="action_approve_request" type="object" string="Approve"
+                            class="btn-primary" groups="hr.group_hr_user"
+                            invisible="state != 'requested'"/>
+                    <!-- Whoever records permissions undoes one recorded by mistake; the readers
+                         (operations, the GM, the owner, the CCO) and the person himself only
+                         read, so the button is not theirs to press and fail on. -->
+                    <button name="action_refuse" type="object" string="Refuse"
+                            groups="hr.group_hr_user"
+                            invisible="state != 'approved'"/>
+                    <button name="action_refuse" type="object" string="Refuse"
+                            groups="hr.group_hr_user" invisible="state != 'requested'"/>
+                    <button name="action_reset_to_approved" type="object" string="Reinstate"
+                            groups="hr.group_hr_user"
+                            invisible="state != 'refused'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="approved,refused"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="status" invisible="state != 'approved'">
+                        Recorded, and already counted: nobody has to approve it, so the day this
+                        covers reflects it as soon as it is saved.
+                    </div>
+                    <div class="alert alert-warning" role="status" invisible="state != 'requested'">
+                        Asked for, and waiting for HR: it takes nothing off the day until an HR
+                        officer approves it.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state == 'refused'"/>
+                            <field name="department_id"/>
+                            <field name="date" readonly="state == 'refused'"/>
+                        </group>
+                        <group>
+                            <field name="kind" readonly="state == 'refused'"/>
+                            <field name="minutes" readonly="state == 'refused'"/>
+                            <field name="approved_by"/>
+                            <field name="approved_on"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="status" invisible="not employee_id or not date">
+                        <field name="retail_balance_sentence" nolabel="1" class="oe_inline fw-bold"/>
+                    </div>
+                    <group string="Reason">
+                        <field name="reason" nolabel="1" readonly="state == 'refused'"
+                               placeholder="Why the employee asked, in words somebody reviewing this months from now can act on."/>
+                    </group>
+                    <group string="Why Refused" invisible="state == 'approved'">
+                        <field name="refusal_reason" nolabel="1"
+                               placeholder="Required before a permission can be refused."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_permission_search" model="ir.ui.view">
+        <field name="name">retail.attendance.permission.search</field>
+        <field name="model">retail.attendance.permission</field>
+        <field name="arch" type="xml">
+            <search string="Permissions">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date"/>
+                <filter name="filter_requested" string="Waiting for HR"
+                        domain="[('state', '=', 'requested')]"/>
+                <filter name="filter_approved" string="Approved"
+                        domain="[('state', '=', 'approved')]"/>
+                <filter name="filter_refused" string="Refused"
+                        domain="[('state', '=', 'refused')]"/>
+                <separator/>
+                <filter name="filter_mine" string="Mine"
+                        domain="[('employee_id.user_id', '=', uid)]"/>
+                <filter name="filter_recorded_by_me" string="Recorded by me"
+                        domain="[('approved_by', '=', uid)]"/>
+                <separator/>
+                <!-- The financial month, 21st to 20th, like payroll and every count in the
+                     attendance engine. -->
+                <filter name="filter_this_month" string="This financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_this_month_previous" string="Previous financial month"
+                        domain="[('date', '&gt;=', ((context_today() + relativedelta(days=-20)) + relativedelta(months=-1, day=21)).strftime('%Y-%m-%d')), ('date', '&lt;', ((context_today() + relativedelta(days=-20)) + relativedelta(day=21)).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Department"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_attendance_permission" model="ir.actions.act_window">
+        <field name="name">Permissions</field>
+        <field name="res_model">retail.attendance.permission</field>
+        <field name="view_mode">list,form</field>
+        <!-- One screen with Official Errands: the two tabs at the top. -->
+        <field name="context">{'search_default_filter_this_month': 1, 'retail_quick_months': 1,
+                               'retail_quick_month_filters': ['filter_this_month', 'filter_this_month_previous'],
+                               'retail_quick_filters': ['filter_mine'],
+                               'retail_quick_tones': {'filter_mine': ['fa-user', 'plain']},
+                               'retail_quick_summary': 1,
+                               'retail_quick_switch': ['ar_attendance.action_attendance_permission', 'ar_attendance.action_attendance_mission'],
+                               'retail_quick_switch_current': 'ar_attendance.action_attendance_permission'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Record a permission</p>
+            <p>
+                A permission is a named person recording that a named employee may arrive late or
+                leave early on a named day. It counts the moment it is saved -- there is no
+                approval step -- so until one is recorded, minutes outside the shift are measured
+                as a violation, because nothing was recorded for them.
+            </p>
+        </field>
+    </record>
+
+    <!-- Somebody whose requests go to HR asks for his own here. The model decides what his
+         save becomes: a request, and only for himself. -->
+    <record id="action_my_attendance_permission" model="ir.actions.act_window">
+        <field name="name">My Permissions</field>
+        <field name="res_model">retail.attendance.permission</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+        <field name="context">{'retail_my_request': 1,
+                               'retail_quick_switch': ['ar_attendance.action_my_attendance_permission', 'ar_attendance.action_my_attendance_mission'],
+                               'retail_quick_switch_current': 'ar_attendance.action_my_attendance_permission'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ask for a permission</p>
+            <p>
+                Arriving late or leaving early on a given day. Your request goes to HR, and counts
+                once an HR officer approves it.
+            </p>
+        </field>
+    </record>
+
+    <!-- The one "Permissions and Errands" entry: the team screen for those who record
+         permissions, the person's own requests for everybody else. Two screens behind one
+         entry rather than one screen with the domain dropped, so nobody reads more than the
+         screen he had before: the record rules let a supervisor read his reports' permissions,
+         which the team screen was never meant to show him. -->
+    <record id="action_permissions_and_errands" model="ir.actions.server">
+        <field name="name">Permissions and Errands</field>
+        <field name="model_id" ref="model_retail_attendance_permission"/>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = model._retail_entry_action()</field>
+    </record>
+
+</odoo>

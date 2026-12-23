@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Deductions, advances and violations on «حلّ مشاكل قفل الشهر»: amber. The month closes
+         over them; its payslips wait for them. -->
+    <record id="view_month_close_fix_form_payroll" model="ir.ui.view">
+        <field name="name">retail.month.close.fix.form.payroll</field>
+        <field name="model">retail.month.close.fix</field>
+        <field name="inherit_id" ref="ar_attendance.view_month_close_fix_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='chip_unmatched']" position="after">
+                <div name="chip_charge">
+                    <div class="o_rc_fix_chip o_rc_fix_pay" invisible="not charge_count">
+                        <div>
+                            <div class="o_rc_fix_title">Deductions and advances waiting for approval</div>
+                            <div class="o_rc_fix_tag">Holds the payslips</div>
+                        </div>
+                        <field name="charge_count" class="o_rc_fix_figure"/>
+                    </div>
+                    <div class="o_rc_fix_chip o_rc_fix_done" invisible="charge_count">
+                        <div>
+                            <div class="o_rc_fix_title">Deductions and advances waiting for approval</div>
+                            <div class="o_rc_fix_tag">Done ✓</div>
+                        </div>
+                        <span class="o_rc_fix_figure" t-translation="off">0</span>
+                    </div>
+                </div>
+                <div name="chip_violation">
+                    <div class="o_rc_fix_chip o_rc_fix_pay" invisible="not violation_count">
+                        <div>
+                            <div class="o_rc_fix_title">Violations waiting for approval</div>
+                            <div class="o_rc_fix_tag">Holds the payslips</div>
+                        </div>
+                        <field name="violation_count" class="o_rc_fix_figure"/>
+                    </div>
+                    <div class="o_rc_fix_chip o_rc_fix_done" invisible="violation_count">
+                        <div>
+                            <div class="o_rc_fix_title">Violations waiting for approval</div>
+                            <div class="o_rc_fix_tag">Done ✓</div>
+                        </div>
+                        <span class="o_rc_fix_figure" t-translation="off">0</span>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='unmatched']" position="before">
+                <page string="Deductions and advances" name="charge" invisible="not charge_count">
+                    <div class="o_rc_fix_bar">
+                        <div class="o_rc_fix_all">
+                            <field name="charge_select_all" nolabel="1"/>
+                            <label for="charge_select_all" string="Select all"/>
+                        </div>
+                        <field name="charge_reason" nolabel="1" class="o_rc_fix_reason"
+                               placeholder="Reason for refusing (needed to refuse)"/>
+                        <button name="action_fix_approve" type="object" string="Approve the ticked"
+                                class="btn btn-sm o_rc_fix_ok" context="{'retail_fix_kind': 'charge'}"/>
+                        <button name="action_fix_refuse" type="object" string="Refuse the ticked"
+                                class="btn btn-sm o_rc_fix_no" context="{'retail_fix_kind': 'charge'}"/>
+                        <button name="action_fix_remind" type="object" string="Remind the others"
+                                icon="fa-bell-o" class="btn btn-sm btn-link"
+                                context="{'retail_fix_kind': 'charge'}"/>
+                    </div>
+                    <field name="charge_line_ids" nolabel="1" class="o_rc_fix_rows">
+                        <list editable="bottom" create="0" delete="0" no_open="1"
+                              decoration-muted="not decide">
+                            <field name="charge_id" column_invisible="1"/>
+                            <field name="decide" column_invisible="1"/>
+                            <field name="may_refuse" column_invisible="1"/>
+                            <field name="selected" nolabel="1" readonly="not decide" width="32px"/>
+                            <field name="employee_id" readonly="1" options="{'no_open': True}"/>
+                            <field name="day" readonly="1"/>
+                            <field name="charge_type" readonly="1"/>
+                            <field name="amount" readonly="1"/>
+                            <field name="holder" readonly="1" widget="badge"/>
+                            <field name="note" readonly="1"/>
+                            <button name="action_fix_line_approve" type="object" string="Approve"
+                                    class="btn-sm o_rc_fix_ok" invisible="decide != 'approve'"/>
+                            <button name="action_fix_line_refuse" type="object" string="Refuse"
+                                    class="btn-sm o_rc_fix_no" invisible="not may_refuse"/>
+                            <button name="action_fix_line_remind" type="object" string="Remind"
+                                    icon="fa-bell-o" class="btn-sm btn-link" invisible="decide"/>
+                        </list>
+                    </field>
+                    <p class="o_rc_fix_rules">Each entry is signed by HR, and an advance above the limit, or an HR officer's own, by the General Manager too: the row signs the step you hold. Nobody signs their own entry, and HR does not sign what it recorded itself.</p>
+                </page>
+                <page string="Violations" name="violation" invisible="not violation_count">
+                    <div class="o_rc_fix_bar">
+                        <div class="o_rc_fix_all">
+                            <field name="violation_select_all" nolabel="1"/>
+                            <label for="violation_select_all" string="Select all"/>
+                        </div>
+                        <field name="violation_reason" nolabel="1" class="o_rc_fix_reason"
+                               placeholder="Reason for refusing (needed to refuse)"/>
+                        <button name="action_fix_approve" type="object" string="Approve the ticked"
+                                class="btn btn-sm o_rc_fix_ok" context="{'retail_fix_kind': 'violation'}"/>
+                        <button name="action_fix_refuse" type="object" string="Refuse the ticked"
+                                class="btn btn-sm o_rc_fix_no" context="{'retail_fix_kind': 'violation'}"/>
+                        <button name="action_fix_remind" type="object" string="Remind the others"
+                                icon="fa-bell-o" class="btn btn-sm btn-link"
+                                context="{'retail_fix_kind': 'violation'}"/>
+                    </div>
+                    <field name="violation_line_ids" nolabel="1" class="o_rc_fix_rows">
+                        <list editable="bottom" create="0" delete="0" no_open="1"
+                              decoration-muted="not decide">
+                            <field name="violation_id" column_invisible="1"/>
+                            <field name="decide" column_invisible="1"/>
+                            <field name="may_refuse" column_invisible="1"/>
+                            <field name="selected" nolabel="1" readonly="not decide" width="32px"/>
+                            <field name="employee_id" readonly="1" options="{'no_open': True}"/>
+                            <field name="day" readonly="1"/>
+                            <field name="violation_type" readonly="1"/>
+                            <field name="penalty_summary" readonly="1"/>
+                            <field name="holder" readonly="1" widget="badge"/>
+                            <field name="note" readonly="1"/>
+                            <button name="action_fix_line_approve" type="object" string="Approve"
+                                    class="btn-sm o_rc_fix_ok" invisible="decide != 'approve'"/>
+                            <button name="action_fix_line_refuse" type="object" string="Refuse"
+                                    class="btn-sm o_rc_fix_no" invisible="not may_refuse"/>
+                            <button name="action_fix_line_remind" type="object" string="Remind"
+                                    icon="fa-bell-o" class="btn-sm btn-link" invisible="decide"/>
+                        </list>
+                    </field>
+                    <p class="o_rc_fix_rules">HR approves or refuses a violation, whatever its penalty, here or on the violation itself.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

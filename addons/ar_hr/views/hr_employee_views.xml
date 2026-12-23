@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_employee_form_retail" model="ir.ui.view">
+        <field name="name">hr.employee.form.retail</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+
+            <!-- The date the contract overview opens with is the day they joined: hire_date is
+                 copied into it, so it says so. -->
+            <xpath expr="//label[@for='contract_date_start']" position="attributes">
+                <attribute name="string">Hire Date</attribute>
+            </xpath>
+
+            <!-- Still with us or not, first thing on the card. -->
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <field name="retail_employment_status" widget="badge"
+                       decoration-success="retail_employment_status == 'working'"
+                       decoration-warning="retail_employment_status == 'leaving'"
+                       decoration-danger="retail_employment_status == 'left'"/>
+            </xpath>
+
+            <!-- Sits right above National ID: ticking it is what waives both the 14-digit check
+                 and the requirement to fill it in at all. -->
+            <xpath expr="//group[@name='citizenship']/field[@name='identification_id']" position="before">
+                <field name="is_foreign_worker"/>
+            </xpath>
+
+            <!-- Mirrors _check_national_id_is_present so the asterisk appears and the form blocks
+                 before a save round-trip. The constraint is what actually guarantees it; this is
+                 the same rule restated for the person typing. -->
+            <xpath expr="//group[@name='citizenship']/field[@name='identification_id']" position="attributes">
+                <attribute name="required">not is_foreign_worker and not id</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='private_phone']" position="after">
+                <field name="secondary_phone" widget="phone"/>
+            </xpath>
+
+            <!-- The model no longer refuses an employee without a number, so that Odoo's own
+                 "Create Employee" button on a user can work: it writes the record first and
+                 leaves the details to you. Somebody filling this form in, though, is entering the
+                 details, and has no reason to leave it blank, so the requirement lives here.
+                 Anyone who does end up without a number gets a reminder from
+                 _sync_missing_phone_reminders rather than being quietly forgotten.
+
+                 `not id`, so it applies to a record being CREATED and not to one that already
+                 exists. That distinction is load-bearing. Ten employees were imported from the
+                 biometric terminal with a name and a badge and nothing else, which the model
+                 allows on purpose. Marking the field required on saved records too made those
+                 records impossible to open: the form demanded data that could only be supplied
+                 through the form. HR could see the reminder saying a number was missing and had
+                 no way to act on it.
+
+                 The same reasoning applies to the card number above. Neither guarantee is lost:
+                 the format checks still reject a wrong value, and the reminder activities still
+                 track every gap. -->
+            <xpath expr="//field[@name='private_phone']" position="attributes">
+                <attribute name="required">not id</attribute>
+            </xpath>
+
+            <!-- Every immigration document now lives in the Foreign Documents tab. Leaving hr's
+                 flat permit and visa fields visible would give HR two places to record the same
+                 thing, and only one of the two is watched by the reminder job.
+                 Reached through a child field because the group carries no name, and Odoo refuses
+                 'string' as an inheritance selector. -->
+            <xpath expr="//field[@name='permit_no']/ancestor::group[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Only relevant for foreign workers; is_foreign_worker is read from the Personal
+                 tab, which carries the same group so the two are stripped together. -->
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page name="foreign_documents" string="Foreign Documents"
+                      groups="hr.group_hr_user" invisible="not is_foreign_worker">
+                    <field name="foreign_document_ids">
+                        <list editable="bottom">
+                            <field name="doc_type"/>
+                            <field name="status"/>
+                            <field name="expiry_date"/>
+                            <field name="document_filename" column_invisible="1"/>
+                            <field name="document_file" filename="document_filename" string="Scan"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+            <xpath expr="//page[@name='hr_settings']" position="inside">
+                <group name="retail_employee_info" string="Retail Chain">
+                    <field name="employee_code" placeholder="Assigned automatically on save"/>
+                    <field name="retail_legacy_job_number"/>
+                    <field name="retail_insurance_status"/>
+                    <field name="retail_requests_to_hr"/>
+                    <field name="grade_id"/>
+                    <field name="hire_date"/>
+                    <div colspan="2" class="alert alert-warning mb-2" role="alert"
+                         invisible="not retail_hire_contract_mismatch">
+                        <field name="retail_hire_contract_mismatch"/>
+                    </div>
+                    <field name="previous_experience"
+                           placeholder="Employers, roles and dates before joining Retail Chain..."/>
+                </group>
+            </xpath>
+
+            <!-- hr's own "Payroll" tab (where wage/contract_wage normally live) is hardcoded
+                 to groups="hr.group_hr_manager" in hr.view_employee_form, so it stays
+                 invisible to Finance Manager no matter what grant_finance_manager_wage_access
+                 does at the field level. This tab is the only place those two fields actually
+                 reach the UI for that role, kept deliberately minimal (read-only, two fields)
+                 so it can never double as a second Payroll tab with edit buttons or unrelated
+                 HR data. -->
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page name="retail_financial_summary" string="Financial Summary"
+                      groups="ar_hr.group_finance_manager">
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <field name="wage" readonly="1"/>
+                        <field name="contract_wage" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+
+            <!-- The CEO could already read every one of these, and could see none of them. Their
+                 group is widened at field level by grant_ceo_read_access, but the fields live
+                 inside pages and groups that hr gates on hr.group_hr_user, so opening an employee
+                 showed them a nearly empty form. Reading a field and reaching it are separate
+                 permissions in Odoo, and this is the second time that gap has needed a tab of its
+                 own; the Financial Summary above exists for the same reason.
+
+                 readonly throughout, matching the role: the CEO group deliberately carries no
+                 write access, so an editable widget here would only produce an error on save. -->
+            <xpath expr="//page[@name='hr_settings']" position="after">
+                <page name="retail_ceo_overview" string="Overview"
+                      groups="ar_hr.group_ceo,ar_hr.group_executive_viewer">
+                    <field name="currency_id" invisible="1"/>
+                    <group>
+                        <group string="Identification">
+                            <field name="employee_code" readonly="1"/>
+                            <field name="identification_id" readonly="1"/>
+                            <field name="private_phone" readonly="1" widget="phone"/>
+                        </group>
+                        <group string="Position">
+                            <field name="department_id" readonly="1"/>
+                            <field name="job_title" readonly="1"/>
+                            <field name="grade_id" readonly="1"/>
+                            <field name="hire_date" readonly="1"/>
+                        </group>
+                        <group string="Compensation">
+                            <field name="wage" readonly="1"/>
+                            <field name="contract_wage" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Optional rather than shown by default: the list is already wide, and HR reaches for the
+         code when looking someone up, which the search view below covers. -->
+    <record id="view_employee_tree_retail" model="ir.ui.view">
+        <field name="name">hr.employee.list.retail</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="employee_code" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The same three additions again, this time on hr.employee.public: that is the model every
+         user outside HR actually lands on, so without these the code would be invisible to exactly
+         the people who were asking for it. -->
+    <record id="view_employee_public_tree_retail" model="ir.ui.view">
+        <field name="name">hr.employee.public.list.retail</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="employee_code" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_public_form_retail" model="ir.ui.view">
+        <field name="name">hr.employee.public.form.retail</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_id']" position="before">
+                <field name="employee_code"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Name and code only. The work email is HR's alone (house rule 10), and a filter that names
+         a field the reader may not read refuses the whole search, not just that one term. -->
+    <record id="view_employee_public_filter_retail" model="ir.ui.view">
+        <field name="name">hr.employee.public.search.retail</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="filter_domain">
+                    ['|', ('name', 'ilike', self), ('employee_code', 'ilike', self)]
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ⚠️ This record must stay AHEAD of view_employee_filter_retail. Both inherit the
+         same core search view, and writing either one makes Odoo validate the combined tree —
+         including whatever arch the OTHER one still holds in the database. So a deploy that
+         changes the field this panel searches on fails on the older sibling first, naming a
+         field that no longer exists, unless this one is written first. -->
+    <!-- Priority 20 so this applies after hr_skills: its `//field[@name='job_id']` takes the first
+         job_id in the tree, and the panel sits above the search fields. Applied first, the job
+         added here is that first match, hr_skills drops a one2many into the panel and the whole
+         Employees screen refuses to open. Which came first depended on install order alone. -->
+    <record id="view_employee_filter_searchpanel_retail" model="ir.ui.view">
+        <field name="name">hr.employee.search.searchpanel.retail</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <!-- Only the jobs actually held in the selected branch. The jobs all sit on the parent
+                 company, so left alone the panel listed every position in the group (HR, IT, CCO)
+                 next to كاشير and جزار, whichever branch was picked. Keying the list to
+                 the jobs that hold a visible employee shows a branch its own positions and no
+                 Administration ones, while a job that genuinely exists in two places (محاسب,
+                 مشرف, استلامات) still appears under each.
+
+                 `company_id` is the branch the reader picked in the panel's own company category,
+                 and it is the ONLY name available here: a searchpanel domain is evaluated in the
+                 browser against an evaluation context holding just the panel's category fields, so
+                 `allowed_company_ids` is not a name that exists — writing it crashed the whole
+                 employee view with an Owl EvaluationError, not merely the panel. The company id is
+                 handed to `held_by_employees_of` (ar_hr/models/hr_job.py), which turns it into the
+                 real question on the server; with no branch picked it falls back to everything the
+                 reader can see, so an unheld position is never offered either way. -->
+            <xpath expr="//searchpanel" position="inside">
+                <field name="job_id" icon="fa-briefcase"
+                       select="multi" enable_counters="1"
+                       domain="[('held_by_employees_of', '=', company_id)]"/>
+            </xpath>
+            <!-- The department section goes: it names the same people less precisely than the
+                 job titles right underneath it ("التجارية" against "داتا انتري", "لوجيستك"),
+                 and two lists of the same staff in one panel is a panel people stop reading.
+                 The department is still a filter and a group-by in the search box itself. -->
+            <xpath expr="//searchpanel/field[@name='department_id']" position="replace"/>
+        </field>
+    </record>
+
+    <!-- Typing a code straight into the search box finds the employee, without having to pick a
+         filter first.
+
+         The default search names no field outside HR's reach. Team leaders search hr.employee too, and the work email and badge are HR's alone: a filter naming
+         either refused every search they typed. HR searches those two by their own entries. -->
+    <record id="view_employee_filter_retail" model="ir.ui.view">
+        <field name="name">hr.employee.search.retail</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="filter_domain">
+                    ['|', ('name', 'ilike', self), ('employee_code', 'ilike', self)]
+                </attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="work_email" groups="hr.group_hr_user"/>
+                <field name="barcode" groups="hr.group_hr_user"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The contact lines of a card and a form carry the groups of the fields inside them. Odoo
+         drops a field the reader may not read but keeps its wrapper, and a card template that tests
+         record.work_email on a record that never loaded it stops the whole board rendering. -->
+    <record id="hr_kanban_view_employees_contact_hr_only" model="ir.ui.view">
+        <field name="name">hr.employee.kanban.contact.hr.only</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@t-if='record.work_email.raw_value']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo</attribute>
+            </xpath>
+            <xpath expr="//div[@t-if='record.work_phone.raw_value']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The people board: a card per person, the face first and large, the name and the job
+         under it; the branch and the years with us for HR alone. -->
+    <record id="hr_kanban_view_employees_people_cards" model="ir.ui.view">
+        <field name="name">hr.employee.kanban.people.cards</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="class" add="o_rc_people" separator=" "/>
+            </xpath>
+            <!-- Under the photo, seen where there is none. -->
+            <xpath expr="//aside[hasclass('o_kanban_aside_full')]" position="inside">
+                <field name="retail_initial" invisible="1"/>
+                <span t-attf-class="o_rc_people_initial o_rc_tone_{{ record.id.raw_value % 6 }}"
+                      t-esc="record.retail_initial.raw_value"/>
+            </xpath>
+            <xpath expr="//div[@t-if='record.job_title.raw_value']" position="after">
+                <div class="o_rc_people_meta" groups="hr.group_hr_user">
+                    <span t-if="record.department_id.raw_value">
+                        <i class="fa fa-map-marker" aria-hidden="true"/> <field name="department_id"/>
+                    </span>
+                    <span t-if="record.retail_tenure_label.raw_value">
+                        <i class="fa fa-calendar-o" aria-hidden="true"/> <field name="retail_tenure_label"/>
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_employee_form_contact_hr_only" model="ir.ui.view">
+        <field name="name">hr.employee.form.contact.hr.only</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='work_email']/.." position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']/.." position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mobile_phone']/.." position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- res.users.work_email follows the employee's field, groups included. The user form's
+         icons compare the login with it, so they carry the same groups or Odoo flags the form as
+         inconsistent on every upgrade. Only administrators open this form. -->
+    <record id="res_users_view_form_contact_hr_only" model="ir.ui.view">
+        <field name="name">res.users.form.contact.hr.only</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="hr.res_users_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//h5[field[@name='work_email']]/div/i[1]" position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+            <xpath expr="//h5[field[@name='work_email']]/div/i[2]" position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_email'][@widget='email']/preceding-sibling::i[1]" position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_public_view_kanban_contact_hr_only" model="ir.ui.view">
+        <field name="name">hr.employee.public.kanban.contact.hr.only</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@t-if='record.work_email.raw_value']" position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+            <xpath expr="//div[@t-if='record.work_phone.raw_value']" position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_public_view_form_contact_hr_only" model="ir.ui.view">
+        <field name="name">hr.employee.public.form.contact.hr.only</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='work_email']/.." position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']/.." position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mobile_phone']/.." position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+            <xpath expr="//group[@name='location']" position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- The side panel: the branch, then the job titles inside it.
+
+         Odoo ships the panel with the company and the department on it, which answers "which
+         branch" and "which section" and stops there. The question actually being asked in front of
+         the board is the third one (which jobs exist in this branch and who holds them), and
+         without it the only way to get the answer is to read every card.
+
+         Multi-select on purpose, unlike the branch above it: a branch is a place you are in, and
+         job titles are a set you compare. "Cashiers and shelf staff in المعادي" is one tick each
+         here and impossible with a radio list. The counters are per current filter, so they say
+         how many of *these* people hold each title, not how many exist company-wide. -->
+    <!-- The private address, made Egyptian. The postal code is not part of an address HR keeps,
+         so it comes off the form; the governorate relabel and its Egypt-only choices are on the
+         field itself in Python, so they hold in every view at once. -->
+    <record id="view_employee_form_egyptian_address" model="ir.ui.view">
+        <field name="name">hr.employee.form.egyptian.address</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <field name="private_zip" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <!-- The address block shows a placeholder, not a label, and the core view pins its own
+                 domain (allowed_country_state_ids) that wins over the field's, which is why the
+                 field-level relabel and Egypt restriction did not reach the dropdown. Both are set
+                 here on the node itself: it reads المحافظة and offers Egypt's governorates only. -->
+            <field name="private_state_id" position="attributes">
+                <attribute name="placeholder">المحافظة</attribute>
+                <attribute name="domain">[('country_id.code', '=', 'EG')]</attribute>
+            </field>
+            <!-- المنصب الوظيفي is chosen from the jobs HR has registered, not typed.
+                 Free-typing created a new hr.job for every spelling ("مديره كل حاجه"), so the
+                 list of positions filled up with one-off junk that then showed in the search
+                 panel and every report. The free-text المسمى الوظيفي (job_title) right beside
+                 it is where an exact wording belongs, and it stays typeable. A new position is
+                 still added from here, through its own form: «Create and edit» and the search
+                 dialog's «New» open the job form, only the one-click quick create from a typed
+                 word is gone. -->
+            <field name="job_id" position="attributes">
+                <attribute name="options">{'no_quick_create': True}</attribute>
+            </field>
+        </field>
+    </record>
+
+
+    <!-- Senior management out of the employee lists. On the two actions every role opens, not
+         a record rule: a rule would also hide them as somebody's manager, in the org chart and
+         in every approval that names them. Odoo's own records, so hr reloading its data puts
+         the plain domain back until ar_hr is upgraded with it: deploy.sh always upgrades
+         ar_hr. -->
+    <!-- And the side panel opens on every ticked branch, not on the first one only. Odoo opens
+         it on allowed_company_ids[0], which is head office for HR: a new employee saved into
+         his branch's company left the list the moment he was saved. One branch is still one
+         click in the panel. -->
+    <record id="hr.open_view_employee_list_my" model="ir.actions.act_window">
+        <field name="domain">[('company_id', 'in', allowed_company_ids), ('retail_is_executive', '=', False)]</field>
+        <field name="context">{'chat_icon': True}</field>
+    </record>
+    <record id="hr.hr_employee_public_action" model="ir.actions.act_window">
+        <field name="domain">[('company_id', 'in', allowed_company_ids), ('retail_is_executive', '=', False)]</field>
+    </record>
+
+    <!-- HR still keeps their records: the three of them, on their own entry. -->
+    <record id="view_employee_list_retail_executives" model="ir.ui.view">
+        <field name="name">hr.employee.list.retail.executives</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <!-- The owner first, then the order the owner gave. -->
+            <xpath expr="/list" position="attributes">
+                <attribute name="default_order">retail_executive_rank, name</attribute>
+            </xpath>
+            <xpath expr="/list" position="inside">
+                <field name="retail_executive_rank" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_retail_executives" model="ir.actions.act_window">
+        <field name="name">Senior Management</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_employee_list_retail_executives"/>
+        <field name="domain">[('retail_is_executive', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nobody in senior management on file</p>
+            <p>Mark an employee as senior management on their file to list them here.</p>
+        </field>
+    </record>
+    <menuitem id="menu_retail_executives"
+              name="Senior Management"
+              parent="hr.menu_hr_root"
+              action="action_retail_executives"
+              groups="hr.group_hr_user"
+              sequence="3"/>
+
+    <!-- The General Manager, senior management and the Operations Manager open the whole file,
+         not just its Work tab. The tabs only stop being HR's; every field in them keeps its
+         own groups, so the Operations Manager finds them without the pay, the national ID and
+         the bank (hr_version.py), and the Payroll tab without the pay: he reads the contract's
+         dates and type there. -->
+    <record id="hr_employee_form_senior_tabs" model="ir.ui.view">
+        <field name="name">hr.employee.form.retail.senior.tabs</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='personal_information']" position="attributes">
+                <attribute name="groups" add="ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager" separator=","/>
+            </xpath>
+            <xpath expr="//page[@name='hr_settings']" position="attributes">
+                <attribute name="groups" add="ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager" separator=","/>
+            </xpath>
+            <xpath expr="//page[@name='payroll_information']" position="attributes">
+                <attribute name="groups" add="ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager" separator=","/>
+            </xpath>
+            <xpath expr="//page[@name='payroll_information']//group[@name='contract']" position="attributes">
+                <attribute name="groups" add="ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager" separator=","/>
+            </xpath>
+            <!-- The Operations Manager reads the contract's dates and type in that tab, not its pay. -->
+            <xpath expr="//label[@for='wage']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//div[@name='wage']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//field[@name='structure_type_id']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//button[@name='%(hr.hr_version_wizard_action)d']" position="attributes">
+                <attribute name="groups">hr.group_hr_user</attribute>
+            </xpath>
+            <!-- What the Operations Manager may not read is taken off his form whole, label and
+                 condition with it: a field he cannot read left in a condition breaks the page. -->
+            <xpath expr="//field[@name='has_multiple_bank_accounts']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//field[@name='is_trusted_bank_account']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="(//field[@name='bank_account_ids'])[1]" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//label[@for='bank_account_ids']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//div[@invisible='not has_multiple_bank_accounts']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//div[@invisible='has_multiple_bank_accounts']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//field[@name='permit_no']/ancestor::group[1]" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//field[@name='identification_id']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//field[@name='ssnid']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//label[@for='passport_id']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//field[@name='passport_id']/parent::div" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//field[@name='id_card']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+            <xpath expr="//group[@name='identification_group']" position="attributes">
+                <attribute name="groups">hr.group_hr_user,ar_hr.group_ceo,ar_hr.group_executive_viewer</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

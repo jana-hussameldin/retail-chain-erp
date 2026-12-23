@@ -1,0 +1,65 @@
+// One person's year of shifts (shift_history.js). The shift colours are the roster's own
+// (shift_entry.scss), so a shift reads the same on the three screens.
+.o_rc_sh_page { background-color: $o-webclient-background-color; padding: 1.25rem 1.5rem; }
+.o_rc_sh {
+    .o_rc_sh_body { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; }
+    .o_rc_sh_cal {
+        flex: 2.2 1 34rem; min-width: 0; padding: 14px 18px; border-radius: var(--rc-radius-lg);
+        border: 1px solid $border-color; background-color: $o-view-background-color;
+    }
+    .o_rc_sh_side {
+        flex: 1 1 16rem; padding: 14px 18px; border-radius: var(--rc-radius-lg);
+        border: 1px solid $border-color; background-color: $o-view-background-color;
+    }
+    .o_rc_sh_head { display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem; }
+    .o_rc_sh_name { margin: 0; font-weight: 700; color: $o-main-text-color; }
+    .o_rc_sh_year { font-weight: 800; cursor: default; }
+    .o_rc_sh_months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .o_rc_sh_month b { display: block; margin-bottom: .3rem; font-size: .9rem; }
+    .o_rc_sh_days { display: grid; grid-template-columns: repeat(7, 15px); gap: 3px; }
+    .o_rc_sh_d {
+        width: 15px; height: 15px; border-radius: 3px; cursor: pointer;
+        &.o_rc_sh_blank { background: transparent; cursor: default; }
+        &.o_rc_sh_copied { opacity: .55; }
+        &.o_rc_sh_on { outline: 2px solid $o-main-text-color; outline-offset: 1px; }
+        // A day changed after it was entered: ringed, its log beside.
+        &.o_rc_sh_edited { box-shadow: inset 0 0 0 2px $o-brand-primary; }
+    }
+    // The roster's greens, one per shift family and darker the later it works -- a shade stronger
+    // than the roster's own, a 15px square being smaller than a name -- then the day off, an
+    // absence, a leave; a past day with no roster outlined, a day still to come fainter still.
+    .o_rc_sh_morning { background-color: rgba($o-success, .3); }
+    .o_rc_sh_evening { background-color: rgba($o-success, .55); }
+    .o_rc_sh_split { background-color: var(--rc-ok-fill); }
+    .o_rc_sh_night { background-color: var(--rc-ok); }
+    .o_rc_sh_fixed { background-color: rgba($o-success, .2); }
+    .o_rc_sh_rest { background-color: $o-gray-400; }
+    .o_rc_sh_absent { background-color: var(--rc-bad-fill); }
+    .o_rc_sh_leave { background-color: var(--rc-info-fill); }
+    .o_rc_sh_none { background-color: transparent; box-shadow: inset 0 0 0 1.5px $o-gray-400; }
+    .o_rc_sh_future { background-color: transparent; box-shadow: inset 0 0 0 1px $o-gray-200; }
+    .o_rc_sh_picked { margin-top: .8rem; min-height: 1.5rem; }
+    .o_rc_sh_legend {
+        display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .6rem; font-size: .82rem;
+        span { display: flex; align-items: center; gap: .3rem; }
+        i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+    }
+    .o_rc_sh_stat {
+        display: flex; justify-content: space-between; gap: .5rem; padding: .4rem 0;
+        border-bottom: 1px solid $border-color;
+        small { font-weight: 400; }
+        &.o_rc_sh_stat_absent b { color: var(--rc-bad); }
+    }
+    .o_rc_sh_changes { margin: .3rem 0 0; padding-inline-start: 1.1rem; li { margin: .35rem 0; font-size: .88rem; } }
+    .o_rc_sh_edits { max-height: 18rem; overflow-y: auto; }
+    .o_rc_sh_tag {
+        display: inline-block; padding: 0 .45rem; border-radius: 7px; font-weight: 700; font-size: .8rem;
+        background-color: $o-gray-200;
+        &.o_rc_sh_tag_new { background-color: var(--rc-ok-soft); color: var(--rc-ok); }
+    }
+    .o_rc_sh_loading { padding: 3rem; text-align: center; font-size: 1.4rem; }
+}
+@media (max-width: 767.98px) {
+    .o_rc_sh .o_rc_sh_months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .o_rc_sh_page { padding: .75rem; }
+}

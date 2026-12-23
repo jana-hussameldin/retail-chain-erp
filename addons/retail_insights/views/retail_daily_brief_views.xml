@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Every day, as cards first; the form's «Every Day» opens it, so it comes before the form. -->
+    <record id="action_daily_brief" model="ir.actions.act_window">
+        <field name="name">Morning Brief</field>
+        <field name="res_model">retail.daily.brief</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No morning brief yet</p>
+            <p>The brief is written every morning about the day before: who was absent or
+               late, and what waits for a decision.</p>
+        </field>
+    </record>
+
+    <record id="view_daily_brief_list" model="ir.ui.view">
+        <field name="name">retail.daily.brief.list</field>
+        <field name="model">retail.daily.brief</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="retail_headline"/>
+                <field name="anomaly_count"/>
+                <field name="sent_at"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- A card per day: the chain's attendance and its move against the same day a week before,
+         the three figures under it, and how many unusual patterns wait inside. -->
+    <record id="view_daily_brief_kanban" model="ir.ui.view">
+        <field name="name">retail.daily.brief.kanban</field>
+        <field name="model">retail.daily.brief</field>
+        <field name="arch" type="xml">
+            <kanban create="false" edit="false" delete="false" class="o_rc_brief_kanban">
+                <field name="card_has_rate"/>
+                <field name="card_rate"/>
+                <field name="card_rate_change"/>
+                <field name="anomaly_count"/>
+                <field name="sent_at"/>
+                <templates>
+                    <t t-name="card" class="o_rc_brief_card p-0">
+                        <div class="o_rc_brief_head">
+                            <div>
+                                <div class="o_rc_brief_day"><field name="card_weekday"/></div>
+                                <div class="o_rc_brief_date"><field name="date" widget="date"/></div>
+                            </div>
+                            <div t-if="record.card_has_rate.raw_value" class="o_rc_brief_rate"
+                                 t-attf-class="{{ record.card_rate.raw_value &gt;= 90 ? 'o_rc_good' : record.card_rate.raw_value &gt;= 75 ? 'o_rc_mid' : 'o_rc_bad' }}">
+                                <span class="o_rc_brief_pct"><t t-out="record.card_rate.raw_value"/>%</span>
+                                <span class="o_rc_brief_label">attendance</span>
+                            </div>
+                        </div>
+                        <div t-if="record.card_has_rate.raw_value" class="o_rc_brief_trend"
+                             t-attf-class="{{ record.card_rate_change.raw_value &gt; 0 ? 'text-success' : record.card_rate_change.raw_value &lt; 0 ? 'text-danger' : 'text-muted' }}">
+                            <i t-attf-class="fa {{ record.card_rate_change.raw_value &gt; 0 ? 'fa-arrow-up' : record.card_rate_change.raw_value &lt; 0 ? 'fa-arrow-down' : 'fa-minus' }} me-1"/>
+                            <t t-out="Math.abs(record.card_rate_change.raw_value)"/> points against the same day last week
+                        </div>
+                        <field name="retail_headline" class="o_rc_brief_headline text-body"/>
+                        <div class="o_rc_brief_stats">
+                            <div><i class="fa fa-check-circle text-success"/><b><field name="card_present"/></b><span>Present</span></div>
+                            <div><i class="fa fa-user-times text-danger"/><b><field name="card_absent"/></b><span>Absent</span></div>
+                            <div><i class="fa fa-clock-o text-warning"/><b><field name="card_late"/></b><span>Late</span></div>
+                        </div>
+                        <div class="o_rc_brief_foot">
+                            <span t-attf-class="o_rc_brief_unusual {{ record.anomaly_count.raw_value ? 'o_rc_has' : '' }}">
+                                <i class="fa fa-bolt me-1"/><t t-out="record.anomaly_count.raw_value"/> unusual
+                            </span>
+                            <span t-if="record.sent_at.raw_value" class="text-muted small">
+                                <i class="fa fa-paper-plane-o me-1"/><field name="sent_at" widget="datetime" options="{'show_date': false}"/>
+                            </span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_daily_brief_form" model="ir.ui.view">
+        <field name="name">retail.daily.brief.form</field>
+        <field name="model">retail.daily.brief</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <header>
+                    <button name="%(retail_insights.action_daily_brief)d" type="action" string="Every Day"
+                            icon="fa-th-large" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="date"/></h1>
+                        <field name="retail_headline" class="text-muted"/>
+                    </div>
+                    <field name="page" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_daily_brief_latest" model="ir.actions.server">
+        <field name="name">Morning Brief</field>
+        <field name="model_id" ref="model_retail_daily_brief"/>
+        <!-- Without groups Odoo runs a server action only for who may write its model, and the
+             brief is read-only to everyone but the administrator: the menu answered to the
+             very people it is for. -->
+        <field name="group_ids" eval="[(6, 0, [ref('ar_hr.group_ceo'), ref('ar_hr.group_executive_viewer'),
+                                               ref('ar_hr.group_operations_manager'), ref('base.group_system')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_retail_open_latest()</field>
+    </record>
+
+    <menuitem id="menu_daily_brief"
+              name="Morning Brief"
+              parent="retail_dashboard.menu_retail_dashboard_root"
+              action="action_daily_brief_latest"
+              groups="ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_hr.group_operations_manager,base.group_system"
+              sequence="5"/>
+
+    <!-- Every quarter of an hour; it sends once a day, from noon Cairo, and a run that failed
+         is tried again on the next. -->
+    <data noupdate="1">
+        <record id="cron_daily_brief" model="ir.cron">
+            <field name="name">Retail Chain: the General Manager's morning brief</field>
+            <field name="model_id" ref="model_retail_daily_brief"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retail_daily_brief()</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+
+</odoo>

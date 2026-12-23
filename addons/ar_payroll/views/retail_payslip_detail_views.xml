@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- What opens behind a deduction line on the payslip: every day of the month that the rule
+         judged, the warnings as well as the deductions, so the answer to "why was this taken"
+         starts at the first warning. The amount is at the payslip's own daily wage (passed in
+         the context), the reference is the rule applied, and HR can waive one day's deduction
+         with a written reason while the payslip is still open. -->
+    <record id="view_attendance_day_payslip_detail" model="ir.ui.view">
+        <field name="name">retail.attendance.day.payslip.detail</field>
+        <field name="model">retail.attendance.day</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false" edit="false"
+                  decoration-info="retail_waived"
+                  decoration-danger="not retail_waived and state in ('deduction', 'absent')"
+                  decoration-warning="state == 'warning'">
+                <field name="date"/>
+                <field name="retail_kind"/>
+                <field name="state"/>
+                <field name="expected_start" optional="hide"/>
+                <field name="actual_check_in"/>
+                <field name="actual_check_out"/>
+                <field name="late_minutes"/>
+                <field name="early_leave_minutes" optional="hide"/>
+                <field name="permission_kind" optional="show"/>
+                <field name="permission_minutes_charged" optional="show"/>
+                <field name="deduction_days" sum="Days"/>
+                <field name="retail_currency_id" column_invisible="1"/>
+                <field name="retail_deduction_amount" sum="Deducted"
+                       groups="hr.group_hr_manager,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_payroll.group_payroll_officer"/>
+                <field name="explanation"/>
+                <field name="retail_waived"/>
+                <field name="retail_waivable" column_invisible="1"/>
+                <field name="retail_waiver_note" decoration-info="retail_waived"/>
+                <button name="action_retail_waive" type="object" string="Waive the deduction"
+                        class="btn-sm btn-outline-secondary" groups="hr.group_hr_user"
+                        invisible="not retail_waivable"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_payslip_line_detail_form" model="ir.ui.view">
+        <field name="name">retail.payslip.line.detail.form</field>
+        <field name="model">retail.payslip.line.detail</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h2><field name="name"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="daily_rate" string="Daily Wage"/>
+                            <field name="total" string="On the Payslip"/>
+                        </group>
+                    </group>
+                    <field name="show_days" invisible="1"/>
+                    <field name="show_charges" invisible="1"/>
+                    <field name="show_permission_summary" invisible="1"/>
+                    <!-- Owner's rule: the balance is read before the cost. This whole block
+                         only ever appears on the LATE line — it is the only deduction the
+                         monthly permission balance can cover. -->
+                    <group string="Permission Balance This Month" invisible="not show_permission_summary">
+                        <group>
+                            <field name="permission_balance_minutes" string="Monthly Allowance (minutes)"/>
+                            <field name="permission_used_minutes" string="Used"/>
+                            <field name="split_balance" invisible="1"/>
+                            <field name="permission_left_minutes" string="Left" invisible="split_balance"/>
+                            <field name="late_left_minutes" string="Lateness Balance Left"
+                                   invisible="not split_balance"/>
+                            <field name="requested_left_minutes" string="Requested Permissions Balance Left"
+                                   invisible="not split_balance"/>
+                        </group>
+                    </group>
+                    <group string="Covered by the Permission Balance -- No Deduction"
+                           invisible="not show_permission_summary or not permission_day_ids">
+                        <field name="permission_day_ids" nolabel="1"
+                               widget="many2many" options="{'no_create': True}">
+                            <list create="false" delete="false" edit="false">
+                                <field name="date"/>
+                                <field name="actual_check_in" widget="datetime" options="{'show_date': false}"/>
+                                <field name="actual_check_out" widget="datetime" options="{'show_date': false}"/>
+                                <field name="late_minutes"/>
+                                <field name="permission_kind"/>
+                                <field name="permission_minutes_charged"/>
+                                <field name="permission_balance_left"/>
+                                <field name="explanation"/>
+                            </list>
+                        </field>
+                    </group>
+                    <separator string="Deductions" invisible="not show_permission_summary"/>
+                    <field name="show_confirmed_details" invisible="1"/>
+                    <div invisible="not show_confirmed_details" class="mb-3">
+                        <p class="text-muted">The attendance of this month was judged again after the payslip was confirmed. These are the days as they stood when it was confirmed.</p>
+                        <field name="confirmed_details" nolabel="1"/>
+                    </div>
+                    <field name="day_ids" invisible="not show_days" nolabel="1"
+                           context="{'retail_daily_rate': daily_rate}"
+                           widget="many2many" options="{'no_create': True}">
+                        <list create="false" delete="false" edit="false"
+                              decoration-info="retail_waived"
+                              decoration-danger="not retail_waived and state in ('deduction', 'absent')"
+                              decoration-warning="state == 'warning'">
+                            <field name="date"/>
+                            <field name="retail_kind"/>
+                            <field name="state"/>
+                            <field name="actual_check_in" widget="datetime" options="{'show_date': false}"/>
+                            <field name="actual_check_out" widget="datetime" options="{'show_date': false}"/>
+                            <field name="late_minutes"/>
+                            <field name="permission_kind"/>
+                            <field name="permission_minutes_charged"/>
+                            <field name="deduction_days" sum="Days"/>
+                            <field name="retail_currency_id" column_invisible="1"/>
+                            <field name="retail_deduction_amount" sum="Deducted"
+                       groups="hr.group_hr_manager,payroll.group_payroll_user,ar_hr.group_finance_manager,ar_hr.group_ceo,ar_hr.group_executive_viewer,ar_payroll.group_payroll_officer"/>
+                            <field name="explanation"/>
+                            <field name="retail_waived"/>
+                            <field name="retail_waivable" column_invisible="1"/>
+                            <field name="retail_waiver_note" decoration-info="retail_waived"/>
+                            <button name="action_retail_waive" type="object" string="Waive the deduction"
+                                    class="btn-sm btn-outline-secondary" groups="hr.group_hr_user"
+                                    invisible="not retail_waivable"/>
+                        </list>
+                    </field>
+                    <field name="charge_ids" invisible="not show_charges" nolabel="1"
+                           widget="many2many" options="{'no_create': True}">
+                        <list create="false" delete="false" edit="false">
+                            <field name="date"/>
+                            <field name="charge_type"/>
+                            <field name="reason_type"/>
+                            <field name="reason"/>
+                            <field name="amount" sum="Total"/>
+                            <field name="installment_amount" optional="show"/>
+                            <field name="residual" optional="show"/>
+                            <field name="recorded_by"/>
+                            <field name="state"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <field name="show_exclusion" invisible="1"/>
+                    <field name="excludable_code" invisible="1"/>
+                    <group invisible="not show_exclusion">
+                        <field name="exclusion_id"/>
+                        <button name="action_retail_exclude" type="object"
+                                string="Exclude This Line" class="btn-secondary"
+                                groups="hr.group_hr_user" invisible="exclusion_id"/>
+                    </group>
+                    <separator string="Legal Reference"/>
+                    <field name="legal_reference" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_deduction_waive_wizard_form" model="ir.ui.view">
+        <field name="name">retail.deduction.waive.wizard.form</field>
+        <field name="model">retail.deduction.waive.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <!-- The day at a glance before the decision: who, the shift, when they came
+                     and went, what was deducted, and the time present against the shift. -->
+                <div class="oe_title mb-2">
+                    <h3><field name="employee_id" readonly="1" options="{'no_open': True}"/></h3>
+                    <span class="text-muted"><field name="date" readonly="1"/> · <field name="shift_type_id" readonly="1" options="{'no_open': True}"/></span>
+                </div>
+                <group>
+                    <group>
+                        <field name="actual_check_in" string="Came in" readonly="1"/>
+                        <field name="actual_check_out" string="Left" readonly="1"/>
+                        <field name="late_minutes" string="Minutes late" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="present_hours" string="Time present" widget="float_time" readonly="1"/>
+                        <field name="expected_hours" string="The shift's length" widget="float_time" readonly="1"/>
+                        <field name="deduction_days" string="Deducted (days)" readonly="1"/>
+                    </group>
+                </group>
+                <field name="shift_covered" widget="progressbar" readonly="1"/>
+                <div invisible="not full_shift_worked" class="alert alert-success mt-2 mb-2" role="status">
+                    <i class="fa fa-check-circle"/> The whole length of the shift was worked: the time came in late was made up.
+                </div>
+                <field name="day_id" invisible="1"/>
+                <field name="full_shift_worked" invisible="1"/>
+                <field name="reason" nolabel="1" placeholder="Why this day's deduction is not taken. Kept on record with your name."/>
+                <footer>
+                    <button name="action_waive" type="object" string="Waive the Deduction"
+                            class="btn-success"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payslip_line_exclusion_wizard_form" model="ir.ui.view">
+        <field name="name">retail.payslip.line.exclusion.wizard.form</field>
+        <field name="model">retail.payslip.line.exclusion.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="line_name" readonly="1" string="Line"/>
+                    <field name="reason" placeholder="Why this line is not charged this month. Kept on record with your name."/>
+                </group>
+                <footer>
+                    <button name="action_exclude" type="object" string="Exclude the Line"
+                            class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payslip_line_exclusion_list" model="ir.ui.view">
+        <field name="name">retail.payslip.line.exclusion.list</field>
+        <field name="model">retail.payslip.line.exclusion</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="payslip_id"/>
+                <field name="code"/>
+                <field name="reason"/>
+                <field name="excluded_by"/>
+                <field name="excluded_on"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

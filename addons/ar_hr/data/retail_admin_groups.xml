@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The Administrator sees every screen and reads every figure. Odoo's admin login
+        (base.user_admin) holds base.group_erp_manager and base.group_system on install, but
+        NOT any of the business roles that gate the dashboard and the HR/payroll screens
+        (hr.group_hr_manager, ar_hr.group_ceo, ar_hr.group_finance_manager, ...). So the cards
+        read "no access" and the menu items disappear for admin, which is exactly what the
+        owner reported ("الداتا مبقتش مسمعه عندي علي الداش بورد"). Fixed by adding admin to
+        every umbrella (unscoped) role that grants full-company reads. The branch-scoped roles
+        (branch accountant, team leader) are LEFT OUT on purpose: their record rules narrow
+        reads to one branch and would silently take away the very access this file grants. The
+        function runs on every upgrade so a database that already existed still gets the grants
+        after this module upgrades. Guarded on the admin user existing, and does nothing if the
+        groups are already there; writing (4, ...) many2many is idempotent. -->
+    <function model="res.users" name="_retail_grant_admin_full_access"/>
+
+    <!-- Administrator rights for the administrator's admin login alone, and HR out of the
+         General Manager group. Once, by marker. -->
+    <function model="res.users" name="_retail_settle_admin_rights"/>
+    <!-- "Forgot your password" off, once: it told anybody which logins exist. HR sets a
+         forgotten password by hand. -->
+    <function model="res.users" name="_retail_close_password_reset"/>
+    <!-- Every account on Cairo time, once: an empty timezone showed every time three hours
+         off. -->
+    <function model="res.users" name="_retail_set_cairo_time"/>
+</odoo>

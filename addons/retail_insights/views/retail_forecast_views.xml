@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="forecast_page">
+        <div class="o_retail_forecast" style="line-height: 1.7; max-width: 1200px;">
+
+            <h4 class="mb-1"><i class="fa fa-user-times text-danger"/> Who shows the signs of leaving</h4>
+            <p class="small text-muted">The last 30 days against the 30 before: absence, lateness that rises, forgotten punches, and the first three months in the job. A talk with them now costs less than hiring again.</p>
+            <div t-if="not risks" class="p-3 rounded-3 o_rc_ok_note mb-4">
+                <i class="fa fa-check text-success"/> Nobody shows the signs this month.
+            </div>
+            <div t-else="" class="table-responsive mb-4">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Employee</th><th>Branch</th><th>Why</th><th class="text-center">Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="risks" t-as="row">
+                            <td>
+                                <a class="fw-semibold" t-attf-href="/odoo/employees/#{row['id']}" t-out="row['name']"/>
+                                <div class="small text-muted" t-out="row['job']"/>
+                            </td>
+                            <td t-out="row['branch']"/>
+                            <td class="small" t-out="row['reasons']"/>
+                            <td class="text-center">
+                                <span t-if="row['level'] == 'high'" class="badge text-bg-danger">High</span>
+                                <span t-else="" class="badge text-bg-warning">Watch</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4 class="mb-1"><i class="fa fa-user-plus text-primary"/> Hiring next month</h4>
+            <p class="small text-muted">The leavers of an average month over the last six, rounded up, plus what approved staffing requests still wait for. Start hiring now: a hire takes weeks.</p>
+            <div class="table-responsive mb-4">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Branch</th>
+                            <th class="text-center">Staff today</th>
+                            <th class="text-center">Leave in an average month</th>
+                            <th class="text-center">Approved requests waiting</th>
+                            <th class="text-center">To hire</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="staffing" t-as="row">
+                            <td class="fw-semibold" t-out="row['branch']"/>
+                            <td class="text-center" t-out="row['staff']"/>
+                            <td class="text-center" t-out="row['monthly_leavers']"/>
+                            <td class="text-center" t-out="row['waiting']"/>
+                            <td class="text-center fs-5 fw-bold" t-out="row['hire']"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <t t-if="overtime">
+                <h4 class="mb-1"><i class="fa fa-hourglass-half text-warning"/> Overtime by the end of the month</h4>
+                <p class="small text-muted">
+                    <t t-out="overtime['start']"/> – <t t-out="overtime['end']"/>: what the first
+                    <t t-out="overtime['elapsed']"/> days cost, approved and still waiting, carried to the month's end, against the average of the three months before.
+                </p>
+                <div t-if="overtime['early']" class="p-3 rounded-3 bg-body-tertiary">
+                    <i class="fa fa-info-circle"/> Too early in the month to tell: the forecast starts on the fourth day.
+                </div>
+                <div t-elif="not overtime['rows']" class="p-3 rounded-3 o_rc_ok_note">
+                    <i class="fa fa-check text-success"/> No overtime this month or in the three before.
+                </div>
+                <div t-else="" class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr class="text-muted small">
+                                <th>Branch</th>
+                                <th class="text-center">So far</th>
+                                <th class="text-center">By the month's end</th>
+                                <th class="text-center">Usual month</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="overtime['rows']" t-as="row" t-att-class="'table-warning' if row['above'] else None">
+                                <td class="fw-semibold" t-out="row['branch']"/>
+                                <td class="text-center" t-out="money(row['so_far'])"/>
+                                <td class="text-center fw-bold" t-out="money(row['forecast'])"/>
+                                <td class="text-center text-muted" t-out="money(row['usual'])"/>
+                            </tr>
+                            <tr class="fw-bold">
+                                <td>All branches</td>
+                                <td class="text-center" t-out="money(overtime['total']['so_far'])"/>
+                                <td class="text-center" t-out="money(overtime['total']['forecast'])"/>
+                                <td class="text-center" t-out="money(overtime['total']['usual'])"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-muted mt-2">Highlighted: more than a fifth above its usual month.</p>
+                </div>
+            </t>
+        </div>
+    </template>
+
+    <record id="view_forecast_form" model="ir.ui.view">
+        <field name="name">retail.forecast.form</field>
+        <field name="model">retail.forecast</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <field name="page" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_forecast" model="ir.actions.server">
+        <field name="name">Forecasts</field>
+        <field name="model_id" ref="model_retail_forecast"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+
+    <menuitem id="menu_forecast"
+              name="Forecasts"
+              parent="retail_dashboard.menu_retail_dashboard_root"
+              action="action_forecast"
+              groups="ar_hr.group_ceo,ar_hr.group_executive_viewer,hr.group_hr_user,base.group_system"
+              sequence="7"/>
+
+</odoo>

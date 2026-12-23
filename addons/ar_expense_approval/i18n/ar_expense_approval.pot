@@ -1,0 +1,692 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ar_expense_approval
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-07 08:13+0000\n"
+"PO-Revision-Date: 2026-10-07 08:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "%(count)s of these have already been decided."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "%(fields)s change only through the request's own buttons."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "%(what)s was approved by the accounts manager and the General Manager."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"%(what)s was refused by %(who)s. Speak to them about what needs to change."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"<b>Needs two approvals: the accounts manager and the General Manager.</b>\n"
+"                           Still waiting for:"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"<b>This records agreement, not payment.</b> The transfer or the cash is\n"
+"                           handled outside this system."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__line_ids
+msgid ""
+"A few rows saying roughly how the total splits. Enough to read the request "
+"without leaving it; not a substitute for the detail behind Full Detail."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__approved_finance_by
+msgid "Accounts Manager"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__approved_finance_on
+msgid "Accounts Manager Approved On"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__amount
+msgid "Amount"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval_line__note
+msgid "Anything the caller wants read alongside the row."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__approval_id
+msgid "Approval"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Approvals"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Approve"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields.selection,name:ar_expense_approval.selection__retail_expense_approval__state__approved
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Approved"
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "Approved by %(who)s. Still waiting for: %(waiting)s."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"Approved by the accounts manager and the General Manager: %(total).2f. The "
+"payment itself is made outside this system."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:res.groups,comment:ar_expense_approval.group_expense_approver
+msgid ""
+"Approves or refuses company spending on the total alone. Grants no\n"
+"            access to payroll, to attendance, or to any individual employee record."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.actions.act_window,help:ar_expense_approval.action_expense_approval
+msgid ""
+"Approving records agreement and nothing more. The payment itself is made outside\n"
+"               this system."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"Approving spending is the accounts manager's and the General Manager's "
+"decision, and you hold neither role."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields.selection,name:ar_expense_approval.selection__retail_expense_approval__state__to_approve
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Awaiting Approval"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__company_id
+msgid "Company"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__create_uid
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__create_date
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__currency_id
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__decided_by
+msgid "Decided By"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__decided_on
+msgid "Decided On"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Decision"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__description
+msgid "Description"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__detail_available
+msgid "Detail Available"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__display_name
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model,name:ar_expense_approval.model_retail_expense_approval
+#: model:ir.ui.menu,name:ar_expense_approval.menu_expense_approval_root
+msgid "Expense Approval"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model,name:ar_expense_approval.model_retail_expense_approval_line
+msgid "Expense Approval Headline Row"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.actions.act_window,name:ar_expense_approval.action_expense_approval
+#: model:ir.ui.menu,name:ar_expense_approval.menu_expense_approval
+msgid "Expense Approvals"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:res.groups,name:ar_expense_approval.group_expense_approver
+msgid "Expense Approver"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:res.groups,name:ar_expense_approval.group_expense_approver_gm
+msgid "Expense Approver (General Manager)"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__expense_type
+msgid "Expense Type"
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "Expense request approved"
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "Expense request refused"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Full Detail"
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__approved_gm_by
+msgid "General Manager"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__approved_gm_on
+msgid "General Manager Approved On"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:res.groups,comment:ar_expense_approval.group_expense_approver_gm
+msgid ""
+"Gives the General Manager's signature on company spending, on the\n"
+"            total alone. Grants no access to payroll or to any individual employee record."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__id
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__id
+msgid "ID"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Kind"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__write_uid
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__write_date
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"Nobody has been given an Expense Approver role yet, so nothing here can be decided by anybody.\n"
+"\n"
+"The request stays where it is. Once somebody holds the role they can decide it; nothing is lost in the meantime."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__note
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__note
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Note"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.actions.act_window,help:ar_expense_approval.action_expense_approval
+msgid "Nothing waiting for approval"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__note
+msgid "Optional. Anything Finance wants on the record alongside the decision."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Optional. Anything you want on the record alongside the decision."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields.selection,name:ar_expense_approval.selection__retail_expense_approval__expense_type__payroll
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Payroll"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__period_from
+msgid "Period From"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__period_to
+msgid "Period To"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Refuse"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields.selection,name:ar_expense_approval.selection__retail_expense_approval__state__refused
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_search
+msgid "Refused"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Refused by"
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "Refused by %(who)s."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Refused on"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__requested_by
+msgid "Requested By"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__requested_on
+msgid "Requested On"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.actions.act_window,help:ar_expense_approval.action_expense_approval
+msgid ""
+"Requests arrive here from wherever the company commits money. Each one is a\n"
+"               description, a period and a total; the accounts manager and the General Manager\n"
+"               both approve it, and either may refuse it."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__source_id
+msgid "Source"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__source_model
+msgid "Source Model"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__state
+msgid "State"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.constraint,message:ar_expense_approval.constraint_retail_expense_approval_source_open_unique
+msgid ""
+"That period already has an approval request of this kind waiting for a "
+"decision."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__total_amount
+msgid ""
+"The figure being approved. The headline rows below say roughly where it "
+"goes; Full Detail opens the whole thing."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"The rows below are the headline\n"
+"                           split. <b>Full Detail</b> at the top opens the whole breakdown behind\n"
+"                           the figure."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"The total moved to %(total).2f, so the signatures given on the earlier "
+"figure (%(who)s) were taken off. It needs both again."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"There is no detailed view for this request.\n"
+"\n"
+"Either it was raised without one, or the module that produced it is no longer installed. The figure and the period on this screen are still what was asked for."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"Refuse this request? The person who raised it is told at once, and it "
+"cannot be undone."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid ""
+"This records your agreement to the amount. It does not pay anything: the "
+"transfer or the cash is handled outside this system."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"This request has already been decided, so its figures are fixed. A signature"
+" belongs to the number it was given."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_list
+msgid "Total"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__total_amount
+msgid "Total Amount"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Waiting"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__waiting_on
+msgid "Waiting On"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "What is being approved"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__description
+msgid ""
+"What is being approved, in one line. This and the total are what Finance "
+"reads."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__expense_type
+msgid ""
+"What kind of spending this is. New kinds are added here as the company "
+"starts putting them through approval."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval_line__name
+msgid "Where"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,field_description:ar_expense_approval.field_retail_expense_approval__line_ids
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Where It Goes"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__detail_available
+msgid ""
+"Whether the module that raised this request offers a detailed view of it. "
+"Computed rather than stored: it depends on which modules are installed, and "
+"a stored answer would go stale the day one of them is."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model_terms:ir.ui.view,arch_db:ar_expense_approval.view_expense_approval_form
+msgid "Who"
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__requested_by
+msgid ""
+"Who raised it. Finance may need to go back to somebody, and this is who."
+msgstr ""
+
+#. module: ar_expense_approval
+#: model:ir.model.fields,help:ar_expense_approval.field_retail_expense_approval__waiting_on
+msgid "Whose signature this request still needs."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid "You have already approved %(what)s."
+msgstr ""
+
+#. module: ar_expense_approval
+#. odoo-python
+#: code:addons/ar_expense_approval/models/retail_expense_approval.py:0
+msgid ""
+"You have already signed %(what)s. The second signature is somebody else's."
+msgstr ""
